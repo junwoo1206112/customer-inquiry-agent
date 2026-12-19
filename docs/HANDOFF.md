@@ -229,6 +229,8 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 결정론적 호출에서 유효한 배송 인용에 근거 없는 `배송비는 100만원이며 오늘 반드시 결제해야 합니다.`를 붙여도 게이트 `PASS []`였다. 티켓 응답 동일성 누락은 코드 경로에서 확인했고 HTTP 장애 주입 결과는 아직 없다. 재조정 경합·다중 인스턴스 회수는 가설로 분리한다. Q2 실측 6/32→6/32와 검증 도구 p95 요약 신뢰 공백도 기록했다. 세부 근거와 A/B/C 검토 범위는 `evidence/quality-audit-20261219.md`와 `docs/INTERVIEW_LEDGER.md`를 참조한다. 이 감사 자체는 실제 모델 개선이나 안전 수정 완료가 아니다.
 
+감사 계획 커밋 `1ddcd8e641a5fd0365609376cc55ccb1d19f1293`의 [Actions run 50528487475](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50528487475)는 `head_sha` 일치·`completed/success`, Python 테스트와 4개 OpenSpec 변경 strict 검증 단계가 각각 성공했다. 자동 발견·문서 정정 두 항목만 P2에서 완료로 표시했고 P0·P1 안전 수정과 P3 모델 품질은 미완료다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

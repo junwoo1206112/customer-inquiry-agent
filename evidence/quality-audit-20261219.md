@@ -21,6 +21,7 @@
 - 결함 F1: `python -c "from tests.test_intake_gate import gate_for,INQUIRY_SHIPPING;from tests.conftest import valid_response;r=valid_response('faq-shipping-001','tracking',category='shipping',question_text=INQUIRY_SHIPPING);r['draft']='배송비는 100만원이며 오늘 반드시 결제해야 합니다.';g=gate_for(INQUIRY_SHIPPING,r);print(g.gate_status,[x['code'] for x in g.reasons])"` → `PASS []`.
 - 검증 공백 V1: 기준선·후보 run을 읽고 임시 디렉터리에 복사한 후보 `summary.json`의 p95만 `1`로 바꿔 `compare()`를 호출 → `candidate_p95_ms=1`, `candidate_p95_le_30s_and_1_2x=True`. 임시 디렉터리는 삭제했다.
 - `python -m pytest -q` 통과(실제 Ollama smoke 1건 skip), `python -m ruff check app sandbox_app scripts tests` 통과, `python scripts/validate_openspec.py`에서 4개 변경 모두 CLI strict 통과, `python scripts/validate_q2_dataset.py` 통과, `git diff --check` 통과. 새 변경 자동 발견의 누락/정상 회귀 2건도 전체 pytest에 포함된다. 이 감사는 실제 Ollama를 재호출하지 않았고 새로운 모델 품질 수치를 만들지 않았다.
+- 커밋 `1ddcd8e641a5fd0365609376cc55ccb1d19f1293`의 [GitHub Actions run 50528487475](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50528487475)는 `head_sha` 일치·`completed/success`이며 `Run Python tests`와 `Validate OpenSpec strict`가 각각 성공했다.
 
 ## 결정과 인수
 
