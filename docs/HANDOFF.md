@@ -205,6 +205,8 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 새 OpenSpec 변경을 원격 CI에서도 검사하도록 `scripts/validate_openspec.py`의 대상 목록을 확장한다. 원본 변경만 검사하면 새 기능 계약의 원격 검증이 누락되므로, 파일·헤더 구조 점검과 CLI strict를 두 변경에 수행한다. 해당 커밋의 Actions 결과는 push 뒤 확인한다.
 
+커밋 `e40f67860f3873f247485315c9c790ec0b0f9e38`의 [Actions run 50509023374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50509023374)는 `head_sha` 일치·`completed/success`였다. `Run Python tests`와 `Validate OpenSpec strict` 단계도 각각 성공했다. 원격 CI는 실제 Ollama 평가를 실행하지 않으므로 개발셋 run은 위 별도 로컬 증거다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

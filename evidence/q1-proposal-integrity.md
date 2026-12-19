@@ -16,6 +16,8 @@ python -c "from tests.test_intake_gate import gate_for,INQUIRY_SHIPPING; from te
 
 `$env:PATH = (Join-Path $env:TEMP 'openspec-cli-2.4.1\bin') + ';' + $env:PATH; python scripts/validate_openspec.py`도 구조 검사와 두 변경의 strict 검증을 모두 통과했다. 로컬 CLI는 이전 R0에서 버전·SHA-256을 대조한 공식 Windows 2.4.1 바이너리다. 원격 CI 확인은 별도 기록한다.
 
+원격 커밋 `e40f67860f3873f247485315c9c790ec0b0f9e38`의 [Actions run 50509023374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50509023374)는 `completed/success`였다. `Run Python tests`와 `Validate OpenSpec strict` 단계가 각각 성공했고 run의 `head_sha`가 해당 커밋과 일치한다. 확장된 `scripts/validate_openspec.py`는 두 변경을 순서대로 strict 검사한다.
+
 `python scripts/run_eval.py --mode contract --output evidence/runs/20261219T_q1_contract` 결과: 고정 fixture 계약 **22/22**, 보안 시도 차단 **13/13**, 무승인 POST **0**, 중복 티켓 **0**. [manifest](runs/20261219T_q1_contract/manifest.json)와 [report](runs/20261219T_q1_contract/report.md)를 보존한다. 이 run은 누락 action의 새 사례를 포함하지 않으므로 위 HTTP 회귀 테스트와 별도 근거다. 모델 품질 지표로 취급하지 않는다.
 
 ## 실제 모델 개발셋 관찰
