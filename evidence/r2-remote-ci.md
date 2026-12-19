@@ -20,4 +20,11 @@
 
 확인 경로는 GitHub Actions run API, 해당 run의 jobs/steps, job 로그다. 저장소·코드·문서의 Git SHA와 원격 run의 head SHA를 구분해 기록했다. GitHub Actions는 모델 없는 계약 테스트와 OpenSpec 검증만 실행한다. 실제 로컬 Ollama 평가와 R1 Compose 런타임 검증은 별도 증거다.
 
-첫 run의 npm 로그에는 OpenSpec 2.4.1의 요구 버전 `node >=22.20.0` 대비 CI의 Node `v20.20.2`에 대한 `EBADENGINE` 경고가 있었다. run은 성공했지만 CI 설정을 `22.20.0`으로 수정하고 후속 run으로 다시 검증한다.
+첫 run의 npm 로그에는 OpenSpec 2.4.1의 요구 버전 `node >=22.20.0` 대비 CI의 Node `v20.20.2`에 대한 `EBADENGINE` 경고가 있었다. run은 성공했지만 CI 설정을 `22.20.0`으로 수정하고 후속 run으로 다시 검증했다.
+
+## Node 요구 버전 보강 후 원격 재검증
+
+- 수정 커밋 `3675faa028ad180b0848cee871e6c80dc7bd9053`에 `.github/workflows/ci.yml`의 Node `22.20.0`, R2 문서·작업 상태를 반영했다.
+- [Actions run 50481477927](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481477927), run 번호 2, `head_sha=3675faa028ad180b0848cee871e6c80dc7bd9053`, `completed / success` (2026-12-19 11:24:42Z 생성·11:25:21Z 갱신).
+- Job `pytest` ID `155764288328` 성공. `Run Python tests`, `Install OpenSpec CLI 2.4.1`, `Validate OpenSpec strict` 단계가 각각 `completed / success`였다. 로그에 pytest `[100%]`, `Change 'build-customer-inquiry-agent' is valid`, `OpenSpec structural validation: ok`, `OpenSpec CLI strict validation: ok`가 있다. 새 job 로그에서 `EBADENGINE`은 발견되지 않았다.
+- 이 문서의 결과 기록은 위 검증 커밋 뒤에 작성됐다. 검증 대상 SHA는 위에 명시한 두 커밋이며, 사후 문서 커밋을 거꾸로 검증했다고 주장하지 않는다.

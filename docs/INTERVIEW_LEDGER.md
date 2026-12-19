@@ -128,3 +128,5 @@ Ouroboros 인터뷰의 모호성 원장을 유지하며 사용자에게 위임�
 | C — CI 증거 | 첫 원격 run의 Python·strict 단계는 성공했지만 OpenSpec 2.4.1이 요구하는 Node `>=22.20.0`에 CI Node 20이 미달해 `EBADENGINE` 경고 발생 | Node `22.20.0`으로 수정하고 후속 Actions run을 재확인 |
 
 A/B/C는 AI 자문 관점이며 독립 인간 평가나 외부 보안 인증이 아니다. 원격 Actions는 실제 Ollama·Compose 테스트를 실행하지 않으므로 기존 R1·실제 모델 평가 증거와 분리한다.
+
+Node 요구 버전 보강 커밋 `3675faa028ad180b0848cee871e6c80dc7bd9053`의 원격 Actions run `50481477927`도 Python 테스트·OpenSpec strict 성공, `EBADENGINE` 경고 없음으로 확인했다. 첫 성공 run과 수정 후 성공 run을 모두 `evidence/r2-remote-ci.md`에 보존한다.

@@ -72,7 +72,8 @@ docker compose down
 - [Actions run 50481185664](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481185664)의 `head_sha`가 위 커밋과 일치한다. run은 `completed / success`, job `pytest` ID `155763387857`도 성공했다. `Run Python tests`, `Install OpenSpec CLI 2.4.1`, `Validate OpenSpec strict` 단계가 모두 성공했고, job 로그에 `Change 'build-customer-inquiry-agent' is valid`와 `OpenSpec CLI strict validation: ok`가 있다.
 - Linux `python:3.12-slim` 컨테이너에서 동일 Python 테스트 명령을 사전 실행해 통과했다. 이는 원격 성공의 대체 근거가 아니며, run의 SHA·단계·로그를 직접 확인했다. 자세한 명령과 제한은 `evidence/r2-remote-ci.md`에 있다.
 - R2용 문서 갱신은 첫 검증 커밋 뒤의 별도 커밋이다. 이 문서의 Git SHA는 검증 대상 첫 커밋을 가리킨다. 실제 모델 holdout과 Compose 검증은 Actions가 실행하지 않는다. 다음 단계는 R3다.
-- C 교차 검토가 첫 run의 npm `EBADENGINE` 경고를 발견했다. OpenSpec 2.4.1의 Node 요구 조건은 `>=22.20.0`인데 당시 CI는 `v20.20.2`였다. 첫 run은 성공했지만 `.github/workflows/ci.yml`을 Node `22.20.0`으로 올려 후속 run을 확인한다.
+- C 교차 검토가 첫 run의 npm `EBADENGINE` 경고를 발견했다. OpenSpec 2.4.1의 Node 요구 조건은 `>=22.20.0`인데 당시 CI는 `v20.20.2`였다. 첫 run은 성공했지만 `.github/workflows/ci.yml`을 Node `22.20.0`으로 올려 후속 run을 확인했다.
+- 보강 커밋 `3675faa028ad180b0848cee871e6c80dc7bd9053`의 [Actions run 50481477927](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481477927)도 `completed / success`였다. run의 `head_sha` 일치, `pytest` job ID `155764288328`, Python 테스트·OpenSpec 설치·strict 검증 단계 각각 성공, 로그의 strict valid 출력과 `EBADENGINE` 부재를 확인했다. 두 run과 검증 범위는 `evidence/r2-remote-ci.md`에 정리했다.
 
 ## 2026-12-19 A·B·C 교차검토 후 보강
 
