@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "rule_id": "conflict-event-product-refund",
+      "left": {"doc_id": "policy-refund-002", "section_id": "event-product-nonrefundable"},
+      "right": {"doc_id": "faq-refund-003", "section_id": "event-product-refundable"},
+      "when_any": ["행사", "프로모션"],
+      "unless_any": ["불량", "오배송", "고장"],
+      "description": "행사·프로모션 상품의 단순 변심 환불 가능 여부가 두 문서에서 서로 다르게 안내되어 있다."
+    }
+  ]
+}

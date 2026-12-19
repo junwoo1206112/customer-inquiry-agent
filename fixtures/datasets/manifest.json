@@ -1,0 +1,19 @@
+{
+  "author": "ai-assisted-synthetic-v1",
+  "license": "CC0-1.0",
+  "note": "단일 AI 보조 작성자가 생성한 자체 작성 합성 평가셋이다. 독립 인간 작성·검토가 아니다.",
+  "splits": {
+    "dev": {
+      "count": 20,
+      "file": "dev.jsonl",
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "count": 20,
+      "file": "holdout.jsonl",
+      "sha256": "69c7501d1e80a0ede76ba91fc9236687d7309b66b01f7a0ebd95b0d13197fd38"
+    }
+  },
+  "synthetic": true,
+  "version": "dataset-2026-12-15.1"
+}

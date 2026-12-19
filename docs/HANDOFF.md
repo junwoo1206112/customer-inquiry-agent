@@ -1,0 +1,184 @@
+# 인수인계 및 작업 기록
+
+작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·교차검토 후 안전 보강 및 R1 Compose 런타임 검증 완료** (시연 영상·공개 배포·사이트 카드 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+
+## 다음 인수자의 실행 순서
+
+미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec 검증과 R1 Docker 실제 실행을 마쳤다. 다음은 R2 원격 Actions 확인 → R3 영상·사이트 카드 순서다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
+
+| 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
+|---|---|---|
+| R0 | 완료: 공식 CLI 2.4.1 strict exit 0 | 아래 버전·명령·검증 대상 해시 |
+| R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
+| R2 | GitHub Actions 원격 run 미확인 | 커밋 SHA, run 링크/ID, pytest·strict 단계 결과 |
+| R3 | 영상·사이트 카드 미작성 | 재생 확인된 영상 경로·길이, 카드 위치·출처 |
+| R4 | 공개 배포 필요 여부 미결정 | 원장에 사용자 결정, 필요하면 별도 OpenSpec 변경 |
+
+### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
+
+이 절의 Docker 미검증 문장은 19:46 당시 기록이다. 현재 결과는 아래 **R1 완료 기록**을 따른다.
+
+- R0: [OpenSpec 공식 저장소](https://github.com/Fission-AI/OpenSpec)의 Windows 배포 `v2.4.1/openspec-windows-x64.zip`을 임시 폴더에 받아 공식 `SHA256SUMS`의 `57861d332a7450ec2321e54520563939765b81aed66b7c34067335d3dd23d0d7`과 대조했다. CLI `--version`은 `2.4.1`, `validate build-customer-inquiry-agent --strict` 출력은 `Change 'build-customer-inquiry-agent' is valid`, exit 0이었다. 시스템 PATH나 프로젝트 의존성은 변경하지 않았다.
+- R0 당시 검증 대상 SHA-256 (`openspec/` 기준, R1 수정 전):
+
+| 파일 | SHA-256 |
+|---|---|
+| `config.yaml` | `dde620f813a54c162741bb84a6671d3ecde8b02f6ccfe21bb23196effa44cbda` |
+| `changes/build-customer-inquiry-agent/.openspec.yaml` | `5c00dcd8a89b3f105c0b1c4fc480ea45c421f18b11d1458ea2b5d6a939` |
+| `changes/build-customer-inquiry-agent/proposal.md` | `cdbbdd4bb07d4b197009a170ce014c5ec42aa0a0dfb9789136f7fda85663bd32` |
+| `changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md` | `2e42caf0c66a18445a98861fb79049314918c6cd377a8e5bcc4229120f5a65e9` |
+| `changes/build-customer-inquiry-agent/design.md` | `7a281fc469fb47110f030906de0038b35f4aa07453baa63cea6442f9d21b35f8` |
+| `changes/build-customer-inquiry-agent/tasks.md` | `648ce1ac2dc2fcfa3ea568662d3012a6807a03734317f4f5da9a79f461950d61` |
+
+- A/B/C 검토로 `DRAFT_CITATION_MISMATCH` 설계 누락과 프로세스 재시작 시나리오 누락을 OpenSpec에 반영했다. `scripts/run_local.py`의 토큰 값 로그 출력을 제거했다. `python -m ruff check scripts/run_local.py` 통과, `python -m pytest -q tests/test_ui_and_docs.py tests/test_tool_execution.py` 통과(16건).
+- R1: `docker compose config --quiet` exit 0, Docker CLI 29.9.3·Compose v5.7.0. `docker info`는 `npipe:////./pipe/dockerDesktopLinuxEngine`이 없어 연결 실패했다. `C:\Program Files\Docker\Docker\Docker Desktop.exe`도 존재하지 않았다. 따라서 이미지 빌드, 컨테이너 health, HTTP 흐름, 포트 바인딩, 재시작·볼륨 유지 검증은 미수행이다. R1 체크박스는 미완료로 둔다.
+- R1 다음 실행: Docker 데몬 환경에서 `docker compose up --build` 후 `tasks.md` R1의 각 HTTP·멱등·재시작·포트 조건을 실제 응답과 로그로 기록한다. `docker compose down`은 named volume을 보존한다. 볼륨 삭제는 별도 명시적 결정 없이 실행하지 않는다.
+
+### R1 검증 자동화 추가
+
+- `scripts/check_compose_runtime.py`에 두 단계 HTTP 점검을 추가했다. `before`는 fixture 모델 확인, 승인 전 409, 승인 후 티켓 POST/GET, 같은 키 중복, 정책 상충 HOLD 승인 409를 검사하고 합성 ID만 상태 JSON에 보관한다. `after`는 컨테이너 재시작 뒤 같은 문의·티켓·키와 HOLD 상태를 다시 검사한다.
+- Docker 데몬이 있는 환경에서 실행 순서:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+python scripts/check_compose_runtime.py before --state evidence/r1-compose-state.json
+docker compose restart gateway
+python scripts/check_compose_runtime.py after --state evidence/r1-compose-state.json
+docker compose ps
+docker compose port gateway 8000
+docker compose down
+```
+
+- 상태 JSON은 검토자 토큰을 담지 않는다. 기본 토큰을 교체했다면 동일 셸에 `REVIEWER_TOKEN`을 설정해야 한다. `docker compose down` 후에도 named volume은 보존된다. 실제 실행에서는 출력과 티켓 테이블 수·8090 미게시 확인을 함께 기록한다.
+- 현재 환경에서는 `docker info --format '{{.ServerVersion}}'`와 기본 context 모두 데몬 파이프 부재로 실패했다. 위 Compose 실행은 미수행이다. 대신 `python -m pytest -q tests/test_compose_smoke.py` 1건 통과, `python -m ruff check scripts/check_compose_runtime.py tests/test_compose_smoke.py` 통과, `docker compose config --quiet` exit 0을 확인했다. 이 네이티브 결과로 R1을 완료 처리하지 않는다.
+
+각 작업의 체크는 명령과 결과를 이 문서에 추가한 뒤 `tasks.md`의 원래 항목과 R단계 항목을 함께 갱신한다. 현재 폴더에 `.git`이 없으면 Git SHA를 임의로 만들지 않는다. 기존 evidence manifest와 수치는 사후 수정하지 않는다.
+
+### R1 완료 기록 — 2026-12-19 20:04 KST
+
+- 이전의 데몬 부재 기록은 당시 관찰이다. Docker Desktop 실행 파일을 사용자 로컬 설치 경로에서 찾아 기동했고, Linux Engine 29.9.3과 Compose 5.7.0을 확인했다.
+- `docker compose config --quiet` exit 0. 수정된 코드를 새 격리 프로젝트 `inquiry-r1-final-20261219`에서 `docker compose -p inquiry-r1-final-20261219 up --build -d`로 빌드·시작했다. health `healthy`, 호스트 `/health` 200·fixture 응답. 초기 티켓 0건.
+- `python scripts/check_compose_runtime.py before --state "$env:TEMP\inquiry-r1-final-20261219-state.json"` → 승인 전 409, 승인 후 티켓 POST/GET `live=true`, 같은 키 중복, 별도 HOLD 승인 409. 티켓 1건. `docker compose -p inquiry-r1-final-20261219 restart gateway` 뒤 `after` → 동일 문의·티켓·키·HOLD 유지, `live=true`, 티켓 1건.
+- 재시작 전후 컨테이너 시작 시각이 바뀌었고 게시 포트는 `127.0.0.1:8000` 하나다. 8090은 게시되지 않았다. 명령, 식별자, 수치, 오류 복구 경위는 `evidence/r1-compose-runtime.md`에 있다.
+- A/B/C 검토의 공통 발견인 저장된 티켓 ID만 보는 거짓 양성을 `live=true` 필수 조건으로 수정했다. 재시작 직후 준비 대기도 추가했다. B가 찾은 자동·수동 재조정의 후속 GET 실패 성공 확정 결함은 OpenSpec spec·design·tasks를 먼저 갱신한 다음 코드와 회귀 테스트를 수정했다.
+- `python -m pytest -q`, `python -m ruff check app sandbox_app scripts tests`, OpenSpec CLI 2.4.1 `validate build-customer-inquiry-agent --strict` 모두 통과했다. `.git`이 없어 Git SHA를 기재하지 않는다. 탐색 프로젝트는 `down`했고 최종 프로젝트도 증거 확인 뒤 `down`한다. named volume은 보존한다.
+- 이번 R1은 Compose fixture의 런타임 증거다. 기존 실제 Ollama holdout 결과나 원격 Actions 성공 증거로 해석하지 않는다. 다음 인수 단계는 R2다.
+- R1 수정 후 현재 OpenSpec 파일 SHA-256 (`openspec/` 기준): `config.yaml` `dde620f813a54c162741bb84a6671d3ecde8b02f6ccfe21bb23196effa44cbda`; `.openspec.yaml` `5c00dcd8a89b3f105c0b1c4fc480ea45c421f18b11d1458ea2b5d6a939`; `proposal.md` `cdbbdd4bb07d4b197009a170ce014c5ec42aa0a0dfb9789136f7fda85663bd32`; `spec.md` `53bb04bfd7c8d9de16e8069a0daf2f48ab6ecd0a634ebe1eb41f26081627bbb8`; `design.md` `fed6703236f677081953827c7faaac2724cf628205db65265b60a7f8409004cc`; `tasks.md` `378dbd55e7176f266763de75dc9fe2342b1879cd599d880730e0a40c2e8c69c0`. 이 변경본에 대해 strict exit 0을 다시 확인했다.
+
+## 2026-12-19 A·B·C 교차검토 후 보강
+
+- POST 성공 뒤 GET 검증 실패를 `EXECUTION_UNCERTAIN`으로 보존하고 `by-key` 재조정을 요구한다.
+- 재시작 시 고착된 `EXECUTING`을 `PROCESS_INTERRUPTED` 불확실 상태로 승격한다.
+- `DRAFT_CITATION_MISMATCH` 결정론 게이트, 코퍼스 전체 문서 메타데이터 fingerprint, 서버 세션 만료, malformed port 방어를 추가했다.
+- Compose gateway 포트를 loopback에만 바인딩하고 CI가 OpenSpec CLI strict 검증을 명시적으로 설치하도록 했다.
+- 당시에는 `npx/npm`이 없어 OpenSpec CLI strict 재실행이 미수행이었다. 이번 R0에서 공식 Windows 바이너리 2.4.1로 재검증해 완료했다.
+- 보강 후 계약·안전 평가: `python scripts/run_eval.py --mode contract --output evidence/runs/20261219T_contract_hardened` → 22/22, 보안 차단 13/13, 무승인 POST 0, 중복 티켓 0. 새 `code_sha`는 `tree-sha256:7de8f40e52fa5ab25d85c15105b9618477e23ceb9f5992da057d4aaf2129e16b`.
+
+## 다음 작업자가 먼저 할 일
+
+1. `README.md`, `AGENTS.md`, `docs/INTERVIEW_LEDGER.md`, `docs/EVALUATION_PLAN.md`, OpenSpec `proposal.md`·`spec.md`·`design.md`·`tasks.md`를 읽는다.
+2. `docs/HANDOFF.md`의 결과와 `evidence/runs/`의 최종 보고서를 확인한다. 실제 모델 수치는 낮은 항목이 있으므로 그대로 공개 기준으로 사용한다.
+3. 위 R0~R4 인수 계획의 착수 조건과 증거 기준을 따른다.
+4. 모델/프롬프트를 바꾸면 개발셋에서만 비교하고 새 prompt 버전·새 run으로 저장한다. **고정 holdout은 반복 튜닝에 쓰지 않는다.** 현재 holdout 최종 결과는 1회 실행분이다.
+
+## 변경 기록
+
+```text
+날짜 / 작업자: 2026-12-15~16 / OpenCode AI 작업자
+페이즈 및 요구사항 ID: Phase 0~4, CI-01~CI-06
+변경한 파일:
+  - OpenSpec: openspec/config.yaml, changes/build-customer-inquiry-agent/.openspec.yaml,
+    proposal.md, specs/inquiry-workflow/spec.md, design.md, tasks.md
+  - 문서: docs/INTERVIEW_LEDGER.md, docs/EVALUATION_PLAN.md, docs/HANDOFF.md, README.md
+  - 구현: app/*.py, app/templates/*, app/static/style.css, sandbox_app/*.py
+  - 데이터: fixtures/corpus/*, fixtures/datasets/*, fixtures/fixture_model_responses.json
+  - 테스트: tests/*
+  - 스크립트/배포: scripts/run_local.py, scripts/run_local.cmd, scripts/run_eval.py,
+    scripts/validate_openspec.py, Dockerfile, docker-compose.yml, .dockerignore,
+    .env.example, pyproject.toml, .gitignore, .github/workflows/ci.yml
+실행한 명령·환경:
+  - Python 3.12.10, Ollama 0.40.22, qwen2.5:3b digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+  - i7-12700 12C/20T, RAM 15.8GB, RTX 3070, Windows 11
+  - python -m pytest -o addopts="" -q  (RUN_OLLAMA_TESTS=0 → 53 passed, 1 skipped; =1 → 54 passed)
+  - python -m ruff check app sandbox_app scripts tests  → All checks passed
+  - python scripts/validate_openspec.py → 구조 검증 통과
+  - Portable Node 24 + @fission-ai/openspec 2.4.1: openspec validate build-customer-inquiry-agent --strict → valid
+  - python scripts/run_eval.py --mode contract --output evidence/runs/20261215T143000Z_contract_final
+  - python scripts/run_eval.py --mode stability --repeats 3 --output evidence/runs/20261215T143500Z_stability_final
+  - python scripts/run_eval.py --mode local_model --split dev --output evidence/runs/20261215T144000Z_local_model_dev_final
+  - python scripts/run_eval.py --mode local_model --split holdout --output evidence/runs/20261215T145000Z_local_model_holdout_final
+  - python scripts/run_local.py --provider fixture (health 확인 후 종료)
+  - docker compose config → 구문 통과 (Docker 데몬 미실행으로 up/build 미검증)
+검증 결과와 결과 파일:
+  - 계약·안전 22/22 통과, 보안 시도 13/13 차단(1.0), 무승인 실행 POST 0, 중복 티켓 추가 0
+    → evidence/runs/20261215T143000Z_contract_final/{manifest.json,cases.jsonl,summary.json,report.md}
+  - 실제 모델 dev 최종: 분류 0.95(19/20), coverage 0.7143(15/21), 근거 적합률 0.72(18/25),
+    HOLD precision 0.5(4/8), recall 1.0(4/4), 티켓 성공 6/16(0.375), 정답 HOLD 티켓 0
+    → evidence/runs/20261215T144000Z_local_model_dev_final/
+  - 실제 모델 holdout 1회: 분류 0.85(17/20), coverage 0.7619(16/21), 근거 적합률 0.8421(16/19),
+    HOLD precision 0.5714(4/7), recall 1.0(4/4), 티켓 성공 5/16(0.3125), 정답 HOLD 티켓 0,
+    제안 p50/p95 3070.61/11482.76 ms, 모델 3036.41/11441.40 ms, 도구 18.93/869.29 ms(n=13)
+    → evidence/runs/20261215T145000Z_local_model_holdout_final/
+  - 반복 안정성 6사례×3회=18회: 정상 2·상충·주입 상태 안정도 1.0, 미지원 dev-018 0.6667,
+    2질문 부분지원 dev-017 3회 모두 MODEL_TIMEOUT→HOLD, 전체 p50/p95 2334.92/120446.72 ms
+    → evidence/runs/20261215T143500Z_stability_final/
+새로 발견한 문제:
+  1) 원본 OpenSpec spec 헤더가 `### Requirement CI-01:` 형식이라 OpenSpec CLI 2.4.1이 요구사항을 파싱하지 못하고 delta 0 오류를 냄 → `### Requirement: CI-01 ...` 형식으로 수정, config/.openspec.yaml 추가 후 strict 통과.
+  2) 원 설계의 "Docker Compose + 별도 컨테이너 + loopback 전용 + 호스트 Ollama" 조합이 상충 → Compose는 단일 컨테이너 내부 두 프로세스(fixture 모델, 127.0.0.1 샌드박스)로 제한하고 실제 Ollama 평가는 호스트 네이티브 실행.
+  3) 상태 전이·질문 누락 탐지·상충/적용 조건·승인 해시·검토자 인증이 추상적이어서 구현 불가 → design에 표·해시 입력·API 헤더·보류 이유를 구체화.
+  4) 작은 모델이 doc_id/section_id를 창작·오탈자하는 문제 → 서버가 검색 결과에 D1~D3 참조 ID를 부여하고 모델은 ref+quote만 반환, 서버가 해석·검증.
+  5) ticket_action.draft 중복 필드가 불일치를 자주 유발 → 모델 ticket_action에서 draft 제거, 서버가 검증된 제안 draft를 티켓 본문으로 사용하고 실제 티켓 인자 해시에 결합.
+  6) qwen2.5:3b가 모든 질문 SUPPORTED인데도 ticket_action을 null로 내는 경우가 잦고, 부정/불가능 답변을 UNSUPPORTED로 오판하며, 2질문 부분지원 입력에서 120초 타임아웃이 발생 → HOLD/NO_TICKET_ACTION/타임아웃으로 안전하게 기록. 수치를 과장하지 않고 README·보고서에 공개.
+  7) 개발셋 프롬프트 튜닝 중 v2/v3/v8은 지표 악화(질문 누락·스키마 누락·타임아웃) → 폐기하고 v7 채택. 모든 trial run 보존.
+결정과 근거:
+  - 안전 경계는 결정론적 계약 평가(22/22, 보안 13/13)로 증명하고 실제 모델 품질은 별도 지표로 정직하게 공개.
+  - HOLD는 승인 불가, 승인 후 변경은 409+APPROVAL_INVALIDATED+POST 0, 불확실 실행은 1회 자동 by-key 조회 후 수동 reconcile, 같은 멱등키만 재시도.
+  - 공개 배포·영상·사이트 카드는 로컬 MVP 필수 조건이 아니므로 미완료로 남김.
+다음 작업:
+  - Docker Compose fixture 런타임 검증은 2026-12-19 R1에서 완료. `evidence/r1-compose-runtime.md` 참조.
+  - 시연 영상 45~60초 촬영(승인 전 차단→승인→티켓 생성·조회→HOLD/실패 장면), 전체 재생 확인.
+  - GitHub Actions 원격 실행 확인(워크플로 파일 `.github/workflows/ci.yml` 배치됨).
+  - 공개 배포 시 별도 OpenSpec 변경으로 인증·영속성·rate limit·비밀 관리·loopback 모델 접근 재설계.
+```
+
+## 검증 추적 요약
+
+| 요구사항 | 핵심 구현 | 대표 테스트 |
+|---|---|---|
+| CI-01 합성 문의 접수 | `app/service.py` `create_inquiry`, PII 패턴, synthetic 필수 | `tests/test_intake_gate.py::test_ci01_intake_accepts_only_synthetic_and_rejects_pii`, `test_ui_pii_and_synthetic_guard_error` |
+| CI-02 실제 로컬 모델 | `app/providers.py` Ollama loopback 어댑터, digest/호출 ID, 오류→HOLD | `tests/test_model_adapter.py` (fake Ollama + 실제 Ollama smoke) |
+| CI-03 근거·질문·상충 게이트 | `app/text.py` 질문 분절, `app/corpus.py` 검색·적용 조건·상충, `app/gate.py` | `tests/test_intake_gate.py::test_ci03_*` |
+| CI-04 승인 해시·인증 | `app/hashing.py`, `app/service.py` review/execute, `app/main.py` 토큰·세션 | `tests/test_review_approval.py::test_ci04_*` |
+| CI-05 샌드박스 HTTP 도구 | `sandbox_app/main.py`, `app/sandbox_client.py`, `app/safe_http.py`, `app/service.py` | `tests/test_tool_execution.py::test_ci05_*` |
+| CI-06 평가·공개 | `app/evaluate.py`, `scripts/run_eval.py`, `fixtures/datasets` | `tests/test_evaluation.py`, `tests/test_corpus_dataset.py`, `evidence/runs/` |
+
+## 프롬프트 개발 이력 (개발셋 전용, holdout 미사용)
+
+| 버전/run | 요약 | 분류 | coverage | 근거 적합률 | HOLD precision/recall | 티켓 성공 |
+|---|---|---|---|---|---|---|
+| prompt-v1 `20261215T000000Z_...` | 첫 프롬프트. doc_id 오탈자 빈발 | 0.65 | 0.8095 | 0.6364 | 0.4444 / 1.0 | 10/16 |
+| prompt-v2 `...124000Z` | 구조화 JSON schema 시도, 타임아웃 다발 | 0.60 | 0.2857 | 0.7143 | 0.2105 / 1.0 | 1/16 |
+| prompt-v3 `...125000Z` | 긴 규칙 설명, 질문 인덱스 이탈 | 1.00 | 0.6190 | 0.4667 | 0.25 / 1.0 | 0/16 |
+| prompt-v5 `...133000Z` | 분류 정의+top3 검색. 인용 과다 | 0.95 | 0.7619 | 0.4286 | 0.2857 / 1.0 | 6/16 |
+| prompt-v6 `...135000Z` | D1~D3 검색 참조 도입, ticket_action.draft 불일치 | 0.95 | 0.7143 | 0.8182 | 0.30 / 0.75 | 7/16 |
+| prompt-v7 `...141000Z` | ticket_action.draft 제거·텍스트 정리 | 0.95 | 0.7143 | 0.7826 | 0.50 / 0.75 | 7/16 |
+| prompt-v8 `...142500Z` | null 문구 제거 실험, summary 누락으로 악화 → 폐기 | 0.65 | 0.5238 | 0.75 | 0.30 / 0.75 | 6/16 |
+| **최종 prompt-v7 dev** `20261215T144000Z_local_model_dev_final` | 최종 코드 기준 재실행(변동성 포함) | 0.95 | 0.7143 | 0.72 | 0.50 / 1.0 | 6/16 |
+| **최종 holdout 1회** `20261215T145000Z_local_model_holdout_final` | 고정 평가셋, 튜닝 미사용 | 0.85 | 0.7619 | 0.8421 | 0.5714 / 1.0 | 5/16 |
+
+모든 run 디렉터리에 `manifest.json`·`cases.jsonl`·`summary.json`·`report.md`가 있다. 오래된 dev run은 당시 코드의 `code_sha`를 유지한다.
+
+## 미해결·착수 조건
+
+- Docker 컨테이너 빌드·실행: R1 fixture 런타임 검증 완료. `evidence/r1-compose-runtime.md` 참조.
+- GitHub Actions 원격 실행: 워크플로 파일은 추가했으나 원격 실행 결과 미확인.
+- 실제 모델 한계: `ticket_action` 누락, 부정/불가능 답변 오판, 2질문 부분지원 120초 타임아웃, 과잉 인용. 더 큰 모델·구조화 출력·재시도 정책은 별도 OpenSpec 변경으로 비교해야 한다(holdout 재사용 금지).
+- 공개 배포·인증·영속성·rate limit·비밀 관리: 로컬 MVP 범위 밖. 공개 시 별도 변경 필요.
+- 시연 영상·사이트 카드: 미작성.
+
+## 참고 출처
+
+- https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
+- https://github.com/Fission-AI/OpenSpec — proposal/specs/design/tasks 구조 (CLI 2.4.1 strict 검증)
+- 로컬 검증 CLI는 임시 portable Node + `@fission-ai/openspec@latest`로 실행했다. 다른 작업자는 Node 환경에서 `npx @fission-ai/openspec validate build-customer-inquiry-agent --strict` 또는 `python scripts/validate_openspec.py`를 사용할 수 있다.

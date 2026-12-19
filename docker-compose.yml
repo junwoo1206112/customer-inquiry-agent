@@ -1,0 +1,31 @@
+services:
+  gateway:
+    build: .
+    image: customer-inquiry-agent:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MODEL_PROVIDER: fixture
+      INQUIRY_DB_PATH: /app/data/customer_inquiry.db
+      SANDBOX_DB_PATH: /app/data/sandbox_tickets.db
+      SANDBOX_URL: http://127.0.0.1:8090
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:-local-sandbox-token}
+      REVIEWER_ID: ${REVIEWER_ID:-demo-reviewer}
+      REVIEWER_TOKEN: ${REVIEWER_TOKEN:-local-reviewer-token}
+      SESSION_SECRET: ${SESSION_SECRET:-local-compose-session-secret-change-me}
+    volumes:
+      - customer-inquiry-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  customer-inquiry-data:

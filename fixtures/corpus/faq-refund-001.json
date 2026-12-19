@@ -1,0 +1,26 @@
+{
+  "doc_id": "faq-refund-001",
+  "title": "상품 상태별 환불 기준",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "refund",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "unopened-refund",
+      "title": "미개봉 상품 환불",
+      "text": "미개봉 상품은 배송 완료일로부터 7일 이내에 환불을 요청할 수 있습니다. 단, 행사·프로모션 상품은 별도 정책을 따릅니다.",
+      "applies_when_any": ["미개봉"],
+      "keywords": ["환불", "미개봉", "7일", "반품", "환불 기간"]
+    },
+    {
+      "section_id": "opened-refund",
+      "title": "개봉 상품 환불 제한",
+      "text": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다.",
+      "applies_when_any": ["개봉한", "개봉", "불량", "오배송"],
+      "keywords": ["환불", "개봉", "불량", "오배송", "단순 변심"]
+    }
+  ]
+}

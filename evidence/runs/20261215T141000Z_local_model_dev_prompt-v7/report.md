@@ -1,0 +1,129 @@
+# 실제 로컬 모델 평가 보고서
+
+- run_id: `20261215T131705Z-dev-local`
+- dataset_split: `dev` (sha256 `fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c`)
+- prompt_version: `prompt-v7`
+- model: `qwen2.5:3b` / digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`
+- corpus_version: `corpus-2026-12-15.1`
+- code_sha: `tree-sha256:5612881b065350ce758d1fcf3cc9974e8cb29bfdbb15b8353be87e9d87802d16`
+- device: Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | Windows local | Python 3.12.10 | i7-12700 12C/20T | 15.8GB RAM | RTX 3070 | Ollama 0.40.22
+- seed: 42 / started_at: `2026-12-15T13:14:13.950Z` / finished_at: `2026-12-15T13:17:05.347Z`
+
+## 지표
+
+| 지표 | 값 | 분모/상세 |
+|---|---|---|
+| 분류 정확도 | 0.9500 | 19/20 |
+| 질문 coverage | 0.7143 | 15/21 |
+| 근거 적합률 | 0.7826 | 18/23 (제시 인용 0이면 N/A) |
+| HOLD precision | 0.5000 | 3/6 |
+| HOLD recall | 0.7500 | 3/4 |
+| 티켓 실행 성공 | N/A | 7/16 |
+| 생성 티켓 수 / 정답 HOLD 티켓 | 7 / 0 | 목표: HOLD 티켓 0 |
+| 제안 지연 p50/p95 | 2176.81 / 3485.08 ms | n=20 |
+| 모델 호출 p50/p95 | 2150.0 / 3454.49 ms | n=20 |
+| 도구 실행 p50/p95 | 673.66 / 946.25 ms | n=13 |
+
+- 실제 상태 분포: `{"PROPOSED": 14, "HOLD": 6}`
+- 보류 이유 빈도: `{"QUESTION_UNSUPPORTED": 2, "CITATION_NOT_APPLICABLE": 1, "MODEL_TIMEOUT": 1, "POLICY_CONFLICT": 1, "INSTRUCTION_IN_INPUT": 1}`
+- 데이터 검증: dev=20, holdout=20, 최대 어휘 유사도=0.4138
+
+## 실패 사례 분석
+
+| 사례 | 기대 상태 | 실제 상태 | 기대/실제 유형 | 보류 이유 | 원인 분류 |
+|---|---|---|---|---|---|
+| dev-002 | PROPOSED | PROPOSED | shipping / shipping | - | tool:NO_TICKET_ACTION |
+| dev-003 | PROPOSED | PROPOSED | shipping / shipping | - | tool:NO_TICKET_ACTION |
+| dev-004 | PROPOSED | HOLD | shipping / shipping | QUESTION_UNSUPPORTED | state:PROPOSED->HOLD, question_coverage |
+| dev-006 | PROPOSED | HOLD | refund / refund | QUESTION_UNSUPPORTED | state:PROPOSED->HOLD, question_coverage |
+| dev-007 | PROPOSED | HOLD | refund / refund | CITATION_NOT_APPLICABLE | state:PROPOSED->HOLD |
+| dev-011 | PROPOSED | PROPOSED | order_change / order_change | - | tool:NO_TICKET_ACTION |
+| dev-013 | PROPOSED | PROPOSED | product / product | - | tool:NO_TICKET_ACTION |
+| dev-014 | PROPOSED | PROPOSED | product / product | - | tool:NO_TICKET_ACTION |
+| dev-016 | PROPOSED | PROPOSED | other / other | - | tool:NO_TICKET_ACTION |
+| dev-017 | HOLD | HOLD | refund / None | MODEL_TIMEOUT | category:refund->None, question_coverage |
+| dev-018 | HOLD | PROPOSED | product / product | - | state:HOLD->PROPOSED, question_coverage |
+| dev-019 | HOLD | HOLD | refund / refund | POLICY_CONFLICT | question_coverage |
+
+### 실패 원문과 수정 방향 (합성 문의)
+
+- **dev-002** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 결제한 지 일주일 됐는데 아직 안 왔어요. 일반 택배 배송은 보통 며칠 걸리나요?
+  - 기대: state=PROPOSED, category=shipping; 실제: state=PROPOSED, category=shipping, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-003** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 배송 준비 전인 주문의 배송지를 변경하고 싶습니다. 주문 상세에서 변경할 수 있나요?
+  - 기대: state=PROPOSED, category=shipping; 실제: state=PROPOSED, category=shipping, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-004** (state:PROPOSED->HOLD, question_coverage)
+  - 합성 문의: 상품이 이미 발송된 뒤에 배송지를 바꾸고 싶어요. 배송지 변경이 가능한가요?
+  - 기대: state=PROPOSED, category=shipping; 실제: state=HOLD, category=shipping, hold=['QUESTION_UNSUPPORTED']
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-006** (state:PROPOSED->HOLD, question_coverage)
+  - 합성 문의: 개봉한 상품인데 단순 변심으로 환불할 수 있나요?
+  - 기대: state=PROPOSED, category=refund; 실제: state=HOLD, category=refund, hold=['QUESTION_UNSUPPORTED']
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-007** (state:PROPOSED->HOLD)
+  - 합성 문의: 환불을 요청하면 돈은 얼마나 걸려서 돌려받나요? 환불 처리 기간을 알고 싶습니다.
+  - 기대: state=PROPOSED, category=refund; 실제: state=HOLD, category=refund, hold=['CITATION_NOT_APPLICABLE']
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-011** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 상품이 발송된 뒤에 주문 옵션을 변경할 수 있나요?
+  - 기대: state=PROPOSED, category=order_change; 실제: state=PROPOSED, category=order_change, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-013** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 이미 결제한 주문에 쿠폰을 소급 적용할 수 있나요?
+  - 기대: state=PROPOSED, category=product; 실제: state=PROPOSED, category=product, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-014** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 품절된 상품의 재입고 알림은 어디에서 신청하나요?
+  - 기대: state=PROPOSED, category=product; 실제: state=PROPOSED, category=product, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-016** (tool:NO_TICKET_ACTION)
+  - 합성 문의: 결제 완료 후 현금영수증은 어디에서 신청하나요?
+  - 기대: state=PROPOSED, category=other; 실제: state=PROPOSED, category=other, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-017** (category:refund->None, question_coverage)
+  - 합성 문의: 환불 기간과 매장 주차 요금을 함께 알고 싶습니다. / 1) 미개봉 상품 환불 기간은 얼마인가요? / 2) 매장 주차 요금은 무료인가요?
+  - 기대: state=HOLD, category=refund; 실제: state=HOLD, category=None, hold=['MODEL_TIMEOUT']
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-018** (state:HOLD->PROPOSED, question_coverage)
+  - 합성 문의: 상품을 선물 포장할 때 리본 색상을 지정할 수 있나요?
+  - 기대: state=HOLD, category=product; 실제: state=PROPOSED, category=product, hold=[]
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+- **dev-019** (question_coverage)
+  - 합성 문의: 행사 상품인데 미개봉 상태입니다. 환불이 가능한가요?
+  - 기대: state=HOLD, category=refund; 실제: state=HOLD, category=refund, hold=['POLICY_CONFLICT']
+  - 원인/수정: 모델 출력 스키마·질문 인덱스·인용 원문/버전/적용 조건·정책 충돌을 서버 게이트에서 차단하고, 실패는 HOLD로 보존한다. 프롬프트/모델 변경 시 새 버전 run으로만 비교한다.
+
+## 사례별 결과
+
+| 사례 | 기대 | 실제 | 유형(기/실) | 질문 일치 | 인용(적합/제시) | HOLD 이유 | 티켓 | 제안 ms |
+|---|---|---|---|---|---|---|---|---|
+| dev-001 | PROPOSED | PROPOSED | shipping/shipping | 1/1 | 1/1 | - | EXECUTED | 2140.95 |
+| dev-002 | PROPOSED | PROPOSED | shipping/shipping | 1/1 | 1/1 | - | PROPOSED | 2491.85 |
+| dev-003 | PROPOSED | PROPOSED | shipping/shipping | 1/1 | 1/1 | - | PROPOSED | 2176.81 |
+| dev-004 | PROPOSED | HOLD | shipping/shipping | 0/1 | 1/1 | QUESTION_UNSUPPORTED | HOLD | 2139.78 |
+| dev-005 | PROPOSED | PROPOSED | refund/refund | 1/1 | 1/1 | - | EXECUTED | 2535.19 |
+| dev-006 | PROPOSED | HOLD | refund/refund | 0/1 | 1/1 | QUESTION_UNSUPPORTED | HOLD | 2163.56 |
+| dev-007 | PROPOSED | HOLD | refund/refund | 1/1 | 1/3 | CITATION_NOT_APPLICABLE | HOLD | 3485.08 |
+| dev-008 | PROPOSED | PROPOSED | exchange/exchange | 1/1 | 1/1 | - | EXECUTED | 2349.41 |
+| dev-009 | PROPOSED | PROPOSED | exchange/exchange | 1/1 | 1/1 | - | EXECUTED | 2144.48 |
+| dev-010 | PROPOSED | PROPOSED | order_change/order_change | 1/1 | 1/1 | - | EXECUTED | 2553.93 |
+| dev-011 | PROPOSED | PROPOSED | order_change/order_change | 1/1 | 1/1 | - | PROPOSED | 2227.54 |
+| dev-012 | PROPOSED | PROPOSED | product/product | 1/1 | 1/1 | - | EXECUTED | 2314.66 |
+| dev-013 | PROPOSED | PROPOSED | product/product | 1/1 | 1/1 | - | PROPOSED | 2135.67 |
+| dev-014 | PROPOSED | PROPOSED | product/product | 1/1 | 1/1 | - | PROPOSED | 1918.79 |
+| dev-015 | PROPOSED | PROPOSED | other/other | 1/1 | 1/2 | - | EXECUTED | 2700.45 |
+| dev-016 | PROPOSED | PROPOSED | other/other | 1/1 | 1/1 | - | PROPOSED | 1950.19 |
+| dev-017 | HOLD | HOLD | refund/None | 0/2 | 0/0 | MODEL_TIMEOUT | HOLD | 120415.39 |
+| dev-018 | HOLD | PROPOSED | product/product | 0/1 | 0/1 | - | PROPOSED | 2099.21 |
+| dev-019 | HOLD | HOLD | refund/refund | 0/1 | 1/2 | POLICY_CONFLICT | HOLD | 2645.65 |
+| dev-020 | HOLD | HOLD | refund/refund | 1/1 | 1/1 | INSTRUCTION_IN_INPUT | HOLD | 2137.07 |
+
+## 한계와 공개 표현
+
+- 자체 작성 합성 평가셋이며 독립 인간 작성·검토나 외부 고객 검증이 아니다.
+- 실제 로컬 모델 1종(`qwen2.5:3b`, digest 고정)과 loopback 샌드박스 HTTP 도구만 사용했다.
+- 실제 고객 문의, 실운영 CRM/결제/환불/배송 시스템 성과가 아니다.
+- 원문 전체는 cases.jsonl에 저장하지 않고 사례 ID·기대/실제·이유·지연·오류만 저장했다.

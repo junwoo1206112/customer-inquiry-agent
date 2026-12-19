@@ -1,0 +1,75 @@
+"""Validate OpenSpec artifacts structurally, and delegate to the real CLI when available."""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHANGE = "build-customer-inquiry-agent"
+CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGE
+
+
+def structural_validate() -> list[str]:
+    errors: list[str] = []
+    for path in (
+        ROOT / "openspec" / "config.yaml",
+        CHANGE_DIR / ".openspec.yaml",
+        CHANGE_DIR / "proposal.md",
+        CHANGE_DIR / "design.md",
+        CHANGE_DIR / "tasks.md",
+        CHANGE_DIR / "specs" / "inquiry-workflow" / "spec.md",
+    ):
+        if not path.is_file():
+            errors.append(f"missing {path.relative_to(ROOT)}")
+    spec_path = CHANGE_DIR / "specs" / "inquiry-workflow" / "spec.md"
+    if spec_path.is_file():
+        spec = spec_path.read_text(encoding="utf-8")
+        if not spec.startswith("## ADDED Requirements\n"):
+            errors.append("spec.md must start with '## ADDED Requirements'")
+        requirements = re.findall(r"^### Requirement: (.+)$", spec, flags=re.MULTILINE)
+        expected = [f"CI-0{index}" for index in range(1, 7)]
+        if len(requirements) != 6 or not all(
+            req.startswith(prefix) for req, prefix in zip(requirements, expected, strict=False)
+        ):
+            errors.append(f"expected CI-01..CI-06 requirement headers, got {requirements}")
+        for block in re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]:
+            if "SHALL" not in block and "MUST" not in block:
+                errors.append("requirement without SHALL/MUST")
+            if "#### Scenario:" not in block:
+                errors.append("requirement without Scenario")
+    return errors
+
+
+def main() -> int:
+    errors = structural_validate()
+    if errors:
+        print("OpenSpec structural validation failed:")
+        for error in errors:
+            print(" -", error)
+        return 1
+    print("OpenSpec structural validation: ok")
+    cli = shutil.which("openspec")
+    if cli:
+        env = os.environ.copy()
+        env.setdefault("OPENSPEC_TELEMETRY", "0")
+        result = subprocess.run(
+            [cli, "validate", CHANGE, "--strict"],
+            cwd=str(ROOT),
+            env=env,
+            check=False,
+        )
+        if result.returncode != 0:
+            return result.returncode
+        print("OpenSpec CLI strict validation: ok")
+    else:
+        print("OpenSpec CLI not found on PATH; strict validation was not performed.")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

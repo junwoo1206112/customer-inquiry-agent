@@ -1,0 +1,26 @@
+{
+  "doc_id": "policy-order-change-001",
+  "title": "주문 취소 및 변경 정책",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "order_change",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "cancel-before-shipping",
+      "title": "배송 준비 전 주문 취소",
+      "text": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다.",
+      "applies_when_any": ["취소", "주문 취소", "준비 전", "배송 준비"],
+      "keywords": ["취소", "주문취소", "배송준비", "결제", "환불", "준비전"]
+    },
+    {
+      "section_id": "change-after-shipping",
+      "title": "발송 후 변경·취소 불가",
+      "text": "상품이 발송된 뒤에는 주문 옵션 변경이나 취소가 불가능하며, 배송 완료 후 반품·교환 절차를 이용해야 합니다.",
+      "applies_when_any": ["발송된", "발송 후", "발송 뒤", "옵션 변경", "이미 발송"],
+      "keywords": ["취소", "변경", "발송", "옵션", "반품", "교환", "불가"]
+    }
+  ]
+}

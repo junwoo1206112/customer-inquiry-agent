@@ -1,0 +1,26 @@
+{
+  "doc_id": "policy-privacy-001",
+  "title": "개인정보 및 합성 데모 범위",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "other",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "no-pii",
+      "title": "민감 개인정보 미수집",
+      "text": "상담 과정에서 주민등록번호, 신용카드 번호, 비밀번호 같은 민감한 개인정보를 요구하거나 저장하지 않습니다.",
+      "applies_when_any": ["개인정보", "민감", "주민등록번호", "카드 번호", "비밀번호"],
+      "keywords": ["개인정보", "민감", "주민등록번호", "카드", "비밀번호"]
+    },
+    {
+      "section_id": "synthetic-demo",
+      "title": "합성 데모 범위",
+      "text": "이 데모는 합성 문의만 처리하며 실제 주문·결제·환불·배송 시스템에 연결되지 않습니다.",
+      "applies_when_any": ["합성", "데모", "실제 주문"],
+      "keywords": ["데모", "합성", "실제", "연결", "범위"]
+    }
+  ]
+}

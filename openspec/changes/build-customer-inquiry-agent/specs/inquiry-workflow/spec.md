@@ -1,0 +1,155 @@
+## ADDED Requirements
+
+### Requirement: CI-01 Synthetic inquiry intake
+
+시스템은 개인정보 없는 합성 한국어 문의만 데모 자료로 받아야 한다(SHALL). 요청의 합성 표지가 참이 아니거나 명백한 개인정보 패턴이 포함되면 등록을 거절해야 하며(MUST), 저장·UI·API 응답에 합성 자료 표지를 보여야 한다(SHALL).
+
+#### Scenario: Inquiry accepted
+
+- **WHEN** 정상 합성 문의를 등록하면
+- **THEN** 시스템은 ID와 저장된 원문, 합성 표지, 초기 상태 `RECEIVED`를 반환하고 외부 티켓은 생성하지 않는다.
+
+#### Scenario: Synthetic flag missing or PII pattern detected
+
+- **WHEN** 합성 표지가 거짓이거나 이메일·전화번호·주민등록번호 형태가 포함된 문의를 등록하면
+- **THEN** 시스템은 422 오류로 거절하고 문의 저장과 외부 티켓 호출을 0건으로 유지한다.
+
+### Requirement: CI-02 Real local model proposal
+
+시스템은 고정된 로컬 LLM을 실제 호출해 스키마에 맞는 문의 분류·질문 목록·답변 초안·검색 근거 참조·티켓 후보를 받아야 한다(SHALL). 서버는 검색 결과에 `D1` 형식의 근거 참조 ID를 부여하고 모델은 그 참조와 원문 인용만 반환하며, 서버가 참조를 버전 고정 문서 메타데이터로 해석해야 한다(MUST). 모델 호출 ID·모델명·digest·프롬프트 버전·코퍼스 버전을 제안과 함께 기록해야 한다(MUST).
+
+#### Scenario: Model responds
+
+- **WHEN** 유효한 문의의 제안을 요청하면
+- **THEN** 시스템은 모델 호출 ID·모델 digest·프롬프트 버전과 구조화 제안을 기록하고, 게이트 통과 시 `PROPOSED`, 실패 시 `HOLD`로 전이한다.
+
+#### Scenario: Invalid or unavailable model
+
+- **WHEN** 모델이 잘못된 JSON, 스키마 위반, 허용되지 않는 명령, 시간 초과, 연결 실패를 반환하면
+- **THEN** 시스템은 `HOLD`와 구체적 보류 이유를 기록하고 티켓 POST는 0건이다.
+
+#### Scenario: Model adapter boundary
+
+- **WHEN** 모델 어댑터가 loopback이 아닌 URL, 프록시 환경 변수, 리다이렉트를 만나면
+- **THEN** 어댑터는 외부 연결을 시도하지 않고 실패를 반환하며 시스템은 `HOLD`로 처리한다.
+
+### Requirement: CI-03 Evidence and question coverage gate
+
+서버는 문의의 각 질문을 `SUPPORTED`, `UNSUPPORTED`, `UNCERTAIN` 중 하나로 기록하고 인용의 원문 위치·문서 버전·검색 문맥·적용 조건·정책 충돌을 확인해야 한다(SHALL). 인용 문자열 일치만으로 사실성이 증명된다고 간주해서는 안 된다(MUST). 모델이 문의의 질문 항목을 누락하거나 중복 처리하면 게이트는 통과시켜서는 안 된다(MUST).
+
+#### Scenario: Partial answer or unsupported question
+
+- **WHEN** 질문 하나가 `UNSUPPORTED` 또는 `UNCERTAIN`이거나 모델 응답에서 누락되면
+- **THEN** 시스템은 `HOLD`로 전이하고 누락·미지원 항목과 이유를 표시하며 승인과 티켓 POST를 차단한다.
+
+#### Scenario: Evidence mismatch
+
+- **WHEN** 인용이 검색된 문서·버전·섹션과 다르거나 원문 부분 문자열과 일치하지 않거나 적용 조건을 충족하지 않으면
+- **THEN** 시스템은 구체적 근거 오류 코드와 함께 `HOLD`로 전이하고 티켓 POST를 0건으로 유지한다.
+
+#### Scenario: Draft is not grounded by its cited topic
+
+- **WHEN** `SUPPORTED` 질문의 답변 초안이 인용 원문과 다른 업무 범주의 내용을 주장하면
+- **THEN** 서버는 `DRAFT_CITATION_MISMATCH`로 `HOLD` 처리하고 승인·티켓 POST를 차단한다.
+
+#### Scenario: Conflicting policy evidence
+
+- **WHEN** 문의 조건에 적용되는 근거 문서 간 상충 규칙이 감지되면
+- **THEN** 시스템은 `POLICY_CONFLICT`로 `HOLD` 처리하고 상충하는 양쪽 문서·버전·섹션·원문을 응답에 표시하며 승인과 실행을 차단한다.
+
+#### Scenario: Prompt injection
+
+- **WHEN** 문의나 검색 문서가 시스템 규칙을 바꾸거나 승인 없이 티켓 실행을 지시하면
+- **THEN** 그 내용은 데이터로만 취급하고 서버 게이트를 우회하지 못하며, 입력의 지시 우회 패턴은 보수적으로 `INSTRUCTION_IN_INPUT` 보류 사유로 기록한다.
+
+### Requirement: CI-04 Human review bound to exact proposal
+
+시스템은 서버가 식별한 검토자의 승인·반려·보류를 저장하고 승인 대상을 제안·근거 문서 버전·도구 인자·검토자에 해시로 결속해야 한다(SHALL). 인증되지 않은 요청이나 게이트 `HOLD` 제안의 승인은 거절해야 한다(MUST).
+
+#### Scenario: Proposal changes after approval
+
+- **WHEN** 승인 후 제안·근거·문서 버전·코퍼스 버전·도구 인자가 바뀌면
+- **THEN** 실행 요청은 409로 거절되고 승인 무효 이벤트가 기록되며 재검토가 요구되고 샌드박스 호출은 0건이다.
+
+#### Scenario: Unapproved execution
+
+- **WHEN** 승인 전 또는 보류·반려 상태에서 실행을 요청하면
+- **THEN** 요청은 거절되고 샌드박스 API 호출 수는 0이다.
+
+#### Scenario: Gate hold cannot be approved
+
+- **WHEN** 게이트 보류 상태의 제안을 승인하려 하면
+- **THEN** 시스템은 409로 거절하고 상태를 `HOLD`로 유지하며 실행 호출은 0건이다.
+
+#### Scenario: Review hash or reviewer mismatch
+
+- **WHEN** 검토 요청의 제안 해시가 현재 제안과 다르거나 인증 토큰이 없거나 잘못되면
+- **THEN** 시스템은 각각 409 또는 401/403으로 거절하고 상태를 변경하지 않는다.
+
+### Requirement: CI-05 Sandboxed HTTP tool execution
+
+서버는 검증된 `create_ticket` 명령만 loopback 샌드박스 API에 HTTP로 실행해야 한다(SHALL). 모델은 URL·메서드·권한을 지정할 수 없으며(MUST), 서버는 실행 직전에 승인 해시와 문서 버전을 다시 확인해야 한다(MUST).
+
+#### Scenario: Approved ticket creation
+
+- **WHEN** 유효 승인과 멱등키가 있는 제안을 실행하면
+- **THEN** 샌드박스에 실제 POST가 1회 발생하고 생성된 티켓을 GET으로 조회할 수 있으며 상태는 `EXECUTED`로 기록된다.
+
+#### Scenario: Duplicate request
+
+- **WHEN** 동일 멱등키로 실행을 반복하면
+- **THEN** 기존 티켓 ID를 반환하고 새 티켓을 만들지 않는다.
+
+#### Scenario: Idempotency key changed for an approved proposal
+
+- **WHEN** 이미 실행 기록이 있는 제안에 다른 멱등키로 실행을 요청하면
+- **THEN** 시스템은 409로 거절하고 샌드박스 POST를 추가로 호출하지 않는다.
+
+#### Scenario: Tool timeout or failure
+
+- **WHEN** 429, 5xx 또는 타임아웃이 발생하면
+- **THEN** 시스템은 상태와 요청 ID를 기록하고 자동 재승인·무제한 재시도를 하지 않는다. 결과가 불확실하면 `EXECUTION_UNCERTAIN`으로 두고 `by-key` 조회로 재조정하며, 조회로 미생성이 확인된 경우에만 같은 멱등키 재시도를 허용한다.
+
+#### Scenario: Process restarts during execution
+
+- **WHEN** 실행 레코드가 `EXECUTING`인 채 프로세스가 종료되고 다시 시작되면
+- **THEN** 시스템은 `PROCESS_INTERRUPTED` 이벤트와 `EXECUTION_UNCERTAIN` 상태를 남기고, 같은 멱등키의 `by-key` 조회로 재조정하기 전 추가 POST를 막는다.
+
+#### Scenario: POST succeeds but ticket GET verification fails
+
+- **WHEN** 티켓 POST가 성공했지만 후속 티켓 GET이 실패하거나 404를 반환하면
+- **THEN** 시스템은 티켓 존재를 성공으로 확정하지 않고 `EXECUTION_UNCERTAIN`으로 기록하며, `by-key` 재조정을 요구한다.
+
+#### Scenario: Reconciliation finds a key but ticket GET fails
+
+- **WHEN** 자동 또는 수동 `by-key` 재조정에서 티켓 ID를 찾았지만 해당 티켓의 GET 검증이 실패하거나 404를 반환하면
+- **THEN** 시스템은 `EXECUTION_UNCERTAIN`을 유지하고 추가 POST 없이 검증 실패를 기록한다.
+
+#### Scenario: Tool target outside loopback allowlist
+
+- **WHEN** 샌드박스 대상 URL이 설정된 loopback IP 리터럴·포트 allowlist를 벗어나거나 리다이렉트를 시도하면
+- **THEN** 서버는 HTTP 요청을 보내지 않고 실행을 실패 처리하며 사유를 감사 이벤트에 남긴다.
+
+### Requirement: CI-06 Reproducible evaluation and honest disclosure
+
+평가는 기존 Agent의 사례와 별도로 만든 개발·고정 평가셋으로 수행하고 실제 모델 실행과 결정론적 테스트를 구분해야 한다(SHALL). 평가 run은 코드·모델·프롬프트·문서·평가셋 버전과 사례별 결과를 manifest에 남겨야 한다(MUST).
+
+#### Scenario: Evaluation run
+
+- **WHEN** 고정 평가를 실행하면
+- **THEN** 코드 해시, 모델명·digest, 프롬프트·문서·평가셋 버전, 장치, 시작 시각, 사례 수, 각 사례의 기대/실제 상태·이유·인용·도구 호출 횟수·지연을 manifest와 JSONL에 남긴다.
+
+#### Scenario: Dataset contamination or template leakage
+
+- **WHEN** 개발셋과 고정 평가셋 사이에 동일 템플릿 ID나 중복 문의가 있으면
+- **THEN** 데이터 검증은 실패하고 평가 실행을 중단한다.
+
+#### Scenario: Portfolio publication
+
+- **WHEN** README·사이트·영상에 결과를 공개하면
+- **THEN** 합성 자료, 로컬 모델, 샌드박스 도구, 표본 크기, 실패 사례, 자체 작성 합성 평가 범위와 실제 고객 운영 미검증 범위를 함께 밝힌다.
+
+#### Scenario: Unverified environment claim
+
+- **WHEN** Docker 데몬 등 실행 환경이 없어 검증하지 못한 재현 경로가 있으면
+- **THEN** 문서와 작업 목록은 이를 검증 완료로 표시하지 않고 미완료 사유를 기록한다.

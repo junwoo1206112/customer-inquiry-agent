@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  Language: ko
+  Project: customer-inquiry-agent
+  합성 한국어 고객 문의를 로컬 LLM이 제안하고, 서버 검증 게이트와 사람 승인을 거쳐
+  loopback 샌드박스 티켓 API에 실제 HTTP로 실행하는 로컬 전용 MVP다.
+  기존 Evidence-Gated Work Agent와 DocumentOps의 결과 수치를 재사용하지 않는다.
+  모든 요구사항 헤더는 `### Requirement:` 형식으로 작성하고 SHALL/MUST를 포함한다.
+  구현 완료 체크박스는 재현 명령과 결과 파일이 있을 때만 표시한다.
+
+rules:
+  proposal:
+    - Why, What changes, Out of scope, Impact, Risks and response를 유지한다.
+    - 합성 데이터와 실제 고객/운영 성과를 구분한다.
+  specs:
+    - 각 Requirement는 최소 1개의 Scenario를 포함한다.
+    - CI-01~CI-06 추적 ID를 유지하고 테스트 ID와 연결한다.
+  design:
+    - 상태 전이, 승인 해시, API 계약, 저장 구조, 실패 복구를 구체적으로 적는다.
+    - loopback 제한과 서버 권한 경계를 유지한다.
+  tasks:
+    - Phase 0~5 순서와 통과 조건을 유지한다.
+    - 검증하지 못한 작업은 미완료로 남기고 이유를 적는다.

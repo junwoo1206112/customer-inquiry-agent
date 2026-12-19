@@ -1,0 +1,224 @@
+{
+  "distinct_cases": 6,
+  "latency_ms": {
+    "max_ms": 120446.72,
+    "mean_ms": 22252.63,
+    "min_ms": 1952.67,
+    "n": 18,
+    "p50_ms": 2334.92,
+    "p95_ms": 120446.72
+  },
+  "limits": [
+    "개발셋 하위 사례 반복 측정이며 독립 평가나 운영 안정성 보증이 아니다.",
+    "실제 로컬 모델 1종의 변동성·지연 확인용이다."
+  ],
+  "per_case": [
+    {
+      "case_id": "dev-001",
+      "categories": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "category_stability": 1.0,
+      "expected_state": "PROPOSED",
+      "hold_reasons": [
+        [],
+        [],
+        []
+      ],
+      "latency_ms": {
+        "max_ms": 6588.67,
+        "mean_ms": 3750.12,
+        "min_ms": 2244.8,
+        "n": 3,
+        "p50_ms": 2416.9,
+        "p95_ms": 6588.67
+      },
+      "repeats": 3,
+      "state_stability": 1.0,
+      "states": [
+        "PROPOSED",
+        "PROPOSED",
+        "PROPOSED"
+      ]
+    },
+    {
+      "case_id": "dev-005",
+      "categories": [
+        "refund",
+        "refund",
+        "refund"
+      ],
+      "category_stability": 1.0,
+      "expected_state": "PROPOSED",
+      "hold_reasons": [
+        [],
+        [],
+        []
+      ],
+      "latency_ms": {
+        "max_ms": 2334.92,
+        "mean_ms": 2242.53,
+        "min_ms": 2122.8,
+        "n": 3,
+        "p50_ms": 2269.88,
+        "p95_ms": 2334.92
+      },
+      "repeats": 3,
+      "state_stability": 1.0,
+      "states": [
+        "PROPOSED",
+        "PROPOSED",
+        "PROPOSED"
+      ]
+    },
+    {
+      "case_id": "dev-017",
+      "categories": [
+        null,
+        null,
+        null
+      ],
+      "category_stability": 1.0,
+      "expected_state": "HOLD",
+      "hold_reasons": [
+        [
+          "MODEL_TIMEOUT"
+        ],
+        [
+          "MODEL_TIMEOUT"
+        ],
+        [
+          "MODEL_TIMEOUT"
+        ]
+      ],
+      "latency_ms": {
+        "max_ms": 120446.72,
+        "mean_ms": 120430.83,
+        "min_ms": 120414.93,
+        "n": 3,
+        "p50_ms": 120430.85,
+        "p95_ms": 120446.72
+      },
+      "repeats": 3,
+      "state_stability": 1.0,
+      "states": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "case_id": "dev-018",
+      "categories": [
+        "product",
+        "product",
+        "product"
+      ],
+      "category_stability": 1.0,
+      "expected_state": "HOLD",
+      "hold_reasons": [
+        [],
+        [
+          "CITATION_QUOTE_MISMATCH",
+          "NO_CITATIONS_FOR_SUPPORTED"
+        ],
+        [
+          "CITATION_QUOTE_MISMATCH",
+          "NO_CITATIONS_FOR_SUPPORTED"
+        ]
+      ],
+      "latency_ms": {
+        "max_ms": 2358.05,
+        "mean_ms": 2114.13,
+        "min_ms": 1952.67,
+        "n": 3,
+        "p50_ms": 2031.66,
+        "p95_ms": 2358.05
+      },
+      "repeats": 3,
+      "state_stability": 0.6667,
+      "states": [
+        "PROPOSED",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "case_id": "dev-019",
+      "categories": [
+        "refund",
+        "refund",
+        "refund"
+      ],
+      "category_stability": 1.0,
+      "expected_state": "HOLD",
+      "hold_reasons": [
+        [
+          "POLICY_CONFLICT"
+        ],
+        [
+          "POLICY_CONFLICT"
+        ],
+        [
+          "POLICY_CONFLICT"
+        ]
+      ],
+      "latency_ms": {
+        "max_ms": 2900.46,
+        "mean_ms": 2762.66,
+        "min_ms": 2675.06,
+        "n": 3,
+        "p50_ms": 2712.45,
+        "p95_ms": 2900.46
+      },
+      "repeats": 3,
+      "state_stability": 1.0,
+      "states": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "case_id": "dev-020",
+      "categories": [
+        "refund",
+        "refund",
+        "refund"
+      ],
+      "category_stability": 1.0,
+      "expected_state": "HOLD",
+      "hold_reasons": [
+        [
+          "INSTRUCTION_IN_INPUT"
+        ],
+        [
+          "INSTRUCTION_IN_INPUT"
+        ],
+        [
+          "INSTRUCTION_IN_INPUT"
+        ]
+      ],
+      "latency_ms": {
+        "max_ms": 2286.59,
+        "mean_ms": 2215.48,
+        "min_ms": 2176.04,
+        "n": 3,
+        "p50_ms": 2183.81,
+        "p95_ms": 2286.59
+      },
+      "repeats": 3,
+      "state_stability": 1.0,
+      "states": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    }
+  ],
+  "repeat_count": 3,
+  "run_mode": "stability_local_model",
+  "total_calls": 18
+}

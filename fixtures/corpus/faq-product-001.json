@@ -1,0 +1,33 @@
+{
+  "doc_id": "faq-product-001",
+  "title": "상품 보증·쿠폰·재고 안내",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "product",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "warranty",
+      "title": "무상 품질보증",
+      "text": "전자제품의 무상 품질보증 기간은 구매일로부터 1년이며, 제조사 보증 정책이 우선 적용될 수 있습니다.",
+      "applies_when_any": ["보증", "무상", "고장", "수리"],
+      "keywords": ["보증", "품질보증", "무상", "고장", "수리", "1년"]
+    },
+    {
+      "section_id": "coupon-use",
+      "title": "쿠폰 적용과 교체",
+      "text": "쿠폰은 결제 단계에서만 적용할 수 있고 주문 완료 후에는 소급 적용하거나 다른 쿠폰으로 교체할 수 없습니다.",
+      "applies_when_any": ["쿠폰", "소급", "교체"],
+      "keywords": ["쿠폰", "할인", "적용", "소급", "교체"]
+    },
+    {
+      "section_id": "stock-info",
+      "title": "재고 확인과 재입고 알림",
+      "text": "상품 상세 페이지에서 현재 구매 가능한 옵션과 재고 상태를 확인할 수 있습니다. 재입고 알림은 상품 상세에서 신청합니다.",
+      "applies_when_any": ["재고", "품절", "재입고"],
+      "keywords": ["재고", "품절", "재입고", "구매", "옵션"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "doc_id": "policy-refund-002",
+  "title": "행사 상품 및 환불 절차 정책",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "refund",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "event-product-nonrefundable",
+      "title": "행사 상품 단순 변심 환불 불가",
+      "text": "행사 또는 프로모션으로 할인된 상품은 단순 변심에 의한 환불이 불가능합니다. 불량 상품만 예외로 교환·환불할 수 있습니다.",
+      "applies_when_any": ["행사", "프로모션", "할인"],
+      "keywords": ["환불", "행사", "프로모션", "할인", "이벤트", "불가"]
+    },
+    {
+      "section_id": "refund-process",
+      "title": "환불 절차와 처리 기간",
+      "text": "환불 요청이 접수되면 상품 회수와 검수 후 3~5영업일 이내에 결제 수단으로 환불됩니다. 실제 환불 승인은 이 시스템에서 실행하지 않습니다.",
+      "applies_when_any": ["환불 절차", "환불 기간", "환불 언제", "얼마나 걸", "3~5", "환불금", "환불 처리"],
+      "keywords": ["환불", "절차", "기간", "언제", "3~5", "회수", "검수", "환불금"]
+    }
+  ]
+}

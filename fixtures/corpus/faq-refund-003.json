@@ -1,0 +1,19 @@
+{
+  "doc_id": "faq-refund-003",
+  "title": "행사 상품 환불 안내 (상충 초안)",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "refund",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "event-product-refundable",
+      "title": "행사 상품 7일 이내 환불",
+      "text": "행사 상품도 배송 완료 후 7일 이내라면 다른 상품과 동일하게 환불을 요청할 수 있습니다.",
+      "applies_when_any": ["행사", "프로모션"],
+      "keywords": ["환불", "행사", "프로모션", "이벤트", "7일", "가능"]
+    }
+  ]
+}

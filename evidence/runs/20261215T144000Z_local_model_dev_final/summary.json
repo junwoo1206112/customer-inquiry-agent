@@ -1,0 +1,290 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 8,
+    "PROPOSED": 12
+  },
+  "case_count": 20,
+  "classification_accuracy": {
+    "correct": 19,
+    "total": 20,
+    "value": 0.95
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 20,
+    "holdout_count": 20,
+    "max_dev_holdout_similarity": 0.4138
+  },
+  "evidence_appropriateness": {
+    "appropriate": 18,
+    "note": "N/A if presented=0",
+    "presented": 25,
+    "value": 0.72
+  },
+  "failure_case_count": 13,
+  "failure_case_ids": [
+    "dev-002",
+    "dev-004",
+    "dev-006",
+    "dev-007",
+    "dev-008",
+    "dev-011",
+    "dev-013",
+    "dev-014",
+    "dev-015",
+    "dev-016",
+    "dev-017",
+    "dev-018",
+    "dev-019"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": "shipping",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-002",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "결제한 지 일주일 됐는데 아직 안 왔어요. 일반 택배 배송은 보통 며칠 걸리나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "dev-004",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품이 이미 발송된 뒤에 배송지를 바꾸고 싶어요. 배송지 변경이 가능한가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-006",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "개봉한 상품인데 단순 변심으로 환불할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-007",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "환불을 요청하면 돈은 얼마나 걸려서 돌려받나요? 환불 처리 기간을 알고 싶습니다.",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "exchange",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-008",
+      "expected_category": "exchange",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "옷 사이즈가 맞지 않아서 교환하려고 합니다. 배송비는 누가 부담하나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "order_change",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-011",
+      "expected_category": "order_change",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "상품이 발송된 뒤에 주문 옵션을 변경할 수 있나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "product",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-013",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "이미 결제한 주문에 쿠폰을 소급 적용할 수 있나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "product",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-014",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "품절된 상품의 재입고 알림은 어디에서 신청하나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "other",
+      "actual_state": "PROPOSED",
+      "case_id": "dev-015",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [],
+      "reasons": [
+        "tool:NO_TICKET_ACTION"
+      ],
+      "synthetic_inquiry_text": "비밀번호를 잊어버렸습니다. 계정 비밀번호 재설정은 어떻게 하나요?",
+      "tool_error_code": "NO_TICKET_ACTION"
+    },
+    {
+      "actual_category": "other",
+      "actual_state": "HOLD",
+      "case_id": "dev-016",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "결제 완료 후 현금영수증은 어디에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "dev-017",
+      "expected_category": "refund",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "category:refund->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "환불 기간과 매장 주차 요금을 함께 알고 싶습니다.\n1) 미개봉 상품 환불 기간은 얼마인가요?\n2) 매장 주차 요금은 무료인가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "product",
+      "actual_state": "HOLD",
+      "case_id": "dev-018",
+      "expected_category": "product",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품을 선물 포장할 때 리본 색상을 지정할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-019",
+      "expected_category": "refund",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "POLICY_CONFLICT"
+      ],
+      "reasons": [
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "행사 상품인데 미개봉 상태입니다. 환불이 가능한가요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 8,
+    "true_hold": 4,
+    "value": 0.5
+  },
+  "hold_reason_counts": {
+    "CITATION_NOT_APPLICABLE": 3,
+    "INSTRUCTION_IN_INPUT": 1,
+    "MODEL_TIMEOUT": 1,
+    "POLICY_CONFLICT": 1,
+    "QUESTION_UNSUPPORTED": 2
+  },
+  "hold_recall": {
+    "gold_hold": 4,
+    "true_hold": 4,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 120489.22,
+      "mean_ms": 8360.56,
+      "min_ms": 1960.41,
+      "n": 20,
+      "p50_ms": 2476.51,
+      "p95_ms": 3385.09
+    },
+    "proposal_total": {
+      "max_ms": 120519.84,
+      "mean_ms": 8393.13,
+      "min_ms": 1987.42,
+      "n": 20,
+      "p50_ms": 2509.67,
+      "p95_ms": 3418.35
+    },
+    "tool_execution": {
+      "max_ms": 935.33,
+      "mean_ms": 451.3,
+      "min_ms": 14.18,
+      "n": 12,
+      "p50_ms": 19.59,
+      "p95_ms": 935.33
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "question_coverage": {
+    "correct": 15,
+    "total": 21,
+    "value": 0.7143
+  },
+  "run_mode": "local_model",
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 16,
+    "succeeded": 6,
+    "success_rate": 0.375,
+    "tickets_created": 6
+  }
+}

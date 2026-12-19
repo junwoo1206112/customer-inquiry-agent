@@ -1,0 +1,26 @@
+{
+  "doc_id": "faq-payment-001",
+  "title": "결제 수단 및 영수증 안내",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "other",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "payment-methods",
+      "title": "지원 결제 수단",
+      "text": "결제는 신용·체크카드, 계좌이체, 간편결제를 지원합니다. 가상계좌 입금 확인에는 최대 1영업일이 걸릴 수 있습니다.",
+      "applies_when_any": ["결제 수단", "카드", "계좌이체", "간편결제", "가상계좌"],
+      "keywords": ["결제", "카드", "계좌이체", "간편결제", "가상계좌", "영수증"]
+    },
+    {
+      "section_id": "receipt",
+      "title": "현금영수증·세금계산서",
+      "text": "현금영수증과 세금계산서는 결제 완료 후 주문 상세의 영수증 메뉴에서 신청할 수 있습니다.",
+      "applies_when_any": ["영수증", "세금계산서", "현금영수증"],
+      "keywords": ["영수증", "세금계산서", "현금영수증", "신청"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "doc_id": "faq-exchange-001",
+  "title": "교환 신청 안내",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "exchange",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "exchange-size-color",
+      "title": "사이즈·색상 교환",
+      "text": "배송 완료 후 7일 이내에 미사용 상태라면 사이즈·색상 교환을 요청할 수 있습니다. 왕복 배송비는 고객 부담입니다.",
+      "applies_when_any": ["사이즈", "색상", "색깔", "교환"],
+      "keywords": ["교환", "사이즈", "색상", "색깔", "7일", "배송비", "미사용"]
+    },
+    {
+      "section_id": "exchange-defective",
+      "title": "불량·오배송 교환",
+      "text": "상품 불량·오배송은 수령일로부터 30일 이내 무상 교환 또는 환불을 요청할 수 있습니다. 사진 등 확인 자료가 필요할 수 있습니다.",
+      "applies_when_any": ["불량", "오배송", "30일"],
+      "keywords": ["교환", "불량", "오배송", "30일", "무상", "사진"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "doc_id": "policy-support-001",
+  "title": "상담 티켓 처리 범위",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "other",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "ticket-scope",
+      "title": "상담 티켓의 의미",
+      "text": "상담 티켓은 문의 확인과 후속 안내를 위한 기록이며, 티켓 생성만으로 환불·결제·배송 변경이 실행되지는 않습니다.",
+      "applies_when_any": ["티켓", "상담 티켓", "문의 티켓"],
+      "keywords": ["티켓", "상담", "문의", "처리", "기록", "실행", "범위"]
+    },
+    {
+      "section_id": "ticket-hours",
+      "title": "상담 답변 처리 기간",
+      "text": "상담 티켓은 접수 후 영업일 기준 1~2일 이내에 담당자가 확인합니다. 주말·공휴일에는 처리가 지연될 수 있습니다.",
+      "applies_when_any": ["상담 답변", "처리 기간", "영업일", "주말", "공휴일", "언제 답변"],
+      "keywords": ["상담", "답변", "처리", "기간", "영업일", "주말", "공휴일"]
+    }
+  ]
+}

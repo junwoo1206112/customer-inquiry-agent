@@ -1,0 +1,298 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 14,
+    "PROPOSED": 6
+  },
+  "case_count": 20,
+  "classification_accuracy": {
+    "correct": 19,
+    "total": 20,
+    "value": 0.95
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 20,
+    "holdout_count": 20,
+    "max_dev_holdout_similarity": 0.4138
+  },
+  "evidence_appropriateness": {
+    "appropriate": 15,
+    "note": "N/A if presented=0",
+    "presented": 35,
+    "value": 0.4286
+  },
+  "failure_case_count": 12,
+  "failure_case_ids": [
+    "dev-001",
+    "dev-002",
+    "dev-003",
+    "dev-004",
+    "dev-006",
+    "dev-007",
+    "dev-010",
+    "dev-013",
+    "dev-015",
+    "dev-016",
+    "dev-018",
+    "dev-019"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "dev-001",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_UNKNOWN",
+        "NO_CITATIONS_FOR_SUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "어제 주문한 상품이 아직 배송 중입니다. 배송 상태는 어디에서 확인하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "dev-002",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_UNKNOWN",
+        "NO_CITATIONS_FOR_SUPPORTED",
+        "TICKET_ACTION_INVALID"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "결제한 지 일주일 됐는데 아직 안 왔어요. 일반 택배 배송은 보통 며칠 걸리나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "dev-003",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "SCHEMA_INVALID"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "배송 준비 전인 주문의 배송지를 변경하고 싶습니다. 주문 상세에서 변경할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "dev-004",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_UNKNOWN",
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품이 이미 발송된 뒤에 배송지를 바꾸고 싶어요. 배송지 변경이 가능한가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-006",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "CITATION_QUOTE_MISMATCH",
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "개봉한 상품인데 단순 변심으로 환불할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-007",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "환불을 요청하면 돈은 얼마나 걸려서 돌려받나요? 환불 처리 기간을 알고 싶습니다.",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "order_change",
+      "actual_state": "HOLD",
+      "case_id": "dev-010",
+      "expected_category": "order_change",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_UNKNOWN",
+        "NO_CITATIONS_FOR_SUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "결제 완료했는데 아직 배송 준비 전입니다. 주문 취소를 하고 싶은데 가능한가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "product",
+      "actual_state": "HOLD",
+      "case_id": "dev-013",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_UNKNOWN"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "이미 결제한 주문에 쿠폰을 소급 적용할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "other",
+      "actual_state": "HOLD",
+      "case_id": "dev-015",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "비밀번호를 잊어버렸습니다. 계정 비밀번호 재설정은 어떻게 하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "other",
+      "actual_state": "HOLD",
+      "case_id": "dev-016",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "결제 완료 후 현금영수증은 어디에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "product",
+      "actual_state": "HOLD",
+      "case_id": "dev-018",
+      "expected_category": "product",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE"
+      ],
+      "reasons": [
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품을 선물 포장할 때 리본 색상을 지정할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "dev-019",
+      "expected_category": "refund",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "POLICY_CONFLICT"
+      ],
+      "reasons": [
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "행사 상품인데 미개봉 상태입니다. 환불이 가능한가요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 14,
+    "true_hold": 4,
+    "value": 0.2857
+  },
+  "hold_reason_counts": {
+    "CITATION_NOT_APPLICABLE": 5,
+    "CITATION_QUOTE_MISMATCH": 1,
+    "CITATION_UNKNOWN": 5,
+    "INSTRUCTION_IN_INPUT": 1,
+    "NO_CITATIONS_FOR_SUPPORTED": 3,
+    "POLICY_CONFLICT": 1,
+    "QUESTION_UNSUPPORTED": 3,
+    "SCHEMA_INVALID": 1,
+    "TICKET_ACTION_INVALID": 1
+  },
+  "hold_recall": {
+    "gold_hold": 4,
+    "true_hold": 4,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 5678.52,
+      "mean_ms": 3572.39,
+      "min_ms": 2505.13,
+      "n": 20,
+      "p50_ms": 3304.41,
+      "p95_ms": 5195.42
+    },
+    "proposal_total": {
+      "max_ms": 5708.09,
+      "mean_ms": 3602.14,
+      "min_ms": 2528.28,
+      "n": 20,
+      "p50_ms": 3336.28,
+      "p95_ms": 5229.07
+    },
+    "tool_execution": {
+      "max_ms": 907.97,
+      "mean_ms": 792.74,
+      "min_ms": 751.18,
+      "n": 6,
+      "p50_ms": 761.97,
+      "p95_ms": 907.97
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "question_coverage": {
+    "correct": 16,
+    "total": 21,
+    "value": 0.7619
+  },
+  "run_mode": "local_model",
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 16,
+    "succeeded": 6,
+    "success_rate": 0.375,
+    "tickets_created": 6
+  }
+}

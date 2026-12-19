@@ -1,0 +1,120 @@
+"""Environment-driven settings for the gateway."""
+
+from __future__ import annotations
+
+import os
+import secrets
+from dataclasses import dataclass, field
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "customer_inquiry.db"
+DEFAULT_CORPUS_DIR = PROJECT_ROOT / "fixtures" / "corpus"
+DEFAULT_DATASET_DIR = PROJECT_ROOT / "fixtures" / "datasets"
+DEFAULT_EVIDENCE_DIR = PROJECT_ROOT / "evidence"
+DEFAULT_FIXTURE_RESPONSES = PROJECT_ROOT / "fixtures" / "fixture_model_responses.json"
+
+DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
+DEFAULT_OLLAMA_MODEL = "qwen2.5:3b"
+DEFAULT_SANDBOX_URL = "http://127.0.0.1:8090"
+DEFAULT_PROMPT_VERSION = "prompt-v7"
+DEFAULT_REVIEWER_ID = "demo-reviewer"
+DEFAULT_REVIEWER_TOKEN = "local-reviewer-token"
+DEFAULT_SANDBOX_TOKEN = "local-sandbox-token"
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _env_path(name: str, default: Path) -> Path:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else (PROJECT_ROOT / path)
+
+
+@dataclass(frozen=True)
+class Settings:
+    db_path: Path = DEFAULT_DB_PATH
+    corpus_dir: Path = DEFAULT_CORPUS_DIR
+    dataset_dir: Path = DEFAULT_DATASET_DIR
+    evidence_dir: Path = DEFAULT_EVIDENCE_DIR
+    fixture_responses_path: Path = DEFAULT_FIXTURE_RESPONSES
+    model_provider: str = "ollama"
+    ollama_url: str = DEFAULT_OLLAMA_URL
+    ollama_model: str = DEFAULT_OLLAMA_MODEL
+    model_timeout_seconds: float = 120.0
+    model_seed: int = 42
+    prompt_version: str = DEFAULT_PROMPT_VERSION
+    sandbox_url: str = DEFAULT_SANDBOX_URL
+    sandbox_token: str = DEFAULT_SANDBOX_TOKEN
+    sandbox_timeout_seconds: float = 5.0
+    sandbox_max_retries: int = 2
+    sandbox_retry_backoff_seconds: float = 0.05
+    reviewer_id: str = DEFAULT_REVIEWER_ID
+    reviewer_token: str = DEFAULT_REVIEWER_TOKEN
+    session_secret: str = field(default_factory=lambda: secrets.token_hex(32))
+    max_inquiry_chars: int = 4000
+    max_http_response_bytes: int = 128 * 1024
+    max_retrieval_hits: int = 3
+    model_device: str = "CPU/GPU local host"
+
+    @classmethod
+    def from_env(cls) -> Settings:
+        secret = os.getenv("SESSION_SECRET", "").strip() or secrets.token_hex(32)
+        return cls(
+            db_path=_env_path("INQUIRY_DB_PATH", DEFAULT_DB_PATH),
+            corpus_dir=_env_path("CORPUS_DIR", DEFAULT_CORPUS_DIR),
+            dataset_dir=_env_path("DATASET_DIR", DEFAULT_DATASET_DIR),
+            evidence_dir=_env_path("EVIDENCE_DIR", DEFAULT_EVIDENCE_DIR),
+            fixture_responses_path=_env_path(
+                "FIXTURE_RESPONSES_PATH", DEFAULT_FIXTURE_RESPONSES
+            ),
+            model_provider=os.getenv("MODEL_PROVIDER", "ollama").strip().lower() or "ollama",
+            ollama_url=os.getenv("OLLAMA_URL", DEFAULT_OLLAMA_URL).strip() or DEFAULT_OLLAMA_URL,
+            ollama_model=os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL).strip()
+            or DEFAULT_OLLAMA_MODEL,
+            model_timeout_seconds=_env_float("MODEL_TIMEOUT_SECONDS", 120.0),
+            model_seed=_env_int("MODEL_SEED", 42),
+            prompt_version=os.getenv("PROMPT_VERSION", DEFAULT_PROMPT_VERSION).strip()
+            or DEFAULT_PROMPT_VERSION,
+            sandbox_url=os.getenv("SANDBOX_URL", DEFAULT_SANDBOX_URL).strip() or DEFAULT_SANDBOX_URL,
+            sandbox_token=os.getenv("SANDBOX_TOKEN", DEFAULT_SANDBOX_TOKEN).strip()
+            or DEFAULT_SANDBOX_TOKEN,
+            sandbox_timeout_seconds=_env_float("SANDBOX_TIMEOUT_SECONDS", 5.0),
+            sandbox_max_retries=_env_int("SANDBOX_MAX_RETRIES", 2),
+            sandbox_retry_backoff_seconds=_env_float("SANDBOX_RETRY_BACKOFF_SECONDS", 0.05),
+            reviewer_id=os.getenv("REVIEWER_ID", DEFAULT_REVIEWER_ID).strip()
+            or DEFAULT_REVIEWER_ID,
+            reviewer_token=os.getenv("REVIEWER_TOKEN", DEFAULT_REVIEWER_TOKEN).strip()
+            or DEFAULT_REVIEWER_TOKEN,
+            session_secret=secret,
+            max_inquiry_chars=_env_int("MAX_INQUIRY_CHARS", 4000),
+            max_http_response_bytes=_env_int("MAX_HTTP_RESPONSE_BYTES", 128 * 1024),
+            max_retrieval_hits=_env_int("MAX_RETRIEVAL_HITS", 3),
+            model_device=os.getenv("MODEL_DEVICE", "CPU/GPU local host").strip()
+            or "CPU/GPU local host",
+        )
+
+    def ensure_dirs(self) -> None:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.evidence_dir.mkdir(parents=True, exist_ok=True)

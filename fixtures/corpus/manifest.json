@@ -1,0 +1,10 @@
+{
+  "version": "corpus-2026-12-15.1",
+  "name": "synthetic-korean-ecommerce-faq-policy",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "created_at": "2026-12-15",
+  "description": "개인정보 없는 합성 전자상거래 주문·배송·환불·교환·취소 FAQ/정책 코퍼스. 실제 회사 정책이나 고객 자료가 아니다.",
+  "license_note": "모든 문서는 이 프로젝트를 위해 새로 작성한 합성 텍스트다."
+}

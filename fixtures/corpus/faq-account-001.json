@@ -1,0 +1,26 @@
+{
+  "doc_id": "faq-account-001",
+  "title": "회원·계정 안내",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "other",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "login-help",
+      "title": "비밀번호 재설정",
+      "text": "비밀번호를 잊은 경우 로그인 화면의 비밀번호 재설정 메뉴에서 본인 확인 후 새 비밀번호를 설정할 수 있습니다.",
+      "applies_when_any": ["로그인", "비밀번호 재설정", "계정"],
+      "keywords": ["로그인", "비밀번호", "재설정", "회원", "계정"]
+    },
+    {
+      "section_id": "account-withdraw",
+      "title": "회원 탈퇴",
+      "text": "회원 탈퇴는 마이페이지의 회원 정보 메뉴에서 진행할 수 있으며, 진행 중인 주문이 있으면 탈퇴가 제한됩니다.",
+      "applies_when_any": ["탈퇴", "회원 탈퇴"],
+      "keywords": ["탈퇴", "회원", "마이페이지", "주문"]
+    }
+  ]
+}

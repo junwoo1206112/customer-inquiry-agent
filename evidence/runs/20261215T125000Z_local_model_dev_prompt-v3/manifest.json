@@ -1,0 +1,24 @@
+{
+  "case_count": 20,
+  "code_sha": "tree-sha256:ff31a9d5539f34e665c21e127599ebf2fbc0d8481ad047062c25299b8265ba14",
+  "corpus_fingerprint": "6a83e71cf94c87040d75e374c1f6ed4985e0ac7a5888c5b80c0f4a591be153f4",
+  "corpus_version": "corpus-2026-12-15.1",
+  "dataset_sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c",
+  "dataset_split": "dev",
+  "dataset_version": "dataset-2026-12-15.1",
+  "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | Windows local | Python 3.12.10 | i7-12700 12C/20T | 15.8GB RAM | RTX 3070 | Ollama 0.40.22",
+  "finished_at": "2026-12-15T12:54:03.514Z",
+  "git_sha": null,
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "model_name": "qwen2.5:3b",
+  "prompt_version": "prompt-v3",
+  "run_id": "20261215T125403Z-dev-local",
+  "run_mode": "local_model",
+  "sandbox_mode": "real_loopback_http",
+  "seed_if_supported": 42,
+  "split_lock": {
+    "file": "dev.jsonl",
+    "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+  },
+  "started_at": "2026-12-15T12:52:37.675Z"
+}

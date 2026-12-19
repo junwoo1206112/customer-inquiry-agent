@@ -1,0 +1,26 @@
+{
+  "doc_id": "policy-shipping-002",
+  "title": "배송지 변경 정책",
+  "version": "2026-12-15.1",
+  "effective_date": "2026-12-15",
+  "category": "shipping",
+  "author": "synthetic-corpus-v1",
+  "license": "CC0-1.0",
+  "synthetic": true,
+  "sections": [
+    {
+      "section_id": "address-change-before",
+      "title": "배송 준비 전 변경",
+      "text": "배송 준비 전(결제 완료 후 24시간 이내)에는 주문 상세에서 배송지 변경을 요청할 수 있습니다.",
+      "applies_when_any": ["준비 전", "준비전", "24시간"],
+      "keywords": ["배송지", "주소", "변경", "배송 준비", "준비전", "24시간"]
+    },
+    {
+      "section_id": "address-change-after",
+      "title": "발송 후 변경 불가",
+      "text": "상품이 이미 발송된 뒤에는 배송지 변경이 불가능하며, 배송 완료 후 반품 절차를 이용해야 합니다.",
+      "applies_when_any": ["발송된", "발송 후", "발송 뒤", "이미 발송", "배송 중"],
+      "keywords": ["배송지", "주소", "변경", "발송후", "발송", "반품"]
+    }
+  ]
+}
