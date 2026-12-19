@@ -231,6 +231,12 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 감사 계획 커밋 `1ddcd8e641a5fd0365609376cc55ccb1d19f1293`의 [Actions run 50528487475](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50528487475)는 `head_sha` 일치·`completed/success`, Python 테스트와 4개 OpenSpec 변경 strict 검증 단계가 각각 성공했다. 자동 발견·문서 정정 두 항목만 P2에서 완료로 표시했고 P0·P1 안전 수정과 P3 모델 품질은 미완료다.
 
+## P0·P1 착수 결정 — 2026-12-19
+
+사용자가 P1까지 전문가 권장 방식으로 구현을 위임했다. 기존 `harden-quality-evidence` spec·design·tasks에서 안전 수용 조건을 코드보다 먼저 구체화했다. 영향 범위는 `app/gate.py`의 초안 근거 검사, `app/service.py`의 티켓 응답 동일성·재조정 상태 전이, 테스트·계약 증거다. 같은 범주 표현을 모두 금지하면 정상 답변까지 막으므로, 인용으로 확인되는 숫자·기간·절차는 허용하는 보수적 규칙으로 한정한다. 티켓 응답의 필수 필드가 빠지거나 다르면 성공을 확정하지 않는다. Q2 모델 성과는 이 안전 보강의 성능 증거로 재사용하지 않는다.
+
+구현 중 읽기 경로도 점검했다. 실행 후 UI 티켓 GET은 저장된 성공 티켓과 다른 live 본문을 그대로 표시할 수 있으므로 P1 범위에 동일성 확인과 저장 티켓 fallback을 추가했다. 영향 범위는 티켓 조회 응답과 HTTP 회귀 테스트다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

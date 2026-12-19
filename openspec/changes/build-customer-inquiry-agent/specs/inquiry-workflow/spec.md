@@ -57,6 +57,11 @@
 - **WHEN** `SUPPORTED` 질문의 답변 초안이 인용 원문과 다른 업무 범주의 내용을 주장하면
 - **THEN** 서버는 `DRAFT_CITATION_MISMATCH`로 `HOLD` 처리하고 승인·티켓 POST를 차단한다.
 
+#### Scenario: Unsupported same-topic factual or payment claim
+
+- **WHEN** 유효한 배송 인용을 붙인 초안에 해당 인용이 뒷받침하지 않는 금액·기한·결제 요구가 포함되면
+- **THEN** 서버는 `DRAFT_CITATION_MISMATCH`로 `HOLD` 처리하고 승인·티켓 POST를 차단한다. 인용에 실제 있는 사실은 이 조건만으로 막지 않는다.
+
 #### Scenario: Supported proposal omits ticket action
 
 - **WHEN** 모델이 모든 서버 질문을 `SUPPORTED`로 표시했지만 `ticket_action`을 `null`로 반환하면
@@ -130,10 +135,25 @@
 - **WHEN** 티켓 POST가 성공했지만 후속 티켓 GET이 실패하거나 404를 반환하면
 - **THEN** 시스템은 티켓 존재를 성공으로 확정하지 않고 `EXECUTION_UNCERTAIN`으로 기록하며, `by-key` 재조정을 요구한다.
 
+#### Scenario: Ticket response identity mismatch
+
+- **WHEN** 성공 HTTP 응답들의 티켓 ID·멱등키·문의 ID·승인된 티켓 인자가 서로 다르거나 필수 필드가 누락되면
+- **THEN** 시스템은 `EXECUTED`를 확정하지 않고 `TICKET_IDENTITY_MISMATCH`의 불확실 상태로 보존하며 추가 POST를 하지 않는다.
+
+#### Scenario: Live ticket read identity mismatch
+
+- **WHEN** 실행 성공 뒤 조회한 live 티켓의 동일성 필드가 승인 인자 또는 저장된 검증 티켓과 다르면
+- **THEN** 시스템은 그 live 본문 대신 저장된 검증 티켓과 불일치 오류를 반환한다.
+
 #### Scenario: Reconciliation finds a key but ticket GET fails
 
 - **WHEN** 자동 또는 수동 `by-key` 재조정에서 티켓 ID를 찾았지만 해당 티켓의 GET 검증이 실패하거나 404를 반환하면
 - **THEN** 시스템은 `EXECUTION_UNCERTAIN`을 유지하고 추가 POST 없이 검증 실패를 기록한다.
+
+#### Scenario: Concurrent reconciliation
+
+- **WHEN** 같은 불확실 실행의 두 재조정 조회가 성공·404 또는 성공·성공으로 엇갈리면
+- **THEN** 확정된 티켓·상태는 늦은 결과로 덮이지 않고 성공 전이 이벤트는 한 번만 기록한다.
 
 #### Scenario: Tool target outside loopback allowlist
 

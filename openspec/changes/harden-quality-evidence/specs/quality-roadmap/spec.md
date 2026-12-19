@@ -9,10 +9,25 @@
 - **WHEN** 배송 근거는 유효하지만 초안에 근거 없는 금액·기한 또는 결제 요구가 포함되면
 - **THEN** 제안은 HOLD이고 승인과 샌드박스 POST는 0건이어야 한다.
 
+#### Scenario: Supported claim copied from evidence
+
+- **WHEN** 초안의 금액·기간·절차가 질문에 적용되는 인용 원문에 실제로 있으면
+- **THEN** 그 표현만을 이유로 HOLD하지 않으며 다른 모든 게이트·승인 조건을 그대로 적용한다.
+
 #### Scenario: Ticket response identity mismatch
 
 - **WHEN** POST/by-key 결과의 티켓과 후속 GET 티켓의 ID·키·문의·승인된 인자가 다르면
 - **THEN** 실행을 성공으로 확정하지 않고 `EXECUTION_UNCERTAIN`에 보존하며 추가 POST를 하지 않는다.
+
+#### Scenario: Missing ticket identity field
+
+- **WHEN** 성공 HTTP 응답에 티켓 ID는 있으나 키·문의·인자·합성 표지 중 필수 검증 필드가 누락되면
+- **THEN** 성공 확정을 보류하고 불일치 사유를 기록한다.
+
+#### Scenario: Later live ticket read differs from verified ticket
+
+- **WHEN** 실행 성공 뒤 UI용 티켓 GET 응답의 동일성 필드가 승인 인자 또는 저장된 티켓과 다르면
+- **THEN** 불일치한 live 본문을 노출하지 않고 검증된 저장 티켓과 오류 코드를 반환한다.
 
 #### Scenario: Reconciliation responses race
 

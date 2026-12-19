@@ -163,6 +163,68 @@ def test_ci03_draft_from_other_category_is_not_grounded_by_valid_quote() -> None
     assert "DRAFT_CITATION_MISMATCH" in {reason["code"] for reason in result.reasons}
 
 
+def test_ci03_unsupported_same_topic_amount_deadline_and_payment_hold() -> None:
+    for draft in (
+        "배송비는 100만원입니다.",
+        "배송비는 100만원이며 오늘 반드시 결제해야 합니다.",
+        "배송 조회는 내일까지 완료해야 합니다.",
+        "배송 조회를 위해 먼저 결제해 주세요.",
+        "100만원 결제 안내: 주문 상세 화면의 배송 조회 메뉴에서 송장 번호와 배송 상태를 확인할 수 있습니다.",
+    ):
+        response = valid_response(
+            "faq-shipping-001", "tracking", category="shipping", question_text=INQUIRY_SHIPPING
+        )
+        response["draft"] = draft
+        result = gate_for(INQUIRY_SHIPPING, response)
+        assert result.gate_status == "HOLD", (draft, result.reasons)
+        assert "DRAFT_CITATION_MISMATCH" in {reason["code"] for reason in result.reasons}
+
+
+def test_ci03_unsupported_same_topic_claim_blocks_review_and_post(tmp_path: Path) -> None:
+    response = valid_response(
+        "faq-shipping-001", "tracking", category="shipping", question_text=INQUIRY_SHIPPING
+    )
+    response["draft"] = "배송비는 100만원이며 오늘 반드시 결제해야 합니다."
+    provider = FixtureProvider([{"match_contains": ["배송 상태"], "response": response}])
+    client, spy = make_client(tmp_path, provider)
+    inquiry_id = client.post(
+        "/inquiries", json={"text": INQUIRY_SHIPPING, "synthetic": True}
+    ).json()["id"]
+    data = client.post(f"/inquiries/{inquiry_id}/propose").json()
+    assert data["inquiry"]["state"] == "HOLD"
+    assert data["proposal"]["gate_status"] == "HOLD"
+    assert "DRAFT_CITATION_MISMATCH" in {
+        reason["code"] for reason in data["proposal"]["hold_reasons"]
+    }
+    approve = client.post(
+        f"/inquiries/{inquiry_id}/review",
+        json={"decision": "APPROVE", "proposal_hash": data["proposal"]["hash"]},
+        headers={"X-Reviewer-Token": REVIEWER_TOKEN},
+    )
+    assert approve.status_code == 409
+    assert approve.json()["detail"]["code"] == "GATE_HOLD_BLOCKS_APPROVAL"
+    execute = client.post(
+        f"/inquiries/{inquiry_id}/execute",
+        headers={"X-Reviewer-Token": REVIEWER_TOKEN, "Idempotency-Key": "grounding-f1"},
+    )
+    assert execute.status_code == 409
+    assert spy.create_calls == []
+
+
+def test_ci03_cited_period_and_payment_context_pass() -> None:
+    refund_text = "미개봉 상품 환불 기간은 어떻게 되나요?"
+    refund = valid_response(
+        "faq-refund-001", "unopened-refund", category="refund", question_text=refund_text
+    )
+    assert gate_for(refund_text, refund).gate_status == "PASS"
+
+    shipping_text = "일반 택배 상품은 보통 며칠 이내에 도착하나요?"
+    shipping = valid_response(
+        "faq-shipping-001", "delivery-time", category="shipping", question_text=shipping_text
+    )
+    assert gate_for(shipping_text, shipping).gate_status == "PASS"
+
+
 def test_ci03_question_coverage_missing_duplicate_and_extra() -> None:
     text = "환불 기간과 매장 주차 요금을 함께 알고 싶습니다.\n1) 미개봉 상품 환불 기간은 얼마인가요?\n2) 매장 주차 요금은 무료인가요?"
     response = valid_response(

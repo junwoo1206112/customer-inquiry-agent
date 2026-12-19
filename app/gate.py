@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,6 +25,44 @@ _CATEGORY_TERMS: dict[str, tuple[str, ...]] = {
     "other": (),
 }
 
+# Only these high-impact factual/action claims receive the bounded lexical
+# check below. An exact supported sentence (with a small honorific variant)
+# passes; the check does not claim general semantic entailment.
+_SENSITIVE_CLAIM = re.compile(
+    r"\d[\d,]*(?:\.\d+)?\s*(?:원|만원|천원|일|영업일|주|개월|시간|%)"
+    r"|(?:오늘|내일|모레|이번\s*주|다음\s*주|당일|즉시)"
+    r"|(?:월|화|수|목|금|토|일)요일까지"
+    r"|(?:결제|입금|송금|지불|납부)"
+)
+
+
+def _grounding_sentences(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"[.!?。\n]+", text) if part.strip()]
+
+
+def _normalized_claim(text: str) -> str:
+    # The existing fixture uses "요청하실 수" for the cited "요청할 수".
+    return re.sub(r"\s+", "", text.replace("하실 수", "할 수"))
+
+
+def _unsupported_sensitive_claims(draft: str, citation_texts: list[str]) -> list[str]:
+    evidence = [
+        _normalized_claim(sentence)
+        for quote in citation_texts
+        for sentence in _grounding_sentences(quote)
+    ]
+    unsupported = []
+    for sentence in _grounding_sentences(draft):
+        if not _SENSITIVE_CLAIM.search(sentence):
+            continue
+        # A fixture may prepend a section title and "안내:" to the quote.
+        prefix, separator, suffix = sentence.partition(":")
+        claim_text = suffix if separator and not _SENSITIVE_CLAIM.search(prefix) else sentence
+        claim = _normalized_claim(claim_text.strip())
+        if not claim or not any(claim in cited for cited in evidence):
+            unsupported.append(sentence)
+    return unsupported
+
 
 def _draft_grounding_errors(
     *,
@@ -34,11 +73,12 @@ def _draft_grounding_errors(
     if question.get("status") != "SUPPORTED":
         return []
     draft = str(payload.get("draft", ""))
-    citation_text = " ".join(
+    citation_texts = [
         str(citation_map[citation_id].get("quote", ""))
         for citation_id in question.get("citation_ids", [])
         if citation_id in citation_map and citation_map[citation_id].get("valid")
-    )
+    ]
+    citation_text = " ".join(citation_texts)
     category = str(payload.get("category", "other"))
     errors: list[dict[str, Any]] = []
     for other_category, terms in _CATEGORY_TERMS.items():
@@ -60,6 +100,15 @@ def _draft_grounding_errors(
                 "DRAFT_CITATION_MISMATCH",
                 "답변 초안의 업무 범주와 인용 근거의 주제가 일치하지 않습니다.",
                 question_index=question.get("index"),
+            )
+        )
+    for claim in _unsupported_sensitive_claims(draft, citation_texts):
+        errors.append(
+            _reason(
+                "DRAFT_CITATION_MISMATCH",
+                "답변 초안의 금액·기한·결제 표현을 해당 질문의 유효한 인용으로 확인할 수 없습니다.",
+                question_index=question.get("index"),
+                claim=claim,
             )
         )
     return errors

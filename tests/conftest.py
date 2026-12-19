@@ -106,25 +106,28 @@ class SpySandbox:
         self.create_calls: list[dict[str, Any]] = []
         self.get_calls: list[str] = []
         self.by_key_calls: list[str] = []
+        self.tickets: dict[str, dict[str, Any]] = {}
 
     def create_ticket(self, payload: dict[str, Any], *, request_id: str | None = None):
         from app.sandbox_client import SandboxCallResult
 
         self.create_calls.append(payload)
+        ticket = {
+            "ticket_id": "TKT-SPY",
+            "idempotency_key": payload["idempotency_key"],
+            "category": payload["category"],
+            "summary": payload["summary"],
+            "draft": payload["draft"],
+            "source_inquiry_id": payload["source_inquiry_id"],
+            "status": "OPEN",
+            "synthetic": True,
+            "created_at": "2026-12-15T00:00:00.000Z",
+        }
+        self.tickets[ticket["ticket_id"]] = ticket
         return SandboxCallResult(
             outcome="success",
             status_code=201,
-            body={
-                "ticket_id": "TKT-SPY",
-                "idempotency_key": payload["idempotency_key"],
-                "category": payload["category"],
-                "summary": payload["summary"],
-                "draft": payload["draft"],
-                "source_inquiry_id": payload["source_inquiry_id"],
-                "status": "OPEN",
-                "synthetic": True,
-                "created_at": "2026-12-15T00:00:00.000Z",
-            },
+            body=ticket.copy(),
             attempts=1,
             request_id=request_id or "spy",
             ticket_id="TKT-SPY",
@@ -134,7 +137,8 @@ class SpySandbox:
         from app.sandbox_client import SandboxCallResult
 
         self.get_calls.append(ticket_id)
-        return SandboxCallResult(outcome="success", status_code=200, body={"ticket_id": ticket_id}, attempts=1, ticket_id=ticket_id)
+        ticket = self.tickets[ticket_id]
+        return SandboxCallResult(outcome="success", status_code=200, body=ticket.copy(), attempts=1, ticket_id=ticket_id)
 
     def get_by_key(self, idempotency_key: str, *, request_id: str | None = None):
         from app.sandbox_client import SandboxCallResult

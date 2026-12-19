@@ -224,3 +224,11 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 ## 12. 검증 추적
 
 요구사항 CI-01~CI-06은 `tests/`의 테스트 이름과 `docs/HANDOFF.md`의 실행 명령·결과 파일에 연결한다. OpenSpec CLI strict 검증 결과와 실제 모델·샌드박스 평가 결과를 별도로 기록한다. 결과 없는 체크박스는 완료로 표시하지 않는다.
+
+### P0·P1 안전 보강 계약
+
+CI-03의 초안 검사는 업무 범주가 맞는지에 더해 유효 인용에 없는 숫자·금액·기한·결제/송금 요구를 보수적으로 HOLD한다. 관련 인용에 있는 동일 표현은 이 검사만으로 차단하지 않는다. 이 제한된 결정론적 검사는 초안 전체의 의미상 사실성을 증명하지 않으며, 불확실한 구체적 사실·행동 요구는 사람 검토가 필요한 HOLD다.
+
+CI-05의 성공 확정은 POST 또는 by-key와 후속 GET의 `ticket_id`·`idempotency_key`·`source_inquiry_id`·`category`·`summary`·`draft`·`synthetic=true`가 서버에서 승인 후 구성한 실행 인자와 모두 일치해야 한다. 누락/불일치는 `TICKET_IDENTITY_MISMATCH`와 `EXECUTION_UNCERTAIN`, 추가 POST 0이다. 재조정은 외부 조회 뒤 쓰기 트랜잭션에서 실행 상태를 재확인한 뒤 한 번만 상태·이벤트를 갱신한다. 단일 프로세스 로컬 샌드박스의 같은 키 조회 계약을 기준으로 하며 다중 인스턴스 복구 정책은 포함하지 않는다.
+
+성공 뒤 UI용 live 티켓 조회는 저장된 검증 티켓과 승인 인자에 대해 같은 동일성 필드를 확인한다. 불일치한 live 본문은 반환하지 않고 저장 티켓과 오류 코드를 반환한다.

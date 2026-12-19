@@ -27,6 +27,34 @@ from app.text import has_pii_pattern, split_questions
 IDEMPOTENCY_KEY_PATTERN = re.compile(r"^[A-Za-z0-9._:-]{4,128}$")
 
 
+def ticket_identity_errors(
+    primary: SandboxCallResult,
+    fetched: SandboxCallResult,
+    expected: dict[str, Any] | None,
+) -> list[str]:
+    """Check both sandbox responses against the approved, server-built ticket arguments."""
+    if expected is None or not primary.ticket_id:
+        return ["EXPECTED_TICKET_MISSING"]
+    errors: list[str] = []
+    for label, result in (("primary", primary), ("get", fetched)):
+        body = result.body
+        if not isinstance(body, dict):
+            errors.append(f"{label}.body")
+            continue
+        if body.get("ticket_id") != primary.ticket_id or result.ticket_id != primary.ticket_id:
+            errors.append(f"{label}.ticket_id")
+        for key in ("idempotency_key", "source_inquiry_id", "category", "summary", "draft"):
+            if body.get(key) != expected.get(key):
+                errors.append(f"{label}.{key}")
+        if body.get("synthetic") is not True:
+            errors.append(f"{label}.synthetic")
+    return errors
+
+
+class _ReconcileStateChanged(Exception):
+    """Another reconciliation or execution changed the row during HTTP lookup."""
+
+
 class WorkflowService:
     def __init__(
         self,
@@ -585,6 +613,24 @@ class WorkflowService:
             return payload, ticket_action, stale_reasons
         return payload, ticket_action, []
 
+    @staticmethod
+    def _expected_ticket_from_proposal(
+        proposal_row: Any, inquiry_id: str, idempotency_key: str
+    ) -> dict[str, Any] | None:
+        payload = json_loads_or(proposal_row["payload_json"], None)
+        if not isinstance(payload, dict) or hash_json(payload) != proposal_row["hash"]:
+            return None
+        action = effective_ticket_args(payload)
+        if action is None or action.get("command") != "create_ticket":
+            return None
+        return {
+            "idempotency_key": idempotency_key,
+            "source_inquiry_id": inquiry_id,
+            "category": action["category"],
+            "summary": action["summary"],
+            "draft": action["draft"],
+        }
+
     def execute(self, inquiry_id: str, reviewer_id: str, idempotency_key: str) -> dict[str, Any]:
         if not IDEMPOTENCY_KEY_PATTERN.match(idempotency_key or ""):
             raise AppError(
@@ -756,6 +802,7 @@ class WorkflowService:
             inquiry_id=inquiry_id,
             execution_id=execution_id,
             idempotency_key=idempotency_key,
+            expected_ticket=action_payload,
             prior_attempts=prior_attempts,
             result=result,
         )
@@ -766,6 +813,7 @@ class WorkflowService:
         inquiry_id: str,
         execution_id: str,
         idempotency_key: str,
+        expected_ticket: dict[str, Any],
         prior_attempts: int,
         result: SandboxCallResult,
     ) -> dict[str, Any]:
@@ -775,19 +823,22 @@ class WorkflowService:
                 result.ticket_id, request_id="get_" + uuid.uuid4().hex[:12]
             )
             verified = get_result.outcome == "success"
-            if not verified:
+            identity_errors = ticket_identity_errors(result, get_result, expected_ticket) if verified else []
+            if not verified or identity_errors:
+                error_code = "TICKET_IDENTITY_MISMATCH" if identity_errors else "TICKET_GET_VERIFICATION_FAILED"
                 with self.db.transaction() as conn:
                     conn.execute(
                         """
                         UPDATE executions SET state = 'EXECUTION_UNCERTAIN', ticket_id = ?,
                             ticket_json = NULL, attempts = ?, last_http_status = ?,
-                            error_code = 'TICKET_GET_VERIFICATION_FAILED', updated_at = ?
+                            error_code = ?, updated_at = ?
                         WHERE id = ?
                         """,
                         (
                             result.ticket_id,
                             prior_attempts + result.attempts,
                             get_result.status_code or result.status_code,
+                            error_code,
                             now,
                             execution_id,
                         ),
@@ -799,7 +850,7 @@ class WorkflowService:
                     append_event(
                         conn,
                         inquiry_id=inquiry_id,
-                        event_type="TICKET_GET_VERIFICATION_FAILED",
+                        event_type=error_code,
                         actor="system",
                         payload={
                             "execution_id": execution_id,
@@ -807,6 +858,7 @@ class WorkflowService:
                             "post_status": result.status_code,
                             "get_status": get_result.status_code,
                             "get_error_code": get_result.error_code,
+                            "identity_fields": identity_errors,
                             "request_id": result.request_id,
                             "from_state": "EXECUTING",
                             "to_state": "EXECUTION_UNCERTAIN",
@@ -908,6 +960,16 @@ class WorkflowService:
                     error_detail=get_result.error_code,
                     request_id=get_result.request_id,
                 )
+            else:
+                identity_errors = ticket_identity_errors(reconcile_result, get_result, expected_ticket)
+                if identity_errors:
+                    reconcile_result = SandboxCallResult(
+                        outcome="failed",
+                        status_code=get_result.status_code,
+                        error_code="TICKET_IDENTITY_MISMATCH",
+                        error_detail=",".join(identity_errors),
+                        request_id=get_result.request_id,
+                    )
         if reconcile_result.outcome == "success" and reconcile_result.ticket_id:
             ticket = get_result.body
             with self.db.transaction() as conn:
@@ -1020,6 +1082,36 @@ class WorkflowService:
 
     # ---------------------------------------------------------------- reconcile
     def reconcile(self, inquiry_id: str, reviewer_id: str) -> dict[str, Any]:
+        try:
+            return self._reconcile_once(inquiry_id, reviewer_id)
+        except _ReconcileStateChanged:
+            current = self.get_inquiry(inquiry_id)
+            return {**current, "duplicate": current["inquiry"]["state"] == "EXECUTED"}
+
+    @staticmethod
+    def _require_reconcile_state(conn, execution_id: str, *, allow_not_found_failure: bool = False) -> str:
+        row = conn.execute(
+            """
+            SELECT executions.state, executions.error_code, inquiries.state AS inquiry_state
+            FROM executions JOIN inquiries ON inquiries.id = executions.inquiry_id
+            WHERE executions.id = ?
+            """,
+            (execution_id,),
+        ).fetchone()
+        if row is None:
+            raise _ReconcileStateChanged()
+        if row["state"] == "EXECUTION_UNCERTAIN":
+            return "EXECUTION_UNCERTAIN"
+        if (
+            allow_not_found_failure
+            and row["state"] == "FAILED"
+            and row["error_code"] == "RECONCILED_NOT_FOUND"
+            and row["inquiry_state"] == "APPROVED"
+        ):
+            return "APPROVED"
+        raise _ReconcileStateChanged()
+
+    def _reconcile_once(self, inquiry_id: str, reviewer_id: str) -> dict[str, Any]:
         with self.db.read() as conn:
             inquiry_row = self._inquiry_row(conn, inquiry_id)
             if inquiry_row is None:
@@ -1043,10 +1135,21 @@ class WorkflowService:
                 )
             idempotency_key = exec_row["idempotency_key"]
             execution_id = exec_row["id"]
+            expected_ticket = self._expected_ticket_from_proposal(
+                proposal_row, inquiry_id, idempotency_key
+            )
 
         result = self.sandbox.get_by_key(
             idempotency_key, request_id="rec_" + uuid.uuid4().hex[:12]
         )
+        if result.outcome == "not_found" and exec_row["error_code"] == "TICKET_IDENTITY_MISMATCH":
+            result = SandboxCallResult(
+                outcome="failed",
+                status_code=result.status_code,
+                error_code="TICKET_IDENTITY_MISMATCH",
+                error_detail="티켓 동일성 불일치 뒤 단일 404로 재실행을 허용하지 않습니다.",
+                request_id=result.request_id,
+            )
         now = utc_now()
         if result.outcome == "success" and result.ticket_id:
             get_result = self.sandbox.get_ticket(
@@ -1060,9 +1163,22 @@ class WorkflowService:
                     error_detail=get_result.error_code,
                     request_id=get_result.request_id,
                 )
+            else:
+                identity_errors = ticket_identity_errors(result, get_result, expected_ticket)
+                if identity_errors:
+                    result = SandboxCallResult(
+                        outcome="failed",
+                        status_code=get_result.status_code,
+                        error_code="TICKET_IDENTITY_MISMATCH",
+                        error_detail=",".join(identity_errors),
+                        request_id=get_result.request_id,
+                    )
         if result.outcome == "success" and result.ticket_id:
             ticket = get_result.body
             with self.db.transaction() as conn:
+                from_state = self._require_reconcile_state(
+                    conn, execution_id, allow_not_found_failure=True
+                )
                 conn.execute(
                     """
                     UPDATE executions SET state = 'EXECUTED', ticket_id = ?, ticket_json = ?,
@@ -1090,7 +1206,7 @@ class WorkflowService:
                         "ticket_id": result.ticket_id,
                         "reconcile_request_id": result.request_id,
                         "manual": True,
-                        "from_state": "EXECUTION_UNCERTAIN",
+                        "from_state": from_state,
                         "to_state": "EXECUTED",
                     },
                 )
@@ -1100,6 +1216,7 @@ class WorkflowService:
             corpus = self.load_corpus()
             pending_error: AppError | None = None
             with self.db.transaction() as conn:
+                self._require_reconcile_state(conn, execution_id)
                 inquiry_row = self._inquiry_row(conn, inquiry_id)
                 proposal_row = self._latest_proposal_row(conn, inquiry_id)
                 approval_ok = True
@@ -1171,6 +1288,7 @@ class WorkflowService:
             error_code=result.error_code,
         )
         with self.db.transaction() as conn:
+            self._require_reconcile_state(conn, execution_id)
             conn.execute(
                 "UPDATE executions SET error_code = ?, updated_at = ? WHERE id = ?",
                 (result.error_code or "RECONCILE_FAILED", now, execution_id),
@@ -1207,12 +1325,26 @@ class WorkflowService:
             ticket_id = exec_row["ticket_id"]
             stored = json_loads_or(exec_row["ticket_json"], None)
             execution_id = exec_row["id"]
+            expected_ticket = self._expected_ticket_from_proposal(
+                proposal_row, inquiry_id, exec_row["idempotency_key"]
+            )
         live = self.sandbox.get_ticket(ticket_id, request_id="ui_" + uuid.uuid4().hex[:12])
         if live.outcome == "success" and live.body:
+            stored_result = SandboxCallResult(
+                outcome="success", ticket_id=ticket_id, body=stored
+            )
+            if not ticket_identity_errors(stored_result, live, expected_ticket):
+                return {
+                    "ticket": live.body,
+                    "live": True,
+                    "execution_id": execution_id,
+                    "http_status": live.status_code,
+                }
             return {
-                "ticket": live.body,
-                "live": True,
+                "ticket": stored,
+                "live": False,
                 "execution_id": execution_id,
+                "error_code": "TICKET_IDENTITY_MISMATCH",
                 "http_status": live.status_code,
             }
         return {
