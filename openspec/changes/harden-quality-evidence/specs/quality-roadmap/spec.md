@@ -1,0 +1,48 @@
+## ADDED Requirements
+
+### Requirement: QA-01 Preserve safety before quality promotion
+
+후속 구현은 근거로 뒷받침되지 않는 초안과 티켓 응답 불일치를 승인·실행 성공으로 확정하지 않아야 한다(MUST). 동시 재조정은 최종 상태를 일관되게 유지해야 한다(MUST).
+
+#### Scenario: Unsupported claim in a supported topic
+
+- **WHEN** 배송 근거는 유효하지만 초안에 근거 없는 금액·기한 또는 결제 요구가 포함되면
+- **THEN** 제안은 HOLD이고 승인과 샌드박스 POST는 0건이어야 한다.
+
+#### Scenario: Ticket response identity mismatch
+
+- **WHEN** POST/by-key 결과의 티켓과 후속 GET 티켓의 ID·키·문의·승인된 인자가 다르면
+- **THEN** 실행을 성공으로 확정하지 않고 `EXECUTION_UNCERTAIN`에 보존하며 추가 POST를 하지 않는다.
+
+#### Scenario: Reconciliation responses race
+
+- **WHEN** 같은 실행의 재조정 조회가 성공과 404 순서로 엇갈려 완료되면
+- **THEN** 확정된 티켓·상태가 뒤늦은 응답으로 덮이지 않고 상태 전이 이벤트가 중복되지 않는다.
+
+### Requirement: QA-02 Make quality evidence internally checkable
+
+후속 평가 도구는 사례별 기록과 요약 지표의 일치, 승인·POST·티켓의 관계, 데이터·코드·모델 출처를 검사해야 한다(MUST). 모델 품질은 이전 공개 holdout에 맞춰 재선택해서는 안 된다(MUST).
+
+#### Scenario: Tampered paired run
+
+- **WHEN** 요약 p95·성공 수·HOLD 수가 사례별 JSONL에서 재계산한 값과 다르면
+- **THEN** 짝 비교는 승급 판정을 중단하고 불일치 필드를 보고한다.
+
+#### Scenario: New model quality candidate
+
+- **WHEN** 검색·모델·프롬프트 후보를 비교하면
+- **THEN** 개발셋 진단 후 후보와 기준을 고정하고 Q2 holdout과 다른 새 잠긴 합성 평가셋에서 실제 모델·샌드박스 결과를 비교한다.
+
+### Requirement: QA-03 Keep change and handoff coverage complete
+
+CI는 저장소에 있는 모든 OpenSpec 변경의 필수 파일과 CLI strict 결과를 확인해야 한다(MUST). 현재 동작과 과거 평가의 설명은 구분되어야 한다(SHALL).
+
+#### Scenario: New OpenSpec change
+
+- **WHEN** 새 변경 디렉터리가 추가되면
+- **THEN** 별도 수동 목록 수정 없이 해당 변경을 strict 검증하고 필수 파일 누락 시 CI가 실패한다.
+
+#### Scenario: Handoff
+
+- **WHEN** 다음 작업자가 README와 HANDOFF 상단을 읽으면
+- **THEN** 로컬 전용 범위, Q2 기본 off·실측, 현재 보안·품질 미해결 사항과 다음 페이즈의 증거 기준을 구분할 수 있다.

@@ -10,6 +10,8 @@
 
 후속 [Q1 제안 상태 보강](evidence/q1-proposal-integrity.md)으로 모든 질문을 지원한다고 하면서 티켓 명령을 누락한 제안은 이제 승인 후 실행 오류 대신 `NO_TICKET_ACTION` HOLD가 된다. 별도 실제 모델 **개발셋** 20건에서 누락 이유 9건, 기대 티켓 실행 6/16을 관찰했다. 이는 모델 성공률 개선 결과가 아니다. 공개 실행 서버는 배포하지 않으며 [R4 결정](docs/INTERVIEW_LEDGER.md)을 따른다.
 
+Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로 개선을 확인하지 못해 기본 off를 유지한다. [후속 품질 감사](evidence/quality-audit-20261219.md)는 근거 없는 초안 통과와 티켓 응답 동일성 등 미해결 위험을 분리했으며, [페이즈별 작업 계획](openspec/changes/harden-quality-evidence/tasks.md)은 아직 구현 완료를 뜻하지 않는다.
+
 ## 무엇을 증명하는가
 
 - 모델은 **제안만** 만들고, 서버가 스키마·질문 커버리지·인용 원문/버전/적용 조건·정책 상충·지시 우회 패턴·도구 인자를 결정론적으로 검증한다.
@@ -67,7 +69,7 @@ holdout 기준 제안 전체 지연 p50/p95는 **3070.61 / 11482.76 ms**(n=20), 
 
 실패 원인은 주로 작은 로컬 모델(`qwen2.5:3b`)의 출력 불안정이다.
 
-1. **ticket_action 누락**: 모든 질문이 SUPPORTED인데도 모델이 `ticket_action: null`을 내는 경우가 잦아 holdout 기대 실행 16건 중 9건이 `NO_TICKET_ACTION`으로 실행되지 않았다. 게이트는 제안 자체를 PASS 처리하지만 실행 단계에서 409로 거절하며, 이는 evaluation에 실패로 기록된다.
+1. **ticket_action 누락**: 2026-12-15 안전 보강 전 holdout에서 모든 질문이 SUPPORTED인데도 `ticket_action: null`이 나와 기대 실행 16건 중 9건이 실패했다. 당시에는 제안이 PASS였다가 실행 단계에서 409가 났다. 현재 코드는 제안 단계에서 `NO_TICKET_ACTION` HOLD로 막으며, Q2 재제안 실험도 추가 성공 0건으로 기본 off다.
 2. **2질문 부분지원 입력 타임아웃**: `dev-017`/`hold-017` 유형에서 모델 호출이 120초를 넘겨 `MODEL_TIMEOUT` → HOLD가 됐다.
 3. **부정/불가능 답변과 과잉 인용**: "발송 후 변경 불가" 같은 부정 조건을 UNSUPPORTED로 오판하거나, 질문에 직접 답하지 않는 검색 문서를 추가 인용해 `CITATION_NOT_APPLICABLE`/HOLD가 되는 사례가 있다.
 
@@ -99,7 +101,7 @@ python scripts\compare_q2_runs.py evidence/runs/q2-baseline-holdout evidence/run
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
 
-# OpenSpec 구조 검증 (+ PATH에 openspec CLI가 있으면 strict 검증)
+# OpenSpec 구조 + strict 검증 (PATH에 openspec CLI 2.4.1 필요, 없으면 종료 코드 2)
 python scripts\validate_openspec.py
 ```
 

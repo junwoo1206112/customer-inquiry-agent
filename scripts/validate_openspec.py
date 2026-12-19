@@ -9,14 +9,46 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHANGES = ("build-customer-inquiry-agent", "hold-missing-ticket-action", "retry-missing-action-proposal")
-CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[0]
-QUALITY_CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[1]
-RETRY_CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[2]
+CHANGE_DIR = ROOT / "openspec" / "changes" / "build-customer-inquiry-agent"
+QUALITY_CHANGE_DIR = ROOT / "openspec" / "changes" / "hold-missing-ticket-action"
+RETRY_CHANGE_DIR = ROOT / "openspec" / "changes" / "retry-missing-action-proposal"
+
+
+def discover_changes(root: Path = ROOT) -> tuple[str, ...]:
+    changes_dir = root / "openspec" / "changes"
+    if not changes_dir.is_dir():
+        return ()
+    return tuple(sorted(path.name for path in changes_dir.iterdir() if path.is_dir()))
+
+
+def validate_discovered_changes(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    changes = discover_changes(root)
+    if not changes:
+        return ["no OpenSpec changes found"]
+    for change in changes:
+        change_dir = root / "openspec" / "changes" / change
+        for name in (".openspec.yaml", "proposal.md", "design.md", "tasks.md"):
+            if not (change_dir / name).is_file():
+                errors.append(f"missing openspec/changes/{change}/{name}")
+        specs = sorted((change_dir / "specs").glob("*/spec.md"))
+        if not specs:
+            errors.append(f"missing openspec/changes/{change}/specs/*/spec.md")
+        for path in specs:
+            spec = path.read_text(encoding="utf-8")
+            requirements = re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]
+            if not (spec.startswith("## ADDED Requirements\n") or spec.startswith("## MODIFIED Requirements\n")):
+                errors.append(f"invalid requirement section: {path.relative_to(root)}")
+            if not requirements:
+                errors.append(f"no requirements: {path.relative_to(root)}")
+            for block in requirements:
+                if ("SHALL" not in block and "MUST" not in block) or "#### Scenario:" not in block:
+                    errors.append(f"incomplete requirement: {path.relative_to(root)}")
+    return errors
 
 
 def structural_validate() -> list[str]:
-    errors: list[str] = []
+    errors: list[str] = validate_discovered_changes()
     for path in (
         ROOT / "openspec" / "config.yaml",
         CHANGE_DIR / ".openspec.yaml",
@@ -98,7 +130,7 @@ def main() -> int:
     if cli:
         env = os.environ.copy()
         env.setdefault("OPENSPEC_TELEMETRY", "0")
-        for change in CHANGES:
+        for change in discover_changes():
             result = subprocess.run(
                 [cli, "validate", change, "--strict"],
                 cwd=str(ROOT),

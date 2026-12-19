@@ -1,12 +1,13 @@
 # 작업자 공통 지침
 
-이 저장소는 현재 설계 단계다. 첫 작업 전에 `README.md`, `docs/INTERVIEW_LEDGER.md`, `openspec/changes/build-customer-inquiry-agent/` 전체를 읽는다. 기존 Agent나 DocumentOps의 이미 입증된 결과를 새 프로젝트 결과로 복사하지 않는다.
+이 저장소는 로컬 MVP·Q2 구현 후 안전·품질 감사 단계다. 첫 작업 전에 `README.md`, `docs/INTERVIEW_LEDGER.md`, `openspec/changes/build-customer-inquiry-agent/` 전체와 `openspec/changes/harden-quality-evidence/`를 읽는다. 기존 Agent나 DocumentOps의 이미 입증된 결과를 새 프로젝트 결과로 복사하지 않는다.
 
 ## 단일 진실 원천
 
 - 기능 계약: `openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md`
 - 구조와 데이터 계약: `openspec/changes/build-customer-inquiry-agent/design.md`
 - 구현 상태: `openspec/changes/build-customer-inquiry-agent/tasks.md`
+- 후속 안전·품질 작업 순서: `openspec/changes/harden-quality-evidence/tasks.md`
 - 검증 수치와 증거: 구현 뒤 `evidence/`의 명시적 산출물
 
 요구사항이 바뀌면 코드보다 먼저 spec·design·tasks를 함께 수정하고 `docs/HANDOFF.md`에 이유와 영향 범위를 적는다. 체크박스는 재현 가능한 명령과 결과가 있을 때만 완료로 표시한다. 사람의 정책 판단이 필요한 미결정은 `docs/INTERVIEW_LEDGER.md`에 기록하고 임의로 사실로 확정하지 않는다.

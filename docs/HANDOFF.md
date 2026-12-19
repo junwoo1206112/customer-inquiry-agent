@@ -1,10 +1,10 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-19. 현재 단계: **로컬 MVP·R0~R3 완료, R4 로컬 전용 결정 및 Q1 제안 상태 보강** (공개 실행 서버 배포 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-19. 현재 단계: **로컬 MVP·R0~R3·Q1·Q2 완료, R4 로컬 전용 결정, 후속 안전·품질 감사 계획 수립** (공개 실행 서버 배포 제외). Q2 실제 모델 새 holdout은 기대 티켓 성공 6/32→6/32, 재제안 기본 off다. [Q2 증거](../evidence/q2-reproposal-evaluation.md)와 새 `harden-quality-evidence` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인, R3 영상·사이트 카드를 마쳤다. R4는 사용자 위임에 따른 로컬 전용 권장 결정으로 닫았다. Q1의 상태 보강은 별도 `hold-missing-ticket-action` 변경과 `evidence/q1-proposal-integrity.md`에 기록했다. 실제 모델 성공률 개선은 다음 별도 OpenSpec·새 평가셋 작업이다.
+기존 R0~R4 완료 범위는 `openspec/changes/build-customer-inquiry-agent/tasks.md`를 따른다. **다음 실행 순서는 `openspec/changes/harden-quality-evidence/tasks.md`의 P0~P3**다. R4는 사용자 위임에 따른 로컬 전용 권장 결정으로 닫았다. Q1·Q2의 상태/품질 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`에 있다. 새 계획은 구현 완료 표시가 아니다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -222,6 +222,12 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 남은 품질 문제는 기대 티켓 26/32 HOLD, 낮은 질문 coverage, 과잉 인용, 명령 누락이다. Q2 holdout으로 다음 프롬프트나 모델을 다시 고르지 않는다. 다음 품질 변경은 새 OpenSpec과 별도 잠긴 데이터셋을 먼저 만들고, 실패 원인을 개발셋에서 분해해 검증하는 편을 권장한다. 공개 실행 서버는 여전히 로컬 전용 범위 밖이다.
 
 최종 결과를 포함한 커밋 `7aacfa9b2f3733b68da52a8a7e5819ef4ee3651e`의 [Actions run 50512352576](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50512352576)은 `head_sha` 일치·`completed/success`였고 `Run Python tests`와 `Validate OpenSpec strict` 단계가 각각 성공했다. 실제 Ollama holdout은 원격 CI가 아니라 위 로컬 run의 출처를 따른다.
+
+## 후속 안전·품질 감사 계획 — 2026-12-19
+
+사용자는 현재 프로젝트의 문제와 개선점을 Ouroboros 인터뷰 방식·A/B/C 교차 검토·OpenSpec으로 페이즈별 정리해 달라고 요청했다. 런타임 변경 전에 `openspec/changes/harden-quality-evidence/`에 새 계획을 만들었다. 실제 인수 순서는 그 `tasks.md`의 P0 재현→P1 안전→P2 평가/CI→P3 검색·모델 품질이다. P4 공개 실행은 별도 범위 결정이다. 이 변경의 체크박스는 기존 Q2 실적을 옮겨 완료 처리하지 않는다.
+
+결정론적 호출에서 유효한 배송 인용에 근거 없는 `배송비는 100만원이며 오늘 반드시 결제해야 합니다.`를 붙여도 게이트 `PASS []`였다. 티켓 응답 동일성 누락은 코드 경로에서 확인했고 HTTP 장애 주입 결과는 아직 없다. 재조정 경합·다중 인스턴스 회수는 가설로 분리한다. Q2 실측 6/32→6/32와 검증 도구 p95 요약 신뢰 공백도 기록했다. 세부 근거와 A/B/C 검토 범위는 `evidence/quality-audit-20261219.md`와 `docs/INTERVIEW_LEDGER.md`를 참조한다. 이 감사 자체는 실제 모델 개선이나 안전 수정 완료가 아니다.
 
 ## 참고 출처
 
