@@ -1,0 +1,25 @@
+{
+  "case_count": 22,
+  "code_sha": "tree-sha256:deeeabe914293ae53ddab97335d8a15a7937273f43715d4e996d83caf4d3ba32",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "corpus_version": "corpus-2026-12-15.1",
+  "dataset_sha256": "189d50e7290e5f1bbe4a443ba908c74e6b332ec1bc4534aaeb8275a21813ecbe",
+  "dataset_split": "contract_fixture",
+  "dataset_version": "contract-cases-2026-12-15.1",
+  "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+  "finished_at": "2026-12-19T15:57:41.839Z",
+  "git_sha": null,
+  "host": {
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "model_digest": "fixture-contract-v1",
+  "model_name": "fixture-contract-model",
+  "prompt_version": "prompt-v7",
+  "run_id": "20261219T155741Z-contract",
+  "run_mode": "contract_security",
+  "sandbox_mode": "real_loopback_http_plus_fault_stub",
+  "seed_if_supported": null,
+  "started_at": "2026-12-19T15:57:25.954Z"
+}

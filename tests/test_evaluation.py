@@ -10,6 +10,7 @@ import pytest
 from app.evaluate import (
     DatasetError,
     _percentile,
+    _render_local_report,
     load_split,
     run_contract_evaluation,
     run_local_model_evaluation,
@@ -82,6 +83,39 @@ def test_percentile_helper() -> None:
     assert _percentile([10.0], 95) == 10.0
     assert _percentile([1.0, 2.0, 3.0, 4.0], 50) == 2.0
     assert _percentile([1.0, 2.0, 3.0, 4.0], 95) == 4.0
+
+
+@pytest.mark.parametrize(
+    ("requested", "succeeded", "rate", "expected"),
+    [(16, 6, 0.375, "0.3750 | 6/16"), (0, 0, None, "N/A | 0/0")],
+)
+def test_local_report_displays_ticket_success_rate_from_summary(
+    requested: int, succeeded: int, rate: float | None, expected: str
+) -> None:
+    manifest = {
+        "run_id": "report-test", "dataset_split": "dev", "dataset_sha256": "test",
+        "prompt_version": "prompt-v7", "model_name": "fixture", "model_digest": "test",
+        "corpus_version": "test", "code_sha": "test", "device": "test",
+        "seed_if_supported": 42, "started_at": "test", "finished_at": "test",
+    }
+    summary = {
+        "classification_accuracy": {"value": 1.0, "correct": 1, "total": 1},
+        "question_coverage": {"value": 1.0, "correct": 1, "total": 1},
+        "evidence_appropriateness": {"value": 1.0, "appropriate": 1, "presented": 1},
+        "hold_precision": {"value": None, "true_hold": 0, "predicted_hold": 0},
+        "hold_recall": {"value": None, "true_hold": 0, "gold_hold": 0},
+        "tool_execution": {
+            "requested": requested, "succeeded": succeeded, "success_rate": rate,
+            "tickets_created": succeeded, "expected_hold_tickets": 0,
+        },
+        "latency_ms": {name: {"p50_ms": 1, "p95_ms": 1, "n": 1} for name in (
+            "proposal_total", "model_call", "tool_execution"
+        )},
+        "actual_state_distribution": {}, "hold_reason_counts": {},
+        "dataset_validation": {"dev_count": 1, "holdout_count": 1, "max_dev_holdout_similarity": 0},
+    }
+    report = _render_local_report(manifest, summary, [], [], [])
+    assert f"| 티켓 실행 성공 | {expected} |" in report
 
 
 def test_contract_evaluation_passes_all_and_writes_evidence(tmp_path: Path, sandbox_server) -> None:

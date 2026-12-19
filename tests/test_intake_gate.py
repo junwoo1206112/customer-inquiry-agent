@@ -206,11 +206,49 @@ def test_ci03_unsupported_and_uncertain_hold() -> None:
     result = gate_for(text, unsupported)
     assert result.gate_status == "HOLD"
     assert "QUESTION_UNSUPPORTED" in {r["code"] for r in result.reasons}
+    assert "NO_TICKET_ACTION" not in {r["code"] for r in result.reasons}
 
     uncertain = copy.deepcopy(unsupported)
     uncertain["questions"][0]["status"] = "UNCERTAIN"
     result2 = gate_for(text, uncertain)
     assert "QUESTION_UNCERTAIN" in {r["code"] for r in result2.reasons}
+    assert "NO_TICKET_ACTION" not in {r["code"] for r in result2.reasons}
+
+
+def test_pi01_supported_without_ticket_action_holds_before_review(tmp_path: Path) -> None:
+    response = valid_response(
+        "faq-shipping-001", "tracking", category="shipping", question_text=INQUIRY_SHIPPING
+    )
+    assert gate_for(INQUIRY_SHIPPING, response).gate_status == "PASS"
+    response["ticket_action"] = None
+    gate = gate_for(INQUIRY_SHIPPING, response)
+    assert gate.gate_status == "HOLD"
+    assert {reason["code"] for reason in gate.reasons} == {"NO_TICKET_ACTION"}
+
+    provider = FixtureProvider([{"match_contains": ["배송 상태"], "response": response}])
+    client, spy = make_client(tmp_path, provider)
+    inquiry = client.post("/inquiries", json={"text": INQUIRY_SHIPPING, "synthetic": True}).json()
+    inquiry_id = inquiry["id"]
+    proposed = client.post(f"/inquiries/{inquiry_id}/propose")
+    assert proposed.status_code == 200
+    data = proposed.json()
+    assert data["inquiry"]["state"] == "HOLD"
+    assert data["proposal"]["gate_status"] == "HOLD"
+    assert {reason["code"] for reason in data["proposal"]["hold_reasons"]} == {"NO_TICKET_ACTION"}
+
+    approve = client.post(
+        f"/inquiries/{inquiry_id}/review",
+        json={"decision": "APPROVE", "proposal_hash": data["proposal"]["hash"]},
+        headers={"X-Reviewer-Token": REVIEWER_TOKEN},
+    )
+    assert approve.status_code == 409
+    assert approve.json()["detail"]["code"] == "GATE_HOLD_BLOCKS_APPROVAL"
+    execute = client.post(
+        f"/inquiries/{inquiry_id}/execute",
+        headers={"X-Reviewer-Token": REVIEWER_TOKEN, "Idempotency-Key": "pi01-no-action"},
+    )
+    assert execute.status_code == 409
+    assert spy.create_calls == []
 
 
 def test_ci03_citation_validation_errors() -> None:

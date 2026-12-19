@@ -1,10 +1,10 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·안전 보강 및 R0~R3 검증 완료** (공개 실행 서버 배포 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-19. 현재 단계: **로컬 MVP·R0~R3 완료, R4 로컬 전용 결정 및 Q1 제안 상태 보강** (공개 실행 서버 배포 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인, R3 영상·사이트 카드를 마쳤다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
+미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인, R3 영상·사이트 카드를 마쳤다. R4는 사용자 위임에 따른 로컬 전용 권장 결정으로 닫았다. Q1의 상태 보강은 별도 `hold-missing-ticket-action` 변경과 `evidence/q1-proposal-integrity.md`에 기록했다. 실제 모델 성공률 개선은 다음 별도 OpenSpec·새 평가셋 작업이다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
 | R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
 | R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
-| R4 | 공개 배포 필요 여부 미결정 | 원장에 사용자 결정, 필요하면 별도 OpenSpec 변경 |
+| R4 | 로컬 전용 권장 결정: 공개 실행 배포 범위 밖 | `docs/INTERVIEW_LEDGER.md`, 공개 실행 필요 시 별도 OpenSpec |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 
@@ -192,6 +192,18 @@ docker compose down
 - `docs/media/r3-demo.webm`: 57.6초, SHA-256 `f1e1c754ab1149e6df37b977a2de183e85df14a1a9a04bad03fe2fa1e6ace27c`. 2026-12-19 14:44:53 UTC에 Chromium에서 처음부터 끝까지 재생하여 종료·오류 없음 확인. 장면과 실제 모델 평가와의 구분은 `evidence/r3-publication.md`에 기록했다. 프로젝트 커밋 `6e9ceb7cf70112daf498d2e310c2f683c710f433`을 원격 `main`에 올렸고 [Actions run 50500797589](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50500797589)는 `completed/success`다.
 - 사이트 카드: 기존 Pages 저장소 `junwoo1206112/junwoo1206112.github.io`의 `main`에 커밋 `eeb8cc502e1d2748e5de2d2bf97d36ecba1dc12f`를 올렸다. [포트폴리오](https://junwoo1206112.github.io/portfolio.html)의 첫 웹 프로젝트와 홈페이지 미리보기에 표시된다. 로컬 1440/390px·실제 게시 모바일 화면에서 카드와 4개 근거 링크를 확인했다. 첫 시각 캡처에서 근거 링크가 밀려난 결함은 CSS 수정 후 다시 확인했다. 게시 run과 최종 공개 확인은 `evidence/r3-publication.md`에 기록한다.
 - `python -m ruff check scripts/record_r3_demo.py`, `python -m pytest -q`(실제 Ollama 1건 skip), OpenSpec CLI 2.4.1 `validate build-customer-inquiry-agent --strict` 모두 통과. 최종 촬영 Compose 프로젝트는 `docker compose -p inquiry-r3-final-20261219 down`으로 종료했고 named volume은 보존했다. 이번 작업에서 기능 계약을 바꾸지 않아 spec/design 변경은 없었다. A/B/C AI 교차검증과 보류된 정책 판단은 `docs/INTERVIEW_LEDGER.md`에 있다.
+
+## R4 권장 결정과 Q1 계약 변경 — 2026-12-19
+
+사용자가 다음 구현의 권장 방식을 위임했다. 공개 카드·영상은 유지하되 실행 서버는 로컬 전용으로 권장해 `tasks.md` R4의 로컬 전용 결정을 기록했다. 공개 실행 배포 체크는 범위 밖이며, 미래에 필요하면 인증·영속 저장·rate limit·비밀 관리·네트워크 경계를 별도 OpenSpec에서 먼저 설계해야 한다.
+
+기존 API에서는 모든 질문을 `SUPPORTED`로 표시하고 `ticket_action: null`인 합성 제안이 게이트 `PASS`를 받지만 승인 뒤 실행에서 `NO_TICKET_ACTION` 409가 난다. `python -c`로 동일 재현 시 `BEFORE PASS []`를 확인했다. 새 변경 `openspec/changes/hold-missing-ticket-action/`과 기존 `inquiry-workflow` spec·design·tasks를 코드보다 먼저 갱신했다. 영향은 새 제안이 `NO_TICKET_ACTION` HOLD가 되어 승인·POST가 0건인 점이며, 이전 저장 레코드 마이그레이션이나 서버의 명령 자동 생성은 없다. 이 변경은 모델의 티켓 성공률 자체를 개선했다고 주장하지 않는다. 재현 명령·수치는 `evidence/q1-proposal-integrity.md`에 기록한다.
+
+개발셋 run에서 `summary.json`은 티켓 성공 6/16·`success_rate=0.375`였지만 보고서 표는 `N/A`였다. 원인은 렌더러가 존재하지 않는 `tool_execution.value`를 읽은 점이다. 기존 run을 보존하고 새 변경의 PI-02·design·tasks에 보고서 수정과 회귀 검증을 추가했다.
+
+Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']`으로 바뀌었다. HTTP 계약에서 HOLD 승인 409·실행 409·샌드박스 POST 0. `python -m pytest -q`(실제 Ollama smoke 1건 skip), `python -m ruff check app sandbox_app scripts tests`, 두 OpenSpec 변경의 CLI 2.4.1 strict가 모두 통과했다. 고정 fixture 계약은 22/22·보안 차단 13/13·무승인 POST 0·중복 티켓 0이었다. 실제 `qwen2.5:3b` 개발셋 20건은 `NO_TICKET_ACTION` 이유 9건, PROPOSED 6·HOLD 14, 기대 티켓 실행 6/16으로 기록했다. 원본 보고서의 `N/A` 표시는 보존했고 새 렌더러의 양수·0 분모 2사례 테스트로 수정 확인했다. 원본 run은 수정 전 렌더러·중간 작업 트리의 `code_sha`를 가진다. 상세 경로는 `evidence/q1-proposal-integrity.md`다.
+
+새 OpenSpec 변경을 원격 CI에서도 검사하도록 `scripts/validate_openspec.py`의 대상 목록을 확장한다. 원본 변경만 검사하면 새 기능 계약의 원격 검증이 누락되므로, 파일·헤더 구조 점검과 CLI strict를 두 변경에 수행한다. 해당 커밋의 Actions 결과는 push 뒤 확인한다.
 
 ## 참고 출처
 

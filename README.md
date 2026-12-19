@@ -8,6 +8,8 @@
 
 [57.6초 시연 영상](docs/media/r3-demo.webm)은 고정 fixture 모델과 실제 loopback 샌드박스 HTTP의 승인 전 차단→근거 검토→사람 승인→티켓 생성·조회→HOLD 승인 차단을 보여준다. 실제 `qwen2.5:3b` 품질은 별도 [합성 holdout 평가](evidence/runs/20261215T145000Z_local_model_holdout_final/report.md)에서 기대 티켓 실행 5/16이었다(안전 보강 전 코드). 영상 재생·HTTP 검증 기록은 [R3 증거](evidence/r3-publication.md)에 있다.
 
+후속 [Q1 제안 상태 보강](evidence/q1-proposal-integrity.md)으로 모든 질문을 지원한다고 하면서 티켓 명령을 누락한 제안은 이제 승인 후 실행 오류 대신 `NO_TICKET_ACTION` HOLD가 된다. 별도 실제 모델 **개발셋** 20건에서 누락 이유 9건, 기대 티켓 실행 6/16을 관찰했다. 이는 모델 성공률 개선 결과가 아니다. 공개 실행 서버는 배포하지 않으며 [R4 결정](docs/INTERVIEW_LEDGER.md)을 따른다.
+
 ## 무엇을 증명하는가
 
 - 모델은 **제안만** 만들고, 서버가 스키마·질문 커버리지·인용 원문/버전/적용 조건·정책 상충·지시 우회 패턴·도구 인자를 결정론적으로 검증한다.

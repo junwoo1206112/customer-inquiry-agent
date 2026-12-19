@@ -366,7 +366,16 @@ def evaluate_proposal(
             )
 
     ticket_action = payload.get("ticket_action")
-    if ticket_action is not None and ticket_action.get("category") != payload["category"]:
+    if ticket_action is None and payload["questions"] and all(
+        question["status"] == "SUPPORTED" for question in payload["questions"]
+    ):
+        reasons.append(
+            _reason(
+                "NO_TICKET_ACTION",
+                "모든 질문을 지원한다고 제안했지만 실행할 티켓 명령이 없습니다.",
+            )
+        )
+    elif ticket_action is not None and ticket_action.get("category") != payload["category"]:
         reasons.append(
             _reason(
                 "TICKET_ACTION_INVALID",

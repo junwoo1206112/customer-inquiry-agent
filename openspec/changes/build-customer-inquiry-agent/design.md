@@ -140,6 +140,7 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 | `DRAFT_CITATION_MISMATCH` | `SUPPORTED` 초안에 다른 업무 범주의 표현이 있으나 해당 질문의 유효 인용 원문이 이를 뒷받침하지 않거나, 인용이 제안 범주를 나타내지 않음. 결정론적 어휘 점검이며 의미적 사실성의 완전한 증명은 아님 |
 | `POLICY_CONFLICT` | 상충 규칙의 양쪽 섹션이 문의 조건에 적용, 양쪽 근거 반환 |
 | `TICKET_ACTION_INVALID` | 명령·인자·카테고리·초안 불일치 |
+| `NO_TICKET_ACTION` | 모든 서버 질문을 `SUPPORTED`로 표시한 제안의 `ticket_action`이 `null`. 제안 단계에서 HOLD, 승인·POST 0. 미지원·불확실 질문의 `null`은 별도 보류 사유로 중복 기록하지 않음 |
 
 인용 quote는 해당 섹션 원문의 정확한 부분 문자열이어야 하며 5~500자로 제한한다. 게이트는 인용별로 섹션 내 `char_start`, `char_end`, 앞뒤 문맥을 계산해 저장·표시한다.
 
@@ -206,6 +207,7 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 - manifest: `run_id`, `run_mode`, `dataset_split`, `dataset_version`, `dataset_sha256`, `corpus_version`, `corpus_fingerprint`, `prompt_version`, `model_name`, `model_digest`, `code_sha`(앱·샌드박스·스크립트·테스트·fixture·OpenSpec·문서·CI와 루트 메타데이터의 SHA-256), `git_sha`(없으면 null), `device`, `seed_if_supported`, `started_at`, `finished_at`, `case_count`, `host`(platform/python/machine).
 - cases: 사례 ID, split, 기대/실제 상태, 기대/실제 카테고리, 질문별 기대/실제 상태, 제시 인용과 적합 여부, 보류 이유, 도구 호출 횟수, 생성 티켓 수, 제안/도구 지연(ms), 오류 코드. 원문 전체는 저장하지 않는다.
 - 지표: 분류 정확도, 질문 coverage, 근거 적합률, HOLD precision/recall(분모 0이면 N/A), 무승인 실행 차단율, 중복 티켓 추가 수, 승인 실행 성공률, 지연 p50/p95. 계약/안전 평가와 실제 모델 평가와 도구 통합 평가를 분리한다.
+- 사람이 읽는 실제 모델 보고서의 티켓 성공률은 요약의 `tool_execution.success_rate`를 사용하고, 분모 0에서만 `N/A`로 표시한다. 기존 run은 사후 재계산하지 않는다.
 
 ## 11. 기술 선택과 대안
 

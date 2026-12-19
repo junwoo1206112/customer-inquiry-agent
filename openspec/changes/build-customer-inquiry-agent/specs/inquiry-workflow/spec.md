@@ -52,6 +52,11 @@
 - **WHEN** `SUPPORTED` 질문의 답변 초안이 인용 원문과 다른 업무 범주의 내용을 주장하면
 - **THEN** 서버는 `DRAFT_CITATION_MISMATCH`로 `HOLD` 처리하고 승인·티켓 POST를 차단한다.
 
+#### Scenario: Supported proposal omits ticket action
+
+- **WHEN** 모델이 모든 서버 질문을 `SUPPORTED`로 표시했지만 `ticket_action`을 `null`로 반환하면
+- **THEN** 서버는 제안 단계에서 `NO_TICKET_ACTION`으로 `HOLD` 처리하고 승인·티켓 POST를 차단한다. 서버가 빠진 명령을 만들어 넣지 않는다.
+
 #### Scenario: Conflicting policy evidence
 
 - **WHEN** 문의 조건에 적용되는 근거 문서 간 상충 규칙이 감지되면
@@ -138,6 +143,11 @@
 
 - **WHEN** 고정 평가를 실행하면
 - **THEN** 코드 해시, 모델명·digest, 프롬프트·문서·평가셋 버전, 장치, 시작 시각, 사례 수, 각 사례의 기대/실제 상태·이유·인용·도구 호출 횟수·지연을 manifest와 JSONL에 남긴다.
+
+#### Scenario: Human-readable ticket success rate
+
+- **WHEN** 실제 모델 평가의 요약 JSON에 기대 티켓 성공률과 분모가 기록되면
+- **THEN** 사람이 읽는 보고서는 동일한 비율·분모를 보여야 하며 분모 0일 때만 `N/A`로 표시한다.
 
 #### Scenario: Dataset contamination or template leakage
 

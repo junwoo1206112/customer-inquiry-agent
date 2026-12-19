@@ -9,8 +9,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHANGE = "build-customer-inquiry-agent"
-CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGE
+CHANGES = ("build-customer-inquiry-agent", "hold-missing-ticket-action")
+CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[0]
+QUALITY_CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[1]
 
 
 def structural_validate() -> list[str]:
@@ -22,6 +23,11 @@ def structural_validate() -> list[str]:
         CHANGE_DIR / "design.md",
         CHANGE_DIR / "tasks.md",
         CHANGE_DIR / "specs" / "inquiry-workflow" / "spec.md",
+        QUALITY_CHANGE_DIR / ".openspec.yaml",
+        QUALITY_CHANGE_DIR / "proposal.md",
+        QUALITY_CHANGE_DIR / "design.md",
+        QUALITY_CHANGE_DIR / "tasks.md",
+        QUALITY_CHANGE_DIR / "specs" / "proposal-integrity" / "spec.md",
     ):
         if not path.is_file():
             errors.append(f"missing {path.relative_to(ROOT)}")
@@ -41,6 +47,21 @@ def structural_validate() -> list[str]:
                 errors.append("requirement without SHALL/MUST")
             if "#### Scenario:" not in block:
                 errors.append("requirement without Scenario")
+    quality_spec_path = QUALITY_CHANGE_DIR / "specs" / "proposal-integrity" / "spec.md"
+    if quality_spec_path.is_file():
+        spec = quality_spec_path.read_text(encoding="utf-8")
+        if not spec.startswith("## ADDED Requirements\n"):
+            errors.append("proposal-integrity spec.md must start with '## ADDED Requirements'")
+        requirements = re.findall(r"^### Requirement: (.+)$", spec, flags=re.MULTILINE)
+        if len(requirements) != 2 or not all(
+            req.startswith(prefix) for req, prefix in zip(requirements, ("PI-01", "PI-02"), strict=True)
+        ):
+            errors.append(f"expected PI-01..PI-02 requirement headers, got {requirements}")
+        for block in re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]:
+            if "SHALL" not in block and "MUST" not in block:
+                errors.append("proposal-integrity requirement without SHALL/MUST")
+            if "#### Scenario:" not in block:
+                errors.append("proposal-integrity requirement without Scenario")
     return errors
 
 
@@ -56,14 +77,15 @@ def main() -> int:
     if cli:
         env = os.environ.copy()
         env.setdefault("OPENSPEC_TELEMETRY", "0")
-        result = subprocess.run(
-            [cli, "validate", CHANGE, "--strict"],
-            cwd=str(ROOT),
-            env=env,
-            check=False,
-        )
-        if result.returncode != 0:
-            return result.returncode
+        for change in CHANGES:
+            result = subprocess.run(
+                [cli, "validate", change, "--strict"],
+                cwd=str(ROOT),
+                env=env,
+                check=False,
+            )
+            if result.returncode != 0:
+                return result.returncode
         print("OpenSpec CLI strict validation: ok")
     else:
         print("OpenSpec CLI not found on PATH; strict validation was not performed.")

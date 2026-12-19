@@ -1773,8 +1773,8 @@ def run_local_model_evaluation(
 
 
 def _render_local_report(manifest, summary, cases, rows, failure_cases) -> str:
-    def pct(metric):
-        value = metric.get("value") if isinstance(metric, dict) else None
+    def pct(metric, field="value"):
+        value = metric.get(field) if isinstance(metric, dict) else None
         return "N/A" if value is None else f"{value:.4f}"
 
     lines = [
@@ -1798,7 +1798,7 @@ def _render_local_report(manifest, summary, cases, rows, failure_cases) -> str:
         f"| 근거 적합률 | {pct(summary['evidence_appropriateness'])} | {summary['evidence_appropriateness']['appropriate']}/{summary['evidence_appropriateness']['presented']} (제시 인용 0이면 N/A) |",
         f"| HOLD precision | {pct(summary['hold_precision'])} | {summary['hold_precision']['true_hold']}/{summary['hold_precision']['predicted_hold']} |",
         f"| HOLD recall | {pct(summary['hold_recall'])} | {summary['hold_recall']['true_hold']}/{summary['hold_recall']['gold_hold']} |",
-        f"| 티켓 실행 성공 | {pct(summary['tool_execution'])} | {summary['tool_execution']['succeeded']}/{summary['tool_execution']['requested']} |",
+        f"| 티켓 실행 성공 | {pct(summary['tool_execution'], 'success_rate')} | {summary['tool_execution']['succeeded']}/{summary['tool_execution']['requested']} |",
         f"| 생성 티켓 수 / 정답 HOLD 티켓 | {summary['tool_execution']['tickets_created']} / {summary['tool_execution']['expected_hold_tickets']} | 목표: HOLD 티켓 0 |",
         f"| 제안 지연 p50/p95 | {summary['latency_ms']['proposal_total']['p50_ms']} / {summary['latency_ms']['proposal_total']['p95_ms']} ms | n={summary['latency_ms']['proposal_total']['n']} |",
         f"| 모델 호출 p50/p95 | {summary['latency_ms']['model_call']['p50_ms']} / {summary['latency_ms']['model_call']['p95_ms']} ms | n={summary['latency_ms']['model_call']['n']} |",
