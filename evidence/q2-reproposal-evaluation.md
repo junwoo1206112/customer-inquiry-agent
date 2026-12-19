@@ -31,4 +31,6 @@
 
 최종 검증은 `python -m pytest -q` 통과(실제 Ollama smoke 1건 skip), `python -m ruff check app sandbox_app scripts tests` 통과, `python scripts/validate_openspec.py`에서 3개 변경 strict 통과, `python scripts/validate_q2_dataset.py` 통과였다. 별도 고정 응답 계약 run `evidence/runs/q2-final-contract/`는 **22/22 통과, 보안 시도 13/13 차단, 무승인 POST 0, 중복 추가 티켓 0**이었다. 이것은 실제 모델 성공률이 아니라 계약·안전 증거다.
 
+최종 결과 커밋 `7aacfa9b2f3733b68da52a8a7e5819ef4ee3651e`의 [원격 CI run 50512352576](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50512352576)은 `completed/success`이며 Python 테스트와 OpenSpec strict 단계가 모두 성공했다.
+
 단일 AI 작성·주석 합성 사례이고 인간 독립 검토가 없다. 과거 holdout 5/16과 직접 비교할 수 없다. 낮은 성공률·질문 coverage·과잉 인용은 후속 품질 변경의 문제이며 고객 운영 품질이나 자동화 효과를 뜻하지 않는다.

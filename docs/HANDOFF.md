@@ -221,6 +221,8 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 남은 품질 문제는 기대 티켓 26/32 HOLD, 낮은 질문 coverage, 과잉 인용, 명령 누락이다. Q2 holdout으로 다음 프롬프트나 모델을 다시 고르지 않는다. 다음 품질 변경은 새 OpenSpec과 별도 잠긴 데이터셋을 먼저 만들고, 실패 원인을 개발셋에서 분해해 검증하는 편을 권장한다. 공개 실행 서버는 여전히 로컬 전용 범위 밖이다.
 
+최종 결과를 포함한 커밋 `7aacfa9b2f3733b68da52a8a7e5819ef4ee3651e`의 [Actions run 50512352576](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50512352576)은 `head_sha` 일치·`completed/success`였고 `Run Python tests`와 `Validate OpenSpec strict` 단계가 각각 성공했다. 실제 Ollama holdout은 원격 CI가 아니라 위 로컬 run의 출처를 따른다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
