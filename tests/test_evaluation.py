@@ -11,6 +11,7 @@ from app.evaluate import (
     DatasetError,
     _percentile,
     _render_local_report,
+    git_sha,
     load_split,
     run_contract_evaluation,
     run_local_model_evaluation,
@@ -18,6 +19,14 @@ from app.evaluate import (
     validate_dataset_rows,
 )
 from tests.conftest import CORPUS_SRC, DATASET_DIR, SANDBOX_TOKEN, make_settings
+
+
+def test_git_sha_reads_loose_branch_ref(tmp_path: Path) -> None:
+    branch = tmp_path / ".git" / "refs" / "heads" / "main"
+    branch.parent.mkdir(parents=True)
+    branch.write_text("a" * 40 + "\n", encoding="utf-8")
+    (tmp_path / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    assert git_sha(tmp_path) == "a" * 40
 
 
 def test_dataset_validation_passes_and_locks_hashes() -> None:

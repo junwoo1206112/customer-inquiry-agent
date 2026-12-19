@@ -221,13 +221,13 @@ def git_sha(root: Path = PROJECT_ROOT) -> str | None:
     try:
         content = head.read_text(encoding="utf-8").strip()
         if content.startswith("ref: "):
-            ref_path = git_dir / content[4:]
+            ref_path = git_dir / content[5:]
             if ref_path.is_file():
                 return ref_path.read_text(encoding="utf-8").strip()
             packed = git_dir / "packed-refs"
             if packed.is_file():
                 for line in packed.read_text(encoding="utf-8").splitlines():
-                    if line.endswith(content[4:]):
+                    if line.endswith(content[5:]):
                         return line.split()[0]
             return None
         return content

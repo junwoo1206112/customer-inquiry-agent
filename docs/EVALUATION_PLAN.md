@@ -36,3 +36,7 @@
 `evidence/runs/<UTC timestamp>/manifest.json`에는 `run_id`, `run_mode`, `dataset_split`, `dataset_version`, `dataset_sha256`, `corpus_version`, `corpus_fingerprint`, `prompt_version`, `model_name`, `model_digest`, `code_sha`, `git_sha`, `device`, `seed_if_supported`, `started_at`, `finished_at`, `case_count`를 담는다. `cases.jsonl`에는 사례 ID, split, 기대/실제 상태·카테고리·질문별 상태, 제시/허용 인용, HOLD 이유, 도구 호출 횟수, 생성 티켓 수, 지연, 오류 코드를 넣는다. 개인정보·키·원문 전체를 무분별하게 로그에 저장하지 않는다. `summary.json`과 `report.md`에는 분모·N/A·합격/미달 항목·알려진 한계를 함께 적는다.
 
 보고서에는 fixture 계약 테스트와 실제 모델 평가의 결과를 분리하고, 개발셋 튜닝 이력과 고정 holdout의 평가 횟수를 적는다. 모델·프롬프트 변경 시 새 run으로 기록하고 이전 결과를 보존한다.
+
+## Q2 추가 평가 결과 (2026-12-19)
+
+새 합성 `dataset-q2-2026-12-19.1` holdout 40건 중 기대 티켓 32건·정답 HOLD 8건을 결과 전에 잠갔다. `qwen2.5:3b` 동일 digest·코드·corpus·seed로 재제안 off/on을 각 한 번 평가했다. 성공은 6/32→6/32, 정답 HOLD 8/8 유지·티켓 0, 후보 재제안 8건에서 추가 성공 0이었다. 제안 p95는 3,615.69→4,907.16 ms로 사전 한도 1.2배를 초과했다. 자세한 출처·짝 전환·결함 정정은 [Q2 증거](../evidence/q2-reproposal-evaluation.md)에 있다. 사전 승급 기준 실패로 기본 off를 유지한다.

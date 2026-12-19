@@ -213,6 +213,14 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 권장 범위는 유일한 `NO_TICKET_ACTION`에만 최대 1회 **완전한 새 모델 제안**을 요청하고 그 응답 전체에 기존 게이트를 다시 적용하는 것이다. 서버가 빠진 티켓 명령을 생성하거나 두 응답을 합치지 않는다. 설정 기본 off, 재호출 최대 15초, 승인·loopback·멱등 경계 유지. 모델 품질은 기존 공개 holdout 대신 새로 잠근 합성 holdout의 같은 사례에서 baseline/off와 후보/on을 짝지어 확인한다. 새 데이터는 결과를 본 뒤 수정하지 않는다. 상세 목표·실패 시 기본값 유지 기준은 새 변경의 design/tasks에 있다.
 
+## Q2 완료와 후속 권장 — 2026-12-19
+
+새 `retry-missing-action-proposal` 변경의 1회 전체 재제안 경로·감사 출처·기본 off를 구현했다. `fixtures/datasets_q2`의 40건 합성 holdout을 사전 잠금하고 실제 로컬 `qwen2.5:3b`에서 off/on을 각각 1회 실행했다. 기대 실행 성공은 **6/32→6/32**, 정답 HOLD는 양쪽 **8/8·티켓 0**, 후보 재제안 8건에서 추가 성공 0, 제안 p95 **3,615.69→4,907.16 ms**였다. 사전 승급 기준 미달이므로 기본 off를 유지한다. 숫자·분모·사례별 전환·manifest 원본/정정은 `evidence/q2-reproposal-evaluation.md`에 있다.
+
+구현 중 발견한 결함 두 개를 즉시 수정했다. Windows 생성 holdout의 CRLF 때문에 첫 CI `50511174211`이 SHA lock에서 실패하여 LF 고정과 `.gitattributes`를 추가했고, 커밋 `0da2807`의 원격 CI `50511315746`는 성공했다. 두 실제 모델 run에서 `git_sha`가 `null`로 저장된 것은 refs 경로의 1글자 슬라이싱 오류였다. 최초 manifest를 `manifest.original.json`에 보존하고 실행 시점 커밋으로 `git_sha`만 정정했으며 판독기·회귀 테스트를 고쳤다. 나머지 run 값과 짝 비교는 유지됐다.
+
+남은 품질 문제는 기대 티켓 26/32 HOLD, 낮은 질문 coverage, 과잉 인용, 명령 누락이다. Q2 holdout으로 다음 프롬프트나 모델을 다시 고르지 않는다. 다음 품질 변경은 새 OpenSpec과 별도 잠긴 데이터셋을 먼저 만들고, 실패 원인을 개발셋에서 분해해 검증하는 편을 권장한다. 공개 실행 서버는 여전히 로컬 전용 범위 밖이다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

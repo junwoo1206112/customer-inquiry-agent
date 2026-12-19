@@ -88,6 +88,13 @@ python scripts\run_eval.py --mode stability --repeats 3
 python scripts\run_eval.py --mode local_model --split dev
 python scripts\run_eval.py --mode local_model --split holdout
 
+# Q2: 새 합성 평가셋에서 동일 모델·코드의 재제안 off/on 짝 비교
+$env:DATASET_DIR='fixtures/datasets_q2'; $env:MODEL_ACTION_RETRY='0'
+python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/q2-baseline-holdout
+$env:MODEL_ACTION_RETRY='1'
+python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/q2-candidate-holdout
+python scripts\compare_q2_runs.py evidence/runs/q2-baseline-holdout evidence/runs/q2-candidate-holdout --output evidence/q2-paired-comparison.json
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -102,6 +109,7 @@ python scripts\validate_openspec.py
 
 - 코퍼스: `fixtures/corpus/` 12문서·25섹션, `corpus-2026-12-15.1`, CC0-1.0, 전부 합성. 섹션별 적용 조건과 `conflicts.json` 상충 규칙 포함.
 - 평가셋: `fixtures/datasets/dev.jsonl` 20건 + `holdout.jsonl` 20건 (`dataset-2026-12-15.1`). 템플릿 ID 전역 고유, 어휘 3-gram 최대 유사도 0.4138, SHA-256 lock을 테스트·평가가 검사한다.
+- Q2 별도 평가셋: `fixtures/datasets_q2/`의 기존 개발셋 20건 복제와 새 holdout 40건(실행 기대 32·HOLD 8). `python scripts/validate_q2_dataset.py`로 SHA·이전 데이터 분리·검색 가능한 근거를 검증한다. [Q2 결과](evidence/q2-reproposal-evaluation.md)에서 재제안 off/on 모두 실행 6/32, 추가 성공 0, 후보 p95 악화로 기본값 off를 유지했다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
@@ -131,6 +139,7 @@ docker compose up --build   # fixture 데모
 - `app/`: FastAPI 게이트웨이, SQLite, 코퍼스 검색, 게이트, 모델 어댑터, 샌드박스 클라이언트, 서비스, 평가 harness, UI 템플릿/정적 파일
 - `sandbox_app/`: 별도 프로세스 loopback 티켓 API
 - `fixtures/corpus/`, `fixtures/datasets/`, `fixtures/fixture_model_responses.json`
+- `fixtures/datasets_q2/`: Q2 합성 품질 실험의 별도 잠긴 평가셋
 - `scripts/`: `run_local.py`, `run_eval.py`, `validate_openspec.py`
 - `tests/`: 계약·게이트·승인·HTTP 도구·장애 주입·모델 어댑터·UI·데이터·평가 테스트
 - `evidence/runs/`: 평가 산출물(개발 튜닝 이력·최종 계약/안정성/dev/holdout run)
@@ -139,6 +148,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 현재 OpenSpec 변경본은 CLI 2.4.1 strict 검증을 통과했고 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)도 확인했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. 공개 배포 결정은 [남은 작업 인수 계획](openspec/changes/build-customer-inquiry-agent/tasks.md)의 R4에 남아 있다.
+- 현재 OpenSpec 변경본 3개는 CLI 2.4.1 strict 검증을 통과했고 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)도 확인했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. R4는 로컬 전용을 권장 범위로 기록했다. Q2 재제안 경로는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장
