@@ -1,16 +1,16 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·교차검토 후 안전 보강 및 R1 Compose 런타임 검증 완료** (시연 영상·공개 배포·사이트 카드 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·안전 보강 및 R0~R2 검증 완료** (시연 영상·공개 배포·사이트 카드 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec 검증과 R1 Docker 실제 실행을 마쳤다. 다음은 R2 원격 Actions 확인 → R3 영상·사이트 카드 순서다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
+미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인을 마쳤다. 다음은 R3 영상·사이트 카드다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
 | R0 | 완료: 공식 CLI 2.4.1 strict exit 0 | 아래 버전·명령·검증 대상 해시 |
 | R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
-| R2 | GitHub Actions 원격 run 미확인 | 커밋 SHA, run 링크/ID, pytest·strict 단계 결과 |
+| R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
 | R3 | 영상·사이트 카드 미작성 | 재생 확인된 영상 경로·길이, 카드 위치·출처 |
 | R4 | 공개 배포 필요 여부 미결정 | 원장에 사용자 결정, 필요하면 별도 OpenSpec 변경 |
 
@@ -65,6 +65,14 @@ docker compose down
 - `python -m pytest -q`, `python -m ruff check app sandbox_app scripts tests`, OpenSpec CLI 2.4.1 `validate build-customer-inquiry-agent --strict` 모두 통과했다. `.git`이 없어 Git SHA를 기재하지 않는다. 탐색 프로젝트는 `down`했고 최종 프로젝트도 증거 확인 뒤 `down`한다. named volume은 보존한다.
 - 이번 R1은 Compose fixture의 런타임 증거다. 기존 실제 Ollama holdout 결과나 원격 Actions 성공 증거로 해석하지 않는다. 다음 인수 단계는 R2다.
 - R1 수정 후 현재 OpenSpec 파일 SHA-256 (`openspec/` 기준): `config.yaml` `dde620f813a54c162741bb84a6671d3ecde8b02f6ccfe21bb23196effa44cbda`; `.openspec.yaml` `5c00dcd8a89b3f105c0b1c4fc480ea45c421f18b11d1458ea2b5d6a939`; `proposal.md` `cdbbdd4bb07d4b197009a170ce014c5ec42aa0a0dfb9789136f7fda85663bd32`; `spec.md` `53bb04bfd7c8d9de16e8069a0daf2f48ab6ecd0a634ebe1eb41f26081627bbb8`; `design.md` `fed6703236f677081953827c7faaac2724cf628205db65265b60a7f8409004cc`; `tasks.md` `378dbd55e7176f266763de75dc9fe2342b1879cd599d880730e0a40c2e8c69c0`. 이 변경본에 대해 strict exit 0을 다시 확인했다.
+
+### R2 완료 기록 — 2026-12-19 20:22 KST
+
+- 사용자가 [새 공개 GitHub 저장소](https://github.com/junwoo1206112/customer-inquiry-agent)를 만들고 URL을 제공했다. 로컬 Git 저장소를 `main`으로 초기화하고 `origin`에 연결해 첫 커밋 `fffaac8c22f75547f079cd5e2b6e37352045d9c3`을 push했다. 공개 후보 127개 파일을 점검했고 실제 비밀키 형식·SQLite 파일·실고객 자료는 발견하지 못했다. `.env` 변형, DB, 로그, 임시 산출물 무시 규칙을 보강했다. 공개된 기본 토큰은 로컬 합성 데모용이다.
+- [Actions run 50481185664](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481185664)의 `head_sha`가 위 커밋과 일치한다. run은 `completed / success`, job `pytest` ID `155763387857`도 성공했다. `Run Python tests`, `Install OpenSpec CLI 2.4.1`, `Validate OpenSpec strict` 단계가 모두 성공했고, job 로그에 `Change 'build-customer-inquiry-agent' is valid`와 `OpenSpec CLI strict validation: ok`가 있다.
+- Linux `python:3.12-slim` 컨테이너에서 동일 Python 테스트 명령을 사전 실행해 통과했다. 이는 원격 성공의 대체 근거가 아니며, run의 SHA·단계·로그를 직접 확인했다. 자세한 명령과 제한은 `evidence/r2-remote-ci.md`에 있다.
+- R2용 문서 갱신은 첫 검증 커밋 뒤의 별도 커밋이다. 이 문서의 Git SHA는 검증 대상 첫 커밋을 가리킨다. 실제 모델 holdout과 Compose 검증은 Actions가 실행하지 않는다. 다음 단계는 R3다.
+- C 교차 검토가 첫 run의 npm `EBADENGINE` 경고를 발견했다. OpenSpec 2.4.1의 Node 요구 조건은 `>=22.20.0`인데 당시 CI는 `v20.20.2`였다. 첫 run은 성공했지만 `.github/workflows/ci.yml`을 Node `22.20.0`으로 올려 후속 run을 확인한다.
 
 ## 2026-12-19 A·B·C 교차검토 후 보강
 

@@ -116,3 +116,15 @@ Ouroboros 인터뷰의 모호성 원장을 유지하며 사용자에게 위임�
 | C — 증거·평가 | 네이티브 앱 재생성 테스트는 Docker 재시작 증거가 아니며 `live=false` 거짓 양성 및 티켓 수 측정 누락 | 실제 Compose 빌드·HTTP `before`/restart/`after`, 컨테이너 시작 시각 변화, 새 볼륨 초기 0→1→1, 포트 결과를 `evidence/r1-compose-runtime.md`에 기록 |
 
 첫 탐색 재시작은 health 준비 전에 `after`가 연결 오류로 실패했다. 준비 대기를 추가하고 수정된 이미지·새 볼륨으로 최종 실행해 통과했다. R1은 fixture 데모 검증이고 실제 모델 품질 평가·원격 CI 검증은 별도다. 공개 배포 필요 여부와 독립 인간 평가 여부는 기존 열린 질문으로 유지한다.
+
+## R2 원격 CI 교차검증 — 2026-12-19
+
+사용자가 새 공개 저장소 `junwoo1206112/customer-inquiry-agent`를 직접 만들고 URL을 제공했다. GitHub 저장소 공개 범위는 사용자 결정으로 확정됐으며, 실제 고객 자료·실무 시스템은 계속 범위 밖이다. Ouroboros 인터뷰 방식의 모호성 원장에서 남은 작업은 지정 커밋의 원격 검증 증거 확보였고, 추가 정책 질문은 필요하지 않았다.
+
+| 관점 | 발견 | 반영 |
+|---|---|---|
+| A — 구조·OpenSpec | 로컬 테스트나 CI 파일 배치만으로 R2를 완료 처리할 위험. Git SHA와 run의 `head_sha`, 두 단계 결과를 일치시켜야 함 | 첫 커밋 SHA·Actions run ID·step 결과를 `evidence/r2-remote-ci.md`에 기록. CI 단계에 명시적 이름 부여 |
+| B — 공개 안전 | `.env` 변형, 다른 경로의 DB, 로그·임시 산출물이 Git에 들어갈 위험. 공개 기본 토큰과 합성 평가 자료는 범위를 명시해야 함 | `.gitignore`·`.dockerignore` 보강, 127개 스테이징 파일 목록과 비밀키/DB 패턴 점검, 합성 데이터·로컬 데모 한계 유지 |
+| C — CI 증거 | 첫 원격 run의 Python·strict 단계는 성공했지만 OpenSpec 2.4.1이 요구하는 Node `>=22.20.0`에 CI Node 20이 미달해 `EBADENGINE` 경고 발생 | Node `22.20.0`으로 수정하고 후속 Actions run을 재확인 |
+
+A/B/C는 AI 자문 관점이며 독립 인간 평가나 외부 보안 인증이 아니다. 원격 Actions는 실제 Ollama·Compose 테스트를 실행하지 않으므로 기존 R1·실제 모델 평가 증거와 분리한다.

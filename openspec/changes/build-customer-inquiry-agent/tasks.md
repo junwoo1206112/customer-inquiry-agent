@@ -103,8 +103,8 @@ Phase 0~3이 포트폴리오 핵심이다. Phase 4의 결과가 나오기 전에
 
 착수 조건: GitHub 원격 저장소와 Actions 접근. 현재 작업 폴더에는 Git 메타데이터가 없을 수 있으므로 원격 실행을 로컬 통과로 대신 표시하지 않는다.
 
-- [ ] `.github/workflows/ci.yml`의 해당 커밋에서 Python 테스트와 OpenSpec CLI strict 단계가 실제로 성공했는지 확인한다.
-- [ ] 커밋 SHA, workflow run 링크/ID, 각 단계 결과를 `docs/HANDOFF.md`에 기록한다. 실패 시 원인과 수정 후 새 run을 남긴다.
+- [x] `.github/workflows/ci.yml`의 해당 커밋에서 Python 테스트와 OpenSpec CLI strict 단계가 실제로 성공했는지 확인한다. (GitHub Actions run `50481185664`, `evidence/r2-remote-ci.md`)
+- [x] 커밋 SHA, workflow run 링크/ID, 각 단계 결과를 `docs/HANDOFF.md`에 기록한다. 실패 시 원인과 수정 후 새 run을 남긴다. (`fffaac8c22f75547f079cd5e2b6e37352045d9c3`, `evidence/r2-remote-ci.md`)
 
 완료 기준: 원격 Actions run에서 두 검증 단계가 모두 성공. 기존 Phase 5의 CI 배치 완료와 원격 실행 확인은 별개다.
 

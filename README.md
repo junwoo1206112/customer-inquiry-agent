@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP 구현·A/B/C 교차검토 후 안전 보강 및 Docker Compose 런타임 검증 완료** (2026-12-19, 영상·공개 배포 제외)
+상태: **로컬 MVP 구현·안전 보강·Docker Compose 런타임·GitHub Actions 원격 CI 검증 완료** (2026-12-19, 영상·공개 배포 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -135,6 +135,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 현재 OpenSpec 변경본은 CLI 2.4.1 strict 검증을 통과했고 Compose fixture 런타임도 확인했다. 남은 항목은 GitHub Actions 원격 run 확인, 45~60초 시연 영상과 사이트 카드다. 착수 조건·명령·완료 증거는 [남은 작업 인수 계획](openspec/changes/build-customer-inquiry-agent/tasks.md)에 있다.
+- 현재 OpenSpec 변경본은 CLI 2.4.1 strict 검증을 통과했고 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)도 확인했다. 남은 항목은 45~60초 시연 영상과 사이트 카드다. 착수 조건·명령·완료 증거는 [남은 작업 인수 계획](openspec/changes/build-customer-inquiry-agent/tasks.md)에 있다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장
