@@ -26,12 +26,14 @@ P0/P1 증거: `evidence/p1-safety-implementation.md`, `tests/test_intake_gate.py
 
 P2 수용 조건: 기존 Q2 run을 불변으로 두고 JSONL↔요약 변조를 필드별로 거부한다. 새 평가 run은 사례별 승인 이벤트·HTTP POST·DB 티켓 수와 각 분모를 남기며 불일치 시 실패한다.
 
-- [ ] 사례별 JSONL과 요약의 성공·지연·HOLD·타임아웃을 재계산하고 불일치 시 승급 중단한다.
-- [ ] 승인 이벤트·HTTP POST·DB 티켓 수를 대조해 무승인·중복 티켓 판정의 분모와 근거를 보존한다.
+- [x] 사례별 JSONL과 요약의 성공·지연·HOLD·타임아웃을 재계산하고 불일치 시 승급 중단한다.
+- [x] 승인 이벤트·HTTP POST·DB 티켓 수를 대조해 무승인·중복 티켓 판정의 분모와 근거를 보존한다.
 - [x] 모든 OpenSpec 변경을 자동 발견해 각 필수 파일·strict 검증을 CI에서 강제하고 새 변경 누락 회귀를 검사한다. (`tests/test_openspec_validation.py` 2건, 커밋 `1ddcd8e`의 Actions run `50528487475` Python·strict 성공)
 - [x] README·HANDOFF·원장의 과거/현재 설명을 정리하고 CLI strict 선행 조건을 재현 명령과 일치시킨다. (`evidence/quality-audit-20261219.md`, `python scripts/validate_openspec.py` 4개 valid)
 
 완료 증거: 변조된 요약·신규 변경 누락 회귀 테스트의 실패/정상 결과, 원격 CI run, 문서 링크.
+
+P2 신규 증거: `evidence/p2-evaluation-integrity.md`, 변조·관계·감사 테스트 30건, 전체 167건 중 166 통과·1 조건 skip, 계약 22/22과 실제 모델 개발셋 20건. 구현 커밋 `a0a5a9271fa63fff626d359edc84ac51d72721c8`의 [Actions run 50532354981](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50532354981) `completed/success` (Python·OpenSpec strict 성공). Q2 원본은 안전 증거가 없어 `safety_unverified`이며 승급 불가다.
 
 ## P3 — 검색·모델 품질 (안전 보강 이후)
 

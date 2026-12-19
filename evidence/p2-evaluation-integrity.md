@@ -28,6 +28,7 @@ python -c "from pathlib import Path; from scripts.compare_q2_runs import read_ru
 - 전체 자동 테스트 167건 수집, 166 통과·기존 Ollama smoke 1건 환경 설정 조건 skip. P2 전용 변조·관계·감사 테스트 30건 통과. Ruff 전체와 OpenSpec 4개 변경의 구조·CLI strict 검증 통과.
 - 실제 모델 개발셋 run: [manifest](runs/p2-local-dev-audit/manifest.json), [summary](runs/p2-local-dev-audit/summary.json), [cases](runs/p2-local-dev-audit/cases.jsonl), [report](runs/p2-local-dev-audit/report.md). `qwen2.5:3b` 20건 중 기대 티켓 실행 3/16, 정답 HOLD 티켓 0, 모델 타임아웃 사례 1, 승인 이벤트·검증된 POST·DB 티켓 각 3건, 무승인 POST 0. 사례별 감사 원본 행·요약의 검산이 통과했다. 이 수치는 개발셋의 관찰이며 이전 Q1/Q2 수치와 짝 비교하거나 품질 개선으로 해석하지 않는다.
 - Q2 기존 원본의 새 비교기 결과는 baseline/candidate 각 6/32, 모델 타임아웃 각 1, `safety_unverified=true`, `promote=false`다. 이전 run에 없던 안전 증거를 만들어 넣지 않았다.
+- 구현 커밋 `a0a5a9271fa63fff626d359edc84ac51d72721c8`의 [Actions run 50532354981](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50532354981)은 `head_sha` 일치·`completed/success`였고 Python 테스트·OpenSpec strict 단계가 성공했다.
 
 run manifest에는 실행 당시 `code_sha`, `git_sha`, 모델명·digest, 프롬프트·문서·데이터셋 버전이 있다. 생성 뒤 코드·문서가 바뀌면 manifest의 `code_sha`는 최종 작업 트리가 아니라 해당 실행 시점의 지문이다. 비교기의 감사는 기록된 행의 내부 관계를 재검산하며, 외부 독립 인증이나 악의적인 전체 산출물 동시 위조의 방지는 보장하지 않는다.
 

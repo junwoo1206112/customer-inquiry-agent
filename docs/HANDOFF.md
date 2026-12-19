@@ -243,6 +243,8 @@ P2 착수: 사용자가 같은 방식으로 다음 페이즈를 위임했다. �
 
 구현·수치·한계는 `evidence/p2-evaluation-integrity.md`에 있다. 새 개발셋 run은 기대 실행 3/16·모델 타임아웃 1건으로, 안전 계수의 감사 가능성을 확인했을 뿐 모델 품질 향상을 보여주지 않는다. 기존 Q2 원본은 승인/HTTP POST 기록이 없어 `safety_unverified`다. P3에서는 이 원본을 새 후보 선택에 재사용하지 않는다.
 
+P2 구현 커밋 `a0a5a9271fa63fff626d359edc84ac51d72721c8`의 [Actions run 50532354981](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50532354981)은 `completed/success`로 Python 테스트와 OpenSpec strict가 통과했다. 로컬 전체 테스트는 167건 중 166 통과·1 조건 skip, 계약 평가는 22/22이다. P2 작업 목록의 나머지 두 항목을 완료했고 다음 작업은 P3의 질문별 검색·모델 품질 평가다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
