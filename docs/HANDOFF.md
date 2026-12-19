@@ -237,6 +237,8 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 구현 중 읽기 경로도 점검했다. 실행 후 UI 티켓 GET은 저장된 성공 티켓과 다른 live 본문을 그대로 표시할 수 있으므로 P1 범위에 동일성 확인과 저장 티켓 fallback을 추가했다. 영향 범위는 티켓 조회 응답과 HTTP 회귀 테스트다.
 
+P0/P1 구현 커밋 `235ef1d302a839dfcc4b3282e3e36b0ea6f794be`의 [Actions run 50530018725](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50530018725)은 `completed/success`로 Python tests와 OpenSpec strict가 통과했다. 전체 137건 중 136 통과·1 환경 skip, 계약 22/22·무승인 POST 0·중복 티켓 0이다. 실패 전후 재현과 A/B/C 판단은 `evidence/p1-safety-implementation.md`와 `docs/INTERVIEW_LEDGER.md`에 있다. 다음 미완료는 P2 평가 무결성과 P3 새 평가셋의 모델·검색 품질이다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

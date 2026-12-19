@@ -26,6 +26,7 @@ python scripts/run_eval.py --mode contract --output evidence/runs/p1-final-contr
 - OpenSpec 구조 및 4개 변경 CLI strict 통과.
 - 최종 계약 run: [manifest](runs/p1-final-contract-2/manifest.json), [summary](runs/p1-final-contract-2/summary.json), [사례](runs/p1-final-contract-2/cases.jsonl), [보고서](runs/p1-final-contract-2/report.md). 22/22 통과, 보안 시도 13/13 차단, 무승인 POST 0, 중복 티켓 0, 생성 티켓 7. HOLD 승인 409와 POST 0은 HTTP 테스트에서 확인했다.
 - 실행 코드 지문과 데이터·프롬프트 출처는 run manifest의 `code_sha`, `git_sha`, dataset/corpus/model 항목에 있다. `git_sha`는 실행 전 기준 커밋이며 변경된 작업 트리 지문은 `code_sha`다.
+- 구현 커밋 `235ef1d302a839dfcc4b3282e3e36b0ea6f794be`의 [Actions run 50530018725](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50530018725)은 `head_sha` 일치·`completed/success`였고 Python tests와 OpenSpec strict 단계가 성공했다.
 
 ## 한계와 다음 단계
 
