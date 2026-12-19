@@ -26,6 +26,9 @@
 - 카드에는 합성 자료, 로컬 `qwen2.5:3b`, 서버 게이트와 사람 승인, loopback 샌드박스, fixture 22/22·13/13과 별도 실제 모델 holdout 5/16, Docker Compose fixture 런타임과 GitHub Actions 모델 없는 테스트·OpenSpec 검증의 범위를 적었다.
 - 연결: 프로젝트 README, 시연 영상, 실제 모델 holdout, R1 Docker 증거, R2 원격 CI 증거. 카드 본문 클릭은 저장소로, 별도 링크는 각 증거로 이동한다.
 - 로컬 Chromium 렌더링 점검: `index.html`과 `portfolio.html`을 1440×900·390×844에서 각각 확인했다. 카드 3개·8개, 첫 카드 내용과 4개 증거 링크, JavaScript 오류 없음. 첫 시각 캡처에서 카드의 기존 `min-height:100%` 규칙이 링크를 밀어내는 결함을 발견해 `has-links` flex 규칙으로 수정하고 [데스크톱](r3-site-1440.png)·[모바일](r3-site-390.png) 캡처로 재확인했다.
+- 게시 커밋: 프로젝트 `6e9ceb7cf70112daf498d2e310c2f683c710f433`([모델 없는 테스트·strict CI 성공](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50500797589)), 사이트 `eeb8cc502e1d2748e5de2d2bf97d36ecba1dc12f`([GitHub Pages 배포 성공](https://github.com/junwoo1206112/junwoo1206112.github.io/actions/runs/50500823812)). 두 run의 `head_sha`가 각 커밋과 일치한다.
+- 프로젝트 CI의 `Run Python tests`·`Install OpenSpec CLI 2.4.1`·`Validate OpenSpec strict` 단계가 모두 성공했다. 사이트 run의 `build`·`report-build-status`·`deploy` job도 성공했다. 로컬 `python -m ruff check scripts/record_r3_demo.py`, `python -m pytest -q`(실제 Ollama 1건 skip), OpenSpec CLI 2.4.1 strict 재검증도 통과했다.
+- 공개 확인: 2026-12-19 14:49 UTC 기준 [포트폴리오](https://junwoo1206112.github.io/portfolio.html)와 [홈페이지](https://junwoo1206112.github.io/)를 실제 Chromium에서 열어 첫 카드·근거 링크 4개·JavaScript 오류 없음을 확인했다. 사이트 JavaScript `?v=7`이 새 카드 문구를 전달하고, 공개 [영상 링크](https://github.com/junwoo1206112/customer-inquiry-agent/blob/main/docs/media/r3-demo.webm)가 HTTP 200으로 열렸다.
 
 ## 검증 경계
 

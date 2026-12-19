@@ -1,17 +1,17 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·안전 보강 및 R0~R2 검증 완료** (시연 영상·공개 배포·사이트 카드 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-19. 현재 단계: **로컬 MVP 구현·안전 보강 및 R0~R3 검증 완료** (공개 실행 서버 배포 제외). 보강 후 계약 평가는 `evidence/runs/20261219T_contract_hardened/`에 보존했다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인을 마쳤다. 다음은 R3 영상·사이트 카드다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
+미완료 작업의 단일 실행 목록은 `openspec/changes/build-customer-inquiry-agent/tasks.md`의 **남은 작업 인수 계획**이다. R0 strict OpenSpec, R1 Docker 실제 실행, R2 원격 Actions 확인, R3 영상·사이트 카드를 마쳤다. R4 공개 배포는 사용자 범위 결정이 먼저 필요하며 로컬 MVP 완료 조건이 아니다. 실제 모델 품질 개선은 별도 OpenSpec 변경으로 다룬다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
 | R0 | 완료: 공식 CLI 2.4.1 strict exit 0 | 아래 버전·명령·검증 대상 해시 |
 | R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
 | R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
-| R3 | 영상·사이트 카드 미작성 | 재생 확인된 영상 경로·길이, 카드 위치·출처 |
+| R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
 | R4 | 공개 배포 필요 여부 미결정 | 원장에 사용자 결정, 필요하면 별도 OpenSpec 변경 |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
@@ -71,7 +71,7 @@ docker compose down
 - 사용자가 [새 공개 GitHub 저장소](https://github.com/junwoo1206112/customer-inquiry-agent)를 만들고 URL을 제공했다. 로컬 Git 저장소를 `main`으로 초기화하고 `origin`에 연결해 첫 커밋 `fffaac8c22f75547f079cd5e2b6e37352045d9c3`을 push했다. 공개 후보 127개 파일을 점검했고 실제 비밀키 형식·SQLite 파일·실고객 자료는 발견하지 못했다. `.env` 변형, DB, 로그, 임시 산출물 무시 규칙을 보강했다. 공개된 기본 토큰은 로컬 합성 데모용이다.
 - [Actions run 50481185664](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481185664)의 `head_sha`가 위 커밋과 일치한다. run은 `completed / success`, job `pytest` ID `155763387857`도 성공했다. `Run Python tests`, `Install OpenSpec CLI 2.4.1`, `Validate OpenSpec strict` 단계가 모두 성공했고, job 로그에 `Change 'build-customer-inquiry-agent' is valid`와 `OpenSpec CLI strict validation: ok`가 있다.
 - Linux `python:3.12-slim` 컨테이너에서 동일 Python 테스트 명령을 사전 실행해 통과했다. 이는 원격 성공의 대체 근거가 아니며, run의 SHA·단계·로그를 직접 확인했다. 자세한 명령과 제한은 `evidence/r2-remote-ci.md`에 있다.
-- R2용 문서 갱신은 첫 검증 커밋 뒤의 별도 커밋이다. 이 문서의 Git SHA는 검증 대상 첫 커밋을 가리킨다. 실제 모델 holdout과 Compose 검증은 Actions가 실행하지 않는다. 다음 단계는 R3다.
+- R2용 문서 갱신은 첫 검증 커밋 뒤의 별도 커밋이다. 이 문서의 Git SHA는 검증 대상 첫 커밋을 가리킨다. 실제 모델 holdout과 Compose 검증은 Actions가 실행하지 않는다. 당시 다음 단계는 R3였다.
 - C 교차 검토가 첫 run의 npm `EBADENGINE` 경고를 발견했다. OpenSpec 2.4.1의 Node 요구 조건은 `>=22.20.0`인데 당시 CI는 `v20.20.2`였다. 첫 run은 성공했지만 `.github/workflows/ci.yml`을 Node `22.20.0`으로 올려 후속 run을 확인했다.
 - 보강 커밋 `3675faa028ad180b0848cee871e6c80dc7bd9053`의 [Actions run 50481477927](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50481477927)도 `completed / success`였다. run의 `head_sha` 일치, `pytest` job ID `155764288328`, Python 테스트·OpenSpec 설치·strict 검증 단계 각각 성공, 로그의 strict valid 출력과 `EBADENGINE` 부재를 확인했다. 두 run과 검증 범위는 `evidence/r2-remote-ci.md`에 정리했다.
 
@@ -181,10 +181,17 @@ docker compose down
 ## 미해결·착수 조건
 
 - Docker 컨테이너 빌드·실행: R1 fixture 런타임 검증 완료. `evidence/r1-compose-runtime.md` 참조.
-- GitHub Actions 원격 실행: 워크플로 파일은 추가했으나 원격 실행 결과 미확인.
+- GitHub Actions 원격 실행: R2 완료. `evidence/r2-remote-ci.md` 및 R3 영상 커밋의 run `50500797589` 참조.
 - 실제 모델 한계: `ticket_action` 누락, 부정/불가능 답변 오판, 2질문 부분지원 120초 타임아웃, 과잉 인용. 더 큰 모델·구조화 출력·재시도 정책은 별도 OpenSpec 변경으로 비교해야 한다(holdout 재사용 금지).
 - 공개 배포·인증·영속성·rate limit·비밀 관리: 로컬 MVP 범위 밖. 공개 시 별도 변경 필요.
-- 시연 영상·사이트 카드: 미작성.
+- 시연 영상·사이트 카드: R3 완료. `evidence/r3-publication.md` 참조.
+
+## R3 완료 기록 — 2026-12-19
+
+- 영상 재현: 새 볼륨의 `inquiry-r3-final-20261219`에서 `docker compose -p inquiry-r3-final-20261219 up --build -d`, 이어 `python scripts/record_r3_demo.py --compose-project inquiry-r3-final-20261219`. 이 스크립트는 `playwright`/Chromium 선택 설치가 필요하다. 고정 fixture 제안과 실제 loopback 샌드박스 HTTP를 사용했고 승인 전 409 `NOT_APPROVED`→승인→POST/GET 200 `live=true`→상충 정책 HOLD 승인 409 `GATE_HOLD_BLOCKS_APPROVAL`, 티켓 수 0→0→1→1을 확인했다. ID·SHA는 `evidence/r3-video-manifest.json`에 있다.
+- `docs/media/r3-demo.webm`: 57.6초, SHA-256 `f1e1c754ab1149e6df37b977a2de183e85df14a1a9a04bad03fe2fa1e6ace27c`. 2026-12-19 14:44:53 UTC에 Chromium에서 처음부터 끝까지 재생하여 종료·오류 없음 확인. 장면과 실제 모델 평가와의 구분은 `evidence/r3-publication.md`에 기록했다. 프로젝트 커밋 `6e9ceb7cf70112daf498d2e310c2f683c710f433`을 원격 `main`에 올렸고 [Actions run 50500797589](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50500797589)는 `completed/success`다.
+- 사이트 카드: 기존 Pages 저장소 `junwoo1206112/junwoo1206112.github.io`의 `main`에 커밋 `eeb8cc502e1d2748e5de2d2bf97d36ecba1dc12f`를 올렸다. [포트폴리오](https://junwoo1206112.github.io/portfolio.html)의 첫 웹 프로젝트와 홈페이지 미리보기에 표시된다. 로컬 1440/390px·실제 게시 모바일 화면에서 카드와 4개 근거 링크를 확인했다. 첫 시각 캡처에서 근거 링크가 밀려난 결함은 CSS 수정 후 다시 확인했다. 게시 run과 최종 공개 확인은 `evidence/r3-publication.md`에 기록한다.
+- `python -m ruff check scripts/record_r3_demo.py`, `python -m pytest -q`(실제 Ollama 1건 skip), OpenSpec CLI 2.4.1 `validate build-customer-inquiry-agent --strict` 모두 통과. 최종 촬영 Compose 프로젝트는 `docker compose -p inquiry-r3-final-20261219 down`으로 종료했고 named volume은 보존했다. 이번 작업에서 기능 계약을 바꾸지 않아 spec/design 변경은 없었다. A/B/C AI 교차검증과 보류된 정책 판단은 `docs/INTERVIEW_LEDGER.md`에 있다.
 
 ## 참고 출처
 

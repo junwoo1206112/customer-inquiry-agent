@@ -63,10 +63,10 @@
 ## Phase 5 — 포트폴리오 공개
 
 - [x] README 첫 화면에 실제 모델·실제 HTTP 도구 범위, 실행 명령, 합성 데이터 한계, 검증 결과를 적는다.
-- [ ] 승인 전 차단→승인→티켓 생성·조회→실패/HOLD 장면을 45~60초로 촬영하고 전체 재생 확인한다.
-- [x] GitHub Actions에 모델 없는 계약 테스트를 배치한다. 실제 모델 평가는 로컬 별도 결과로 표시한다. (`.github/workflows/ci.yml` 추가, 동일 `pytest` 명령 로컬 통과; 원격 실행은 미확인)
+- [x] 승인 전 차단→승인→티켓 생성·조회→실패/HOLD 장면을 45~60초로 촬영하고 전체 재생 확인한다. (`docs/media/r3-demo.webm`, 57.6초, `evidence/r3-publication.md`)
+- [x] GitHub Actions에 모델 없는 계약 테스트를 배치한다. 실제 모델 평가는 로컬 별도 결과로 표시한다. (`.github/workflows/ci.yml`, 원격 `pytest`·OpenSpec strict 성공: `evidence/r2-remote-ci.md`, R3 커밋 run `50500797589`)
 - [ ] 공개 배포가 필요하면 인증·영속 저장·rate limit·비밀 관리·루프백 모델 접근을 재설계한 별도 OpenSpec 변경을 만든다. (현재 로컬 범위로 별도 변경 미생성)
-- [ ] 사이트 카드에는 확인한 사실만 반영한다. (사이트 카드 미작성)
+- [x] 사이트 카드에는 확인한 사실만 반영한다. (`https://junwoo1206112.github.io/portfolio.html`, `evidence/r3-publication.md`)
 
 **통과 조건:** 제3자가 링크와 명령으로 재현 가능한 범위가 명확하고, 실제 고객/운영 성과 주장이 없음.
 
@@ -112,8 +112,8 @@ Phase 0~3이 포트폴리오 핵심이다. Phase 4의 결과가 나오기 전에
 
 착수 조건: R0~R2 결과를 공개 범위에 맞게 정리하고 fixture 데모/실제 모델 평가를 화면과 설명에서 구분한다.
 
-- [ ] 45~60초 영상에 승인 전 차단→제안 검토→승인→실제 loopback 샌드박스 티켓 POST/GET→HOLD 또는 장애 장면을 포함해 촬영한다. 전체 파일을 재생 확인하고 길이·파일 경로·확인 시각을 기록한다.
-- [ ] 사이트 카드는 README와 해당 run의 사실만 요약한다. 합성 자료·로컬 모델·샌드박스 경계, 표본 수, 낮은 실제 모델 성공률, Docker/CI 검증 범위를 명시하고 게시 위치를 기록한다.
+- [x] 45~60초 영상에 승인 전 차단→제안 검토→승인→실제 loopback 샌드박스 티켓 POST/GET→HOLD 또는 장애 장면을 포함해 촬영한다. 전체 파일을 재생 확인하고 길이·파일 경로·확인 시각을 기록한다. (`evidence/r3-publication.md`, `evidence/r3-video-manifest.json`)
+- [x] 사이트 카드는 README와 해당 run의 사실만 요약한다. 합성 자료·로컬 모델·샌드박스 경계, 표본 수, 낮은 실제 모델 성공률, Docker/CI 검증 범위를 명시하고 게시 위치를 기록한다. (`https://junwoo1206112.github.io/portfolio.html`, `evidence/r3-publication.md`)
 
 완료 기준: 재생 확인된 영상과 확인 가능한 카드, 각 근거 링크. 해당 산출물을 만들지 않기로 결정하면 체크 대신 결정과 이유를 원장·인수 문서에 남긴다.
 
