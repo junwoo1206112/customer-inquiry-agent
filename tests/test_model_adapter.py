@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 
 from app.config import Settings
 from app.corpus import load_corpus
-from app.providers import OllamaProvider, build_messages
+from app.providers import RETRY_PROMPT, OllamaProvider, build_messages
 from tests.conftest import CORPUS_SRC, UvicornThread, free_port
 from tests.helpers import valid_response
 
@@ -131,6 +131,26 @@ def test_ci02_ollama_adapter_success_records_metadata_and_prompt(tmp_path: Path,
     assert "[검색 문서" in user_message and "faq-shipping-001" in user_message
     assert "[문의 원문" in user_message
     assert fake_ollama["state"].chat_count == 1
+
+
+def test_q2_retry_sends_fresh_complete_request_with_version(tmp_path: Path, fake_ollama) -> None:
+    provider = make_provider(tmp_path, fake_ollama["url"])
+    corpus = load_corpus(CORPUS_SRC)
+    hits = corpus.search(INQUIRY, top_k=5)
+    first = provider.propose(
+        inquiry_id="inq_test", inquiry_text=INQUIRY, questions=[INQUIRY], hits=hits, corpus=corpus
+    )
+    second = provider.repropose_missing_action(
+        inquiry_id="inq_test", inquiry_text=INQUIRY, questions=[INQUIRY], hits=hits, corpus=corpus
+    )
+    assert second.call_id != first.call_id
+    assert second.prompt_version == "prompt-v7+action-retry-v1"
+    assert second.model_digest == DIGEST
+    messages = fake_ollama["state"].last_request["messages"]
+    assert len(messages) == 3
+    assert messages[1] == build_messages(inquiry_text=INQUIRY, questions=[INQUIRY], hits=hits)[1]
+    assert messages[2] == {"role": "user", "content": RETRY_PROMPT}
+    assert fake_ollama["state"].chat_count == 2
 
 
 def test_ci02_ollama_adapter_error_modes(tmp_path: Path, fake_ollama) -> None:

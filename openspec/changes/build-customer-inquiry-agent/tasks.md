@@ -131,3 +131,4 @@ Phase 0~3이 포트폴리오 핵심이다. Phase 4의 결과가 나오기 전에
 실제 모델 holdout의 티켓 성공 5/16, `ticket_action` 누락, 부정 조건 오판, 다중 질문 타임아웃, 과잉 인용은 해결된 항목이 아니다. 모델·프롬프트·검색·게이트를 바꾸려면 별도 변경의 spec·design·tasks에 목표 지표와 새 평가셋/버전을 먼저 기록한다. 기존 holdout을 반복 튜닝에 사용하지 않고 개발셋 비교와 새 고정 평가를 구분한다. 단순 교차검토나 기존 22/22 계약 결과를 실제 모델 품질 개선으로 표시하지 않는다.
 
 - [x] 첫 품질 변경 `openspec/changes/hold-missing-ticket-action/`: 모든 질문이 `SUPPORTED`인데 명령이 없는 제안은 PASS가 아니라 HOLD로 기록한다. 결정론적 HTTP 경계와 별도 실제 모델 개발셋 관찰을 `evidence/`에 남긴다. 이 변경으로 모델 티켓 성공률이 개선됐다고 주장하지 않는다. (`evidence/q1-proposal-integrity.md`)
+- [ ] 두 번째 품질 변경 `openspec/changes/retry-missing-action-proposal/`: 유일한 `NO_TICKET_ACTION`에만 전체 제안을 1회 다시 요청하고 새 합성 holdout에서 off/on을 짝 비교한다. 승급 기준 미달이면 기본 off를 유지한다.

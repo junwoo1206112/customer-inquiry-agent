@@ -9,9 +9,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHANGES = ("build-customer-inquiry-agent", "hold-missing-ticket-action")
+CHANGES = ("build-customer-inquiry-agent", "hold-missing-ticket-action", "retry-missing-action-proposal")
 CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[0]
 QUALITY_CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[1]
+RETRY_CHANGE_DIR = ROOT / "openspec" / "changes" / CHANGES[2]
 
 
 def structural_validate() -> list[str]:
@@ -28,6 +29,11 @@ def structural_validate() -> list[str]:
         QUALITY_CHANGE_DIR / "design.md",
         QUALITY_CHANGE_DIR / "tasks.md",
         QUALITY_CHANGE_DIR / "specs" / "proposal-integrity" / "spec.md",
+        RETRY_CHANGE_DIR / ".openspec.yaml",
+        RETRY_CHANGE_DIR / "proposal.md",
+        RETRY_CHANGE_DIR / "design.md",
+        RETRY_CHANGE_DIR / "tasks.md",
+        RETRY_CHANGE_DIR / "specs" / "proposal-retry" / "spec.md",
     ):
         if not path.is_file():
             errors.append(f"missing {path.relative_to(ROOT)}")
@@ -62,6 +68,21 @@ def structural_validate() -> list[str]:
                 errors.append("proposal-integrity requirement without SHALL/MUST")
             if "#### Scenario:" not in block:
                 errors.append("proposal-integrity requirement without Scenario")
+    retry_spec_path = RETRY_CHANGE_DIR / "specs" / "proposal-retry" / "spec.md"
+    if retry_spec_path.is_file():
+        spec = retry_spec_path.read_text(encoding="utf-8")
+        if not spec.startswith("## ADDED Requirements\n"):
+            errors.append("proposal-retry spec.md must start with '## ADDED Requirements'")
+        requirements = re.findall(r"^### Requirement: (.+)$", spec, flags=re.MULTILINE)
+        if len(requirements) != 2 or not all(
+            req.startswith(prefix) for req, prefix in zip(requirements, ("PR-01", "PR-02"), strict=True)
+        ):
+            errors.append(f"expected PR-01..PR-02 requirement headers, got {requirements}")
+        for block in re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]:
+            if "SHALL" not in block and "MUST" not in block:
+                errors.append("proposal-retry requirement without SHALL/MUST")
+            if "#### Scenario:" not in block:
+                errors.append("proposal-retry requirement without Scenario")
     return errors
 
 

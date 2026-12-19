@@ -31,7 +31,7 @@ from app.corpus import Corpus, load_corpus
 from app.errors import AppError
 from app.hashing import hash_json
 from app.main import create_app
-from app.providers import ModelCallResult
+from app.providers import ModelCallResult, prompt_content_sha256
 from app.safe_http import SafeHttpError, validate_loopback_url
 from app.text import has_pii_pattern, split_questions
 
@@ -1520,6 +1520,8 @@ def run_local_model_evaluation(
         tool_error_code = None
         ticket_created = 0
         model_call_id = None
+        model_attempts = []
+        retry_reason = None
         if inquiry_response.status_code == 201:
             inquiry_id = inquiry["id"]
             propose_start = time.perf_counter()
@@ -1532,6 +1534,8 @@ def run_local_model_evaluation(
             for event in data["events"]:
                 if event["event_type"] == "PROPOSAL_CREATED":
                     model_latency_ms = event["payload"].get("latency_ms")
+                    model_attempts = event["payload"].get("model_attempts", [])
+                    retry_reason = event["payload"].get("retry_reason")
             hold_reason_codes = sorted(
                 {reason["code"] for reason in (proposal or {}).get("hold_reasons", [])}
             )
@@ -1620,6 +1624,8 @@ def run_local_model_evaluation(
                 "model_latency_ms": model_latency_ms,
                 "tool_latency_ms": tool_latency_ms,
                 "model_call_id": model_call_id,
+                "model_attempts": model_attempts,
+                "retry_reason": retry_reason,
                 "tickets_for_case_db": _ticket_count(sandbox_db, inquiry.get("id")) if inquiry_response.status_code == 201 else 0,
             }
         )
@@ -1690,7 +1696,13 @@ def run_local_model_evaluation(
         "dataset_sha256": _dataset_sha256(settings.dataset_dir, split),
         "corpus_version": corpus.version,
         "corpus_fingerprint": corpus.fingerprint,
-        "prompt_version": settings.prompt_version,
+        "prompt_version": settings.prompt_version + (
+            "+action-retry-v1" if settings.model_action_retry else ""
+        ),
+        "prompt_content_sha256": prompt_content_sha256(settings.model_action_retry),
+        "action_retry_enabled": settings.model_action_retry,
+        "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
+        "temperature": 0,
         "model_name": settings.ollama_model,
         "model_digest": model_digest,
         "code_sha": code_sha(),

@@ -302,6 +302,44 @@ class WorkflowService:
             hits=hits,
             corpus=corpus,
         )
+        model_calls = [call]
+        retry_reason = None
+        retry = getattr(self.provider, "repropose_missing_action", None)
+        if (
+            self.settings.model_action_retry
+            and callable(retry)
+            and {reason["code"] for reason in gate.reasons} == {"NO_TICKET_ACTION"}
+        ):
+            retry_reason = "NO_TICKET_ACTION"
+            try:
+                second_call = retry(
+                    inquiry_id=inquiry_id,
+                    inquiry_text=text,
+                    questions=questions,
+                    hits=hits,
+                    corpus=corpus,
+                )
+            except Exception as exc:  # defensive boundary around optional retry
+                second_call = ModelCallResult(
+                    call_id="error-" + uuid.uuid4().hex[:16],
+                    model_name=call.model_name,
+                    model_digest=call.model_digest,
+                    prompt_version=call.prompt_version + "+action-retry-v1",
+                    error_code="MODEL_UNAVAILABLE",
+                    error_detail=f"모델 재제안 예외: {type(exc).__name__}",
+                )
+            model_calls.append(second_call)
+            call = second_call
+            gate = evaluate_proposal(
+                parsed=call.parsed,
+                model_error=call.error_code,
+                model_error_detail=call.error_detail,
+                raw_text=call.raw_text,
+                inquiry_text=text,
+                questions=questions,
+                hits=hits,
+                corpus=corpus,
+            )
         proposal_id = "prop_" + uuid.uuid4().hex[:16]
         now = utc_now()
         new_state = "PROPOSED" if gate.passed else "HOLD"
@@ -390,7 +428,19 @@ class WorkflowService:
                     "model_digest": call.model_digest,
                     "prompt_version": call.prompt_version,
                     "call_id": call.call_id,
-                    "latency_ms": round(call.latency_ms, 2),
+                    "latency_ms": round(sum(item.latency_ms for item in model_calls), 2),
+                    "retry_reason": retry_reason,
+                    "model_attempts": [
+                        {
+                            "call_id": item.call_id,
+                            "model_name": item.model_name,
+                            "model_digest": item.model_digest,
+                            "prompt_version": item.prompt_version,
+                            "latency_ms": round(item.latency_ms, 2),
+                            "error_code": item.error_code,
+                        }
+                        for item in model_calls
+                    ],
                     "from_state": current["state"],
                     "to_state": new_state,
                 },

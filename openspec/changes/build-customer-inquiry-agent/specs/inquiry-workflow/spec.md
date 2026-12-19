@@ -28,6 +28,11 @@
 - **WHEN** 모델이 잘못된 JSON, 스키마 위반, 허용되지 않는 명령, 시간 초과, 연결 실패를 반환하면
 - **THEN** 시스템은 `HOLD`와 구체적 보류 이유를 기록하고 티켓 POST는 0건이다.
 
+#### Scenario: Bounded full reproposal for missing action
+
+- **WHEN** 첫 제안의 유일한 게이트 이유가 `NO_TICKET_ACTION`이고 로컬 재시도 설정이 켜져 있으면
+- **THEN** 같은 질문·검색 스냅샷으로 모델에 완전한 새 제안을 최대 1회 요청하고 전체 게이트를 다시 적용한다. 첫 출력과 필드를 섞거나 서버가 명령을 보충하지 않으며 실패 시 `HOLD`다.
+
 #### Scenario: Model adapter boundary
 
 - **WHEN** 모델 어댑터가 loopback이 아닌 URL, 프록시 환경 변수, 리다이렉트를 만나면
@@ -143,6 +148,11 @@
 
 - **WHEN** 고정 평가를 실행하면
 - **THEN** 코드 해시, 모델명·digest, 프롬프트·문서·평가셋 버전, 장치, 시작 시각, 사례 수, 각 사례의 기대/실제 상태·이유·인용·도구 호출 횟수·지연을 manifest와 JSONL에 남긴다.
+
+#### Scenario: New holdout paired comparison
+
+- **WHEN** 모델 재제안 후보의 품질을 주장하려 하면
+- **THEN** 기존 공개 holdout과 분리해 버전·해시를 사전 고정한 새 합성 holdout에서 같은 사례의 baseline/후보를 각각 평가하고, 호출·프롬프트 출처, 성공 분모, 정답 HOLD, 지연·타임아웃을 함께 보고한다.
 
 #### Scenario: Human-readable ticket success rate
 

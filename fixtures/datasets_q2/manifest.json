@@ -1,0 +1,19 @@
+{
+  "version": "dataset-q2-2026-12-19.1",
+  "synthetic": true,
+  "author": "ai-assisted-synthetic-q2",
+  "license": "CC0-1.0",
+  "note": "단일 AI 보조 작성·주석 합성 데이터이며 독립 인간 검토가 아니다. 의미상 재서술 누출은 ID·템플릿·정규화 원문·문자 3-gram 검사만으로 배제할 수 없다. 유사 정책 사례도 문장 틀을 독립적으로 작성했다. 모델 결과 확인 전 고정.",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 20,
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 40,
+      "sha256": "fc2cbc90741c842da5bde8d4a50c9247cb6984dafd366249a49fc45bfe467e46"
+    }
+  }
+}

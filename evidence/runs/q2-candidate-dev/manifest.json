@@ -1,0 +1,33 @@
+{
+  "action_retry_enabled": true,
+  "case_count": 20,
+  "code_sha": "tree-sha256:df411a14cc28df06103a1097945b0243cc3ff7cb5f477f810757bb454f7394bd",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "corpus_version": "corpus-2026-12-15.1",
+  "dataset_sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c",
+  "dataset_split": "dev",
+  "dataset_version": "dataset-q2-2026-12-19.1",
+  "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+  "finished_at": "2026-12-19T16:27:19.870Z",
+  "git_sha": null,
+  "host": {
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "model_name": "qwen2.5:3b",
+  "model_retry_timeout_seconds": 15.0,
+  "prompt_content_sha256": "ca978c34149280e3e4acc4c87efa784265f064842532df988f4da791f3b92ddf",
+  "prompt_version": "prompt-v7+action-retry-v1",
+  "run_id": "20261219T162719Z-dev-local",
+  "run_mode": "local_model",
+  "sandbox_mode": "real_loopback_http",
+  "seed_if_supported": 42,
+  "split_lock": {
+    "file": "dev.jsonl",
+    "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+  },
+  "started_at": "2026-12-19T16:24:09.903Z",
+  "temperature": 0
+}

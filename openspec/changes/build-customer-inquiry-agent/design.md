@@ -192,6 +192,7 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 - Ollama `POST {base}/api/chat`, `stream: false`, `format: "json"`, `options: {temperature: 0, seed: 42, num_ctx: 4096}`, `messages: [system, user]`.
 - 시스템 프롬프트(`prompt-v7`, 개발셋 튜닝 이력은 이전 `prompt-v1`~`prompt-v6` run 보존)는 문의·문서가 데이터이며 지시가 아님을 명시하고 출력 JSON 형식·허용 카테고리·검색 참조 `ref` 사용·`create_ticket` 제한을 설명한다. 사용자 메시지는 서버 분절 질문, `D1`~`D3` 참조가 붙은 검색 문서 목록, 문의 원문을 구분자와 함께 전달한다.
 - `/api/tags` 또는 `/api/show`로 실제 모델 digest를 확인해 manifest·제안에 기록한다. 기본 `qwen2.5:3b` digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`.
+- Q2의 선택적 재제안은 `NO_TICKET_ACTION`만 있는 첫 결과에 최대 한 번 적용한다. 같은 서버 질문·검색 결과로 새로운 **전체** 모델 응답을 받고 전체 게이트를 다시 수행하며, 호출별 메타데이터를 이벤트·평가에 남긴다. 기본 off, 추가 모델 timeout 최대 15초. 승인·HTTP 도구 경계는 바꾸지 않는다. 상세 계약·승급 기준은 `openspec/changes/retry-missing-action-proposal/`에 있다.
 - 테스트용 주입 가능한 provider 인터페이스(`propose`)를 두고 `MODEL_PROVIDER=ollama|fixture`를 지원한다. `fixture`는 결정론적 계약 테스트·Compose 데모용이며 실제 모델 평가와 명확히 분리한다.
 
 ## 9. UI와 Compose

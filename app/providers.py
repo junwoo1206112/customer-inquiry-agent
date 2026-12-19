@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 import uuid
@@ -50,6 +51,17 @@ category는 하나만 고른다:
 - 질문에 직접 답하는 문서만 인용한다. 보통 1개, 문서끼리 상충할 때만 2개를 인용한다. 관련 없는 검색 문서를 습관적으로 추가 인용하지 않는다.
 - 모든 질문이 SUPPORTED이면 정보성 문의라도 ticket_action을 반드시 만든다. ticket_action.category는 category와 같아야 한다. 하나라도 SUPPORTED가 아니면 ticket_action은 null이다.
 """
+
+RETRY_PROMPT = """앞선 별도 시도에서 모든 질문을 SUPPORTED로 표시했지만 ticket_action을 빠뜨렸습니다.
+같은 서버 질문과 검색 문서를 처음부터 다시 검토하고 완전한 JSON 제안 객체 하나를 새로 작성하세요.
+모든 질문이 문서로 지원되면 ticket_action에 create_ticket·동일 category·짧은 summary를 포함하세요.
+지원되지 않거나 불확실한 질문이 있으면 해당 상태를 표시하고 ticket_action은 null로 두세요.
+이전 출력의 일부를 복사해 합치지 마세요. 도구는 실행하지 마세요."""
+
+
+def prompt_content_sha256(include_retry: bool = False) -> str:
+    content = SYSTEM_PROMPT + ("\n" + RETRY_PROMPT if include_retry else "")
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
 @dataclass
@@ -191,6 +203,7 @@ class OllamaProvider:
         self.base_url = settings.ollama_url.rstrip("/")
         self.model = settings.ollama_model
         self.timeout = settings.model_timeout_seconds
+        self.retry_timeout = min(15.0, max(0.1, settings.model_retry_timeout_seconds))
         self.seed = settings.model_seed
         self.prompt_version = settings.prompt_version
         self.max_bytes = settings.max_http_response_bytes
@@ -225,6 +238,7 @@ class OllamaProvider:
         questions: list[str],
         hits: list[RetrievalHit],
         corpus: Corpus,
+        _retry: bool = False,
     ) -> ModelCallResult:
         call_id = "ollama-" + uuid.uuid4().hex[:16]
         start = time.perf_counter()
@@ -241,6 +255,8 @@ class OllamaProvider:
                 latency_ms=(time.perf_counter() - start) * 1000,
             )
         messages = build_messages(inquiry_text=inquiry_text, questions=questions, hits=hits)
+        if _retry:
+            messages.append({"role": "user", "content": RETRY_PROMPT})
         request_body = {
             "model": self.model,
             "messages": messages,
@@ -252,7 +268,7 @@ class OllamaProvider:
             with httpx.Client(
                 trust_env=False,
                 follow_redirects=False,
-                timeout=self.timeout,
+                timeout=self.retry_timeout if _retry else self.timeout,
             ) as client:
                 digest = self._fetch_digest(client, base)
                 response = client.post(base + "/api/chat", json=request_body)
@@ -345,6 +361,26 @@ class OllamaProvider:
             parsed=parsed if isinstance(parsed, dict) else {"__non_object__": parsed},
             latency_ms=latency_ms,
         )
+
+    def repropose_missing_action(
+        self,
+        *,
+        inquiry_id: str,
+        inquiry_text: str,
+        questions: list[str],
+        hits: list[RetrievalHit],
+        corpus: Corpus,
+    ) -> ModelCallResult:
+        result = self.propose(
+            inquiry_id=inquiry_id,
+            inquiry_text=inquiry_text,
+            questions=questions,
+            hits=hits,
+            corpus=corpus,
+            _retry=True,
+        )
+        result.prompt_version = self.prompt_version + "+action-retry-v1"
+        return result
 
 
 class FixtureProvider:

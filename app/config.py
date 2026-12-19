@@ -24,6 +24,11 @@ DEFAULT_REVIEWER_TOKEN = "local-reviewer-token"
 DEFAULT_SANDBOX_TOKEN = "local-sandbox-token"
 
 
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    return default if raw is None else raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 def _env_int(name: str, default: int) -> int:
     raw = os.getenv(name)
     if raw is None or not raw.strip():
@@ -65,6 +70,8 @@ class Settings:
     model_timeout_seconds: float = 120.0
     model_seed: int = 42
     prompt_version: str = DEFAULT_PROMPT_VERSION
+    model_action_retry: bool = False
+    model_retry_timeout_seconds: float = 15.0
     sandbox_url: str = DEFAULT_SANDBOX_URL
     sandbox_token: str = DEFAULT_SANDBOX_TOKEN
     sandbox_timeout_seconds: float = 5.0
@@ -97,6 +104,8 @@ class Settings:
             model_seed=_env_int("MODEL_SEED", 42),
             prompt_version=os.getenv("PROMPT_VERSION", DEFAULT_PROMPT_VERSION).strip()
             or DEFAULT_PROMPT_VERSION,
+            model_action_retry=_env_bool("MODEL_ACTION_RETRY"),
+            model_retry_timeout_seconds=min(15.0, max(0.1, _env_float("MODEL_RETRY_TIMEOUT_SECONDS", 15.0))),
             sandbox_url=os.getenv("SANDBOX_URL", DEFAULT_SANDBOX_URL).strip() or DEFAULT_SANDBOX_URL,
             sandbox_token=os.getenv("SANDBOX_TOKEN", DEFAULT_SANDBOX_TOKEN).strip()
             or DEFAULT_SANDBOX_TOKEN,

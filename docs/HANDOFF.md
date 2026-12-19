@@ -207,6 +207,12 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 커밋 `e40f67860f3873f247485315c9c790ec0b0f9e38`의 [Actions run 50509023374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50509023374)는 `head_sha` 일치·`completed/success`였다. `Run Python tests`와 `Validate OpenSpec strict` 단계도 각각 성공했다. 원격 CI는 실제 Ollama 평가를 실행하지 않으므로 개발셋 run은 위 별도 로컬 증거다.
 
+## Q2 착수 계약 — 2026-12-19
+
+사용자는 다음 구현을 이전과 같은 방식으로 위임했다. Q1 개발셋에서 `NO_TICKET_ACTION` 이유가 9/20이고 기대 티켓 실행이 6/16이었다. 이 수치로 개선을 주장하지 않는다. A/B/C AI 교차검증 후 `openspec/changes/retry-missing-action-proposal/`을 새 변경으로 만들고 원본 CI-02/CI-06 spec·design·tasks를 코드보다 먼저 갱신했다.
+
+권장 범위는 유일한 `NO_TICKET_ACTION`에만 최대 1회 **완전한 새 모델 제안**을 요청하고 그 응답 전체에 기존 게이트를 다시 적용하는 것이다. 서버가 빠진 티켓 명령을 생성하거나 두 응답을 합치지 않는다. 설정 기본 off, 재호출 최대 15초, 승인·loopback·멱등 경계 유지. 모델 품질은 기존 공개 holdout 대신 새로 잠근 합성 holdout의 같은 사례에서 baseline/off와 후보/on을 짝지어 확인한다. 새 데이터는 결과를 본 뒤 수정하지 않는다. 상세 목표·실패 시 기본값 유지 기준은 새 변경의 design/tasks에 있다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
