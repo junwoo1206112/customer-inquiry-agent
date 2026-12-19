@@ -36,6 +36,28 @@ CREATE TABLE IF NOT EXISTS tickets (
 );
 CREATE INDEX IF NOT EXISTS idx_tickets_key ON tickets(idempotency_key);
 
+CREATE TABLE IF NOT EXISTS ticket_post_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    request_id TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    source_inquiry_id TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ticket_post_attempts_inquiry
+ON ticket_post_attempts(source_inquiry_id);
+
+CREATE TRIGGER IF NOT EXISTS ticket_post_attempts_no_update
+BEFORE UPDATE ON ticket_post_attempts
+BEGIN
+    SELECT RAISE(ABORT, 'sandbox post attempts are append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS ticket_post_attempts_no_delete
+BEFORE DELETE ON ticket_post_attempts
+BEGIN
+    SELECT RAISE(ABORT, 'sandbox post attempts are append-only');
+END;
+
 CREATE TRIGGER IF NOT EXISTS tickets_no_update
 BEFORE UPDATE ON tickets
 BEGIN
@@ -161,6 +183,14 @@ def create_app(settings: SandboxSettings | None = None) -> FastAPI:
         request_id = x_request_id or uuid.uuid4().hex
         conn = db.connect()
         try:
+            conn.execute(
+                """
+                INSERT INTO ticket_post_attempts
+                    (request_id, idempotency_key, source_inquiry_id, created_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (request_id, body.idempotency_key, body.source_inquiry_id, utc_now()),
+            )
             conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute(
                 "SELECT * FROM tickets WHERE idempotency_key = ?", (body.idempotency_key,)

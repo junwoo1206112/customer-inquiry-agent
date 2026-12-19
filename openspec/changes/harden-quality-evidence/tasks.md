@@ -24,6 +24,8 @@ P0/P1 증거: `evidence/p1-safety-implementation.md`, `tests/test_intake_gate.py
 
 ## P2 — 평가·CI·문서 신뢰성
 
+P2 수용 조건: 기존 Q2 run을 불변으로 두고 JSONL↔요약 변조를 필드별로 거부한다. 새 평가 run은 사례별 승인 이벤트·HTTP POST·DB 티켓 수와 각 분모를 남기며 불일치 시 실패한다.
+
 - [ ] 사례별 JSONL과 요약의 성공·지연·HOLD·타임아웃을 재계산하고 불일치 시 승급 중단한다.
 - [ ] 승인 이벤트·HTTP POST·DB 티켓 수를 대조해 무승인·중복 티켓 판정의 분모와 근거를 보존한다.
 - [x] 모든 OpenSpec 변경을 자동 발견해 각 필수 파일·strict 검증을 CI에서 강제하고 새 변경 누락 회귀를 검사한다. (`tests/test_openspec_validation.py` 2건, 커밋 `1ddcd8e`의 Actions run `50528487475` Python·strict 성공)

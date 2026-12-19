@@ -174,6 +174,11 @@
 - **WHEN** 모델 재제안 후보의 품질을 주장하려 하면
 - **THEN** 기존 공개 holdout과 분리해 버전·해시를 사전 고정한 새 합성 holdout에서 같은 사례의 baseline/후보를 각각 평가하고, 호출·프롬프트 출처, 성공 분모, 정답 HOLD, 지연·타임아웃을 함께 보고한다.
 
+#### Scenario: Inconsistent evaluation summary or safety evidence
+
+- **WHEN** 평가 요약의 성공·지연·HOLD·타임아웃·티켓 수가 사례별 기록과 다르거나 승인 이벤트·HTTP POST·DB 티켓 관계가 맞지 않으면
+- **THEN** 승급 판정을 중단하고 불일치 필드와 사례를 보고한다.
+
 #### Scenario: Human-readable ticket success rate
 
 - **WHEN** 실제 모델 평가의 요약 JSON에 기대 티켓 성공률과 분모가 기록되면

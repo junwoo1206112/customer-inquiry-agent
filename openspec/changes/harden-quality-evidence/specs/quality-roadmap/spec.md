@@ -43,6 +43,16 @@
 - **WHEN** 요약 p95·성공 수·HOLD 수가 사례별 JSONL에서 재계산한 값과 다르면
 - **THEN** 짝 비교는 승급 판정을 중단하고 불일치 필드를 보고한다.
 
+#### Scenario: Incomplete or tampered case evidence
+
+- **WHEN** 사례별 JSONL의 ID가 중복·누락되거나 성공·지연·HOLD·타임아웃·티켓 수 요약이 원본 사례와 다르면
+- **THEN** 요약값을 승급 판단에 사용하지 않고 해당 필드를 명시해 실패한다.
+
+#### Scenario: Auditable ticket safety counts
+
+- **WHEN** 계약 또는 실제 모델 평가가 무승인 POST·중복 티켓 0을 보고하면
+- **THEN** 승인 이벤트, HTTP POST 시도, 샌드박스 DB 티켓의 관계와 각각의 분모를 사례별 증거로 남기고 불일치는 평가를 실패시킨다.
+
 #### Scenario: New model quality candidate
 
 - **WHEN** 검색·모델·프롬프트 후보를 비교하면

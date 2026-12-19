@@ -239,6 +239,10 @@ Q1 결과: 게이트 같은 입력이 `PASS []`에서 `HOLD ['NO_TICKET_ACTION']
 
 P0/P1 구현 커밋 `235ef1d302a839dfcc4b3282e3e36b0ea6f794be`의 [Actions run 50530018725](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50530018725)은 `completed/success`로 Python tests와 OpenSpec strict가 통과했다. 전체 137건 중 136 통과·1 환경 skip, 계약 22/22·무승인 POST 0·중복 티켓 0이다. 실패 전후 재현과 A/B/C 판단은 `evidence/p1-safety-implementation.md`와 `docs/INTERVIEW_LEDGER.md`에 있다. 다음 미완료는 P2 평가 무결성과 P3 새 평가셋의 모델·검색 품질이다.
 
+P2 착수: 사용자가 같은 방식으로 다음 페이즈를 위임했다. 평가 비교기의 JSONL↔요약 대조와 승인 이벤트·HTTP POST·DB 티켓 수의 근거 연결을 먼저 OpenSpec에 구체화했다. 기존 Q2 원본은 불변이며, 새 검사로 과거 결과를 소급 승급하지 않는다. 영향 범위는 평가기·짝 비교기·회귀 테스트·새 증거 run이다.
+
+구현·수치·한계는 `evidence/p2-evaluation-integrity.md`에 있다. 새 개발셋 run은 기대 실행 3/16·모델 타임아웃 1건으로, 안전 계수의 감사 가능성을 확인했을 뿐 모델 품질 향상을 보여주지 않는다. 기존 Q2 원본은 승인/HTTP POST 기록이 없어 `safety_unverified`다. P3에서는 이 원본을 새 후보 선택에 재사용하지 않는다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

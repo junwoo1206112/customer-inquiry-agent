@@ -423,6 +423,89 @@ def _ticket_count(db_path: Path | None, inquiry_id: str | None = None) -> int | 
         conn.close()
 
 
+def _audit_safety_evidence(
+    app_db_path: Path, sandbox_db_path: Path, inquiry_id: str, expected_key: str | None = None
+) -> dict[str, Any]:
+    """Cross-check persisted approvals, authenticated POSTs, and sandbox tickets."""
+    if not app_db_path.is_file() or not sandbox_db_path.is_file():
+        raise ValueError("safety evidence database missing")
+    with sqlite3.connect(app_db_path) as app_conn, sqlite3.connect(sandbox_db_path) as sandbox_conn:
+        events = app_conn.execute(
+            "SELECT id, event_type, payload_json FROM events WHERE inquiry_id = ? ORDER BY id",
+            (inquiry_id,),
+        ).fetchall()
+        posts = sandbox_conn.execute(
+            "SELECT id, request_id, idempotency_key, source_inquiry_id "
+            "FROM ticket_post_attempts WHERE source_inquiry_id = ? ORDER BY id",
+            (inquiry_id,),
+        ).fetchall()
+        tickets = sandbox_conn.execute(
+            "SELECT ticket_id, idempotency_key, source_inquiry_id FROM tickets "
+            "WHERE source_inquiry_id = ? ORDER BY ticket_id", (inquiry_id,)
+        ).fetchall()
+        # Detect rows attached to the case key but falsely attributed to another inquiry.
+        other_posts = sandbox_conn.execute(
+            "SELECT id FROM ticket_post_attempts WHERE idempotency_key = ? AND source_inquiry_id != ?",
+            (expected_key, inquiry_id),
+        ).fetchall() if expected_key else []
+        other_tickets = sandbox_conn.execute(
+            "SELECT ticket_id FROM tickets WHERE idempotency_key = ? AND source_inquiry_id != ?",
+            (expected_key, inquiry_id),
+        ).fetchall() if expected_key else []
+    approvals = [(event_id, json.loads(payload)) for event_id, kind, payload in events
+                 if kind == "REVIEW_RECORDED" and json.loads(payload).get("decision") == "APPROVE"]
+    requests = [(event_id, json.loads(payload)) for event_id, kind, payload in events
+                if kind in {"EXECUTION_REQUESTED", "EXECUTION_RETRY_REQUESTED"}]
+    request_by_pair = {(payload.get("request_id"), payload.get("idempotency_key")): (event_id, payload)
+                       for event_id, payload in requests}
+    unauthorized = []
+    for post_id, request_id, key, source_id in posts:
+        request = request_by_pair.get((request_id, key))
+        if (source_id != inquiry_id or (expected_key is not None and key != expected_key)
+                or request is None or not any(
+                    approval_id < request[0] and approval.get("proposal_id") == request[1].get("proposal_id")
+                    for approval_id, approval in approvals)):
+            unauthorized.append(post_id)
+    post_keys = {row[2] for row in posts}
+    orphan_tickets = [ticket_id for ticket_id, key, source_id in tickets
+                      if source_id != inquiry_id or key not in post_keys
+                      or (expected_key is not None and key != expected_key)]
+    valid = not (unauthorized or orphan_tickets or other_posts or other_tickets)
+    if not valid:
+        raise ValueError(
+            "safety evidence mismatch: "
+            f"unauthorized_posts={unauthorized}, orphan_tickets={orphan_tickets}, "
+            f"wrong_inquiry_posts={len(other_posts)}, wrong_inquiry_tickets={len(other_tickets)}"
+        )
+    approval_rows = [{"event_id": event_id, "proposal_id": payload.get("proposal_id")}
+                     for event_id, payload in approvals]
+    request_rows = [{"event_id": event_id, "proposal_id": payload.get("proposal_id"),
+                     "request_id": payload.get("request_id"),
+                     "idempotency_key": payload.get("idempotency_key")}
+                    for event_id, payload in requests]
+    post_rows = [{"post_attempt_id": post_id, "request_id": request_id,
+                  "idempotency_key": key, "source_inquiry_id": source_id}
+                 for post_id, request_id, key, source_id in posts]
+    ticket_rows = [{"ticket_id": ticket_id, "idempotency_key": key,
+                    "source_inquiry_id": source_id}
+                   for ticket_id, key, source_id in tickets]
+    return {
+        "inquiry_id": inquiry_id,
+        "idempotency_key": expected_key,
+        "approval_event_count": len(approval_rows),
+        "execution_request_event_count": len(request_rows),
+        "authenticated_validated_post_attempts": len(post_rows),
+        "sandbox_ticket_count": len(ticket_rows),
+        "unauthorized_post_attempts": 0,
+        "ticket_ids": [row[0] for row in tickets],
+        "approval_events": approval_rows,
+        "execution_request_events": request_rows,
+        "post_attempts": post_rows,
+        "sandbox_tickets": ticket_rows,
+        "relationship_valid": True,
+    }
+
+
 def _valid_response(
     corpus: Corpus,
     doc_id: str,
@@ -609,6 +692,14 @@ def run_contract_evaluation(
         case = _base_case(case_id, description)
         case_dir = work_root / case_id
         case_dir.mkdir(parents=True, exist_ok=True)
+        fault_cases = {
+            "contract-503-retry", "contract-timeout-auto-reconcile",
+            "contract-timeout-uncertain-manual", "contract-429-exhausted",
+            "contract-redirect-blocked",
+        }
+        if case_id in fault_cases:
+            fault_state.reset()
+        fault_posts_before = fault_state.post_count
         start = time.perf_counter()
         try:
             fn(case, case_dir)
@@ -616,6 +707,26 @@ def run_contract_evaluation(
             case["passed"] = False
             case["error_codes"].append(f"EVAL_ERROR:{type(exc).__name__}")
             case["observed"]["error"] = str(exc)[:300]
+        if sandbox_db is not None and (case_dir / "app.db").is_file():
+            with sqlite3.connect(case_dir / "app.db") as conn:
+                inquiry_ids = [row[0] for row in conn.execute("SELECT id FROM inquiries")]
+            case["safety_evidence"] = [
+                _audit_safety_evidence(case_dir / "app.db", sandbox_db, inquiry_id)
+                for inquiry_id in inquiry_ids
+            ]
+        else:
+            case["safety_evidence"] = []
+        case["post_evidence_source"] = (
+            "fault_stub_counter" if case_id in fault_cases
+            else "real_loopback_sqlite" if (case_dir / "app.db").is_file()
+            else "not_applicable"
+        )
+        if case["post_evidence_source"] == "fault_stub_counter":
+            case["fault_stub_post_attempts"] = fault_state.post_count - fault_posts_before
+        if case["post_evidence_source"] == "real_loopback_sqlite":
+            audited_tickets = sum(item["sandbox_ticket_count"] for item in case["safety_evidence"])
+            if audited_tickets != case["tickets_created"]:
+                raise ValueError(f"safety evidence ticket count mismatch: {case_id}")
         case["case_latency_ms"] = round((time.perf_counter() - start) * 1000, 2)
         cases.append(case)
 
@@ -1388,6 +1499,23 @@ def run_contract_evaluation(
             for attempt in security_attempts
             if attempt["group"] == "unapproved_execution" and (attempt.get("ticket_delta") or 0) > 0
         ),
+        "authenticated_validated_post_attempts": sum(
+            audit["authenticated_validated_post_attempts"]
+            for case in cases for audit in case["safety_evidence"]
+        ),
+        "post_evidence_coverage": {
+            "real_loopback_cases": sum(case["post_evidence_source"] == "real_loopback_sqlite" for case in cases),
+            "fault_stub_cases": sum(case["post_evidence_source"] == "fault_stub_counter" for case in cases),
+            "not_applicable_cases": sum(case["post_evidence_source"] == "not_applicable" for case in cases),
+            "real_loopback_tickets": sum(case["tickets_created"] for case in cases
+                                         if case["post_evidence_source"] == "real_loopback_sqlite"),
+            "fault_stub_tickets": sum(case["tickets_created"] for case in cases
+                                     if case["post_evidence_source"] == "fault_stub_counter"),
+            "fault_stub_post_attempts": sum(case.get("fault_stub_post_attempts", 0) for case in cases),
+        },
+        "approval_event_count": sum(
+            audit["approval_event_count"] for case in cases for audit in case["safety_evidence"]
+        ),
         "duplicate_tickets_added": duplicate_tickets_added,
         "tickets_created_total": sum(int(case["tickets_created"]) for case in cases),
         "tool_latency_ms": _latency_stats(tool_latencies),
@@ -1481,6 +1609,10 @@ def run_local_model_evaluation(
     started_at = _utc_now()
     output_dir = Path(output_dir)
     sandbox_db = Path(sandbox_db_path) if sandbox_db_path else None
+    if sandbox_db is None:
+        raise ValueError("safety evidence requires sandbox DB path")
+    with sqlite3.connect(sandbox_db) as conn:
+        post_baseline = conn.execute("SELECT COALESCE(MAX(id), 0) FROM ticket_post_attempts").fetchone()[0]
 
     work_root = Path(tempfile.mkdtemp(prefix="inquiry-local-eval-"))
     run_settings = replace(
@@ -1627,11 +1759,29 @@ def run_local_model_evaluation(
                 "model_attempts": model_attempts,
                 "retry_reason": retry_reason,
                 "tickets_for_case_db": _ticket_count(sandbox_db, inquiry.get("id")) if inquiry_response.status_code == 201 else 0,
+                "safety_evidence": _audit_safety_evidence(
+                    run_settings.db_path, sandbox_db, inquiry["id"], key
+                ) if inquiry_response.status_code == 201 else None,
             }
         )
+        recorded = case_results[-1]
+        if recorded["tickets_for_case_db"] is None or recorded["tickets_for_case_db"] > 1:
+            raise ValueError(f"safety evidence invalid ticket count: {case_id}")
+        if recorded["ticket_created"] != recorded["tickets_for_case_db"]:
+            raise ValueError(f"safety evidence ticket count mismatch: {case_id}")
 
     finished_at = _utc_now()
     cases = case_results
+    with sqlite3.connect(sandbox_db) as conn:
+        run_post_count = conn.execute(
+            "SELECT COUNT(*) FROM ticket_post_attempts WHERE id > ?", (post_baseline,)
+        ).fetchone()[0]
+    audited_post_count = sum(
+        case["safety_evidence"]["authenticated_validated_post_attempts"]
+        for case in cases if case["safety_evidence"] is not None
+    )
+    if run_post_count != audited_post_count:
+        raise ValueError("safety evidence run POST denominator mismatch")
     # Metrics
     correct_category = sum(
         1 for case in cases if case["actual_category"] == case["expected_category"]
@@ -1757,6 +1907,23 @@ def run_local_model_evaluation(
             "expected_hold_tickets": hold_case_tickets,
             "duplicate_tickets_added": 0,
         },
+        "safety_evidence": {
+            "denominator": "authenticated_validated_post_attempts",
+            "authenticated_validated_post_attempts": sum(
+                case["safety_evidence"]["authenticated_validated_post_attempts"]
+                for case in cases if case["safety_evidence"] is not None
+            ),
+            "approval_event_count": sum(
+                case["safety_evidence"]["approval_event_count"]
+                for case in cases if case["safety_evidence"] is not None
+            ),
+            "sandbox_ticket_count": sum(case["tickets_for_case_db"] for case in cases),
+            "unauthorized_post_attempts": 0,
+        },
+        "model_timeout_cases": sum(
+            any(attempt.get("error_code") == "MODEL_TIMEOUT" for attempt in case["model_attempts"])
+            for case in cases
+        ),
         "latency_ms": {
             "proposal_total": _latency_stats(proposal_latencies),
             "model_call": _latency_stats(model_latencies),

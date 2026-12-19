@@ -10,7 +10,7 @@
 
 후속 [Q1 제안 상태 보강](evidence/q1-proposal-integrity.md)으로 모든 질문을 지원한다고 하면서 티켓 명령을 누락한 제안은 이제 승인 후 실행 오류 대신 `NO_TICKET_ACTION` HOLD가 된다. 별도 실제 모델 **개발셋** 20건에서 누락 이유 9건, 기대 티켓 실행 6/16을 관찰했다. 이는 모델 성공률 개선 결과가 아니다. 공개 실행 서버는 배포하지 않으며 [R4 결정](docs/INTERVIEW_LEDGER.md)을 따른다.
 
-Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로 개선을 확인하지 못해 기본 off를 유지한다. [후속 품질 감사](evidence/quality-audit-20261219.md)는 근거 없는 초안 통과와 티켓 응답 동일성 등 미해결 위험을 분리했으며, [페이즈별 작업 계획](openspec/changes/harden-quality-evidence/tasks.md)은 아직 구현 완료를 뜻하지 않는다.
+Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로 개선을 확인하지 못해 기본 off를 유지한다. [후속 품질 감사](evidence/quality-audit-20261219.md)의 P0/P1 안전 보강은 [재현·계약 증거](evidence/p1-safety-implementation.md)와 함께 완료했다. [페이즈별 작업 계획](openspec/changes/harden-quality-evidence/tasks.md)에서 P2 평가 증거와 P3 모델·검색 품질은 별도 단계로 추적한다.
 
 ## 무엇을 증명하는가
 
