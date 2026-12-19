@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-19T11:46:33.082789+00:00",
+  "source": "fixture Compose UI and actual HTTP responses",
+  "provider": "fixture",
+  "gateway": "http://127.0.0.1:8000",
+  "compose_project": "inquiry-r3-final-20261219",
+  "inquiry_id": "inq_b112eaeddb204943",
+  "hold_inquiry_id": "inq_188eaadd9d414b65",
+  "ticket_id": "TKT-CC1CDF897AA9",
+  "checks": {
+    "unapproved": "409 NOT_APPROVED",
+    "approved": "APPROVED",
+    "ticket_get": "200 live=true",
+    "hold_approval": "409 GATE_HOLD_BLOCKS_APPROVAL",
+    "ticket_counts": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "wall_seconds": 51.5,
+  "video_path": "docs/media/r3-demo.webm",
+  "video_sha256": "f1e1c754ab1149e6df37b977a2de183e85df14a1a9a04bad03fe2fa1e6ace27c",
+  "video_bytes": 6674945
+}
