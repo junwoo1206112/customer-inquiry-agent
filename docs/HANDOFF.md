@@ -1,10 +1,10 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-19. 현재 단계: **로컬 MVP·R0~R3·Q1·Q2 완료, R4 로컬 전용 결정, 후속 안전·품질 감사 계획 수립** (공개 실행 서버 배포 제외). Q2 실제 모델 새 holdout은 기대 티켓 성공 6/32→6/32, 재제안 기본 off다. [Q2 증거](../evidence/q2-reproposal-evaluation.md)와 새 `harden-quality-evidence` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P3 완료, P4 로컬 노출 방지 구현·검증 진행** (공개 실행 서버 배포 제외). P3 실제 모델 새 holdout은 기대 티켓 성공 1/16→1/16로 후보를 승급하지 않았다. [P3 증거](../evidence/p3-search-model-quality.md), `harden-quality-evidence` 및 `guard-local-exposure` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-기존 R0~R4 완료 범위는 `openspec/changes/build-customer-inquiry-agent/tasks.md`를 따른다. **다음 실행 순서는 `openspec/changes/harden-quality-evidence/tasks.md`의 P0~P3**다. R4는 사용자 위임에 따른 로컬 전용 권장 결정으로 닫았다. Q1·Q2의 상태/품질 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`에 있다. 새 계획은 구현 완료 표시가 아니다.
+기존 R0~R4와 P0~P3는 각 OpenSpec 작업 목록과 증거를 따른다. **현재 P4 로컬 범위는 `openspec/changes/guard-local-exposure/tasks.md`**다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 상태/품질 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
 | R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
 | R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
-| R4 | 로컬 전용 권장 결정: 공개 실행 배포 범위 밖 | `docs/INTERVIEW_LEDGER.md`, 공개 실행 필요 시 별도 OpenSpec |
+| R4/P4 | R4 로컬 전용 결정 완료; P4 로컬 노출 방지 검증 진행, 공개 실행 배포 범위 밖 | `evidence/p4-local-exposure-readiness.md`, 공개 실행 필요 시 별도 OpenSpec |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 
@@ -250,6 +250,10 @@ P3 착수: 사용자가 다음 페이즈 일괄 구현을 위임했다. P2 개�
 P3 환경 수정: 첫 커밋 `e0e9845`의 Windows 작업 트리와 Git 체크아웃에서 새 holdout의 줄바꿈 바이트가 달라 원격 CI의 SHA 잠금 검사가 실패했다. `.gitattributes`로 P3 JSONL을 LF로 고정하고 manifest·사전 등록 문서의 SHA를 그 바이트에 맞췄다. 문항과 정답, 후보와 승급 기준은 그대로다. 첫 로컬 모델 두 실행은 최종 판정에서 제외하고 새 커밋으로 기준선·후보를 다시 실행한다.
 
 P3 완료: LF 고정 커밋 `99a8ff0`의 [Actions run 50613934374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50613934374)는 Python tests·OpenSpec strict 모두 성공했다. 같은 커밋에서 새 holdout 20건을 실제 로컬 모델로 기준선·후보 각 1회 실행했다. 티켓 기대 16건 중 실행 1→1, 정답 HOLD 4/4·티켓 0, 무승인 POST·중복 0, 타임아웃 0, p95 3180.13→3079.44 ms다. 사전 순증 ≥4에 미달해 `MODEL_GROUNDED_DRAFT` 기본 off를 유지한다. 검색 recall 22/22와 실제 모델 인용 15/22→16/25는 다른 분모다. 상세 명령·원시 증거·제한은 [`evidence/p3-search-model-quality.md`](../evidence/p3-search-model-quality.md). 다음은 P4 공개 실행 별도 결정이며 현재 로컬 전용이다.
+
+P4 범위 결정: 사용자가 로컬 전용 노출 방지 구현과 공개 배포 준비 검증을 선택했다. `run_local.py --host`의 비loopback 허용과 Compose 게시 조건의 자동 검사 부재를 확인해 새 `openspec/changes/guard-local-exposure/`에 계약·설계·작업을 코드보다 먼저 고정했다. 인증 없는 생성·조회·제안 경로, 데모 자격 증명, 공개용 요청 제한·저장·TLS 부재로 실제 공개 실행 배포는 이번 범위에 없다. 영향 범위는 로컬 실행기·Compose 구성/검증·테스트·README·인수 증거다.
+
+P4 로컬 구현: 네이티브 외부 바인딩은 자식 생성 전에 거부하며 컨테이너 내부 wildcard에는 별도 데모 경로가 필요하다. `check_local_exposure.py`는 해석된 Compose 설정의 호스트 게시와 샌드박스 미게시를 검증하며 CI에서도 실행한다. 로컬 Docker fixture에서 실제 빌드·health·`127.0.0.1:8000` 게시·승인/HOLD·중복·재시작 후 보존을 확인했다. 이는 공개 배포나 인터넷 접근 차단을 증명하는 검사가 아니며 구체적 명령·제한은 `evidence/p4-local-exposure-readiness.md`에 기록한다.
 
 ## 참고 출처
 

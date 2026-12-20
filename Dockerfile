@@ -10,7 +10,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SANDBOX_URL=http://127.0.0.1:8090 \
     SANDBOX_TOKEN=local-sandbox-token \
     REVIEWER_ID=demo-reviewer \
-    REVIEWER_TOKEN=local-reviewer-token
+    REVIEWER_TOKEN=local-reviewer-token \
+    LOCAL_CONTAINER_DEMO=1
 
 WORKDIR /app
 
@@ -34,4 +35,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 # Single container, two local processes: sandbox bound to 127.0.0.1:8090 and gateway on 0.0.0.0:8000.
 # This keeps the loopback-only sandbox boundary without exposing the ticket service.
-CMD ["python", "scripts/run_local.py", "--provider", "fixture", "--host", "0.0.0.0", "--port", "8000", "--sandbox-port", "8090"]
+CMD ["python", "scripts/run_local.py", "--provider", "fixture", "--host", "0.0.0.0", "--container-local-demo", "--port", "8000", "--sandbox-port", "8090"]

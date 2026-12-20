@@ -1,0 +1,13 @@
+{
+  "provider": "fixture",
+  "inquiry_id": "inq_6e5a1045ab454f89",
+  "ticket_id": "TKT-744C2570345C",
+  "idempotency_key": "compose-42cf48d8c65849a1be41dca8622bdb2b",
+  "hold_inquiry_id": "inq_2759d59edd4d4059",
+  "checks": [
+    "unapproved_409",
+    "approved_post_get",
+    "same_key_duplicate",
+    "hold_approval_409"
+  ]
+}

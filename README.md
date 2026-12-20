@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP 구현·안전 보강·Docker Compose 런타임·GitHub Actions 원격 CI 검증 완료** (2026-12-19, 공개 배포 제외)
+상태: **로컬 MVP·안전/품질 감사·P4 로컬 노출 방지 구현 및 검증** (2026-12-20, 공개 배포 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -11,6 +11,8 @@
 후속 [Q1 제안 상태 보강](evidence/q1-proposal-integrity.md)으로 모든 질문을 지원한다고 하면서 티켓 명령을 누락한 제안은 이제 승인 후 실행 오류 대신 `NO_TICKET_ACTION` HOLD가 된다. 별도 실제 모델 **개발셋** 20건에서 누락 이유 9건, 기대 티켓 실행 6/16을 관찰했다. 이는 모델 성공률 개선 결과가 아니다. 공개 실행 서버는 배포하지 않으며 [R4 결정](docs/INTERVIEW_LEDGER.md)을 따른다.
 
 Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로 개선을 확인하지 못해 기본 off를 유지한다. [후속 품질 감사](evidence/quality-audit-20261219.md)의 P0/P1 안전 보강은 [재현·계약 증거](evidence/p1-safety-implementation.md)와 함께 완료했고, P2 [평가 증거 무결성 보강](evidence/p2-evaluation-integrity.md)도 완료했다. P3 [검색·모델 품질 평가](evidence/p3-search-model-quality.md)에서 검색 recall@3은 합성 질문셋 22/22였지만, 새 holdout의 grounded draft 후보는 기대 티켓 실행 **1/16→1/16**으로 승급 기준을 충족하지 못했다. 후보 기본값은 off이며 [페이즈별 작업 계획](openspec/changes/harden-quality-evidence/tasks.md)에 결과와 다음 범위를 기록했다.
+
+P4에서 선택된 로컬 전용 노출 방지를 적용했다. `scripts/run_local.py`의 비loopback `--host` 지정은 시작 전에 실패하며, `python scripts/check_local_exposure.py`로 Compose의 호스트 게시 주소를 검사한다. [P4 검증 기록](evidence/p4-local-exposure-readiness.md)은 실제 로컬 Compose 실행과 공개 배포의 미충족 조건을 구분한다. 공개 실행 서버는 배포하지 않았다.
 
 ## 무엇을 증명하는가
 
@@ -29,6 +31,9 @@ python -m pip install -e ".[dev]"
 
 # 실제 로컬 Ollama + loopback 샌드박스(127.0.0.1:8090) + 게이트웨이(127.0.0.1:8000) 시작
 python scripts\run_local.py
+
+# Compose 설정의 최종 호스트 게시 주소 검사
+python scripts\check_local_exposure.py
 
 # 모델 없이 고정 fixture로 UI/계약 흐름만 확인
 python scripts\run_local.py --provider fixture
@@ -150,6 +155,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 현재 OpenSpec 변경본 3개는 CLI 2.4.1 strict 검증을 통과했고 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)도 확인했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. R4는 로컬 전용을 권장 범위로 기록했다. Q2 재제안 경로는 실험 기능이며 기본 off다.
+- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. 새 P4 `guard-local-exposure` 변경의 검증은 [P4 증거](evidence/p4-local-exposure-readiness.md)에 기록한다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장

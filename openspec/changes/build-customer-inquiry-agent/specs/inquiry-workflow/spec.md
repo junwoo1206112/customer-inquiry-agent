@@ -160,6 +160,11 @@
 - **WHEN** 샌드박스 대상 URL이 설정된 loopback IP 리터럴·포트 allowlist를 벗어나거나 리다이렉트를 시도하면
 - **THEN** 서버는 HTTP 요청을 보내지 않고 실행을 실패 처리하며 사유를 감사 이벤트에 남긴다.
 
+#### Scenario: Supported local launcher refuses external gateway binding
+
+- **WHEN** 로컬 실행 스크립트에 비loopback 게이트웨이 주소가 지정되면
+- **THEN** 자식 프로세스를 만들기 전에 실패하고 샌드박스 POST는 0건이다. Compose 내부 wildcard 예외는 호스트 loopback 게시 검사와 함께만 로컬 데모로 인정한다.
+
 ### Requirement: CI-06 Reproducible evaluation and honest disclosure
 
 평가는 기존 Agent의 사례와 별도로 만든 개발·고정 평가셋으로 수행하고 실제 모델 실행과 결정론적 테스트를 구분해야 한다(SHALL). 평가 run은 코드·모델·프롬프트·문서·평가셋 버전과 사례별 결과를 manifest에 남겨야 한다(MUST).

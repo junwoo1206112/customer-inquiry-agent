@@ -87,3 +87,17 @@ CI는 저장소에 있는 모든 OpenSpec 변경의 필수 파일과 CLI strict 
 
 - **WHEN** 다음 작업자가 README와 HANDOFF 상단을 읽으면
 - **THEN** 로컬 전용 범위, Q2 기본 off·실측, 현재 보안·품질 미해결 사항과 다음 페이즈의 증거 기준을 구분할 수 있다.
+
+### Requirement: QA-04 P4 local boundary and public readiness distinction
+
+지원되는 로컬 실행 경로는 외부 바인딩 요청을 거절하고 Compose의 호스트 loopback 게시를 검사해야 한다(MUST). 공개 배포 준비의 미충족 항목과 실제 배포 상태를 구분해야 한다(SHALL).
+
+#### Scenario: P4 local guard completed
+
+- **WHEN** 네이티브 실행 주소와 최종 Compose 설정을 검증하면
+- **THEN** 비loopback 요청은 시작 전 거부되고 호스트 게시 8000만 loopback이며 샌드박스 포트는 게시되지 않는다.
+
+#### Scenario: Public readiness handoff
+
+- **WHEN** 공개 배포를 검토하는 다음 작업자가 P4 증거를 읽으면
+- **THEN** 인증·비밀·요청 제한·저장·네트워크·품질의 미충족 사항과 공개 서버 미배포 상태를 확인할 수 있다.

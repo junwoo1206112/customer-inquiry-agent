@@ -14,6 +14,30 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def validate_gateway_host(
+    host: str,
+    *,
+    container_local_demo: bool = False,
+    environ: dict[str, str] | None = None,
+    docker_marker: Path = Path("/.dockerenv"),
+) -> None:
+    """Reject accidental exposure through the supported local launcher."""
+    if host == "127.0.0.1":
+        return
+    environment = os.environ if environ is None else environ
+    if (
+        host == "0.0.0.0"
+        and container_local_demo
+        and environment.get("LOCAL_CONTAINER_DEMO") == "1"
+        and docker_marker.is_file()
+    ):
+        return
+    raise ValueError(
+        "local gateway host must be 127.0.0.1; container wildcard requires "
+        "--container-local-demo inside the configured Docker demo"
+    )
+
+
 def _wait_health(url: str, process: subprocess.Popen, timeout: float = 20.0) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -32,9 +56,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run customer-inquiry-agent locally")
     parser.add_argument("--provider", choices=["ollama", "fixture"], default=None)
     parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--container-local-demo", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--sandbox-port", type=int, default=8090)
     args = parser.parse_args()
+
+    try:
+        validate_gateway_host(args.host, container_local_demo=args.container_local_demo)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"

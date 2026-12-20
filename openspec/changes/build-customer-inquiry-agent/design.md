@@ -200,6 +200,7 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 - Jinja2 서버 렌더링 페이지. 합성 배지, 상태, 제안 해시, 모델 메타데이터, 질문별 상태, 보류 이유, 상충 근거, 인용 원문·문맥, 승인/반려/보류 폼, 실행 폼(숨김 멱등키), 티켓·이벤트 표시.
 - Docker Compose는 단일 컨테이너에서 `sandbox_app`(127.0.0.1:8090)과 `app`(0.0.0.0:8000, fixture provider)을 별도 프로세스로 실행한다. 이렇게 해야 loopback 제한을 약화하지 않는다. 실제 Ollama 평가는 호스트 네이티브로 실행한다.
 - 실행 스크립트는 검토자 토큰 값을 로그에 출력하지 않는다. Compose 게이트웨이는 호스트 `127.0.0.1:8000`에만 게시하고 샌드박스 8090은 게시하지 않는다. 데이터는 named volume에 남으며, 로컬 합성 데모의 읽기 API는 인증 없이 접근할 수 있다.
+- P4 로컬 노출 보강: 네이티브 `scripts/run_local.py`는 `127.0.0.1` 이외 게이트웨이 바인딩을 자식 기동 전에 거부한다. 컨테이너 내부 `0.0.0.0`은 명시적 fixture Compose 데모 경로로만 허용하고 `docker compose config`의 최종 호스트 게시 주소를 별도 검사한다. 이 검사는 직접 Uvicorn 실행이나 임의 Compose override를 강제 차단하는 방화벽이 아니다. 공개 서비스 인증·비밀·rate limit·영속성은 `guard-local-exposure` 변경의 미충족 준비 항목이다.
 - R1 HTTP smoke는 `scripts/check_compose_runtime.py`가 담당한다. `before` 모드는 합성 fixture 문의로 승인 전 409, 승인 후 POST/GET의 `live: true`, 같은 멱등키 중복, 별도 상충 문의의 HOLD 승인 409를 검증하고 비밀값 없는 JSON 결과 파일을 남긴다. `after` 모드는 `docker compose restart gateway` 뒤 health 준비를 기다린 다음 그 파일의 문의·티켓 ID와 멱등키, `live: true`, 중복 실행을 확인한다. 컨테이너 빌드·health·포트 게시 범위·티켓 테이블 개수는 별도 Docker 명령으로 확인한다.
 
 ## 10. 평가 산출물
