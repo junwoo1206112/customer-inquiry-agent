@@ -27,7 +27,7 @@ F0 게시 후 F1 검증에서 카드 영상 링크의 GitHub blob 페이지는 H
 | P5 | 질문별 검색 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p5-preregistration.md`, `evidence/p5-focused-retrieval-evaluation.md`, 두 원시 run·비교 JSON |
 | P6 | 단일 질문 구조화 출력 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p6-preregistration.md`, `evidence/p6-structured-output-evaluation.md`, 두 원시 run·비교 JSON |
 | P7 | 복수 질문 25초 읽기 후보 구현·최종 짝 평가 완료, 기본 off | `evidence/p7-preregistration.md`, `evidence/p7-model-wait-evaluation.md`, 최종·예비 원시 run과 비교 JSON |
-| 포트폴리오 마감 | A/B/C 점검·카드 게시·공개 영상 재생 확인 완료, 프로젝트 최종 CI 확인 중 | `evidence/portfolio-release-audit.md`, `evidence/f1-portfolio-publication.md`, 사이트 PR #1/#2·Pages 배포 run·실제 화면 |
+| 포트폴리오 마감 | A/B/C 점검·카드 게시·공개 영상 재생·프로젝트 CI 확인 완료 | `evidence/portfolio-release-audit.md`, `evidence/f1-portfolio-publication.md`, 사이트 PR #1/#2·Pages 배포 run·실제 화면 |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 

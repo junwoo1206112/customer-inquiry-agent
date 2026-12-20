@@ -21,4 +21,6 @@
 
 ## 해석과 남은 범위
 
+프로젝트 커밋 `544bc81a5584cf0fa718f7f8ad5f03b9ee647d9c`의 [Actions run 50690635371](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50690635371)은 `completed/success`였다. Python tests, local Compose exposure, OpenSpec CLI 2.4.1 설치·strict 검증 단계가 모두 성공했다. 로컬 `pytest tests/test_openspec_validation.py tests/test_ui_and_docs.py -q` 6건, Ruff, `git diff --check`, README/docs/evidence/audit OpenSpec 상대 링크 누락 0건을 확인했다. CI는 실제 Ollama 평가나 Pages 재생을 실행하지 않으므로 위 브라우저 관찰과 구분한다.
+
 fixture 계약 22/22는 실제 모델 품질이 아니다. 2026-12-15의 5/16과 최신 P7 1/16은 평가셋·코드가 달라 추세가 아니다. [P7 최종 평가](p7-model-wait-evaluation.md)는 복수 질문 성공 0/4이며 후보 기본값은 off다. 공개 실행 서버, 실제 고객 성과, 개인정보 완전 차단, 독립 인간 평가는 입증하지 않았다. 다음 선택 작업은 [P8 원인 진단](../docs/NEXT_PHASES.md)이다.
