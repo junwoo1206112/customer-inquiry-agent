@@ -43,3 +43,5 @@ python scripts/analyze_p8_diagnosis.py evidence/runs/p8-recheck-UNIQUE-1 evidenc
 ```
 
 `UNIQUE`는 기존 파일과 겹치지 않는 실행 태그로 바꾸고 각 명령이 성공했을 때만 다음 단계로 진행한다. 이 재실행은 실제 Ollama 모델·loopback 샌드박스가 필요하다. 기존 증거 검산은 `python scripts/analyze_p8_diagnosis.py evidence/runs/p8-dev-repeat-1 evidence/runs/p8-dev-repeat-2 --stream evidence/p8-stream-repeats.json --output evidence/p8-diagnosis-recheck.json`이다. 원격 CI는 실제 모델을 재평가하지 않는다.
+
+증거·도구 반영 커밋 `96da89452d0e0e4dcf6a51e7ce49189aadd5234a`의 [Actions run 50693277275](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50693277275)는 `completed/success`였고 Python 전체 테스트·Compose 로컬 노출 검사·OpenSpec CLI 2.4.1 strict 단계가 모두 성공했다. 로컬 Ruff, OpenSpec 구조 검사, 상대 링크 누락 0건, `git diff --check`도 통과했다. CI의 성공은 실제 Ollama 반복 결과를 대체하지 않으며 위 원시 run을 별도 보존한다.
