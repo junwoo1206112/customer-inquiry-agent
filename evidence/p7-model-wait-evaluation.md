@@ -43,4 +43,4 @@ python scripts/run_eval.py --mode local_model --split holdout --output evidence/
 python scripts/compare_p7_runs.py evidence/runs/p7-final-baseline-holdout evidence/runs/p7-final-candidate-holdout --output evidence/p7-paired-comparison.json
 ```
 
-로컬 전체 테스트와 Ruff 통과. 로컬 OpenSpec 구조 검사는 통과했고 CLI가 설치되지 않아 strict 검사는 원격 CI에서 확인했다. 평가 커밋 `81046bd`의 [Actions run 50666393263](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50666393263)은 Python 테스트·OpenSpec strict·로컬 노출 검사 모두 성공했다. 이 CI는 실제 Ollama 짝 평가를 실행하지 않는다. 문서·증거 반영 최종 커밋의 CI는 별도로 확인한다.
+로컬 전체 테스트와 Ruff 통과. 로컬 OpenSpec 구조 검사는 통과했고 CLI가 설치되지 않아 strict 검사는 원격 CI에서 확인했다. 평가 커밋 `81046bd`의 [Actions run 50666393263](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50666393263)과 문서·증거 반영 커밋 `38a1668`의 [Actions run 50668367119](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50668367119)는 Python 테스트·OpenSpec strict·로컬 노출 검사 모두 성공했다. 이 CI는 실제 Ollama 짝 평가를 실행하지 않는다.
