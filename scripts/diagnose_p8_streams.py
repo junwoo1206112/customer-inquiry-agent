@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 from app.config import Settings  # noqa: E402
 from app.corpus import load_corpus  # noqa: E402
-from app.evaluate import _fetch_ollama_digest, code_sha, git_sha, manifest_host  # noqa: E402
+from app.evaluate import _fetch_ollama_digest, code_sha, git_sha, manifest_host, validate_dataset  # noqa: E402
 from app.providers import prompt_content_sha256  # noqa: E402
 from app.retrieval import select_retrieval_hits  # noqa: E402
 from app.text import split_questions  # noqa: E402
@@ -33,6 +33,10 @@ def main() -> None:
     if args.output.exists():
         parser.error("output already exists; choose a new run path")
     settings = Settings.from_env()
+    validation = validate_dataset(settings.dataset_dir)
+    if (validation["holdout_count"] != 0
+            or validation["manifest"].get("purpose") != "development diagnosis only; no promotion holdout"):
+        parser.error("P8 stream probe requires the locked diagnostic-only dataset")
     if settings.model_grounded_draft or settings.focused_retrieval or settings.model_structured_output or settings.model_action_retry or settings.max_retrieval_hits != 3:
         parser.error("P8 probe requires baseline model/search settings")
     rows = [dev_case(case_id) for case_id in args.case_id]

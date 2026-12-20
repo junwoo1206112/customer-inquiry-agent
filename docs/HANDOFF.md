@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8 결과 (2026-12-20):** [진단 증거](../evidence/p8-multi-question-diagnosis.md)의 3건×2회에서 정답 근거는 각 run에서 5/5 검색 노출, 제품 모델 타임아웃 4/6, 응답 후 게이트 HOLD 2/6, 티켓·POST 0이었다. 별도 스트리밍에서는 4/6이 25초 첫 이벤트 없이 종료됐다. `run_eval.py --case-id` 분기 연결 오류를 발견·수정하고 선택 1건의 manifest/원시/요약을 검증했다. 내부 단일 원인은 아직 미확정이며 P9 후보는 보류한다. 다음 품질 작업은 제품 비스트리밍 단계 계측과 더 넓은 개발 사례 반복이다.
+
 P8 착수 이유·영향: P7 복수 질문 0/4와 모델 정체 원인이 미확정이므로 [새 진단 OpenSpec](../openspec/changes/diagnose-multi-question-failures/)에서 개발 사례 반복·첫 출력·게이트 원인을 분리한다. 평가 도구와 증거/인수 문서만 바꾸며 제품 기본값·승인·샌드박스 경계는 그대로다. 원인 확인 전 P9 품질 후보는 선택하지 않는다.
 
 **현재 상태 (2026-12-20 22:44 UTC):** F0 공개 카드와 F1 영상 플레이어가 사이트에 게시됐다. [PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)·[PR #2](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/2)의 Pages 배포와 공개 브라우저 검증은 [F1 마감 증거](../evidence/f1-portfolio-publication.md)를 따른다. 아래 ‘초안/미게시’ 표현은 당시 진행 기록이다. 다음 선택 작업은 P8 원인 진단이며, 공개 실행 서버는 여전히 별도 결정이다.

@@ -114,7 +114,6 @@ def main() -> int:
                 sandbox_url=sandbox_url,
                 sandbox_token=EVAL_SANDBOX_TOKEN,
                 sandbox_db_path=sandbox_db,
-                case_ids=tuple(args.case_id) if args.case_id is not None else None,
             )
         elif args.mode == "stability":
             result = run_stability_evaluation(settings, output_dir, repeats=args.repeats)
@@ -126,6 +125,7 @@ def main() -> int:
                 sandbox_url=sandbox_url,
                 sandbox_token=EVAL_SANDBOX_TOKEN,
                 sandbox_db_path=sandbox_db,
+                case_ids=tuple(args.case_id) if args.case_id is not None else None,
             )
         summary = result["summary"]
         print(json.dumps({"output_dir": str(output_dir), "summary": {k: v for k, v in summary.items() if k not in {"failure_cases"}}}, ensure_ascii=False, indent=2))

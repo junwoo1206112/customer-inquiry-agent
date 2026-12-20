@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from app.corpus import load_corpus
 from app.evaluate import DatasetError, load_split, select_development_cases, validate_dataset
 from app.retrieval import select_retrieval_hits
 from app.text import split_questions
+from scripts.analyze_p8_diagnosis import analyze
 
 DATASET = Path(__file__).resolve().parents[1] / "fixtures" / "datasets_p8"
 
@@ -31,3 +33,18 @@ def test_development_selection_rejects_bad_ids_and_preserves_order():
     for ids in ((), ("dev-017", "dev-017"), ("p7-hold-017",)):
         with pytest.raises(DatasetError):
             select_development_cases(rows, ids)
+
+
+def test_repeated_evidence_audit_rejects_stream_digest_tamper(tmp_path):
+    root = DATASET.parents[1]
+    runs = [root / "evidence" / "runs" / name for name in ("p8-dev-repeat-1", "p8-dev-repeat-2")]
+    stream_path = root / "evidence" / "p8-stream-repeats.json"
+    result = analyze(runs, stream_path, DATASET)
+    assert result["denominators"]["product_calls"] == 6
+    assert result["product"]["model_timeouts"] == 4
+    altered = json.loads(stream_path.read_text(encoding="utf-8"))
+    altered["manifest"]["model_digest"] = "wrong"
+    bad_path = tmp_path / "stream.json"
+    bad_path.write_text(json.dumps(altered), encoding="utf-8")
+    with pytest.raises(ValueError, match="stream diagnostic source"):
+        analyze(runs, bad_path, DATASET)
