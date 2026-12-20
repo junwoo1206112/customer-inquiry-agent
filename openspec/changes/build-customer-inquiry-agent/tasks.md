@@ -1,5 +1,7 @@
 # Phase plan and tasks
 
+P6 단일 질문 구조화 출력 후보의 구현·평가 상태는 `openspec/changes/constrain-single-question-output/tasks.md`를 따른다. 기존 로컬 MVP의 기본 JSON 모드는 유지한다.
+
 상태: 2026-12-19 로컬 MVP 및 안전 보강 완료. 아래 체크박스는 실제 검증 결과가 있는 항목만 완료다. 남은 작업의 실행 순서와 증거 기준은 문서 끝의 인수 계획을 따른다.
 
 후속 P3 검색·모델 품질 실험의 세부 수용 조건과 진행 상태는 `openspec/changes/harden-quality-evidence/tasks.md`를 따른다. 원본 Phase 완료 수치를 P3 결과로 옮기지 않는다.

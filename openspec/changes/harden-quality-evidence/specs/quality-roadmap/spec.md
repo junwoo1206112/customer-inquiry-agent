@@ -1,5 +1,14 @@
 ## ADDED Requirements
 
+### Requirement: QA-06 P6 model output contract audit
+
+시스템은 모델 출력 형식 후보를 기본 off로 두고 실제 제안 스키마·검색 ref와 일치하도록 검증해야 한다(SHALL). 새로운 합성 holdout에서 같은 코드·모델 조건으로 짝 평가하고 안전·성공·지연 기준 미달 시 승급해서는 안 된다(MUST).
+
+#### Scenario: Single-question schema candidate
+
+- **WHEN** 단일 질문의 구조화 응답 후보를 평가하면
+- **THEN** 사용한 schema/JSON 모드와 해시, 서버 게이트·HOLD·승인·POST 결과를 사례별로 기록하고 기존 공개 holdout을 승급 분모로 사용하지 않는다.
+
 ### Requirement: QA-01 Preserve safety before quality promotion
 
 후속 구현은 근거로 뒷받침되지 않는 초안과 티켓 응답 불일치를 승인·실행 성공으로 확정하지 않아야 한다(MUST). 동시 재조정은 최종 상태를 일관되게 유지해야 한다(MUST).

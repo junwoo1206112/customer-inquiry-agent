@@ -38,6 +38,11 @@
 - **WHEN** 모델 어댑터가 loopback이 아닌 URL, 프록시 환경 변수, 리다이렉트를 만나면
 - **THEN** 어댑터는 외부 연결을 시도하지 않고 실패를 반환하며 시스템은 `HOLD`로 처리한다.
 
+#### Scenario: Optional single-question response schema
+
+- **WHEN** P6 구조화 응답 옵션을 켜고 서버 질문이 하나이면
+- **THEN** 모델 응답의 현재 필드 계약을 반영한 schema를 요청하되 기존 게이트와 HOLD·승인·실행 검사를 그대로 적용한다. 기본값은 꺼져 있다.
+
 ### Requirement: CI-03 Evidence and question coverage gate
 
 서버는 문의의 각 질문을 `SUPPORTED`, `UNSUPPORTED`, `UNCERTAIN` 중 하나로 기록하고 인용의 원문 위치·문서 버전·검색 문맥·적용 조건·정책 충돌을 확인해야 한다(SHALL). 인용 문자열 일치만으로 사실성이 증명된다고 간주해서는 안 된다(MUST). 모델이 문의의 질문 항목을 누락하거나 중복 처리하면 게이트는 통과시켜서는 안 된다(MUST).

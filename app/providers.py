@@ -135,24 +135,22 @@ def build_messages(
 def build_response_schema(questions: list[str], hits: list[RetrievalHit]) -> dict[str, Any]:
     categories = ["shipping", "refund", "exchange", "order_change", "product", "other"]
     statuses = ["SUPPORTED", "UNSUPPORTED", "UNCERTAIN"]
-    doc_ids = sorted({hit.doc_id for hit in hits}) or ["no_document"]
-    versions = sorted({hit.doc_version for hit in hits}) or ["no_version"]
-    section_ids = sorted({hit.section_id for hit in hits}) or ["no_section"]
-    count = len(questions)
-    indexes = list(range(count)) if count else [0]
+    if len(questions) != 1:
+        raise ValueError("single-question response schema requires one question")
+    refs = [f"D{hit.rank}" for hit in hits]
     return {
         "type": "object",
         "properties": {
             "category": {"type": "string", "enum": categories},
             "questions": {
                 "type": "array",
-                "minItems": count,
-                "maxItems": count,
+                "minItems": 1,
+                "maxItems": 1,
                 "items": {
                     "type": "object",
                     "properties": {
-                        "index": {"type": "integer", "enum": indexes},
-                        "text": {"type": "string"},
+                        "index": {"type": "integer", "enum": [0]},
+                        "text": {"type": "string", "enum": [questions[0]]},
                         "status": {"type": "string", "enum": statuses},
                         "citation_ids": {"type": "array", "items": {"type": "string"}},
                     },
@@ -162,16 +160,15 @@ def build_response_schema(questions: list[str], hits: list[RetrievalHit]) -> dic
             },
             "citations": {
                 "type": "array",
+                "maxItems": min(3, len(refs)),
                 "items": {
                     "type": "object",
                     "properties": {
                         "id": {"type": "string"},
-                        "doc_id": {"type": "string", "enum": doc_ids},
-                        "doc_version": {"type": "string", "enum": versions},
-                        "section_id": {"type": "string", "enum": section_ids},
+                        "ref": {"type": "string", "enum": refs or ["D0"]},
                         "quote": {"type": "string"},
                     },
-                    "required": ["id", "doc_id", "doc_version", "section_id", "quote"],
+                    "required": ["id", "ref", "quote"],
                     "additionalProperties": False,
                 },
             },
@@ -184,9 +181,8 @@ def build_response_schema(questions: list[str], hits: list[RetrievalHit]) -> dic
                             "command": {"type": "string", "enum": ["create_ticket"]},
                             "category": {"type": "string", "enum": categories},
                             "summary": {"type": "string"},
-                            "draft": {"type": "string"},
                         },
-                        "required": ["command", "category", "summary", "draft"],
+                        "required": ["command", "category", "summary"],
                         "additionalProperties": False,
                     },
                     {"type": "null"},
@@ -196,6 +192,21 @@ def build_response_schema(questions: list[str], hits: list[RetrievalHit]) -> dic
         "required": ["category", "questions", "citations", "draft", "ticket_action"],
         "additionalProperties": False,
     }
+
+
+def response_schema_sha256(schema: dict[str, Any]) -> str:
+    return hashlib.sha256(
+        json.dumps(schema, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def select_response_format(
+    questions: list[str], hits: list[RetrievalHit], *, structured_output: bool
+) -> tuple[str | dict[str, Any], str, str | None]:
+    if structured_output and len(questions) == 1:
+        schema = build_response_schema(questions, hits)
+        return schema, "single-question-schema-v1", response_schema_sha256(schema)
+    return "json", "json-v1", None
 
 
 def _extract_json_text(content: str) -> str:
@@ -219,6 +230,7 @@ class OllamaProvider:
         self.seed = settings.model_seed
         self.prompt_version = settings.prompt_version
         self.grounded_draft = settings.model_grounded_draft
+        self.structured_output = settings.model_structured_output
         if self.grounded_draft:
             self.prompt_version += "+grounded-draft-v1"
         self.max_bytes = settings.max_http_response_bytes
@@ -277,11 +289,14 @@ class OllamaProvider:
         )
         if _retry:
             messages.append({"role": "user", "content": RETRY_PROMPT})
+        response_format, _, _ = select_response_format(
+            questions, hits, structured_output=self.structured_output
+        )
         request_body = {
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "format": "json",
+            "format": response_format,
             "options": {"temperature": 0, "seed": self.seed, "num_ctx": 4096},
         }
         try:

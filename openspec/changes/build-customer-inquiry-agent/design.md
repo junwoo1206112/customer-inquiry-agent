@@ -1,5 +1,7 @@
 # Technical design
 
+P6 후속 범위: 단일 질문에서만 기본 off JSON Schema 응답 후보를 요청한다. `ref`·`ticket_action`의 실제 계약과 schema를 맞추고 출력 후 기존 게이트를 유지한다. 복수 질문·미지원 모델 응답은 기존 JSON/HOLD 경계를 따른다. 잠긴 새 holdout의 짝 결과는 `constrain-single-question-output` 변경에서 관리한다.
+
 상태: 2026-12-15 2차 A·B·C 교차검증 반영. 환경·버전·수치는 구현 시 측정하고 `evidence/`와 `README.md`에 기록한다.
 
 ## 1. 경계와 구성

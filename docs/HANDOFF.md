@@ -266,6 +266,8 @@ P5 착수: 사용자가 공개 실행 대신 로컬 모델·검색 품질 개선
 
 P5 완료: 고정 커밋 `df1a81e7e4d8b7b57f1843bdd70ebf2a340bf9c0`의 [Actions run 50626478740](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50626478740)은 Python 테스트·OpenSpec strict 포함 성공했다. 새 LF SHA 잠금 합성 holdout 20건에서 같은 커밋·모델 digest로 검색 off/on을 각각 한 번 실행했다. `python scripts/compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json`은 manifest·JSONL·승인/POST/티켓 감사와 검색 snapshot을 검산했다. 기대 티켓 성공 1/16→2/16(후보만 2·기준선만 1), 정답 HOLD 양쪽 4/4·티켓 0, 무승인 POST/중복 티켓 0, 타임아웃 각 3, 후보 p95 120.53초다. 순증 ≥4와 p95 ≤30초 게이트에 실패해 기본 off를 유지한다. [P5 결과](../evidence/p5-focused-retrieval-evaluation.md)와 [사전 등록](../evidence/p5-preregistration.md)에 명령·분모·제한을 기록했다. 다음 품질 실험은 새 자료·새 사전 등록으로 진행하고, 기존 P5 holdout을 튜닝에 재사용하지 않는다.
 
+P6 착수: P5 실제 모델 실패는 기대 실행 16건 중 초안·인용 불일치 10, 명령 누락 7(중첩 4)이었고 전체 타임아웃 3건은 두 질문에서 나타났다. 미사용 `build_response_schema()`는 현재 `ref`와 `ticket_action` 필드와 불일치한다. A/B/C 검토 뒤 단일 질문에서만 사용되는 기본 off schema 후보를 선택했다. 복수 질문 타임아웃의 원인이 확인되지 않아 25초 제한을 성공 개선책으로 섞지 않는다. 기존 P3의 초안 복사 지시는 승급 실패했으므로 이번에는 프롬프트를 유지하고 출력 형식만 비교한다. 영향 범위는 Ollama 요청 형식·평가 manifest/사례·새 잠긴 holdout·비교기이며, 서버 게이트·승인·도구·검색은 유지한다. `constrain-single-question-output` spec/design/tasks와 원본·감사 계약을 코드보다 먼저 갱신했다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

@@ -62,3 +62,11 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 - [x] P3 실패·질문별 검색셋을 A/B/C로 교차 분석하고 후보 1종과 안전·성공·지연 기준을 사전 고정한다. (`docs/INTERVIEW_LEDGER.md`, `evidence/p5-preregistration.md`)
 - [x] 새 합성 holdout·질문 정답·독립성/SHA 검사 후 실제 모델 off/on 각 1회와 짝 검산을 수행한다. (`python scripts/validate_p5_dataset.py`, `python scripts/compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json`)
 - [x] 결과에 따라 기본값 유지/승급을 결정하고 원시 증거·한계·원격 CI를 기록한다. (기본 off, `evidence/p5-focused-retrieval-evaluation.md`, [Actions run 50626478740](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50626478740) 성공)
+
+## P6 — 단일 질문 구조화 출력 실험
+
+사용자는 P5 다음 구현도 같은 방식으로 위임했다. 후보와 평가 게이트는 `constrain-single-question-output` 변경에서 관리하며, Q2/P3/P5 holdout은 개발 진단으로만 쓴다.
+
+- [ ] 실제 모델 출력 실패·schema 불일치·타임아웃을 A/B/C로 분해하고 후보와 수용 기준을 고정한다.
+- [ ] 새 holdout SHA와 기본 off 구현·게이트 회귀를 검증한다.
+- [ ] 실제 로컬 모델 짝 run·감사 비교·승급 판정·원격 CI·인수 증거를 기록한다.

@@ -1,0 +1,19 @@
+{
+  "splits": {
+    "dev": {
+      "count": 20,
+      "file": "dev.jsonl",
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "count": 20,
+      "file": "holdout.jsonl",
+      "sha256": "4de2f064cdb8e0f43ca1205c8e74bd7a78f10232cae3443603dcf75a9ef8c727"
+    }
+  },
+  "author": "ai-assisted-synthetic-p6",
+  "version": "dataset-p6-2026-12-20.1",
+  "note": "AI-authored synthetic questions and annotations; no independent human review. Retrieval top1/top3 exposure was not a selection criterion. Shared policy topics remain a semantic overlap limitation.",
+  "license": "CC0-1.0",
+  "synthetic": true
+}
