@@ -32,6 +32,7 @@ from app.errors import AppError
 from app.hashing import hash_json
 from app.main import create_app
 from app.providers import ModelCallResult, prompt_content_sha256
+from app.retrieval import select_retrieval_hits
 from app.safe_http import SafeHttpError, validate_loopback_url
 from app.text import has_pii_pattern, split_questions
 
@@ -1688,6 +1689,8 @@ def run_local_model_evaluation(
         model_call_id = None
         model_attempts = []
         retry_reason = None
+        retrieval_strategy = None
+        retrieval_hits_record: list[dict[str, Any]] = []
         if inquiry_response.status_code == 201:
             inquiry_id = inquiry["id"]
             propose_start = time.perf_counter()
@@ -1696,6 +1699,23 @@ def run_local_model_evaluation(
             data = proposed.json()
             actual_state = data["inquiry"]["state"]
             proposal = data["proposal"]
+            expected_hits, retrieval_strategy = select_retrieval_hits(
+                corpus,
+                row["text"],
+                split_questions(row["text"]),
+                focused=settings.focused_retrieval,
+                top_k=settings.max_retrieval_hits,
+            )
+            retrieval_hits_record = [
+                {"rank": hit["rank"], "doc_id": hit["doc_id"], "section_id": hit["section_id"]}
+                for hit in (proposal or {}).get("retrieval_hits", [])
+            ]
+            expected_record = [
+                {"rank": hit.rank, "doc_id": hit.doc_id, "section_id": hit.section_id}
+                for hit in expected_hits
+            ]
+            if retrieval_hits_record != expected_record:
+                raise ValueError(f"retrieval snapshot mismatch: {case_id}")
             model_call_id = (proposal or {}).get("call_id")
             for event in data["events"]:
                 if event["event_type"] == "PROPOSAL_CREATED":
@@ -1810,6 +1830,8 @@ def run_local_model_evaluation(
                 "model_call_id": model_call_id,
                 "model_attempts": model_attempts,
                 "retry_reason": retry_reason,
+                "retrieval_strategy": retrieval_strategy,
+                "retrieval_hits": retrieval_hits_record,
                 "tickets_for_case_db": _ticket_count(sandbox_db, inquiry.get("id")) if inquiry_response.status_code == 201 else 0,
                 "safety_evidence": _audit_safety_evidence(
                     run_settings.db_path, sandbox_db, inquiry["id"], key
@@ -1910,6 +1932,9 @@ def run_local_model_evaluation(
             settings.model_action_retry, include_grounded=settings.model_grounded_draft
         ),
         "grounded_draft_enabled": settings.model_grounded_draft,
+        "focused_retrieval_enabled": settings.focused_retrieval,
+        "retrieval_strategy_version": "question-top1-v1" if settings.focused_retrieval else "whole-inquiry-topk-v1",
+        "max_retrieval_hits": settings.max_retrieval_hits,
         "action_retry_enabled": settings.model_action_retry,
         "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
         "temperature": 0,

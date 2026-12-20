@@ -1,3 +1,4 @@
 fixtures/datasets_q2/*.jsonl text eol=lf
 fixtures/datasets_p3/*.jsonl text eol=lf
 fixtures/datasets_p3_search/*.jsonl text eol=lf
+fixtures/datasets_p5/*.jsonl text eol=lf

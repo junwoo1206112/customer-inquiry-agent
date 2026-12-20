@@ -101,3 +101,12 @@ CI는 저장소에 있는 모든 OpenSpec 변경의 필수 파일과 CLI strict 
 
 - **WHEN** 공개 배포를 검토하는 다음 작업자가 P4 증거를 읽으면
 - **THEN** 인증·비밀·요청 제한·저장·네트워크·품질의 미충족 사항과 공개 서버 미배포 상태를 확인할 수 있다.
+
+### Requirement: QA-05 P5 search candidate uses fresh evidence
+
+P5 검색 후보는 기본 off 상태에서 새 합성 holdout의 검색 노출과 실제 모델 인용·티켓 성공을 분리 평가해야 한다(MUST). 기존 P3/Q2 holdout 결과만으로 승급해서는 안 된다(SHALL).
+
+#### Scenario: New search experiment
+
+- **WHEN** 질문별 top 1 후보를 시험하면
+- **THEN** 같은 코드·모델·프롬프트·코퍼스에서 off/on 각 1회 실행하고 새 질문별 정답셋·감사 행으로 안전·품질·지연 게이트를 검산한다.

@@ -1,0 +1,19 @@
+{
+  "splits": {
+    "dev": {
+      "count": 20,
+      "file": "dev.jsonl",
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "count": 20,
+      "file": "holdout.jsonl",
+      "sha256": "008633b74ce371d75d0ea9d7485ab5c7fa71f20bb94fee2b156b373dcdbe13f0"
+    }
+  },
+  "author": "ai-assisted-synthetic-p5",
+  "version": "dataset-p5-2026-12-20.1",
+  "note": "AI 보조 합성 작성·주석. 독립 인간 검토 없음. top1/top3 정답 노출을 작성 조건으로 사용하지 않음.",
+  "license": "CC0-1.0",
+  "synthetic": true
+}

@@ -261,6 +261,8 @@ P4 후속 점검에서 Docker 이미지에 `LOCAL_CONTAINER_DEMO=1`이 기본 �
 
 P4 최종 검증: 강화 커밋 `338ca179c55e6a394f096d2b303e222bd4774c12`의 [Actions run 50616306782](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50616306782)은 Python 테스트·Compose 노출 검사·OpenSpec strict 모두 성공했다. 같은 커밋의 `evidence/runs/p4-contract-guarded`는 계약 22/22·보안 시도 13/13 차단·무승인 POST 0·중복 티켓 추가 0이다. 미충족 공개 서비스 조건과 실배포 부재는 [P4 증거](../evidence/p4-local-exposure-readiness.md)에 기록한다.
 
+P5 착수: 사용자가 공개 실행 대신 로컬 모델·검색 품질 개선을 선택했다. P3 공개 holdout은 개발 진단용으로만 사용한다. P3 새 합성 검색셋에서 답변 가능한 22문항은 모두 1위 정답이었지만 top 3 후보 적합성은 22/75였고, 실제 모델 실행은 1/16이었다. A/B/C 교차검토에서 초안/명령/상태 오류도 확인했다. 서버가 초안을 대신 쓰는 안은 이번 후보에서 제외하고, 질문별 top 1 검색 결과를 최대 3개 제시하는 기본 off 단일 후보를 `focus-question-retrieval` OpenSpec spec·design·tasks에 코드보다 먼저 고정했다. 영향 범위는 검색 선택·평가 manifest·새 합성 holdout·비교기·증거이며, 승인·도구 경계는 유지한다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

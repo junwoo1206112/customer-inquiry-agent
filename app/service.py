@@ -20,6 +20,7 @@ from app.hashing import (
     tool_args_hash,
 )
 from app.providers import ModelCallResult, ModelProvider, build_provider
+from app.retrieval import select_retrieval_hits
 from app.safe_http import SafeHttpError, base_port, validate_loopback_url
 from app.sandbox_client import SandboxCallResult, SandboxClient
 from app.text import has_pii_pattern, split_questions
@@ -302,7 +303,13 @@ class WorkflowService:
 
         corpus = self.load_corpus()
         questions = split_questions(text)
-        hits = corpus.search(text, top_k=self.settings.max_retrieval_hits)
+        hits, _ = select_retrieval_hits(
+            corpus,
+            text,
+            questions,
+            focused=self.settings.focused_retrieval,
+            top_k=self.settings.max_retrieval_hits,
+        )
         try:
             call = self.provider.propose(
                 inquiry_id=inquiry_id,
