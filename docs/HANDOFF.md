@@ -259,6 +259,8 @@ P4 원격 검증: 구현 커밋 `f1677832c186afad9d6b64e455d3ad24b05417d2`의 [A
 
 P4 후속 점검에서 Docker 이미지에 `LOCAL_CONTAINER_DEMO=1`이 기본 탑재되어 직접 `docker run`도 내부 wildcard를 허용하는 공백을 발견했다. 이 표식을 `docker-compose.yml`의 서비스 환경으로 옮기고 최종 Compose 검사에 필수 조건을 추가했다. 기본 이미지 직접 실행은 비영 종료하고 Compose fixture 경로는 재빌드·포트·HTTP·재시작 검증을 통과했다. 영향을 받는 OpenSpec `guard-local-exposure` spec/design과 테스트를 갱신했으며 최종 CI 근거는 후속 커밋에 기록한다.
 
+P4 최종 검증: 강화 커밋 `338ca179c55e6a394f096d2b303e222bd4774c12`의 [Actions run 50616306782](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50616306782)은 Python 테스트·Compose 노출 검사·OpenSpec strict 모두 성공했다. 같은 커밋의 `evidence/runs/p4-contract-guarded`는 계약 22/22·보안 시도 13/13 차단·무승인 POST 0·중복 티켓 추가 0이다. 미충족 공개 서비스 조건과 실배포 부재는 [P4 증거](../evidence/p4-local-exposure-readiness.md)에 기록한다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

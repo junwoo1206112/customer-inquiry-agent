@@ -1,9 +1,9 @@
 {
   "provider": "fixture",
-  "inquiry_id": "inq_6e5a1045ab454f89",
-  "ticket_id": "TKT-744C2570345C",
-  "idempotency_key": "compose-42cf48d8c65849a1be41dca8622bdb2b",
-  "hold_inquiry_id": "inq_2759d59edd4d4059",
+  "inquiry_id": "inq_e13e0e0184c241ad",
+  "ticket_id": "TKT-48BED229AB9A",
+  "idempotency_key": "compose-8b78034eb0f44d6e8a01030fbeb6e7cf",
+  "hold_inquiry_id": "inq_6505928829df4ee5",
   "checks": [
     "unapproved_409",
     "approved_post_get",
