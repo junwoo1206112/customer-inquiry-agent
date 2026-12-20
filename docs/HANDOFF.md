@@ -2,6 +2,8 @@
 
 작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P7 로컬 범위 완료** (공개 실행 서버 배포 제외). P7 복수 질문 25초 읽기 대기 후보는 새 합성 holdout의 제안 p95를 120.39초→25.41초로 낮췄으나 복수 질문 기대 티켓 성공은 양쪽 0/4, 예비 짝에서는 기준선 성공 손실 1건이 있어 기본 off로 유지한다. [P7 증거](../evidence/p7-model-wait-evaluation.md), `bound-multi-question-wait`·`harden-quality-evidence` OpenSpec 변경을 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
+포트폴리오 마감 전 [점검 기록](../evidence/portfolio-release-audit.md)에서 최신 합성 평가의 표현·재현 명령과 로컬 신뢰 경계를 보강했다. 공개 사이트 카드의 최신 수치·링크 수정은 [초안 PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)에 준비했으며 **아직 공개 페이지에 반영되지 않았다**. 병합 후 Pages 배포와 실제 화면 재확인이 남았다.
+
 ## 다음 인수자의 실행 순서
 
 기존 R0~R4와 P0~P6는 각 OpenSpec 작업 목록과 증거를 따른다. **P7 구현·평가는 `openspec/changes/bound-multi-question-wait/tasks.md`와 `evidence/p7-model-wait-evaluation.md`**에 있다. P5 검색·P6 구조화 출력·P7 복수 질문 대기 후보는 기본 off다. P7 최종 짝은 기계적 게이트를 통과했지만 복수 질문 성공 0/4와 예비 반복 변동 때문에 기본값 승급을 보류했다. 다음 품질 실험은 생성 정체 원인과 성공률을 분해하고 새 독립 holdout·사전 등록·반복 평가가 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
@@ -16,6 +18,7 @@
 | P5 | 질문별 검색 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p5-preregistration.md`, `evidence/p5-focused-retrieval-evaluation.md`, 두 원시 run·비교 JSON |
 | P6 | 단일 질문 구조화 출력 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p6-preregistration.md`, `evidence/p6-structured-output-evaluation.md`, 두 원시 run·비교 JSON |
 | P7 | 복수 질문 25초 읽기 후보 구현·최종 짝 평가 완료, 기본 off | `evidence/p7-preregistration.md`, `evidence/p7-model-wait-evaluation.md`, 최종·예비 원시 run과 비교 JSON |
+| 포트폴리오 마감 | A/B/C 점검·프로젝트 문서 보강 완료, 공개 카드 PR 검토·게시 후 재확인 대기 | `evidence/portfolio-release-audit.md`, 사이트 초안 PR #1, Pages 배포 run·실제 화면 |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 

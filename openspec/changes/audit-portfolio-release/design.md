@@ -1,0 +1,17 @@
+# Portfolio release audit design
+
+## Scope
+
+The project README, evidence handoff, and the existing public GitHub Pages card are the visitor entry points. Historical R3 video and its dated evidence remain immutable. The latest P7 paired run remains the only P7 final run; the preliminary pair is a stability observation, not promotion evidence.
+
+## Copy contract
+
+- Label the video as fixture and the ticket API as a local sandbox.
+- Date and separate the old 5/16 result from the newer P7 1/16 on a different synthetic holdout. Never present their difference as a measured trend.
+- Show the latest evidence from the public card. Keep direct links to video, Docker, and CI.
+- State that `synthetic=true` is a caller assertion and the PII regex blocks recognized forms only. Read endpoints and the ticket sandbox are intended for a trusted loopback host; the sandbox token is not a production authorization system.
+- Define comparator `promote=true` as mechanical gate pass and the documented default decision as off.
+
+## Reproducibility
+
+Use a unique run tag to produce two nonexisting P7 output paths and pass those exact paths to the comparator. Do not overwrite historical evidence. Verify Markdown local links, public HTTP links, SHA, local tests and remote OpenSpec strict CI. Current public rendering is a separate check from HTTP 200.

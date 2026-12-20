@@ -6,6 +6,8 @@
 
 > 이 저장소는 합성 데이터와 로컬 샌드박스만 다룬다. 실제 고객 문의, 실제 CRM·결제·환불·배송 시스템, 운영 품질·성과와는 연결되지 않는다. 모든 평가 수치는 `자체 작성 합성 평가`이며 독립 인간 검토나 외부 고객 검증이 아니다.
 
+**마감 점검 기준:** 시연 영상은 고정 fixture로 안전 흐름을 보여준다. 실제 모델의 과거 5/16(2026-12-15, 안전 보강 전)과 최신 P7 **1/16**(별도 합성 holdout)은 서로 다른 자료·코드에서 나온 수치이므로 성능 추세가 아니다. [최신 평가와 한계](evidence/p7-model-wait-evaluation.md)를 먼저 확인한다. 공개 실행 서버는 없다.
+
 [57.6초 시연 영상](docs/media/r3-demo.webm)은 고정 fixture 모델과 실제 loopback 샌드박스 HTTP의 승인 전 차단→근거 검토→사람 승인→티켓 생성·조회→HOLD 승인 차단을 보여준다. 실제 `qwen2.5:3b` 품질은 별도 [합성 holdout 평가](evidence/runs/20261215T145000Z_local_model_holdout_final/report.md)에서 기대 티켓 실행 5/16이었다(안전 보강 전 코드). 영상 재생·HTTP 검증 기록은 [R3 증거](evidence/r3-publication.md)에 있다.
 
 후속 [Q1 제안 상태 보강](evidence/q1-proposal-integrity.md)으로 모든 질문을 지원한다고 하면서 티켓 명령을 누락한 제안은 이제 승인 후 실행 오류 대신 `NO_TICKET_ACTION` HOLD가 된다. 별도 실제 모델 **개발셋** 20건에서 누락 이유 9건, 기대 티켓 실행 6/16을 관찰했다. 이는 모델 성공률 개선 결과가 아니다. 공개 실행 서버는 배포하지 않으며 [R4 결정](docs/INTERVIEW_LEDGER.md)을 따른다.
@@ -123,6 +125,20 @@ $env:MODEL_STRUCTURED_OUTPUT='0'; python scripts\run_eval.py --mode local_model 
 $env:MODEL_STRUCTURED_OUTPUT='1'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p6-candidate-holdout
 python scripts\compare_p6_runs.py evidence/runs/p6-baseline-holdout evidence/runs/p6-candidate-holdout --output evidence/p6-paired-comparison.json
 
+# P7: 고유한 출력 경로에서 복수 질문 읽기 제한 off/on 비교
+$env:DATASET_DIR='fixtures/datasets_p7'; $env:MODEL_ACTION_RETRY='0'; $env:MODEL_GROUNDED_DRAFT='0'; $env:FOCUSED_RETRIEVAL='0'; $env:MODEL_STRUCTURED_OUTPUT='0'; $env:MAX_RETRIEVAL_HITS='3'
+$p7Tag=[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$p7Base="evidence/runs/p7-recheck-$p7Tag-baseline"
+$p7Candidate="evidence/runs/p7-recheck-$p7Tag-candidate"
+if ((Test-Path $p7Base) -or (Test-Path $p7Candidate)) { throw 'P7 출력 경로가 이미 존재합니다. 새 태그를 사용하세요.' }
+Remove-Item Env:MODEL_MULTI_READ_TIMEOUT_SECONDS -ErrorAction SilentlyContinue
+python scripts\run_eval.py --mode local_model --split holdout --output $p7Base
+if ($LASTEXITCODE -ne 0) { throw 'P7 기준선 실행 실패' }
+$env:MODEL_MULTI_READ_TIMEOUT_SECONDS='25'
+python scripts\run_eval.py --mode local_model --split holdout --output $p7Candidate
+if ($LASTEXITCODE -ne 0) { throw 'P7 후보 실행 실패' }
+python scripts\compare_p7_runs.py $p7Base $p7Candidate --output "evidence/p7-recheck-$p7Tag.json"
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -140,19 +156,20 @@ python scripts\validate_openspec.py
 - Q2 별도 평가셋: `fixtures/datasets_q2/`의 기존 개발셋 20건 복제와 새 holdout 40건(실행 기대 32·HOLD 8). `python scripts/validate_q2_dataset.py`로 SHA·이전 데이터 분리·검색 가능한 근거를 검증한다. [Q2 결과](evidence/q2-reproposal-evaluation.md)에서 재제안 off/on 모두 실행 6/32, 추가 성공 0, 후보 p95 악화로 기본값 off를 유지했다.
 - P5 별도 평가셋: `fixtures/datasets_p5/`의 새 holdout 20건(실행 기대 16·HOLD 4). `python scripts/validate_p5_dataset.py`로 SHA·기존 자료 분리·질문별 정답을 검사한다. [사전 등록](evidence/p5-preregistration.md)과 [짝 평가](evidence/p5-focused-retrieval-evaluation.md)는 검색 노출과 모델 선택 인용을 별도 분모로 보고한다.
 - P6 별도 평가셋: `fixtures/datasets_p6/`의 새 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 14·복수 질문 6). `python scripts/validate_p6_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p6-preregistration.md)과 [짝 평가](evidence/p6-structured-output-evaluation.md)는 과거 자료와의 정책 주제 중복 위험을 명시한다.
+- P7 별도 평가셋: `fixtures/datasets_p7/`의 새 합성 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 12·복수 질문 8). `python scripts/validate_p7_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p7-preregistration.md)과 [짝 평가](evidence/p7-model-wait-evaluation.md)는 과거 자료와 정책 정답을 공유하는 한계를 명시한다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
 ## 설계·안전 경계 요약
 
-- **합성 전용**: `synthetic: true` 필수, 이메일·전화번호·주민등록번호 형태 422 거절.
+- **합성 전용 입력 계약**: `synthetic: true` 필수, 인식한 이메일·전화번호·주민등록번호 패턴은 422 거절. 이 표지는 요청자의 선언이고 정규식은 모든 개인정보를 판별하지 못한다. 실제 고객 정보는 입력하지 않는다.
 - **서버 게이트**: 모델 출력 스키마, 서버 선분절 질문 인덱스 완전 커버, 검색 참조 `ref` 해석, 원문 부분 문자열·스냅샷 버전·적용 조건·상충 규칙, 지시 우회 패턴 보수적 HOLD, `create_ticket`만 허용.
 - **승인 결속**: canonical JSON SHA-256. 제안·인용 문서 버전·코퍼스 지문·실제 티켓 인자·검토자 ID를 해시로 묶고 실행 직전 트랜잭션 안에서 재검증. 불일치 시 409 + `APPROVAL_INVALIDATED` + POST 0.
-- **인증**: API는 `X-Reviewer-Token`, UI는 로그인 후 HMAC 서명 HttpOnly 쿠키. `reviewer_id`는 서버가 결정한다.
+- **인증**: 검토·실행 API는 `X-Reviewer-Token`, UI 검토·실행은 로그인 후 HMAC 서명 HttpOnly 쿠키를 쓴다. 생성·목록·상세·이벤트·티켓 조회 API는 인증이 없으므로 신뢰하는 로컬 호스트에서만 사용한다. `reviewer_id`는 서버가 결정한다.
 - **HTTP 경계**: IP 리터럴 loopback만 허용(`localhost` 문자열·비loopback·https 거절), 환경 프록시 무시(`trust_env=False`), 리다이렉트 미추적, 응답 크기·타임아웃 제한, 요청 ID 기록.
 - **도구 실행**: 제안당 실행 1레코드·멱등키 UNIQUE, `BEGIN IMMEDIATE` 직렬화. 타임아웃/5xx는 같은 멱등키로 최대 2회 재시도 후 `by-key` 조회 재조정. 불확실하면 `EXECUTION_UNCERTAIN`; 조회로 미생성 확인 시에만 같은 키 재시도 허용.
 - **감사**: 이벤트·티켓 UPDATE/DELETE 금지 SQLite 트리거, 이벤트 해시 체인(외부 신뢰 앵커는 아님).
-- **로컬 데모 한계**: 기본 토큰·SQLite·단일 검토자·단일 프로세스 인증이며 공개 배포용 설계가 아니다.
+- **로컬 데모 한계**: 기본 토큰·SQLite·단일 검토자·단일 프로세스 인증이며 공개 배포용 설계가 아니다. 샌드박스의 별도 토큰은 게이트웨이 승인 기록을 검사하지 않으므로, 무승인 POST 0 수치는 평가한 게이트웨이 경로에만 적용된다. 같은 호스트의 다른 프로세스를 신뢰하는 로컬 전제다.
 
 ## Docker Compose (fixture 런타임 검증 완료)
 
@@ -178,6 +195,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4·P5·P6의 검증은 각각 [P4 증거](evidence/p4-local-exposure-readiness.md), [P5 증거](evidence/p5-focused-retrieval-evaluation.md), [P6 증거](evidence/p6-structured-output-evaluation.md)에 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5·P6 후보는 실험 기능이며 기본 off다.
+- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4~P7의 검증은 [P4](evidence/p4-local-exposure-readiness.md), [P5](evidence/p5-focused-retrieval-evaluation.md), [P6](evidence/p6-structured-output-evaluation.md), [P7](evidence/p7-model-wait-evaluation.md) 증거에 각각 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 최초 게시 검증은 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5·P6·P7 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장

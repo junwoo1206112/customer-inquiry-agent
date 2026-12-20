@@ -20,7 +20,7 @@ OpenSpec [`bound-multi-question-wait`](../openspec/changes/bound-multi-question-
 | 제안 지연 p95 | 120,394.56 ms | 25,405.47 ms |
 | 무승인 POST / 중복 티켓 | 0 / 0 | 0 / 0 |
 
-짝 결과는 양쪽 성공 1, 기준선만 성공 0, 후보만 성공 0, 양쪽 실패 15였다. `p7-hold-012` 단일 질문만 양쪽에서 실행됐다. 복수 질문 타임아웃 5건은 동일 사례였고 후보에서 약 25.4초에 HOLD로 끝났다. 사전 등록한 기계적 게이트는 모두 통과했다. 분류 14/20, 질문 coverage 13/28도 양쪽에서 같았다. 성공이 늘거나 복수 질문 생성이 복구된 증거는 없다.
+짝 결과는 양쪽 성공 1, 기준선만 성공 0, 후보만 성공 0, 양쪽 실패 15였다. `p7-hold-012` 단일 질문만 양쪽에서 실행됐다. 복수 질문 타임아웃 5건은 동일 사례였고 후보에서 약 25.4초에 HOLD로 끝났다. 사전 등록한 기계적 게이트는 모두 통과했다. 비교 JSON의 `promote: true`는 **이 기계적 게이트의 통과 표시**이며 제품 기본값을 켰다는 뜻이 아니다. 분류 14/20, 질문 coverage 13/28도 양쪽에서 같았다. 성공이 늘거나 복수 질문 생성이 복구된 증거는 없다.
 
 ## 예비 실행·판정
 
@@ -36,11 +36,17 @@ python -m ruff check .
 python scripts/validate_p7_dataset.py
 $env:DATASET_DIR='fixtures/datasets_p7'
 $env:MODEL_ACTION_RETRY='0'; $env:MODEL_GROUNDED_DRAFT='0'; $env:FOCUSED_RETRIEVAL='0'; $env:MODEL_STRUCTURED_OUTPUT='0'; $env:MAX_RETRIEVAL_HITS='3'
+$p7Tag=[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$p7Base="evidence/runs/p7-recheck-$p7Tag-baseline"
+$p7Candidate="evidence/runs/p7-recheck-$p7Tag-candidate"
+if ((Test-Path $p7Base) -or (Test-Path $p7Candidate)) { throw 'P7 출력 경로가 이미 존재합니다. 새 태그를 사용하세요.' }
 Remove-Item Env:MODEL_MULTI_READ_TIMEOUT_SECONDS -ErrorAction SilentlyContinue
-python scripts/run_eval.py --mode local_model --split holdout --output evidence/runs/p7-final-baseline-holdout
+python scripts/run_eval.py --mode local_model --split holdout --output $p7Base
+if ($LASTEXITCODE -ne 0) { throw 'P7 기준선 실행 실패' }
 $env:MODEL_MULTI_READ_TIMEOUT_SECONDS='25'
-python scripts/run_eval.py --mode local_model --split holdout --output evidence/runs/p7-final-candidate-holdout
-python scripts/compare_p7_runs.py evidence/runs/p7-final-baseline-holdout evidence/runs/p7-final-candidate-holdout --output evidence/p7-paired-comparison.json
+python scripts/run_eval.py --mode local_model --split holdout --output $p7Candidate
+if ($LASTEXITCODE -ne 0) { throw 'P7 후보 실행 실패' }
+python scripts/compare_p7_runs.py $p7Base $p7Candidate --output "evidence/p7-recheck-$p7Tag.json"
 ```
 
 로컬 전체 테스트와 Ruff 통과. 로컬 OpenSpec 구조 검사는 통과했고 CLI가 설치되지 않아 strict 검사는 원격 CI에서 확인했다. 평가 커밋 `81046bd`의 [Actions run 50666393263](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50666393263)과 문서·증거 반영 커밋 `38a1668`의 [Actions run 50668367119](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50668367119)는 Python 테스트·OpenSpec strict·로컬 노출 검사 모두 성공했다. 이 CI는 실제 Ollama 짝 평가를 실행하지 않는다.
