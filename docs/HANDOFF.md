@@ -1,10 +1,10 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P4 로컬 범위 완료** (공개 실행 서버 배포 제외). P3 실제 모델 새 holdout은 기대 티켓 성공 1/16→1/16로 후보를 승급하지 않았다. [P3 증거](../evidence/p3-search-model-quality.md), [P4 노출·준비 증거](../evidence/p4-local-exposure-readiness.md), `harden-quality-evidence` 및 `guard-local-exposure` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P5 로컬 범위 완료** (공개 실행 서버 배포 제외). P5 실제 모델 새 holdout은 기대 티켓 성공 1/16→2/16로 순증·지연 기준에 실패해 검색 후보를 승급하지 않았다. [P5 증거](../evidence/p5-focused-retrieval-evaluation.md), `focus-question-retrieval`·`harden-quality-evidence` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-기존 R0~R4와 P0~P3는 각 OpenSpec 작업 목록과 증거를 따른다. **현재 P4 로컬 범위는 `openspec/changes/guard-local-exposure/tasks.md`**다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 상태/품질 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
+기존 R0~R4와 P0~P4는 각 OpenSpec 작업 목록과 증거를 따른다. **P5 구현·평가는 `openspec/changes/focus-question-retrieval/tasks.md`와 `evidence/p5-focused-retrieval-evaluation.md`**에 있다. 검색 후보는 기본 off다. 다음 품질 실험은 새 독립 holdout과 사전 등록이 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -13,6 +13,7 @@
 | R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
 | R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
 | R4/P4 | R4 로컬 전용 결정·P4 노출 방지 검증 완료, 공개 실행 배포 범위 밖 | `evidence/p4-local-exposure-readiness.md`, 공개 실행 필요 시 별도 OpenSpec |
+| P5 | 질문별 검색 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p5-preregistration.md`, `evidence/p5-focused-retrieval-evaluation.md`, 두 원시 run·비교 JSON |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 
@@ -262,6 +263,8 @@ P4 후속 점검에서 Docker 이미지에 `LOCAL_CONTAINER_DEMO=1`이 기본 �
 P4 최종 검증: 강화 커밋 `338ca179c55e6a394f096d2b303e222bd4774c12`의 [Actions run 50616306782](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50616306782)은 Python 테스트·Compose 노출 검사·OpenSpec strict 모두 성공했다. 같은 커밋의 `evidence/runs/p4-contract-guarded`는 계약 22/22·보안 시도 13/13 차단·무승인 POST 0·중복 티켓 추가 0이다. 미충족 공개 서비스 조건과 실배포 부재는 [P4 증거](../evidence/p4-local-exposure-readiness.md)에 기록한다.
 
 P5 착수: 사용자가 공개 실행 대신 로컬 모델·검색 품질 개선을 선택했다. P3 공개 holdout은 개발 진단용으로만 사용한다. P3 새 합성 검색셋에서 답변 가능한 22문항은 모두 1위 정답이었지만 top 3 후보 적합성은 22/75였고, 실제 모델 실행은 1/16이었다. A/B/C 교차검토에서 초안/명령/상태 오류도 확인했다. 서버가 초안을 대신 쓰는 안은 이번 후보에서 제외하고, 질문별 top 1 검색 결과를 최대 3개 제시하는 기본 off 단일 후보를 `focus-question-retrieval` OpenSpec spec·design·tasks에 코드보다 먼저 고정했다. 영향 범위는 검색 선택·평가 manifest·새 합성 holdout·비교기·증거이며, 승인·도구 경계는 유지한다.
+
+P5 완료: 고정 커밋 `df1a81e7e4d8b7b57f1843bdd70ebf2a340bf9c0`의 [Actions run 50626478740](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50626478740)은 Python 테스트·OpenSpec strict 포함 성공했다. 새 LF SHA 잠금 합성 holdout 20건에서 같은 커밋·모델 digest로 검색 off/on을 각각 한 번 실행했다. `python scripts/compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json`은 manifest·JSONL·승인/POST/티켓 감사와 검색 snapshot을 검산했다. 기대 티켓 성공 1/16→2/16(후보만 2·기준선만 1), 정답 HOLD 양쪽 4/4·티켓 0, 무승인 POST/중복 티켓 0, 타임아웃 각 3, 후보 p95 120.53초다. 순증 ≥4와 p95 ≤30초 게이트에 실패해 기본 off를 유지한다. [P5 결과](../evidence/p5-focused-retrieval-evaluation.md)와 [사전 등록](../evidence/p5-preregistration.md)에 명령·분모·제한을 기록했다. 다음 품질 실험은 새 자료·새 사전 등록으로 진행하고, 기존 P5 holdout을 튜닝에 재사용하지 않는다.
 
 ## 참고 출처
 

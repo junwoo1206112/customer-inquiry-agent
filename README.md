@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·안전/품질 감사·P4 로컬 노출 방지 구현 및 검증** (2026-12-20, 공개 배포 제외)
+상태: **로컬 MVP·안전/품질 감사·P5 검색 품질 후보 평가 완료** (2026-12-20, 공개 배포 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -13,6 +13,8 @@
 Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로 개선을 확인하지 못해 기본 off를 유지한다. [후속 품질 감사](evidence/quality-audit-20261219.md)의 P0/P1 안전 보강은 [재현·계약 증거](evidence/p1-safety-implementation.md)와 함께 완료했고, P2 [평가 증거 무결성 보강](evidence/p2-evaluation-integrity.md)도 완료했다. P3 [검색·모델 품질 평가](evidence/p3-search-model-quality.md)에서 검색 recall@3은 합성 질문셋 22/22였지만, 새 holdout의 grounded draft 후보는 기대 티켓 실행 **1/16→1/16**으로 승급 기준을 충족하지 못했다. 후보 기본값은 off이며 [페이즈별 작업 계획](openspec/changes/harden-quality-evidence/tasks.md)에 결과와 다음 범위를 기록했다.
 
 P4에서 선택된 로컬 전용 노출 방지를 적용했다. `scripts/run_local.py`의 비loopback `--host` 지정은 시작 전에 실패하며, `python scripts/check_local_exposure.py`로 Compose의 호스트 게시 주소를 검사한다. [P4 검증 기록](evidence/p4-local-exposure-readiness.md)은 실제 로컬 Compose 실행과 공개 배포의 미충족 조건을 구분한다. 공개 실행 서버는 배포하지 않았다.
+
+P5에서는 기본 off인 질문별 top 1 검색 후보를 구현해 [새 합성 holdout](fixtures/datasets_p5/manifest.json)에서 같은 로컬 모델·코드의 짝 평가를 했다. 기대 티켓 성공은 **1/16→2/16**으로 순증 1건이었고, 후보 p95는 약 121초여서 사전 승급 기준을 충족하지 못했다. 정답 HOLD 4/4와 무승인 POST 0은 유지됐다. [P5 평가 증거](evidence/p5-focused-retrieval-evaluation.md)에 원본 run·검색 노출·실패 사례를 연결했다. 기본 검색은 기존 전체 문의 top 3으로 유지한다.
 
 ## 무엇을 증명하는가
 
@@ -67,6 +69,7 @@ python scripts\run_local.py --provider fixture
 | 실제 모델 holdout(1회) | 분류 17/20=0.85, 질문 coverage 16/21=0.7619, 근거 적합률 16/19=0.8421, HOLD precision 4/7=0.5714, HOLD recall 4/4=1.0, 티켓 실행 성공 5/16=0.3125, 정답 HOLD 티켓 0 | [report](evidence/runs/20261215T145000Z_local_model_holdout_final/report.md) |
 | 실제 모델 개발셋(참고) | 분류 19/20=0.95, coverage 15/21=0.7143, 근거 18/25=0.72, HOLD precision 4/8=0.5, recall 4/4=1.0, 티켓 성공 6/16=0.375 | [report](evidence/runs/20261215T144000Z_local_model_dev_final/report.md) |
 | 반복 안정성(6사례×3회) | 정상 2건·상충·주입은 상태 안정도 1.0, 미지원 사례 2/3, 2질문 부분지원 사례 3회 모두 120초 타임아웃→HOLD | [report](evidence/runs/20261215T143500Z_stability_final/report.md) |
+| P5 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 1/16→2/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.53초; 승급 실패·기본 off | [P5 결과](evidence/p5-focused-retrieval-evaluation.md) |
 
 ### 실제 모델 지연과 한계 (숨기지 않는 실패)
 
@@ -78,7 +81,7 @@ holdout 기준 제안 전체 지연 p50/p95는 **3070.61 / 11482.76 ms**(n=20), 
 2. **2질문 부분지원 입력 타임아웃**: `dev-017`/`hold-017` 유형에서 모델 호출이 120초를 넘겨 `MODEL_TIMEOUT` → HOLD가 됐다.
 3. **부정/불가능 답변과 과잉 인용**: "발송 후 변경 불가" 같은 부정 조건을 UNSUPPORTED로 오판하거나, 질문에 직접 답하지 않는 검색 문서를 추가 인용해 `CITATION_NOT_APPLICABLE`/HOLD가 되는 사례가 있다.
 
-즉 **게이트의 안전성(무승인/우회/중복 차단)은 계약 평가에서 100%**이지만, **실제 모델의 end-to-end 티켓 성공률은 31~38% 수준**이다. 이 프로젝트는 이 낮은 수치를 안전하게 HOLD로 흡수하고 재현 가능하게 공개하는 데 초점을 둔다. 실제 운영 품질이나 고객 대응 성과로 해석하면 안 된다.
+위 2026-12-15 계약 평가에서는 무승인/우회/중복 차단을 모두 통과했지만, 실제 모델의 기대 티켓 실행은 평가셋·코드 시점에 따라 달랐다. 당시 holdout은 5/16, 새 P5 기준선은 1/16이었다. 서로 다른 평가셋의 수치를 직접 추세로 해석하지 않는다. 실패를 HOLD로 흡수한 기록과 낮은 성공률을 함께 공개하며, 실제 운영 품질이나 고객 대응 성과로 해석하지 않는다.
 
 프롬프트는 개발셋에서만 v1→v8을 비교했고(모든 기록 run은 `evidence/runs/`에 보존, v8은 스키마 누락 악화로 폐기하고 v7 채택), 고정 holdout은 최종 v7으로 1회만 평가했다. v7 이전에는 서버가 검색 참조 `D1`~`D3`를 부여하는 방식으로 개선해 모델의 문서 ID 창작을 막았다. 개발셋 과거 run의 `code_sha`는 당시 코드 기준이며 최종 코드와 다를 수 있다.
 
@@ -102,6 +105,12 @@ $env:MODEL_ACTION_RETRY='1'
 python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/q2-candidate-holdout
 python scripts\compare_q2_runs.py evidence/runs/q2-baseline-holdout evidence/runs/q2-candidate-holdout --output evidence/q2-paired-comparison.json
 
+# P5: 잠긴 새 합성 holdout의 질문별 검색 후보 off/on 비교
+$env:DATASET_DIR='fixtures/datasets_p5'; $env:MODEL_ACTION_RETRY='0'; $env:MODEL_GROUNDED_DRAFT='0'; $env:MAX_RETRIEVAL_HITS='3'
+$env:FOCUSED_RETRIEVAL='0'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p5-baseline-holdout
+$env:FOCUSED_RETRIEVAL='1'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p5-candidate-holdout
+python scripts\compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -117,6 +126,7 @@ python scripts\validate_openspec.py
 - 코퍼스: `fixtures/corpus/` 12문서·25섹션, `corpus-2026-12-15.1`, CC0-1.0, 전부 합성. 섹션별 적용 조건과 `conflicts.json` 상충 규칙 포함.
 - 평가셋: `fixtures/datasets/dev.jsonl` 20건 + `holdout.jsonl` 20건 (`dataset-2026-12-15.1`). 템플릿 ID 전역 고유, 어휘 3-gram 최대 유사도 0.4138, SHA-256 lock을 테스트·평가가 검사한다.
 - Q2 별도 평가셋: `fixtures/datasets_q2/`의 기존 개발셋 20건 복제와 새 holdout 40건(실행 기대 32·HOLD 8). `python scripts/validate_q2_dataset.py`로 SHA·이전 데이터 분리·검색 가능한 근거를 검증한다. [Q2 결과](evidence/q2-reproposal-evaluation.md)에서 재제안 off/on 모두 실행 6/32, 추가 성공 0, 후보 p95 악화로 기본값 off를 유지했다.
+- P5 별도 평가셋: `fixtures/datasets_p5/`의 새 holdout 20건(실행 기대 16·HOLD 4). `python scripts/validate_p5_dataset.py`로 SHA·기존 자료 분리·질문별 정답을 검사한다. [사전 등록](evidence/p5-preregistration.md)과 [짝 평가](evidence/p5-focused-retrieval-evaluation.md)는 검색 노출과 모델 선택 인용을 별도 분모로 보고한다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
@@ -155,6 +165,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. 새 P4 `guard-local-exposure` 변경의 검증은 [P4 증거](evidence/p4-local-exposure-readiness.md)에 기록한다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3 후보는 실험 기능이며 기본 off다.
+- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4 `guard-local-exposure` 검증은 [P4 증거](evidence/p4-local-exposure-readiness.md), P5 `focus-question-retrieval`의 실제 모델·원격 strict 검증은 [P5 증거](evidence/p5-focused-retrieval-evaluation.md)에 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장

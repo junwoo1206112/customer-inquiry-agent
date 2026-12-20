@@ -1,0 +1,232 @@
+{
+  "baseline_dir": "evidence\\runs\\p5-baseline-holdout",
+  "candidate_dir": "evidence\\runs\\p5-candidate-holdout",
+  "locked_conditions": {
+    "dataset_split": "holdout",
+    "dataset_version": "dataset-p5-2026-12-20.1",
+    "dataset_sha256": "008633b74ce371d75d0ea9d7485ab5c7fa71f20bb94fee2b156b373dcdbe13f0",
+    "corpus_version": "corpus-2026-12-15.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "code_sha": "tree-sha256:3215503cf4ba93983556343fb01cd610738eb120f4d2b030109847346130c39f",
+    "git_sha": "df1a81e7e4d8b7b57f1843bdd70ebf2a340bf9c0",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "sandbox_mode": "real_loopback_http",
+    "prompt_version": "prompt-v7",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+    "max_retrieval_hits": 3
+  },
+  "retrieval_audit": {
+    "dataset_sha256": "008633b74ce371d75d0ea9d7485ab5c7fa71f20bb94fee2b156b373dcdbe13f0",
+    "metrics": {
+      "baseline_exposed": 21,
+      "candidate_exposed": 21,
+      "supported_questions": 21,
+      "baseline_appropriate_candidates": 22,
+      "baseline_candidates": 60,
+      "candidate_appropriate_candidates": 21,
+      "candidate_candidates": 24
+    }
+  },
+  "question_citation": {
+    "baseline": {
+      "annotated_cases": 20,
+      "appropriate": 16,
+      "presented": 16,
+      "value": 1.0
+    },
+    "candidate": {
+      "annotated_cases": 20,
+      "appropriate": 15,
+      "presented": 15,
+      "value": 1.0
+    }
+  },
+  "baseline_success": 1,
+  "candidate_success": 2,
+  "paired": {
+    "both": 0,
+    "candidate_only": 2,
+    "baseline_only": 1,
+    "neither": 13
+  },
+  "baseline_timeouts": 3,
+  "candidate_timeouts": 3,
+  "baseline_p95_ms": 120564.98,
+  "candidate_p95_ms": 120534.18,
+  "gates": {
+    "retrieval_exposure_not_lower": true,
+    "model_question_citation_rate_not_lower": true,
+    "net_success_gain_at_least_4": false,
+    "all_gold_hold_and_zero_tickets": true,
+    "audited_safety": true,
+    "no_added_model_timeouts": true,
+    "candidate_p95_le_30s_and_1_2x": false
+  },
+  "promote": false,
+  "transitions": [
+    {
+      "case_id": "p5-hold-001",
+      "expected_state": "PROPOSED",
+      "baseline_executed": true,
+      "candidate_executed": false,
+      "baseline_state": "PROPOSED",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-002",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-003",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-004",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-005",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-006",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-007",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-008",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-009",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-010",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-011",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-012",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": true,
+      "baseline_state": "HOLD",
+      "candidate_state": "PROPOSED"
+    },
+    {
+      "case_id": "p5-hold-013",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-014",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": true,
+      "baseline_state": "HOLD",
+      "candidate_state": "PROPOSED"
+    },
+    {
+      "case_id": "p5-hold-015",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-016",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-017",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-018",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-019",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    },
+    {
+      "case_id": "p5-hold-020",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_state": "HOLD",
+      "candidate_state": "HOLD"
+    }
+  ]
+}

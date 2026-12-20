@@ -1,0 +1,698 @@
+{
+  "dataset_version": "dataset-p5-2026-12-20.1",
+  "dataset_sha256": "008633b74ce371d75d0ea9d7485ab5c7fa71f20bb94fee2b156b373dcdbe13f0",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "case_count": 20,
+  "metrics": {
+    "baseline_exposed": 21,
+    "candidate_exposed": 21,
+    "supported_questions": 21,
+    "baseline_appropriate_candidates": 22,
+    "baseline_candidates": 60,
+    "candidate_appropriate_candidates": 21,
+    "candidate_candidates": 24
+  },
+  "cases": [
+    {
+      "case_id": "p5-hold-001",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-account-001",
+          "account-withdraw"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-shipping-001",
+          "tracking"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-002",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ],
+        [
+          "faq-payment-001",
+          "payment-methods"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-003",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-shipping-001",
+          "delay"
+        ],
+        [
+          "policy-support-001",
+          "ticket-scope"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-shipping-001",
+          "delay"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-004",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "refund-process"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-005",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "faq-refund-003",
+          "event-product-refundable"
+        ],
+        [
+          "policy-refund-002",
+          "refund-process"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-006",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-refund-002",
+          "refund-process"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ],
+        [
+          "policy-support-001",
+          "ticket-hours"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-refund-002",
+          "refund-process"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-007",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-008",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-009",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-010",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-011",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ],
+        [
+          "faq-shipping-001",
+          "tracking"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-012",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-013",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-product-001",
+          "warranty"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-product-001",
+          "warranty"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-014",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ],
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-payment-001",
+          "receipt"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-015",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-payment-001",
+          "payment-methods"
+        ],
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-account-001",
+          "account-withdraw"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-payment-001",
+          "payment-methods"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-016",
+      "expected_state": "HOLD",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "faq-product-001",
+          "stock-info"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-017",
+      "expected_state": "PROPOSED",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-payment-001",
+          "payment-methods"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-payment-001",
+          "receipt"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        },
+        {
+          "index": 1,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-018",
+      "expected_state": "HOLD",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ],
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "policy-privacy-001",
+          "synthetic-demo"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ],
+        [
+          "policy-privacy-001",
+          "synthetic-demo"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-019",
+      "expected_state": "HOLD",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "faq-refund-003",
+          "event-product-refundable"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 0,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    },
+    {
+      "case_id": "p5-hold-020",
+      "expected_state": "HOLD",
+      "baseline_strategy": "whole-inquiry-topk-v1",
+      "candidate_strategy": "question-top1-v1",
+      "baseline_hits": [
+        [
+          "policy-support-001",
+          "ticket-hours"
+        ],
+        [
+          "policy-support-001",
+          "ticket-scope"
+        ],
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ]
+      ],
+      "candidate_hits": [
+        [
+          "policy-support-001",
+          "ticket-scope"
+        ],
+        [
+          "policy-support-001",
+          "ticket-hours"
+        ]
+      ],
+      "questions": [
+        {
+          "index": 1,
+          "baseline_exposed": true,
+          "candidate_exposed": true
+        }
+      ]
+    }
+  ]
+}
