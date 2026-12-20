@@ -70,8 +70,8 @@ def _pair(monkeypatch, tmp_path):
         [r["proposal_latency_ms"] for r in base.values()], 95)}}}
     cand_summary = {"latency_ms": {"proposal_total": {"p95_ms": subject._percentile(
         [r["proposal_latency_ms"] for r in cand.values()], 95)}}}
-    runs = {Path("base"): (dict(manifest, model_multi_read_timeout_seconds=None), base_summary, base),
-            Path("candidate"): (dict(manifest, model_multi_read_timeout_seconds=25), cand_summary, cand)}
+    runs = {Path("base"): (dict(manifest, multi_read_timeout_seconds=None), base_summary, base),
+            Path("candidate"): (dict(manifest, multi_read_timeout_seconds=25), cand_summary, cand)}
     monkeypatch.setattr(subject, "read_run", lambda path: runs[path])
     monkeypatch.setattr(subject, "_safety_verified", lambda summary, cases: True)
     monkeypatch.setattr(subject, "validate_dataset", lambda path: {"dataset_version": "p7"})
@@ -102,7 +102,7 @@ def test_promotion_and_question_transitions(monkeypatch, tmp_path):
 
 @pytest.mark.parametrize("mutation,pattern", [
     (lambda runs, gold: runs[Path("candidate")][0].update(code_sha="other"), "locked manifest"),
-    (lambda runs, gold: runs[Path("candidate")][0].update(model_multi_read_timeout_seconds=30), "fixed run"),
+    (lambda runs, gold: runs[Path("candidate")][0].update(multi_read_timeout_seconds=30), "fixed run"),
     (lambda runs, gold: runs[Path("candidate")][2]["p7-012"].update(effective_model_read_timeout_seconds=120), "effective model"),
     (lambda runs, gold: runs[Path("candidate")][2]["p7-000"].update(effective_model_read_timeout_seconds=25), "effective model"),
     (lambda runs, gold: runs[Path("base")][2]["p7-000"].update(expected_category="shipping"), "case gold"),

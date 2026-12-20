@@ -28,7 +28,7 @@ def compare(baseline_dir: Path, candidate_dir: Path, *, dataset_dir: Path | None
             corpus_dir: Path | None = None) -> dict:
     base_m, base_s, base = read_run(baseline_dir)
     cand_m, cand_s, cand = read_run(candidate_dir)
-    variant = {"run_id", "started_at", "finished_at", "host", "model_multi_read_timeout_seconds"}
+    variant = {"run_id", "started_at", "finished_at", "host", "multi_read_timeout_seconds"}
     different = sorted(k for k in base_m.keys() | cand_m.keys()
                        if k not in variant and base_m.get(k) != cand_m.get(k))
     if different:
@@ -40,8 +40,8 @@ def compare(baseline_dir: Path, candidate_dir: Path, *, dataset_dir: Path | None
         raise ValueError("locked manifest fields are missing")
     if (base_m.get("run_mode") != "local_model" or base_m.get("dataset_split") != "holdout"
             or base_m.get("case_count") != 20 or base_m.get("model_timeout_seconds") != 120
-            or base_m.get("model_multi_read_timeout_seconds") is not None
-            or cand_m.get("model_multi_read_timeout_seconds") != 25
+            or base_m.get("multi_read_timeout_seconds") is not None
+            or cand_m.get("multi_read_timeout_seconds") != 25
             or base_m.get("max_retrieval_hits") != 3
             or base_m.get("retrieval_strategy_version") != "whole-inquiry-topk-v1"
             or any(base_m.get(k) is not False for k in (
