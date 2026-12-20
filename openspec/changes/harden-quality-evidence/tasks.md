@@ -75,6 +75,6 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 사용자가 같은 방식의 다음 구현을 위임했다. 후보·사전 기준은 `bound-multi-question-wait` 변경에서 관리한다. 이전 holdout은 개발 진단으로만 사용한다.
 
-- [ ] A/B/C 진단과 개발 자료 스트리밍 계측으로 복수 질문 정체를 분해한다.
-- [ ] 새 holdout 잠금, 기본 off read 제한 구현·HOLD 안전 회귀를 검증한다.
-- [ ] 실제 모델 짝 run·감사·기본값 판정·원격 CI·인수 증거를 기록한다.
+- [x] A/B/C 진단과 개발 자료 스트리밍 계측으로 복수 질문 정체를 분해한다. (`docs/INTERVIEW_LEDGER.md`, `evidence/p7-dev-stream-diagnosis.json`; 원인 확정은 미완)
+- [x] 새 holdout 잠금, 기본 off read 제한 구현·HOLD 안전 회귀를 검증한다. (`evidence/p7-preregistration.md`, `python -m pytest -q`)
+- [x] 실제 모델 짝 run·감사·기본값 판정·원격 CI·인수 증거를 기록한다. (`evidence/p7-model-wait-evaluation.md`, `evidence/p7-paired-comparison.json`, [Actions run 50666393263](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50666393263) 성공; 기본 off)

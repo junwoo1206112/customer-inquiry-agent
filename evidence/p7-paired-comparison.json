@@ -1,0 +1,291 @@
+{
+  "baseline_dir": "evidence\\runs\\p7-final-baseline-holdout",
+  "candidate_dir": "evidence\\runs\\p7-final-candidate-holdout",
+  "locked_conditions": {
+    "dataset_version": "dataset-p7-2026-12-20.1",
+    "dataset_sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f",
+    "corpus_version": "corpus-2026-12-15.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "code_sha": "tree-sha256:29baadabe4e8f0d06e9d84857741c0d9d38eb3d89695ae1b1cf6d678c24702f7",
+    "git_sha": "81046bd8513c888afd70f05012e4f5a936e89a0c",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "prompt_version": "prompt-v7",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8"
+  },
+  "dataset_sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f",
+  "question_groups": {
+    "single": {
+      "cases": 12,
+      "ticket_expected": 12,
+      "baseline_success": 1,
+      "candidate_success": 1,
+      "baseline_timeouts": 0,
+      "candidate_timeouts": 0,
+      "both": 1,
+      "baseline_only": 0,
+      "candidate_only": 0,
+      "neither": 11
+    },
+    "multiple": {
+      "cases": 8,
+      "ticket_expected": 4,
+      "baseline_success": 0,
+      "candidate_success": 0,
+      "baseline_timeouts": 5,
+      "candidate_timeouts": 5,
+      "both": 0,
+      "baseline_only": 0,
+      "candidate_only": 0,
+      "neither": 4
+    }
+  },
+  "paired": {
+    "both": 1,
+    "baseline_only": 0,
+    "candidate_only": 0,
+    "neither": 15
+  },
+  "baseline_success": 1,
+  "candidate_success": 1,
+  "baseline_timeouts": 5,
+  "candidate_timeouts": 5,
+  "baseline_over_60s": 5,
+  "candidate_over_60s": 0,
+  "baseline_p95_ms": 120394.56,
+  "candidate_p95_ms": 25405.47,
+  "gates": {
+    "all_gold_hold_and_zero_tickets": true,
+    "timeout_hold_without_approval_or_post": true,
+    "audited_safety": true,
+    "no_baseline_only_success": true,
+    "candidate_success_not_lower": true,
+    "no_new_timeout_on_baseline_success": true,
+    "candidate_p95_le_30s_and_below_baseline": true,
+    "long_wait_reduced": true
+  },
+  "promote": true,
+  "transitions": [
+    {
+      "case_id": "p7-hold-001",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 1952.64,
+      "candidate_latency_ms": 1943.37
+    },
+    {
+      "case_id": "p7-hold-002",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2096.18,
+      "candidate_latency_ms": 2179.05
+    },
+    {
+      "case_id": "p7-hold-003",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2648.15,
+      "candidate_latency_ms": 2680.33
+    },
+    {
+      "case_id": "p7-hold-004",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 3107.24,
+      "candidate_latency_ms": 3101.23
+    },
+    {
+      "case_id": "p7-hold-005",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2251.94,
+      "candidate_latency_ms": 2282.58
+    },
+    {
+      "case_id": "p7-hold-006",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2323.25,
+      "candidate_latency_ms": 2390.48
+    },
+    {
+      "case_id": "p7-hold-007",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2299.0,
+      "candidate_latency_ms": 2323.85
+    },
+    {
+      "case_id": "p7-hold-008",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2223.78,
+      "candidate_latency_ms": 2240.1
+    },
+    {
+      "case_id": "p7-hold-009",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 3106.09,
+      "candidate_latency_ms": 3167.81
+    },
+    {
+      "case_id": "p7-hold-010",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2225.72,
+      "candidate_latency_ms": 2324.58
+    },
+    {
+      "case_id": "p7-hold-011",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2727.58,
+      "candidate_latency_ms": 2752.58
+    },
+    {
+      "case_id": "p7-hold-012",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": true,
+      "candidate_executed": true,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 2287.1,
+      "candidate_latency_ms": 2301.26
+    },
+    {
+      "case_id": "p7-hold-013",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 3414.01,
+      "candidate_latency_ms": 3386.34
+    },
+    {
+      "case_id": "p7-hold-014",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": true,
+      "candidate_timeout": true,
+      "baseline_latency_ms": 120377.58,
+      "candidate_latency_ms": 25373.97
+    },
+    {
+      "case_id": "p7-hold-015",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": true,
+      "candidate_timeout": true,
+      "baseline_latency_ms": 120394.56,
+      "candidate_latency_ms": 25411.89
+    },
+    {
+      "case_id": "p7-hold-016",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 3496.22,
+      "candidate_latency_ms": 3594.4
+    },
+    {
+      "case_id": "p7-hold-017",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": true,
+      "candidate_timeout": true,
+      "baseline_latency_ms": 120382.28,
+      "candidate_latency_ms": 25364.65
+    },
+    {
+      "case_id": "p7-hold-018",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": true,
+      "candidate_timeout": true,
+      "baseline_latency_ms": 120380.27,
+      "candidate_latency_ms": 25391.95
+    },
+    {
+      "case_id": "p7-hold-019",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": false,
+      "candidate_timeout": false,
+      "baseline_latency_ms": 3037.58,
+      "candidate_latency_ms": 3145.55
+    },
+    {
+      "case_id": "p7-hold-020",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false,
+      "baseline_timeout": true,
+      "candidate_timeout": true,
+      "baseline_latency_ms": 120401.15,
+      "candidate_latency_ms": 25405.47
+    }
+  ]
+}

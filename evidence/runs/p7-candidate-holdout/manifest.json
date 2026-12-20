@@ -1,0 +1,41 @@
+{
+  "action_retry_enabled": false,
+  "case_count": 20,
+  "code_sha": "tree-sha256:0455a7d308f32c60f2a88e690e15501c975f08f2d71543be05bc7a0a64928592",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "corpus_version": "corpus-2026-12-15.1",
+  "dataset_sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f",
+  "dataset_split": "holdout",
+  "dataset_version": "dataset-p7-2026-12-20.1",
+  "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+  "finished_at": "2026-12-20T18:57:02.086Z",
+  "focused_retrieval_enabled": false,
+  "git_sha": "2d6ecf9aee5e8b7ec6319d5be552e1050ce091c9",
+  "grounded_draft_enabled": false,
+  "host": {
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "max_retrieval_hits": 3,
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "model_name": "qwen2.5:3b",
+  "model_retry_timeout_seconds": 15.0,
+  "model_timeout_seconds": 120.0,
+  "multi_read_timeout_seconds": 25.0,
+  "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "prompt_version": "prompt-v7",
+  "response_format_version": "json-v1",
+  "retrieval_strategy_version": "whole-inquiry-topk-v1",
+  "run_id": "20261220T185702Z-holdout-local",
+  "run_mode": "local_model",
+  "sandbox_mode": "real_loopback_http",
+  "seed_if_supported": 42,
+  "split_lock": {
+    "file": "holdout.jsonl",
+    "sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f"
+  },
+  "started_at": "2026-12-20T18:54:13.173Z",
+  "structured_output_enabled": false,
+  "temperature": 0
+}

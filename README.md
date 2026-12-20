@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·안전/품질 감사·P6 모델 출력 형식 후보 평가 완료** (2026-12-20, 공개 배포 제외)
+상태: **로컬 MVP·안전/품질 감사·P7 복수 질문 모델 대기 후보 평가 완료** (2026-12-20, 공개 배포 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -17,6 +17,8 @@ P4에서 선택된 로컬 전용 노출 방지를 적용했다. `scripts/run_loc
 P5에서는 기본 off인 질문별 top 1 검색 후보를 구현해 [새 합성 holdout](fixtures/datasets_p5/manifest.json)에서 같은 로컬 모델·코드의 짝 평가를 했다. 기대 티켓 성공은 **1/16→2/16**으로 순증 1건이었고, 후보 p95는 약 121초여서 사전 승급 기준을 충족하지 못했다. 정답 HOLD 4/4와 무승인 POST 0은 유지됐다. [P5 평가 증거](evidence/p5-focused-retrieval-evaluation.md)에 원본 run·검색 노출·실패 사례를 연결했다. 기본 검색은 기존 전체 문의 top 3으로 유지한다.
 
 P6에서는 단일 질문의 Ollama 응답 스키마를 실제 `ref`·티켓 명령 계약에 맞춰 수정하고 기본 off 후보로 평가했다. 새 합성 holdout의 기대 티켓 성공은 **3/16→4/16**으로 순증 1건이었고, 복수 질문의 타임아웃 3건 때문에 후보 p95는 약 120초였다. [P6 결과](evidence/p6-structured-output-evaluation.md)에 단일·복수 질문 분모와 안전 감사를 남겼다. 승급 기준 미달로 기본 JSON 형식을 유지한다.
+
+P7에서는 복수 질문 Ollama chat의 읽기 비활동 제한 25초를 기본 off 후보로 구현했다. 고정 커밋의 새 합성 holdout에서 제안 지연 p95는 **120.39초→25.41초**였지만 기대 티켓 성공은 양쪽 **1/16**, 복수 질문 기대 티켓은 양쪽 **0/4**였다. [P7 결과](evidence/p7-model-wait-evaluation.md)에 안전 감사와 예비 반복에서의 성공 변동을 함께 기록했다. 기본값은 off로 유지한다.
 
 ## 무엇을 증명하는가
 
@@ -73,6 +75,7 @@ python scripts\run_local.py --provider fixture
 | 반복 안정성(6사례×3회) | 정상 2건·상충·주입은 상태 안정도 1.0, 미지원 사례 2/3, 2질문 부분지원 사례 3회 모두 120초 타임아웃→HOLD | [report](evidence/runs/20261215T143500Z_stability_final/report.md) |
 | P5 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 1/16→2/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.53초; 승급 실패·기본 off | [P5 결과](evidence/p5-focused-retrieval-evaluation.md) |
 | P6 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 3/16→4/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.25초; 승급 실패·기본 off | [P6 결과](evidence/p6-structured-output-evaluation.md) |
+| P7 실제 모델 새 holdout(최종 짝 1회씩) | 기대 티켓 1/16→1/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 5건, p95 120.39초→25.41초; 제한된 품질 근거로 기본 off | [P7 결과](evidence/p7-model-wait-evaluation.md) |
 
 ### 실제 모델 지연과 한계 (숨기지 않는 실패)
 
