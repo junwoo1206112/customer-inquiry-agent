@@ -4,10 +4,14 @@
 
 포트폴리오 마감 전 [점검 기록](../evidence/portfolio-release-audit.md)에서 최신 합성 평가의 표현·재현 명령과 로컬 신뢰 경계를 보강했다. 공개 사이트 카드의 최신 수치·링크 수정은 [초안 PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)에 준비했으며 **아직 공개 페이지에 반영되지 않았다**. 병합 후 Pages 배포와 실제 화면 재확인이 남았다.
 점검 커밋 `70d0f49`의 [Actions run 50669703607](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50669703607)은 Python 테스트·Compose 노출 검사·OpenSpec strict 모두 성공했다. 원격 CI는 사이트 게시나 실제 Ollama 평가를 실행하지 않는다.
+**남은 작업의 현재 순서와 완료 증거는 [NEXT_PHASES.md](NEXT_PHASES.md)에 있다.** 포트폴리오 마감 필수 F0→F1, 그 뒤 선택적 P8→P9·S1, 별도 결정 D1로 구분한다. 각 미완료 체크의 상태 원천은 `audit-portfolio-release/tasks.md`와 `harden-quality-evidence/tasks.md`다.
+이 계획 갱신은 사이트 PR이 미병합이고 P7의 복수 질문 성공이 0/4인 상황에서, 다음 작업자가 마감 게시와 장기 품질·보안 작업을 같은 완료 조건으로 오인하지 않게 하려는 것이다. 영향 범위는 OpenSpec 계획·README·인수 문서와 인터뷰 원장뿐이며 이번 단계에서 실행 코드·평가 자료·공개 사이트는 변경하지 않는다.
 
 ## 다음 인수자의 실행 순서
 
 기존 R0~R4와 P0~P6는 각 OpenSpec 작업 목록과 증거를 따른다. **P7 구현·평가는 `openspec/changes/bound-multi-question-wait/tasks.md`와 `evidence/p7-model-wait-evaluation.md`**에 있다. P5 검색·P6 구조화 출력·P7 복수 질문 대기 후보는 기본 off다. P7 최종 짝은 기계적 게이트를 통과했지만 복수 질문 성공 0/4와 예비 반복 변동 때문에 기본값 승급을 보류했다. 다음 품질 실험은 생성 정체 원인과 성공률을 분해하고 새 독립 holdout·사전 등록·반복 평가가 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
+
+현재 즉시 이어받을 단계는 F0 사이트 PR 최종 검토·게시 결정이다. F0의 merge SHA·Pages run을 얻은 뒤 F1 공개 화면·링크·영상 검증으로 포트폴리오를 닫는다. P8/P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 F0/F1의 완료 수치로 자동 완료 처리하지 않는다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|

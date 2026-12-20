@@ -15,3 +15,7 @@ The project README, evidence handoff, and the existing public GitHub Pages card 
 ## Reproducibility
 
 Use a unique run tag to produce two nonexisting P7 output paths and pass those exact paths to the comparator. Do not overwrite historical evidence. Verify Markdown local links, public HTTP links, SHA, local tests and remote OpenSpec strict CI. Current public rendering is a separate check from HTTP 200.
+
+## Closure sequence
+
+F0 begins from draft site PR #1. Publication is a separate approval decision. Record the merged SHA and Pages deployment result before claiming the updated card is public. F1 reads the actual published page at desktop and mobile widths, checks the current card copy and evidence links, and records the observations in a new dated evidence file. Only then close the two pending portfolio audit checkboxes. A draft screenshot or HTTP 200 alone cannot close F1.

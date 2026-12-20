@@ -1,5 +1,23 @@
 ## ADDED Requirements
 
+### Requirement: QA-08 Preserve post-P7 phase boundaries
+
+후속 계획은 복수 질문 원인 진단과 새 후보의 품질 평가를 분리하고, 후보·수용 기준·새 평가셋을 실제 모델 결과 전에 고정해야 한다(SHALL). 이전 공개 holdout을 새 후보의 승급 자료로 사용해서는 안 된다(MUST).
+
+#### Scenario: New quality phase starts
+
+- **WHEN** P8 진단 뒤 P9 후보를 선정하면
+- **THEN** 복수 질문 성공·전체 성공·정답 HOLD·승인/POST·중복·타임아웃·지연의 사전 게이트, 새 자료 SHA와 반복 변동의 분모를 별도 OpenSpec과 증거에 기록한다.
+
+### Requirement: QA-09 Keep public execution conditional
+
+정적 포트폴리오 게시와 공개 실행 서버는 별도 결정이어야 한다(MUST). 로컬 신뢰 경계 또는 공개 실행 범위를 넓힐 때 입력·조회 권한·샌드박스 호출·비밀·운영 경계를 별도 설계와 검증 없이 완료로 표시해서는 안 된다(MUST).
+
+#### Scenario: Public runtime is requested
+
+- **WHEN** 사용자가 실제 공개 실행 서버를 결정하면
+- **THEN** 기존 로컬 합성 데모의 CI나 정적 Pages 게시만으로 준비 완료라고 하지 않고 새 OpenSpec·위협 모델·HTTP/운영 검증을 선행한다.
+
 ### Requirement: QA-07 P7 model wait evidence
 
 시스템은 복수 질문의 모델 읽기 대기를 진단하고 기본 off 후보의 실제 지연·티켓 성공 비열화·HOLD/POST 안전을 새 합성 holdout에서 검증해야 한다(SHALL). HTTPX 읽기 제한을 전체 시간 보장으로 주장해서는 안 된다(MUST).

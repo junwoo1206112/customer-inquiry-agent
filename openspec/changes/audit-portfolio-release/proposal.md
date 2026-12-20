@@ -12,3 +12,7 @@ The public card highlights a pre-hardening model result while newer P7 evidence 
 - Document PII screening and local sandbox trust boundaries; retain local-only scope.
 
 No runtime, model, approval, or ticket behavior changes are included.
+
+## Remaining work
+
+The portfolio is not closed while the public card PR is draft. Record an ordered F0 publication and F1 post-publication evidence phase. Later local model work and a possible public execution server remain separate in `harden-quality-evidence`.

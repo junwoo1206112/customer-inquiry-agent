@@ -17,3 +17,12 @@ The handoff SHALL give P7 commands that compare the new output paths they create
 
 - **WHEN** the stored final evidence paths already exist
 - **THEN** the instructions select new output paths and pass those paths to the comparator, leaving stored evidence intact.
+
+### Requirement: PORT-03 Portfolio closure follows publication evidence
+
+The portfolio handoff SHALL distinguish a prepared draft PR from a deployed public card and SHALL record the merged commit, Pages deployment, and observed public rendering before closing publication tasks.
+
+#### Scenario: Draft PR is still open
+
+- **WHEN** the site change is unmerged or public rendering has not been checked
+- **THEN** the release tasks remain open and the handoff identifies the exact remaining phase and required evidence.
