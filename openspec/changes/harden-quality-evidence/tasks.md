@@ -39,12 +39,14 @@ P2 신규 증거: `evidence/p2-evaluation-integrity.md`, 변조·관계·감사 
 
 사전 고정 후보: 기본 off인 `grounded_draft` 프롬프트 1종. 새 합성 holdout에서 기준선 대비 기대 티켓 성공 순증 ≥4, 정답 HOLD 전건 HOLD·티켓 0, 무승인 POST·중복 티켓 0, 추가 모델 타임아웃 0, 후보 p95 ≤30초·기준선 1.2배. 실패 시 기본 off. 검색 평가의 정답 top 3 사전 강제 금지.
 
-- [ ] 개발셋에서 실패 이유별 분모를 분해하고 질문 분절·검색·인용·초안·명령의 원인을 구분한다.
-- [ ] 별도 질문별 검색 평가셋과 질문별 인용 주석을 작성·잠가 recall@3과 질문 단위 적합성을 측정한다.
-- [ ] 새 후보의 목표·안전·지연 승급 기준을 평가 전에 고정하고 Q2와 다른 새 holdout에서 같은 조건의 짝 비교를 각 1회 수행한다.
-- [ ] 기준 미달이면 후보를 기본값으로 승급하지 않고 실패 사례·한계를 공개한다.
+- [x] 개발셋에서 실패 이유별 분모를 분해하고 질문 분절·검색·인용·초안·명령의 원인을 구분한다. (`python scripts/analyze_p3_dev.py --output evidence/p3-dev-diagnosis.json`, [진단](../../../evidence/p3-dev-diagnosis.json))
+- [x] 별도 질문별 검색 평가셋과 질문별 인용 주석을 작성·잠가 recall@3과 질문 단위 적합성을 측정한다. (`python scripts/evaluate_p3_search.py --output evidence/p3-search-evaluation.json`, 검색 22/22·후보 22/75, 실제 모델 인용 15/22·16/25)
+- [x] 새 후보의 목표·안전·지연 승급 기준을 평가 전에 고정하고 Q2와 다른 새 holdout에서 같은 조건의 짝 비교를 각 1회 수행한다. (`python scripts/compare_p3_runs.py evidence/runs/p3-baseline-final evidence/runs/p3-candidate-final --output evidence/p3-paired-comparison.json`, 커밋 `99a8ff0`, [결과](../../../evidence/p3-paired-comparison.json))
+- [x] 기준 미달이면 후보를 기본값으로 승급하지 않고 실패 사례·한계를 공개한다. ([P3 증거](../../../evidence/p3-search-model-quality.md), 1/16→1/16·순증 0, 기본 off)
 
 완료 증거: 새 데이터 SHA·주석 출처, 모델 digest·프롬프트/코드 SHA, paired 결과, HOLD 티켓 0과 지연·타임아웃 분모. 합성 결과를 실제 고객 성과로 표시하지 않는다.
+
+P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실패했다. LF 고정 커밋 `99a8ff0ffc113d668aedaf1e7a689d9908230046`의 [Actions run 50613934374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50613934374)는 `completed/success` (Python tests·OpenSpec strict). 최종 paired run은 이 커밋에서 생성했다.
 
 ## P4 — 공개 실행 여부 (조건부)
 

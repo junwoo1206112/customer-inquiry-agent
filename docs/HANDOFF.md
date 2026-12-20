@@ -249,6 +249,8 @@ P3 착수: 사용자가 다음 페이즈 일괄 구현을 위임했다. P2 개�
 
 P3 환경 수정: 첫 커밋 `e0e9845`의 Windows 작업 트리와 Git 체크아웃에서 새 holdout의 줄바꿈 바이트가 달라 원격 CI의 SHA 잠금 검사가 실패했다. `.gitattributes`로 P3 JSONL을 LF로 고정하고 manifest·사전 등록 문서의 SHA를 그 바이트에 맞췄다. 문항과 정답, 후보와 승급 기준은 그대로다. 첫 로컬 모델 두 실행은 최종 판정에서 제외하고 새 커밋으로 기준선·후보를 다시 실행한다.
 
+P3 완료: LF 고정 커밋 `99a8ff0`의 [Actions run 50613934374](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50613934374)는 Python tests·OpenSpec strict 모두 성공했다. 같은 커밋에서 새 holdout 20건을 실제 로컬 모델로 기준선·후보 각 1회 실행했다. 티켓 기대 16건 중 실행 1→1, 정답 HOLD 4/4·티켓 0, 무승인 POST·중복 0, 타임아웃 0, p95 3180.13→3079.44 ms다. 사전 순증 ≥4에 미달해 `MODEL_GROUNDED_DRAFT` 기본 off를 유지한다. 검색 recall 22/22와 실제 모델 인용 15/22→16/25는 다른 분모다. 상세 명령·원시 증거·제한은 [`evidence/p3-search-model-quality.md`](../evidence/p3-search-model-quality.md). 다음은 P4 공개 실행 별도 결정이며 현재 로컬 전용이다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
