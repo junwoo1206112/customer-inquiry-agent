@@ -67,6 +67,6 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 사용자는 P5 다음 구현도 같은 방식으로 위임했다. 후보와 평가 게이트는 `constrain-single-question-output` 변경에서 관리하며, Q2/P3/P5 holdout은 개발 진단으로만 쓴다.
 
-- [ ] 실제 모델 출력 실패·schema 불일치·타임아웃을 A/B/C로 분해하고 후보와 수용 기준을 고정한다.
-- [ ] 새 holdout SHA와 기본 off 구현·게이트 회귀를 검증한다.
-- [ ] 실제 로컬 모델 짝 run·감사 비교·승급 판정·원격 CI·인수 증거를 기록한다.
+- [x] 실제 모델 출력 실패·schema 불일치·타임아웃을 A/B/C로 분해하고 후보와 수용 기준을 고정한다. (`docs/INTERVIEW_LEDGER.md`, `evidence/p6-preregistration.md`)
+- [x] 새 holdout SHA와 기본 off 구현·게이트 회귀를 검증한다. (`python scripts/validate_p6_dataset.py`, `python -m pytest -q`)
+- [x] 실제 로컬 모델 짝 run·감사 비교·승급 판정·원격 CI·인수 증거를 기록한다. (`evidence/p6-structured-output-evaluation.md`, [Actions run 50630103336](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50630103336) 성공)

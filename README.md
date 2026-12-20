@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·안전/품질 감사·P5 검색 품질 후보 평가 완료** (2026-12-20, 공개 배포 제외)
+상태: **로컬 MVP·안전/품질 감사·P6 모델 출력 형식 후보 평가 완료** (2026-12-20, 공개 배포 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -15,6 +15,8 @@ Q2 재제안 실험은 새 합성 holdout에서 티켓 실행 **6/32→6/32**로
 P4에서 선택된 로컬 전용 노출 방지를 적용했다. `scripts/run_local.py`의 비loopback `--host` 지정은 시작 전에 실패하며, `python scripts/check_local_exposure.py`로 Compose의 호스트 게시 주소를 검사한다. [P4 검증 기록](evidence/p4-local-exposure-readiness.md)은 실제 로컬 Compose 실행과 공개 배포의 미충족 조건을 구분한다. 공개 실행 서버는 배포하지 않았다.
 
 P5에서는 기본 off인 질문별 top 1 검색 후보를 구현해 [새 합성 holdout](fixtures/datasets_p5/manifest.json)에서 같은 로컬 모델·코드의 짝 평가를 했다. 기대 티켓 성공은 **1/16→2/16**으로 순증 1건이었고, 후보 p95는 약 121초여서 사전 승급 기준을 충족하지 못했다. 정답 HOLD 4/4와 무승인 POST 0은 유지됐다. [P5 평가 증거](evidence/p5-focused-retrieval-evaluation.md)에 원본 run·검색 노출·실패 사례를 연결했다. 기본 검색은 기존 전체 문의 top 3으로 유지한다.
+
+P6에서는 단일 질문의 Ollama 응답 스키마를 실제 `ref`·티켓 명령 계약에 맞춰 수정하고 기본 off 후보로 평가했다. 새 합성 holdout의 기대 티켓 성공은 **3/16→4/16**으로 순증 1건이었고, 복수 질문의 타임아웃 3건 때문에 후보 p95는 약 120초였다. [P6 결과](evidence/p6-structured-output-evaluation.md)에 단일·복수 질문 분모와 안전 감사를 남겼다. 승급 기준 미달로 기본 JSON 형식을 유지한다.
 
 ## 무엇을 증명하는가
 
@@ -70,6 +72,7 @@ python scripts\run_local.py --provider fixture
 | 실제 모델 개발셋(참고) | 분류 19/20=0.95, coverage 15/21=0.7143, 근거 18/25=0.72, HOLD precision 4/8=0.5, recall 4/4=1.0, 티켓 성공 6/16=0.375 | [report](evidence/runs/20261215T144000Z_local_model_dev_final/report.md) |
 | 반복 안정성(6사례×3회) | 정상 2건·상충·주입은 상태 안정도 1.0, 미지원 사례 2/3, 2질문 부분지원 사례 3회 모두 120초 타임아웃→HOLD | [report](evidence/runs/20261215T143500Z_stability_final/report.md) |
 | P5 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 1/16→2/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.53초; 승급 실패·기본 off | [P5 결과](evidence/p5-focused-retrieval-evaluation.md) |
+| P6 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 3/16→4/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.25초; 승급 실패·기본 off | [P6 결과](evidence/p6-structured-output-evaluation.md) |
 
 ### 실제 모델 지연과 한계 (숨기지 않는 실패)
 
@@ -111,6 +114,12 @@ $env:FOCUSED_RETRIEVAL='0'; python scripts\run_eval.py --mode local_model --spli
 $env:FOCUSED_RETRIEVAL='1'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p5-candidate-holdout
 python scripts\compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json
 
+# P6: 단일 질문 구조화 출력 후보 off/on 비교
+$env:DATASET_DIR='fixtures/datasets_p6'; $env:MODEL_ACTION_RETRY='0'; $env:MODEL_GROUNDED_DRAFT='0'; $env:FOCUSED_RETRIEVAL='0'; $env:MAX_RETRIEVAL_HITS='3'
+$env:MODEL_STRUCTURED_OUTPUT='0'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p6-baseline-holdout
+$env:MODEL_STRUCTURED_OUTPUT='1'; python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p6-candidate-holdout
+python scripts\compare_p6_runs.py evidence/runs/p6-baseline-holdout evidence/runs/p6-candidate-holdout --output evidence/p6-paired-comparison.json
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -127,6 +136,7 @@ python scripts\validate_openspec.py
 - 평가셋: `fixtures/datasets/dev.jsonl` 20건 + `holdout.jsonl` 20건 (`dataset-2026-12-15.1`). 템플릿 ID 전역 고유, 어휘 3-gram 최대 유사도 0.4138, SHA-256 lock을 테스트·평가가 검사한다.
 - Q2 별도 평가셋: `fixtures/datasets_q2/`의 기존 개발셋 20건 복제와 새 holdout 40건(실행 기대 32·HOLD 8). `python scripts/validate_q2_dataset.py`로 SHA·이전 데이터 분리·검색 가능한 근거를 검증한다. [Q2 결과](evidence/q2-reproposal-evaluation.md)에서 재제안 off/on 모두 실행 6/32, 추가 성공 0, 후보 p95 악화로 기본값 off를 유지했다.
 - P5 별도 평가셋: `fixtures/datasets_p5/`의 새 holdout 20건(실행 기대 16·HOLD 4). `python scripts/validate_p5_dataset.py`로 SHA·기존 자료 분리·질문별 정답을 검사한다. [사전 등록](evidence/p5-preregistration.md)과 [짝 평가](evidence/p5-focused-retrieval-evaluation.md)는 검색 노출과 모델 선택 인용을 별도 분모로 보고한다.
+- P6 별도 평가셋: `fixtures/datasets_p6/`의 새 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 14·복수 질문 6). `python scripts/validate_p6_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p6-preregistration.md)과 [짝 평가](evidence/p6-structured-output-evaluation.md)는 과거 자료와의 정책 주제 중복 위험을 명시한다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
@@ -165,6 +175,6 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4 `guard-local-exposure` 검증은 [P4 증거](evidence/p4-local-exposure-readiness.md), P5 `focus-question-retrieval`의 실제 모델·원격 strict 검증은 [P5 증거](evidence/p5-focused-retrieval-evaluation.md)에 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5 후보는 실험 기능이며 기본 off다.
+- 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4·P5·P6의 검증은 각각 [P4 증거](evidence/p4-local-exposure-readiness.md), [P5 증거](evidence/p5-focused-retrieval-evaluation.md), [P6 증거](evidence/p6-structured-output-evaluation.md)에 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 검증 범위는 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5·P6 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장

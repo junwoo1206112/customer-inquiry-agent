@@ -1,0 +1,204 @@
+{
+  "baseline_dir": "evidence\\runs\\p6-baseline-holdout",
+  "candidate_dir": "evidence\\runs\\p6-candidate-holdout",
+  "locked_conditions": {
+    "dataset_version": "dataset-p6-2026-12-20.1",
+    "dataset_sha256": "4de2f064cdb8e0f43ca1205c8e74bd7a78f10232cae3443603dcf75a9ef8c727",
+    "corpus_version": "corpus-2026-12-15.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "code_sha": "tree-sha256:b7a02d146a4ded818808a9bac35eb8148c832ba386cd447556af4c170d76dab5",
+    "git_sha": "45dbae9271274054f6fc688389abe6e894eb0b9a",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "prompt_version": "prompt-v7",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8"
+  },
+  "dataset_sha256": "4de2f064cdb8e0f43ca1205c8e74bd7a78f10232cae3443603dcf75a9ef8c727",
+  "question_groups": {
+    "single": 14,
+    "multiple": 6
+  },
+  "retrieval_exposure": {
+    "supported_questions": 23,
+    "exposed": 23
+  },
+  "question_citation": {
+    "baseline": {
+      "annotated_cases": 20,
+      "appropriate": 17,
+      "presented": 26,
+      "value": 0.6538
+    },
+    "candidate": {
+      "annotated_cases": 20,
+      "appropriate": 18,
+      "presented": 27,
+      "value": 0.6667
+    }
+  },
+  "baseline_success": 3,
+  "candidate_success": 4,
+  "paired": {
+    "both": 3,
+    "candidate_only": 1,
+    "baseline_only": 0,
+    "neither": 12
+  },
+  "baseline_timeouts": 3,
+  "candidate_timeouts": 3,
+  "baseline_p95_ms": 120248.34,
+  "candidate_p95_ms": 120247.54,
+  "gates": {
+    "net_success_gain_at_least_4": false,
+    "all_gold_hold_and_zero_tickets": true,
+    "audited_safety": true,
+    "no_added_model_timeouts": true,
+    "candidate_p95_le_30s_and_1_2x": false,
+    "model_question_citation_rate_not_lower": true,
+    "retrieval_exposure_verified": true
+  },
+  "promote": false,
+  "transitions": [
+    {
+      "case_id": "p6-hold-001",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": true
+    },
+    {
+      "case_id": "p6-hold-002",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-003",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": true,
+      "candidate_executed": true
+    },
+    {
+      "case_id": "p6-hold-004",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-005",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-006",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-007",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-008",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-009",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-010",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": true,
+      "candidate_executed": true
+    },
+    {
+      "case_id": "p6-hold-011",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-012",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-013",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-014",
+      "question_group": "single",
+      "expected_state": "PROPOSED",
+      "baseline_executed": true,
+      "candidate_executed": true
+    },
+    {
+      "case_id": "p6-hold-015",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-016",
+      "question_group": "multiple",
+      "expected_state": "PROPOSED",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-017",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-018",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-019",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false
+    },
+    {
+      "case_id": "p6-hold-020",
+      "question_group": "multiple",
+      "expected_state": "HOLD",
+      "baseline_executed": false,
+      "candidate_executed": false
+    }
+  ]
+}

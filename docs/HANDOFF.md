@@ -1,10 +1,10 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P5 로컬 범위 완료** (공개 실행 서버 배포 제외). P5 실제 모델 새 holdout은 기대 티켓 성공 1/16→2/16로 순증·지연 기준에 실패해 검색 후보를 승급하지 않았다. [P5 증거](../evidence/p5-focused-retrieval-evaluation.md), `focus-question-retrieval`·`harden-quality-evidence` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P6 로컬 범위 완료** (공개 실행 서버 배포 제외). P6 실제 모델 새 holdout은 기대 티켓 성공 3/16→4/16로 순증·지연 기준에 실패해 구조화 출력 후보를 승급하지 않았다. [P6 증거](../evidence/p6-structured-output-evaluation.md), `constrain-single-question-output`·`harden-quality-evidence` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
-기존 R0~R4와 P0~P4는 각 OpenSpec 작업 목록과 증거를 따른다. **P5 구현·평가는 `openspec/changes/focus-question-retrieval/tasks.md`와 `evidence/p5-focused-retrieval-evaluation.md`**에 있다. 검색 후보는 기본 off다. 다음 품질 실험은 새 독립 holdout과 사전 등록이 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
+기존 R0~R4와 P0~P5는 각 OpenSpec 작업 목록과 증거를 따른다. **P6 구현·평가는 `openspec/changes/constrain-single-question-output/tasks.md`와 `evidence/p6-structured-output-evaluation.md`**에 있다. P5 검색·P6 구조화 출력 후보는 기본 off다. 다음 품질 실험은 새 독립 holdout과 사전 등록이 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -14,6 +14,7 @@
 | R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
 | R4/P4 | R4 로컬 전용 결정·P4 노출 방지 검증 완료, 공개 실행 배포 범위 밖 | `evidence/p4-local-exposure-readiness.md`, 공개 실행 필요 시 별도 OpenSpec |
 | P5 | 질문별 검색 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p5-preregistration.md`, `evidence/p5-focused-retrieval-evaluation.md`, 두 원시 run·비교 JSON |
+| P6 | 단일 질문 구조화 출력 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p6-preregistration.md`, `evidence/p6-structured-output-evaluation.md`, 두 원시 run·비교 JSON |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 
@@ -267,6 +268,8 @@ P5 착수: 사용자가 공개 실행 대신 로컬 모델·검색 품질 개선
 P5 완료: 고정 커밋 `df1a81e7e4d8b7b57f1843bdd70ebf2a340bf9c0`의 [Actions run 50626478740](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50626478740)은 Python 테스트·OpenSpec strict 포함 성공했다. 새 LF SHA 잠금 합성 holdout 20건에서 같은 커밋·모델 digest로 검색 off/on을 각각 한 번 실행했다. `python scripts/compare_p5_runs.py evidence/runs/p5-baseline-holdout evidence/runs/p5-candidate-holdout --output evidence/p5-paired-comparison.json`은 manifest·JSONL·승인/POST/티켓 감사와 검색 snapshot을 검산했다. 기대 티켓 성공 1/16→2/16(후보만 2·기준선만 1), 정답 HOLD 양쪽 4/4·티켓 0, 무승인 POST/중복 티켓 0, 타임아웃 각 3, 후보 p95 120.53초다. 순증 ≥4와 p95 ≤30초 게이트에 실패해 기본 off를 유지한다. [P5 결과](../evidence/p5-focused-retrieval-evaluation.md)와 [사전 등록](../evidence/p5-preregistration.md)에 명령·분모·제한을 기록했다. 다음 품질 실험은 새 자료·새 사전 등록으로 진행하고, 기존 P5 holdout을 튜닝에 재사용하지 않는다.
 
 P6 착수: P5 실제 모델 실패는 기대 실행 16건 중 초안·인용 불일치 10, 명령 누락 7(중첩 4)이었고 전체 타임아웃 3건은 두 질문에서 나타났다. 미사용 `build_response_schema()`는 현재 `ref`와 `ticket_action` 필드와 불일치한다. A/B/C 검토 뒤 단일 질문에서만 사용되는 기본 off schema 후보를 선택했다. 복수 질문 타임아웃의 원인이 확인되지 않아 25초 제한을 성공 개선책으로 섞지 않는다. 기존 P3의 초안 복사 지시는 승급 실패했으므로 이번에는 프롬프트를 유지하고 출력 형식만 비교한다. 영향 범위는 Ollama 요청 형식·평가 manifest/사례·새 잠긴 holdout·비교기이며, 서버 게이트·승인·도구·검색은 유지한다. `constrain-single-question-output` spec/design/tasks와 원본·감사 계약을 코드보다 먼저 갱신했다.
+
+P6 완료: 고정 커밋 `45dbae9271274054f6fc688389abe6e894eb0b9a`의 [Actions run 50630103336](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50630103336)은 Python 테스트·Compose 노출 검사·OpenSpec strict 성공이다. 새 LF SHA 잠금 합성 holdout 20건에서 같은 코드·모델 digest로 JSON/schema off/on을 각 1회 실행하고 `python scripts/compare_p6_runs.py evidence/runs/p6-baseline-holdout evidence/runs/p6-candidate-holdout --output evidence/p6-paired-comparison.json`으로 새 정답·검색/형식 trace·승인/POST/티켓 감사를 검산했다. 기대 티켓 성공 3/16→4/16(후보만 1·기준선만 0), 정답 HOLD 양쪽 4/4·티켓 0, 무승인 POST/중복 티켓 0, 타임아웃 각 3, 후보 p95 120.25초다. 순증 ≥4와 p95 ≤30초 기준에 실패해 기본 off를 유지한다. [P6 결과](../evidence/p6-structured-output-evaluation.md)와 [사전 등록](../evidence/p6-preregistration.md)에 분모·실패 사례·한계를 기록했다. 복수 질문 타임아웃 원인은 미확정이며, 다음 실험에 P6 holdout을 튜닝 자료로 재사용하지 않는다.
 
 ## 참고 출처
 
