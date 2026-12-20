@@ -26,3 +26,12 @@ The portfolio handoff SHALL distinguish a prepared draft PR from a deployed publ
 
 - **WHEN** the site change is unmerged or public rendering has not been checked
 - **THEN** the release tasks remain open and the handoff identifies the exact remaining phase and required evidence.
+
+### Requirement: PORT-04 Video evidence is playable
+
+The public video link SHALL open a browser page with a controllable video player and visible fixture/local-demo scope. A file page returning HTTP 200 without a playable video MUST NOT count as video verification.
+
+#### Scenario: Visitor opens the demo video
+
+- **WHEN** the visitor follows the portfolio card's video link
+- **THEN** the page loads the unchanged R3 WebM with valid duration and dimensions, can play through to `ended=true` without a media error, and links the latest separate model evaluation.

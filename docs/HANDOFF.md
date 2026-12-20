@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**현재 상태 (2026-12-20 22:44 UTC):** F0 공개 카드와 F1 영상 플레이어가 사이트에 게시됐다. [PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)·[PR #2](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/2)의 Pages 배포와 공개 브라우저 검증은 [F1 마감 증거](../evidence/f1-portfolio-publication.md)를 따른다. 아래 ‘초안/미게시’ 표현은 당시 진행 기록이다. 다음 선택 작업은 P8 원인 진단이며, 공개 실행 서버는 여전히 별도 결정이다.
+
 작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P7 로컬 범위 완료** (공개 실행 서버 배포 제외). P7 복수 질문 25초 읽기 대기 후보는 새 합성 holdout의 제안 p95를 120.39초→25.41초로 낮췄으나 복수 질문 기대 티켓 성공은 양쪽 0/4, 예비 짝에서는 기준선 성공 손실 1건이 있어 기본 off로 유지한다. [P7 증거](../evidence/p7-model-wait-evaluation.md), `bound-multi-question-wait`·`harden-quality-evidence` OpenSpec 변경을 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 포트폴리오 마감 전 [점검 기록](../evidence/portfolio-release-audit.md)에서 최신 합성 평가의 표현·재현 명령과 로컬 신뢰 경계를 보강했다. 공개 사이트 카드의 최신 수치·링크 수정은 [초안 PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)에 준비했으며 **아직 공개 페이지에 반영되지 않았다**. 병합 후 Pages 배포와 실제 화면 재확인이 남았다.
@@ -7,11 +9,13 @@
 **남은 작업의 현재 순서와 완료 증거는 [NEXT_PHASES.md](NEXT_PHASES.md)에 있다.** 포트폴리오 마감 필수 F0→F1, 그 뒤 선택적 P8→P9·S1, 별도 결정 D1로 구분한다. 각 미완료 체크의 상태 원천은 `audit-portfolio-release/tasks.md`와 `harden-quality-evidence/tasks.md`다.
 이 계획 갱신은 사이트 PR이 미병합이고 P7의 복수 질문 성공이 0/4인 상황에서, 다음 작업자가 마감 게시와 장기 품질·보안 작업을 같은 완료 조건으로 오인하지 않게 하려는 것이다. 영향 범위는 OpenSpec 계획·README·인수 문서와 인터뷰 원장뿐이며 이번 단계에서 실행 코드·평가 자료·공개 사이트는 변경하지 않는다.
 
+F0 게시 후 F1 검증에서 카드 영상 링크의 GitHub blob 페이지는 HTTP 200이지만 Chromium에 `<video>` 요소가 없어 재생 증거가 되지 않는 것을 확인했다. 원본 WebM은 HTML 플레이어 안에서 57.6초·1440×900으로 로드되고 3초 재생은 성공했다. F1 영향 범위는 **사이트 재생 페이지와 카드 영상 링크**, 게시 후 재생·모바일 증거, 이 감사 문서다. 원본 영상과 실제 모델 평가 결과는 바꾸지 않는다.
+
 ## 다음 인수자의 실행 순서
 
 기존 R0~R4와 P0~P6는 각 OpenSpec 작업 목록과 증거를 따른다. **P7 구현·평가는 `openspec/changes/bound-multi-question-wait/tasks.md`와 `evidence/p7-model-wait-evaluation.md`**에 있다. P5 검색·P6 구조화 출력·P7 복수 질문 대기 후보는 기본 off다. P7 최종 짝은 기계적 게이트를 통과했지만 복수 질문 성공 0/4와 예비 반복 변동 때문에 기본값 승급을 보류했다. 다음 품질 실험은 생성 정체 원인과 성공률을 분해하고 새 독립 holdout·사전 등록·반복 평가가 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
-현재 즉시 이어받을 단계는 F0 사이트 PR 최종 검토·게시 결정이다. F0의 merge SHA·Pages run을 얻은 뒤 F1 공개 화면·링크·영상 검증으로 포트폴리오를 닫는다. P8/P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 F0/F1의 완료 수치로 자동 완료 처리하지 않는다.
+현재 즉시 이어받을 선택 단계는 P8 복수 질문 원인 진단이다. F0 사이트 카드·F1 공개 화면·링크·영상 검증은 [마감 증거](../evidence/f1-portfolio-publication.md)에 기록했다. P8/P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 F0/F1의 완료 수치로 자동 완료 처리하지 않는다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|
@@ -23,7 +27,7 @@
 | P5 | 질문별 검색 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p5-preregistration.md`, `evidence/p5-focused-retrieval-evaluation.md`, 두 원시 run·비교 JSON |
 | P6 | 단일 질문 구조화 출력 후보 구현·새 holdout 짝 평가 완료, 승급 실패·기본 off | `evidence/p6-preregistration.md`, `evidence/p6-structured-output-evaluation.md`, 두 원시 run·비교 JSON |
 | P7 | 복수 질문 25초 읽기 후보 구현·최종 짝 평가 완료, 기본 off | `evidence/p7-preregistration.md`, `evidence/p7-model-wait-evaluation.md`, 최종·예비 원시 run과 비교 JSON |
-| 포트폴리오 마감 | A/B/C 점검·프로젝트 문서 보강 완료, 공개 카드 PR 검토·게시 후 재확인 대기 | `evidence/portfolio-release-audit.md`, 사이트 초안 PR #1, Pages 배포 run·실제 화면 |
+| 포트폴리오 마감 | A/B/C 점검·카드 게시·공개 영상 재생 확인 완료, 프로젝트 최종 CI 확인 중 | `evidence/portfolio-release-audit.md`, `evidence/f1-portfolio-publication.md`, 사이트 PR #1/#2·Pages 배포 run·실제 화면 |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 

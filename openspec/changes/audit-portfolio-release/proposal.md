@@ -16,3 +16,5 @@ No runtime, model, approval, or ticket behavior changes are included.
 ## Remaining work
 
 The portfolio is not closed while the public card PR is draft. Record an ordered F0 publication and F1 post-publication evidence phase. Later local model work and a possible public execution server remain separate in `harden-quality-evidence`.
+
+During F1, the existing GitHub blob video link returned an HTML file page without a playable `<video>` element. A direct raw URL started a download. Add a small browser player page to the static portfolio, label the fixture scope, and link the card to it before closing F1.

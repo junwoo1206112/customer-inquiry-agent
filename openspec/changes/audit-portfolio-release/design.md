@@ -19,3 +19,5 @@ Use a unique run tag to produce two nonexisting P7 output paths and pass those e
 ## Closure sequence
 
 F0 begins from draft site PR #1. Publication is a separate approval decision. Record the merged SHA and Pages deployment result before claiming the updated card is public. F1 reads the actual published page at desktop and mobile widths, checks the current card copy and evidence links, and records the observations in a new dated evidence file. Only then close the two pending portfolio audit checkboxes. A draft screenshot or HTTP 200 alone cannot close F1.
+
+F1 found that a GitHub blob URL is an HTML page without video playback in Chromium; the raw WebM URL is downloadable when opened directly but loads as a 57.6s, 1440×900 video source inside an HTML `<video>` element. Publish a static player page with controls, fixture/loopback labeling, links to the project and latest separate model evidence, and a raw-file fallback. Change only the card's video link and script cache version. Verify metadata, actual start-to-end playback, no media error, and mobile layout on the **published** Pages URL. Keep the original R3 WebM and its SHA unchanged.
