@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8 이후 계획 갱신 (2026-12-20):** 사용자가 남은 구현을 인수용 페이즈로 재정리하도록 위임했다. [현재 순서](NEXT_PHASES.md)는 P8.1 제품 `stream:false` 단계 계측 → P8.2 새 개발 사례·최소 3회 반복·원인 판정 → 원인 확인 때만 P9 단일 후보·새 잠긴 평가다. [P8 증거](../evidence/p8-multi-question-diagnosis.md)의 4/6 타임아웃과 2/6 게이트 HOLD가 서로 다른 실패라 P9를 바로 시작하지 않도록 OpenSpec proposal·design·spec·tasks와 인수 문서를 함께 수정했다. 이번 변경의 영향은 **계획·문서뿐**이며 실행 코드·모델·평가 자료·사이트는 그대로다. S1은 사용 환경 확대 때, D1은 공개 실행 범위의 별도 결정 때만 시작한다. 아래 시점별 ‘다음 P8’·‘PR 초안’ 문장은 과거 진행 기록이다.
+
 **P8 결과 (2026-12-20):** [진단 증거](../evidence/p8-multi-question-diagnosis.md)의 3건×2회에서 정답 근거는 각 run에서 5/5 검색 노출, 제품 모델 타임아웃 4/6, 응답 후 게이트 HOLD 2/6, 티켓·POST 0이었다. 별도 스트리밍에서는 4/6이 25초 첫 이벤트 없이 종료됐다. `run_eval.py --case-id` 분기 연결 오류를 발견·수정하고 선택 1건의 manifest/원시/요약을 검증했다. 내부 단일 원인은 아직 미확정이며 P9 후보는 보류한다. 다음 품질 작업은 제품 비스트리밍 단계 계측과 더 넓은 개발 사례 반복이다.
 
 P8 착수 이유·영향: P7 복수 질문 0/4와 모델 정체 원인이 미확정이므로 [새 진단 OpenSpec](../openspec/changes/diagnose-multi-question-failures/)에서 개발 사례 반복·첫 출력·게이트 원인을 분리한다. 평가 도구와 증거/인수 문서만 바꾸며 제품 기본값·승인·샌드박스 경계는 그대로다. 원인 확인 전 P9 품질 후보는 선택하지 않는다.
@@ -19,7 +21,7 @@ F0 게시 후 F1 검증에서 카드 영상 링크의 GitHub blob 페이지는 H
 
 기존 R0~R4와 P0~P6는 각 OpenSpec 작업 목록과 증거를 따른다. **P7 구현·평가는 `openspec/changes/bound-multi-question-wait/tasks.md`와 `evidence/p7-model-wait-evaluation.md`**에 있다. P5 검색·P6 구조화 출력·P7 복수 질문 대기 후보는 기본 off다. P7 최종 짝은 기계적 게이트를 통과했지만 복수 질문 성공 0/4와 예비 반복 변동 때문에 기본값 승급을 보류했다. 다음 품질 실험은 생성 정체 원인과 성공률을 분해하고 새 독립 holdout·사전 등록·반복 평가가 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
-현재 즉시 이어받을 선택 단계는 P8 복수 질문 원인 진단이다. F0 사이트 카드·F1 공개 화면·링크·영상 검증은 [마감 증거](../evidence/f1-portfolio-publication.md)에 기록했다. P8/P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 F0/F1의 완료 수치로 자동 완료 처리하지 않는다.
+현재 즉시 이어받을 선택 단계는 [P8.1 제품 비스트리밍 단계 계측](../openspec/changes/harden-quality-evidence/tasks.md)이다. F0 사이트 카드·F1 공개 화면·링크·영상 검증은 [마감 증거](../evidence/f1-portfolio-publication.md), P8 반복 진단은 [P8 증거](../evidence/p8-multi-question-diagnosis.md)에 기록했다. P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 이전 단계의 완료 수치로 자동 완료 처리하지 않는다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|

@@ -1,5 +1,19 @@
 ## ADDED Requirements
 
+### Requirement: QA-10 Gate post-P8 diagnosis before candidate work
+
+P8에서 제품 타임아웃 단계와 단일 원인이 확정되지 않으면 계획은 제품 비스트리밍 단계 계측과 개발 사례 반복을 P9보다 먼저 요구해야 한다(MUST). 단계 계측은 원문·프롬프트·비밀 없이 수행해야 하며(SHALL), 스트리밍 첫 출력의 부재를 비스트리밍 생성 원인의 증명으로 사용해서는 안 된다(MUST). P9는 확인된 단일 원인과 결과 전 고정한 새 holdout·수치 게이트가 있을 때만 시작해야 한다(MUST).
+
+#### Scenario: P8 leaves a mixed failure pattern
+
+- **WHEN** 개발 반복에서 모델 타임아웃과 응답 후 게이트 HOLD가 함께 관찰되고 내부 단계가 미확정이면
+- **THEN** P8.1 계측과 P8.2 독립 개발 반복·판정을 남은 작업으로 표시하고 P9 후보 구현·승급 평가를 보류한다.
+
+#### Scenario: A single cause is demonstrated
+
+- **WHEN** 같은 조건의 반복·단계 메타데이터가 한 개선 대상을 지지하면
+- **THEN** 별도 P9 OpenSpec에서 한 후보와 안전·전체/복수 질문 성공·지연 수치 게이트 및 새 자료 SHA를 결과 전에 잠근다.
+
 ### Requirement: QA-08 Preserve post-P7 phase boundaries
 
 후속 계획은 복수 질문 원인 진단과 새 후보의 품질 평가를 분리하고, 후보·수용 기준·새 평가셋을 실제 모델 결과 전에 고정해야 한다(SHALL). 이전 공개 holdout을 새 후보의 승급 자료로 사용해서는 안 된다(MUST).
