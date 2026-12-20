@@ -1,0 +1,19 @@
+{
+  "version": "dataset-p3-2026-12-20.1",
+  "synthetic": true,
+  "author": "ai-assisted-synthetic-p3",
+  "license": "CC0-1.0",
+  "note": "단일 AI 보조 작성·주석 합성 데이터. 독립 인간 검토 아님. 후보 결과를 보기 전 고정. 의미상 재서술 누출은 문자열 검사만으로 배제 불가.",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 20,
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 20,
+      "sha256": "3881e62815258810462aa06de01c8df7ff101c7344466712b6b93f5b1fddd18b"
+    }
+  }
+}

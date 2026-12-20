@@ -84,6 +84,45 @@ def _validate_run(path: Path, manifest: dict, summary: dict, cases: list[dict]) 
         _check(path, field, _summary_field(summary, field), value)
     if "model_timeout_cases" in summary:
         _check(path, "model_timeout_cases", summary["model_timeout_cases"], _timeout_count({c["case_id"]: c for c in cases}))
+    if "question_citation_appropriateness" in summary:
+        scores = [case.get("question_citation_score") for case in cases if case.get("question_citation_score") is not None]
+        for case in cases:
+            score = case.get("question_citation_score")
+            if score is None:
+                continue
+            evidence = case.get("question_evidence")
+            selected = case.get("question_citations")
+            if not isinstance(evidence, list) or not isinstance(selected, dict):
+                raise ValueError(f"{path}: cases[{case['case_id']}].question_citations missing evidence")
+            by_question = []
+            for question in evidence:
+                refs = {(item["doc_id"], item["section_id"]) for item in question["refs"]}
+                citations = selected.get(str(question["index"]), [])
+                appropriate = sum(
+                    citation.get("valid") is True
+                    and (citation.get("doc_id"), citation.get("section_id")) in refs
+                    for citation in citations
+                )
+                by_question.append({"index": question["index"], "appropriate": appropriate, "presented": len(citations)})
+            label = f"cases[{case['case_id']}].question_citation_score"
+            _check(path, f"{label}.by_question", score.get("by_question"), by_question)
+            _check(path, f"{label}.appropriate", score.get("appropriate"), sum(item["appropriate"] for item in by_question))
+            _check(path, f"{label}.presented", score.get("presented"), sum(item["presented"] for item in by_question))
+        appropriate = sum(score["appropriate"] for score in scores)
+        presented = sum(score["presented"] for score in scores)
+        question_fields = {
+            "appropriate": appropriate,
+            "presented": presented,
+            "value": round(appropriate / presented, 4) if presented else None,
+            "annotated_cases": len(scores),
+        }
+        for name, value in question_fields.items():
+            _check(
+                path,
+                f"question_citation_appropriateness.{name}",
+                _summary_field(summary, f"question_citation_appropriateness.{name}"),
+                value,
+            )
     if "safety_evidence" not in summary and any("safety_evidence" in case for case in cases):
         raise ValueError(f"{path}: summary missing field: safety_evidence")
     if "safety_evidence" in summary:

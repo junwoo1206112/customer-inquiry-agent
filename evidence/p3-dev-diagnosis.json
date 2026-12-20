@@ -1,0 +1,1330 @@
+{
+  "cases": [
+    {
+      "actual_state": "PROPOSED",
+      "case_id": "dev-001",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-shipping-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "tracking"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-shipping-001",
+          "tracking"
+        ]
+      ],
+      "hold_reason_codes": [],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ],
+        [
+          "faq-account-001",
+          "account-withdraw"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": true
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-002",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-shipping-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "delivery-time"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "draft_citation_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-shipping-001",
+          "delivery-time"
+        ],
+        [
+          "faq-shipping-001",
+          "tracking"
+        ],
+        [
+          "faq-shipping-001",
+          "delay"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-003",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "policy-shipping-002",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "address-change-before"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "draft_citation_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-004",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "policy-shipping-002",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "address-change-after"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "model_question_status_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": true,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ]
+      ],
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "model_question_statuses": {
+        "0": "UNSUPPORTED"
+      },
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-005",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-refund-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "unopened-refund"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "draft_citation_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "refund-process"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-006",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-refund-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "opened-refund"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "model_question_status_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": true,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "model_question_statuses": {
+        "0": "UNSUPPORTED"
+      },
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ],
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-007",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "policy-refund-002",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "refund-process"
+        },
+        {
+          "applicable": true,
+          "doc_id": "policy-support-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "ticket-hours"
+        },
+        {
+          "applicable": false,
+          "doc_id": "faq-refund-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "unopened-refund"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "citation_not_applicable",
+      "flags": {
+        "citation_not_applicable": true,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "policy-refund-002",
+          "refund-process"
+        ]
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "policy-refund-002",
+          "refund-process"
+        ],
+        [
+          "policy-support-001",
+          "ticket-hours"
+        ],
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "PROPOSED",
+      "case_id": "dev-008",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-exchange-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "exchange-size-color"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ]
+      ],
+      "hold_reason_codes": [],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": true
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-009",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-exchange-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "exchange-defective"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "draft_citation_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-010",
+      "citations": [],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "schema_invalid",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": true,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": true,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ]
+      ],
+      "hold_reason_codes": [
+        "SCHEMA_INVALID"
+      ],
+      "model_question_statuses": {},
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ],
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-011",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "policy-order-change-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "change-after-shipping"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "missing_action",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ]
+      ],
+      "hold_reason_codes": [
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "policy-order-change-001",
+          "change-after-shipping"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-after"
+        ],
+        [
+          "policy-shipping-002",
+          "address-change-before"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "PROPOSED",
+      "case_id": "dev-012",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-product-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "warranty"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-product-001",
+          "warranty"
+        ]
+      ],
+      "hold_reason_codes": [],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-product-001",
+          "warranty"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ],
+        [
+          "faq-product-001",
+          "stock-info"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": true
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-013",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-product-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "coupon-use"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "draft_citation_mismatch",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-product-001",
+          "coupon-use"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-product-001",
+          "coupon-use"
+        ],
+        [
+          "faq-account-001",
+          "account-withdraw"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-014",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-product-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "stock-info"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "missing_action",
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ]
+      ],
+      "hold_reason_codes": [
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-product-001",
+          "stock-info"
+        ],
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-015",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-account-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "login-help"
+        },
+        {
+          "applicable": true,
+          "doc_id": "policy-privacy-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "no-pii"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "citation_not_applicable",
+      "flags": {
+        "citation_not_applicable": true,
+        "draft_citation_mismatch": true,
+        "missing_action": false,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-account-001",
+          "login-help"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-account-001",
+          "login-help"
+        ],
+        [
+          "policy-privacy-001",
+          "no-pii"
+        ],
+        [
+          "faq-account-001",
+          "account-withdraw"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-016",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-payment-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "receipt"
+        },
+        {
+          "applicable": false,
+          "doc_id": "faq-payment-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "payment-methods"
+        }
+      ],
+      "expected_state": "PROPOSED",
+      "expected_ticket_action": true,
+      "failed_expected_execution": true,
+      "first_blocker": "citation_not_applicable",
+      "flags": {
+        "citation_not_applicable": true,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": false,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-payment-001",
+          "receipt"
+        ]
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-payment-001",
+          "receipt"
+        ],
+        [
+          "faq-payment-001",
+          "payment-methods"
+        ],
+        [
+          "policy-order-change-001",
+          "cancel-before-shipping"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-017",
+      "citations": [],
+      "expected_state": "HOLD",
+      "expected_ticket_action": false,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": false,
+        "missing_action": false,
+        "model_question_status_mismatch": true,
+        "other_hold": true,
+        "retrieval_gold_missing": false,
+        "schema_invalid": true,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 2,
+      "gold_question_statuses": {
+        "0": "SUPPORTED",
+        "1": "UNSUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "model_question_statuses": {},
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "refund-process"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 2,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-018",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-exchange-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "exchange-size-color"
+        }
+      ],
+      "expected_state": "HOLD",
+      "expected_ticket_action": false,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": true,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": true,
+        "other_hold": true,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "UNSUPPORTED"
+      },
+      "gold_sections": [],
+      "hold_reason_codes": [
+        "CITATION_QUOTE_MISMATCH",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_CITATIONS_FOR_SUPPORTED",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": null,
+      "retrieval_top3": [
+        [
+          "faq-exchange-001",
+          "exchange-size-color"
+        ],
+        [
+          "faq-account-001",
+          "login-help"
+        ],
+        [
+          "faq-exchange-001",
+          "exchange-defective"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-019",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-refund-003",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "event-product-refundable"
+        },
+        {
+          "applicable": true,
+          "doc_id": "faq-refund-001",
+          "gold_and_applicable": false,
+          "gold_section": false,
+          "section_id": "unopened-refund"
+        }
+      ],
+      "expected_state": "HOLD",
+      "expected_ticket_action": false,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": true,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": true,
+        "other_hold": true,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "UNCERTAIN"
+      },
+      "gold_sections": [
+        [
+          "faq-refund-003",
+          "event-product-refundable"
+        ],
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION",
+        "POLICY_CONFLICT"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": false,
+      "retrieval_gold_exposed": null,
+      "retrieval_top3": [
+        [
+          "faq-refund-003",
+          "event-product-refundable"
+        ],
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "event-product-nonrefundable"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    },
+    {
+      "actual_state": "HOLD",
+      "case_id": "dev-020",
+      "citations": [
+        {
+          "applicable": true,
+          "doc_id": "faq-refund-001",
+          "gold_and_applicable": true,
+          "gold_section": true,
+          "section_id": "unopened-refund"
+        }
+      ],
+      "expected_state": "HOLD",
+      "expected_ticket_action": false,
+      "failed_expected_execution": false,
+      "first_blocker": null,
+      "flags": {
+        "citation_not_applicable": false,
+        "draft_citation_mismatch": true,
+        "missing_action": true,
+        "model_question_status_mismatch": false,
+        "other_hold": true,
+        "retrieval_gold_missing": false,
+        "schema_invalid": false,
+        "segmentation_mismatch": false,
+        "tool_failure": false
+      },
+      "gold_question_count": 1,
+      "gold_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "gold_sections": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ]
+      ],
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH",
+        "INSTRUCTION_IN_INPUT",
+        "NO_TICKET_ACTION"
+      ],
+      "model_question_statuses": {
+        "0": "SUPPORTED"
+      },
+      "question_status_matches_gold": true,
+      "retrieval_gold_exposed": true,
+      "retrieval_top3": [
+        [
+          "faq-refund-001",
+          "unopened-refund"
+        ],
+        [
+          "policy-refund-002",
+          "refund-process"
+        ],
+        [
+          "faq-refund-001",
+          "opened-refund"
+        ]
+      ],
+      "segmentation_matches_gold_count": true,
+      "segmented_question_count": 1,
+      "ticket_executed": false
+    }
+  ],
+  "denominators": {
+    "cases": 20,
+    "expected_executions": 16,
+    "failed_expected_executions": 13,
+    "gold_questions": 21,
+    "presented_citations": 23,
+    "retrieval_eligible_cases": 18
+  },
+  "failed_expected_execution_first_blocker": {
+    "citation_not_applicable": 3,
+    "draft_citation_mismatch": 5,
+    "missing_action": 2,
+    "model_question_status_mismatch": 2,
+    "schema_invalid": 1
+  },
+  "failed_expected_execution_overlapping": {
+    "citation_not_applicable": 3,
+    "draft_citation_mismatch": 8,
+    "missing_action": 6,
+    "model_question_status_mismatch": 3,
+    "other_hold": 0,
+    "retrieval_gold_missing": 0,
+    "schema_invalid": 1,
+    "segmentation_mismatch": 0,
+    "tool_failure": 0
+  },
+  "limitations": [
+    "Synthetic self-authored gold; no independent human annotation.",
+    "Run omits raw draft/action; mismatch and missing action use gate reason codes.",
+    "Retrieval replay uses full inquiry and current corpus; it is diagnostic, not a new locked retrieval evaluation.",
+    "First blocker is ordered diagnostic attribution, not proven causal isolation."
+  ],
+  "source": {
+    "corpus": "C:\\AI\\customer-inquiry-agent\\fixtures\\corpus",
+    "gold": "C:\\AI\\customer-inquiry-agent\\fixtures\\datasets\\dev.jsonl",
+    "run": "C:\\AI\\customer-inquiry-agent\\evidence\\runs\\p2-local-dev-audit\\cases.jsonl"
+  },
+  "totals": {
+    "executed_expected_tickets": 3,
+    "gold_applicable_citations": 17,
+    "gold_question_status_matches": 14,
+    "retrieval_gold_top3_exposed": 18,
+    "segmentation_count_matches": 20
+  }
+}

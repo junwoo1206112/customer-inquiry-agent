@@ -1,0 +1,14 @@
+{
+  "version": "p3-search-2026-12-19.1",
+  "synthetic": true,
+  "author": "ai-assisted-synthetic-p3-v1",
+  "note": "AI-authored synthetic questions and annotations; no independent human review. Gold was authored without a top-3 retrieval constraint. Top-3 candidate annotations were completed after initial gold authoring; retrieval membership was not a gold inclusion rule.",
+  "corpus_version": "corpus-2026-12-15.1",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "count": 25,
+  "sha256": "95310d15ea7442ca716f0808a3397993d284b80fb515f67966bc77698e00faa2",
+  "metric_definition": {
+    "recall_at_3": "supported questions with >=1 gold section in top3 / supported questions",
+    "retrieval_candidate_appropriateness": "applicable gold sections among retrieved top-3 candidates / all retrieved top-3 candidates; model-selected citations are not evaluated"
+  }
+}

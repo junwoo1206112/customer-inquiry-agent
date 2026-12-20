@@ -71,6 +71,7 @@ class Settings:
     model_seed: int = 42
     prompt_version: str = DEFAULT_PROMPT_VERSION
     model_action_retry: bool = False
+    model_grounded_draft: bool = False
     model_retry_timeout_seconds: float = 15.0
     sandbox_url: str = DEFAULT_SANDBOX_URL
     sandbox_token: str = DEFAULT_SANDBOX_TOKEN
@@ -105,6 +106,7 @@ class Settings:
             prompt_version=os.getenv("PROMPT_VERSION", DEFAULT_PROMPT_VERSION).strip()
             or DEFAULT_PROMPT_VERSION,
             model_action_retry=_env_bool("MODEL_ACTION_RETRY"),
+            model_grounded_draft=_env_bool("MODEL_GROUNDED_DRAFT"),
             model_retry_timeout_seconds=min(15.0, max(0.1, _env_float("MODEL_RETRY_TIMEOUT_SECONDS", 15.0))),
             sandbox_url=os.getenv("SANDBOX_URL", DEFAULT_SANDBOX_URL).strip() or DEFAULT_SANDBOX_URL,
             sandbox_token=os.getenv("SANDBOX_TOKEN", DEFAULT_SANDBOX_TOKEN).strip()

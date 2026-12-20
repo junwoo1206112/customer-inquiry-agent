@@ -58,6 +58,22 @@
 - **WHEN** 검색·모델·프롬프트 후보를 비교하면
 - **THEN** 개발셋 진단 후 후보와 기준을 고정하고 Q2 holdout과 다른 새 잠긴 합성 평가셋에서 실제 모델·샌드박스 결과를 비교한다.
 
+#### Scenario: Question-level retrieval and citation evaluation
+
+- **WHEN** P3 검색 평가를 실행하면
+- **THEN** 모델 실행 결과와 별도로 작성·잠근 질문별 정답 섹션에 대해 top 3 검색 recall의 분자·분모와 검색 후보 적합성의 분자·분모를 사례별로 남긴다. 검색 결과에 정답을 미리 요구해 recall을 부풀리지 않는다.
+- **THEN** 새 holdout의 실제 모델이 질문별로 선택한 인용은 질문별 정답 섹션과 별도 대조해 인용 적합성의 분자·분모를 보고한다.
+
+#### Scenario: Preregistered grounded-draft candidate
+
+- **WHEN** 개발셋의 초안 근거 실패를 겨냥한 프롬프트 후보를 시험하면
+- **THEN** 서버 게이트·승인·도구 경계는 동일하게 유지하고 기본 off인 후보와 기준선을 같은 코드·모델 digest·문서·새 잠긴 합성 holdout에서 각 1회 비교한다. 결과를 본 뒤 기준이나 데이터는 바꾸지 않는다.
+
+#### Scenario: Quality candidate does not meet gate
+
+- **WHEN** 후보가 사전 고정한 성공·정답 HOLD·안전·타임아웃·지연 기준을 하나라도 충족하지 못하면
+- **THEN** 후보는 기본값으로 승급되지 않고 원본 run·실패 사례·한계를 보존한다.
+
 ### Requirement: QA-03 Keep change and handoff coverage complete
 
 CI는 저장소에 있는 모든 OpenSpec 변경의 필수 파일과 CLI strict 결과를 확인해야 한다(MUST). 현재 동작과 과거 평가의 설명은 구분되어야 한다(SHALL).

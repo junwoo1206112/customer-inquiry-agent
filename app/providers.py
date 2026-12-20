@@ -58,9 +58,20 @@ RETRY_PROMPT = """앞선 별도 시도에서 모든 질문을 SUPPORTED로 표�
 지원되지 않거나 불확실한 질문이 있으면 해당 상태를 표시하고 ticket_action은 null로 두세요.
 이전 출력의 일부를 복사해 합치지 마세요. 도구는 실행하지 마세요."""
 
+GROUNDED_DRAFT_PROMPT = """초안 작성 추가 규칙:
+- 각 SUPPORTED 질문에 직접 답하는 citation의 quote에서 답변에 필요한 완전한 문장을 골라 draft에 글자 그대로 복사하세요.
+- 특히 숫자·금액·기간·기한·결제·입금 표현은 인용한 문장에 있는 표현만 그대로 사용하세요. 인용에 없는 조건·사실·행동 요구를 만들거나 바꿔 말하지 마세요.
+- 짧은 제목이나 '안내:'를 앞에 붙일 수 있지만, 근거 문장과 섞어 새 사실 문장을 만들지 마세요.
+- 지원되지 않거나 상충하는 질문은 기존 규칙대로 상태를 표시하고 ticket_action을 null로 두세요.
+- 서버의 검증·승인·실행 권한은 바뀌지 않으며, 도구를 직접 실행하지 마세요."""
 
-def prompt_content_sha256(include_retry: bool = False) -> str:
-    content = SYSTEM_PROMPT + ("\n" + RETRY_PROMPT if include_retry else "")
+
+def prompt_content_sha256(include_retry: bool = False, *, include_grounded: bool = False) -> str:
+    content = SYSTEM_PROMPT
+    if include_grounded:
+        content += "\n" + GROUNDED_DRAFT_PROMPT
+    if include_retry:
+        content += "\n" + RETRY_PROMPT
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -94,6 +105,7 @@ def build_messages(
     inquiry_text: str,
     questions: list[str],
     hits: list[RetrievalHit],
+    grounded_draft: bool = False,
 ) -> list[dict[str, str]]:
     question_lines = "\n".join(f"{idx}. {text}" for idx, text in enumerate(questions))
     doc_blocks: list[str] = []
@@ -115,7 +127,7 @@ def build_messages(
         "위 규칙과 JSON 스키마에 맞는 JSON 객체 하나만 출력하라."
     )
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": SYSTEM_PROMPT + ("\n" + GROUNDED_DRAFT_PROMPT if grounded_draft else "")},
         {"role": "user", "content": user_prompt},
     ]
 
@@ -206,6 +218,9 @@ class OllamaProvider:
         self.retry_timeout = min(15.0, max(0.1, settings.model_retry_timeout_seconds))
         self.seed = settings.model_seed
         self.prompt_version = settings.prompt_version
+        self.grounded_draft = settings.model_grounded_draft
+        if self.grounded_draft:
+            self.prompt_version += "+grounded-draft-v1"
         self.max_bytes = settings.max_http_response_bytes
 
     def _validate_base(self) -> str:
@@ -254,7 +269,12 @@ class OllamaProvider:
                 error_detail=exc.message,
                 latency_ms=(time.perf_counter() - start) * 1000,
             )
-        messages = build_messages(inquiry_text=inquiry_text, questions=questions, hits=hits)
+        messages = build_messages(
+            inquiry_text=inquiry_text,
+            questions=questions,
+            hits=hits,
+            grounded_draft=self.grounded_draft,
+        )
         if _retry:
             messages.append({"role": "user", "content": RETRY_PROMPT})
         request_body = {

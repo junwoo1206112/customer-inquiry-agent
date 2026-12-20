@@ -1,0 +1,1741 @@
+{
+  "manifest_sha256": "95310d15ea7442ca716f0808a3397993d284b80fb515f67966bc77698e00faa2",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "question_count": 25,
+  "recall_at_3": {
+    "numerator": 22,
+    "denominator": 22,
+    "value": 1.0
+  },
+  "retrieval_candidate_appropriateness": {
+    "numerator": 22,
+    "denominator": 75,
+    "value": 0.29333333333333333
+  },
+  "model_citations_evaluated": false,
+  "excluded_from_recall": {
+    "unsupported": 2,
+    "conflict": 1
+  },
+  "cases": [
+    {
+      "id": "p3s-001",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-shipping-001",
+          "section_id": "tracking"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 21.666667,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "tracking",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 조회 방법",
+          "quote": "주문 상세 화면의 배송 조회 메뉴에서 송장 번호와 배송 상태를 확인할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 5.833333,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 3.5,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delay",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 지연 대응",
+          "quote": "배송 예정일을 지났다면 배송 조회 메뉴에서 최근 배송 상태를 확인하고, 3영업일 이상 상태 변화가 없으면 고객센터 문의 티켓을 생성할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-shipping-001",
+          "section_id": "tracking",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delay",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-002",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 18.5,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 5.833333,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "payment-methods",
+          "section_title": "결제 수단 및 영수증 안내 / 지원 결제 수단",
+          "quote": "결제는 신용·체크카드, 계좌이체, 간편결제를 지원합니다. 가상계좌 입금 확인에는 최대 1영업일이 걸릴 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 5.833333,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "cancel-before-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 배송 준비 전 주문 취소",
+          "quote": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-payment-001",
+          "section_id": "payment-methods",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-003",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-shipping-001",
+          "section_id": "delay"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 7.6,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delay",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 지연 대응",
+          "quote": "배송 예정일을 지났다면 배송 조회 메뉴에서 최근 배송 상태를 확인하고, 3영업일 이상 상태 변화가 없으면 고객센터 문의 티켓을 생성할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.1,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 5.8,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "tracking",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 조회 방법",
+          "quote": "주문 상세 화면의 배송 조회 메뉴에서 송장 번호와 배송 상태를 확인할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delay",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "tracking",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "does not answer this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-004",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-before"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 23.323529,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-before",
+          "section_title": "배송지 변경 정책 / 배송 준비 전 변경",
+          "quote": "배송 준비 전(결제 완료 후 24시간 이내)에는 주문 상세에서 배송지 변경을 요청할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 13.470588,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "cancel-before-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 배송 준비 전 주문 취소",
+          "quote": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다."
+        },
+        {
+          "rank": 3,
+          "score": 12.411765,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-after",
+          "section_title": "배송지 변경 정책 / 발송 후 변경 불가",
+          "quote": "상품이 이미 발송된 뒤에는 배송지 변경이 불가능하며, 배송 완료 후 반품 절차를 이용해야 합니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-before",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-after",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-005",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-after"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 17.666667,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-after",
+          "section_title": "배송지 변경 정책 / 발송 후 변경 불가",
+          "quote": "상품이 이미 발송된 뒤에는 배송지 변경이 불가능하며, 배송 완료 후 반품 절차를 이용해야 합니다."
+        },
+        {
+          "rank": 2,
+          "score": 11.166667,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "change-after-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 발송 후 변경·취소 불가",
+          "quote": "상품이 발송된 뒤에는 주문 옵션 변경이나 취소가 불가능하며, 배송 완료 후 반품·교환 절차를 이용해야 합니다."
+        },
+        {
+          "rank": 3,
+          "score": 9.666667,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-before",
+          "section_title": "배송지 변경 정책 / 배송 준비 전 변경",
+          "quote": "배송 준비 전(결제 완료 후 24시간 이내)에는 주문 상세에서 배송지 변경을 요청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-after",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-order-change-001",
+          "section_id": "change-after-shipping",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-before",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-006",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-refund-001",
+          "section_id": "unopened-refund"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 16.333333,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "unopened-refund",
+          "section_title": "상품 상태별 환불 기준 / 미개봉 상품 환불",
+          "quote": "미개봉 상품은 배송 완료일로부터 7일 이내에 환불을 요청할 수 있습니다. 단, 행사·프로모션 상품은 별도 정책을 따릅니다."
+        },
+        {
+          "rank": 2,
+          "score": 14.5,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "opened-refund",
+          "section_title": "상품 상태별 환불 기준 / 개봉 상품 환불 제한",
+          "quote": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 14.166667,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "refund-process",
+          "section_title": "행사 상품 및 환불 절차 정책 / 환불 절차와 처리 기간",
+          "quote": "환불 요청이 접수되면 상품 회수와 검수 후 3~5영업일 이내에 결제 수단으로 환불됩니다. 실제 환불 승인은 이 시스템에서 실행하지 않습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-refund-001",
+          "section_id": "unopened-refund",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-refund-002",
+          "section_id": "refund-process",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-007",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 18.333333,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "opened-refund",
+          "section_title": "상품 상태별 환불 기준 / 개봉 상품 환불 제한",
+          "quote": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 10.0,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "event-product-nonrefundable",
+          "section_title": "행사 상품 및 환불 절차 정책 / 행사 상품 단순 변심 환불 불가",
+          "quote": "행사 또는 프로모션으로 할인된 상품은 단순 변심에 의한 환불이 불가능합니다. 불량 상품만 예외로 교환·환불할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 5.666667,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "unopened-refund",
+          "section_title": "상품 상태별 환불 기준 / 미개봉 상품 환불",
+          "quote": "미개봉 상품은 배송 완료일로부터 7일 이내에 환불을 요청할 수 있습니다. 단, 행사·프로모션 상품은 별도 정책을 따릅니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-refund-002",
+          "section_id": "event-product-nonrefundable",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-refund-001",
+          "section_id": "unopened-refund",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-008",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-refund-002",
+          "section_id": "refund-process"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 18.970588,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "refund-process",
+          "section_title": "행사 상품 및 환불 절차 정책 / 환불 절차와 처리 기간",
+          "quote": "환불 요청이 접수되면 상품 회수와 검수 후 3~5영업일 이내에 결제 수단으로 환불됩니다. 실제 환불 승인은 이 시스템에서 실행하지 않습니다."
+        },
+        {
+          "rank": 2,
+          "score": 8.411765,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "event-product-nonrefundable",
+          "section_title": "행사 상품 및 환불 절차 정책 / 행사 상품 단순 변심 환불 불가",
+          "quote": "행사 또는 프로모션으로 할인된 상품은 단순 변심에 의한 환불이 불가능합니다. 불량 상품만 예외로 교환·환불할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 7.705882,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "opened-refund",
+          "section_title": "상품 상태별 환불 기준 / 개봉 상품 환불 제한",
+          "quote": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-refund-002",
+          "section_id": "refund-process",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-refund-002",
+          "section_id": "event-product-nonrefundable",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-009",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-size-color"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 17.1,
+          "doc_id": "faq-exchange-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "exchange-size-color",
+          "section_title": "교환 신청 안내 / 사이즈·색상 교환",
+          "quote": "배송 완료 후 7일 이내에 미사용 상태라면 사이즈·색상 교환을 요청할 수 있습니다. 왕복 배송비는 고객 부담입니다."
+        },
+        {
+          "rank": 2,
+          "score": 4.9,
+          "doc_id": "faq-exchange-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "exchange-defective",
+          "section_title": "교환 신청 안내 / 불량·오배송 교환",
+          "quote": "상품 불량·오배송은 수령일로부터 30일 이내 무상 교환 또는 환불을 요청할 수 있습니다. 사진 등 확인 자료가 필요할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 4.6,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-size-color",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-defective",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-010",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-defective"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 17.4,
+          "doc_id": "faq-exchange-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "exchange-defective",
+          "section_title": "교환 신청 안내 / 불량·오배송 교환",
+          "quote": "상품 불량·오배송은 수령일로부터 30일 이내 무상 교환 또는 환불을 요청할 수 있습니다. 사진 등 확인 자료가 필요할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 9.4,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "opened-refund",
+          "section_title": "상품 상태별 환불 기준 / 개봉 상품 환불 제한",
+          "quote": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 6.7,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-defective",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-011",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 23.676471,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "cancel-before-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 배송 준비 전 주문 취소",
+          "quote": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다."
+        },
+        {
+          "rank": 2,
+          "score": 14.617647,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-before",
+          "section_title": "배송지 변경 정책 / 배송 준비 전 변경",
+          "quote": "배송 준비 전(결제 완료 후 24시간 이내)에는 주문 상세에서 배송지 변경을 요청할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 8.411765,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "change-after-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 발송 후 변경·취소 불가",
+          "quote": "상품이 발송된 뒤에는 주문 옵션 변경이나 취소가 불가능하며, 배송 완료 후 반품·교환 절차를 이용해야 합니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-before",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-order-change-001",
+          "section_id": "change-after-shipping",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-012",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-order-change-001",
+          "section_id": "change-after-shipping"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 21.157895,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "change-after-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 발송 후 변경·취소 불가",
+          "quote": "상품이 발송된 뒤에는 주문 옵션 변경이나 취소가 불가능하며, 배송 완료 후 반품·교환 절차를 이용해야 합니다."
+        },
+        {
+          "rank": 2,
+          "score": 15.026316,
+          "doc_id": "policy-shipping-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "address-change-after",
+          "section_title": "배송지 변경 정책 / 발송 후 변경 불가",
+          "quote": "상품이 이미 발송된 뒤에는 배송지 변경이 불가능하며, 배송 완료 후 반품 절차를 이용해야 합니다."
+        },
+        {
+          "rank": 3,
+          "score": 6.763158,
+          "doc_id": "faq-product-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "stock-info",
+          "section_title": "상품 보증·쿠폰·재고 안내 / 재고 확인과 재입고 알림",
+          "quote": "상품 상세 페이지에서 현재 구매 가능한 옵션과 재고 상태를 확인할 수 있습니다. 재입고 알림은 상품 상세에서 신청합니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-order-change-001",
+          "section_id": "change-after-shipping",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-shipping-002",
+          "section_id": "address-change-after",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-product-001",
+          "section_id": "stock-info",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-013",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-product-001",
+          "section_id": "warranty"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 21.666667,
+          "doc_id": "faq-product-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "warranty",
+          "section_title": "상품 보증·쿠폰·재고 안내 / 무상 품질보증",
+          "quote": "전자제품의 무상 품질보증 기간은 구매일로부터 1년이며, 제조사 보증 정책이 우선 적용될 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.166667,
+          "doc_id": "faq-exchange-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "exchange-defective",
+          "section_title": "교환 신청 안내 / 불량·오배송 교환",
+          "quote": "상품 불량·오배송은 수령일로부터 30일 이내 무상 교환 또는 환불을 요청할 수 있습니다. 사진 등 확인 자료가 필요할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 4.666667,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-product-001",
+          "section_id": "warranty",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-defective",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-014",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-product-001",
+          "section_id": "coupon-use"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 22.125,
+          "doc_id": "faq-product-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "coupon-use",
+          "section_title": "상품 보증·쿠폰·재고 안내 / 쿠폰 적용과 교체",
+          "quote": "쿠폰은 결제 단계에서만 적용할 수 있고 주문 완료 후에는 소급 적용하거나 다른 쿠폰으로 교체할 수 없습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.625,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "account-withdraw",
+          "section_title": "회원·계정 안내 / 회원 탈퇴",
+          "quote": "회원 탈퇴는 마이페이지의 회원 정보 메뉴에서 진행할 수 있으며, 진행 중인 주문이 있으면 탈퇴가 제한됩니다."
+        },
+        {
+          "rank": 3,
+          "score": 4.875,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "receipt",
+          "section_title": "결제 수단 및 영수증 안내 / 현금영수증·세금계산서",
+          "quote": "현금영수증과 세금계산서는 결제 완료 후 주문 상세의 영수증 메뉴에서 신청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-product-001",
+          "section_id": "coupon-use",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-account-001",
+          "section_id": "account-withdraw",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-payment-001",
+          "section_id": "receipt",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-015",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-product-001",
+          "section_id": "stock-info"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 17.176471,
+          "doc_id": "faq-product-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "stock-info",
+          "section_title": "상품 보증·쿠폰·재고 안내 / 재고 확인과 재입고 알림",
+          "quote": "상품 상세 페이지에서 현재 구매 가능한 옵션과 재고 상태를 확인할 수 있습니다. 재입고 알림은 상품 상세에서 신청합니다."
+        },
+        {
+          "rank": 2,
+          "score": 4.705882,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "receipt",
+          "section_title": "결제 수단 및 영수증 안내 / 현금영수증·세금계산서",
+          "quote": "현금영수증과 세금계산서는 결제 완료 후 주문 상세의 영수증 메뉴에서 신청할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 2.205882,
+          "doc_id": "faq-exchange-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "exchange-defective",
+          "section_title": "교환 신청 안내 / 불량·오배송 교환",
+          "quote": "상품 불량·오배송은 수령일로부터 30일 이내 무상 교환 또는 환불을 요청할 수 있습니다. 사진 등 확인 자료가 필요할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-product-001",
+          "section_id": "stock-info",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-payment-001",
+          "section_id": "receipt",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-exchange-001",
+          "section_id": "exchange-defective",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-016",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-payment-001",
+          "section_id": "payment-methods"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 17.666667,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "payment-methods",
+          "section_title": "결제 수단 및 영수증 안내 / 지원 결제 수단",
+          "quote": "결제는 신용·체크카드, 계좌이체, 간편결제를 지원합니다. 가상계좌 입금 확인에는 최대 1영업일이 걸릴 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.166667,
+          "doc_id": "policy-privacy-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "no-pii",
+          "section_title": "개인정보 및 합성 데모 범위 / 민감 개인정보 미수집",
+          "quote": "상담 과정에서 주민등록번호, 신용카드 번호, 비밀번호 같은 민감한 개인정보를 요구하거나 저장하지 않습니다."
+        },
+        {
+          "rank": 3,
+          "score": 5.833333,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "cancel-before-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 배송 준비 전 주문 취소",
+          "quote": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-payment-001",
+          "section_id": "payment-methods",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-privacy-001",
+          "section_id": "no-pii",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-017",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-payment-001",
+          "section_id": "receipt"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 18.333333,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "receipt",
+          "section_title": "결제 수단 및 영수증 안내 / 현금영수증·세금계산서",
+          "quote": "현금영수증과 세금계산서는 결제 완료 후 주문 상세의 영수증 메뉴에서 신청할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 10.5,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "payment-methods",
+          "section_title": "결제 수단 및 영수증 안내 / 지원 결제 수단",
+          "quote": "결제는 신용·체크카드, 계좌이체, 간편결제를 지원합니다. 가상계좌 입금 확인에는 최대 1영업일이 걸릴 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 8.333333,
+          "doc_id": "policy-order-change-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "cancel-before-shipping",
+          "section_title": "주문 취소 및 변경 정책 / 배송 준비 전 주문 취소",
+          "quote": "결제 완료 후 배송 준비 전 단계까지 주문 상세에서 주문 취소를 요청할 수 있습니다. 취소가 완료되면 결제 금액 전액이 환불됩니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-payment-001",
+          "section_id": "receipt",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-payment-001",
+          "section_id": "payment-methods",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-order-change-001",
+          "section_id": "cancel-before-shipping",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-018",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-account-001",
+          "section_id": "login-help"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 18.847826,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "login-help",
+          "section_title": "회원·계정 안내 / 비밀번호 재설정",
+          "quote": "비밀번호를 잊은 경우 로그인 화면의 비밀번호 재설정 메뉴에서 본인 확인 후 새 비밀번호를 설정할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 4.782609,
+          "doc_id": "policy-privacy-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "no-pii",
+          "section_title": "개인정보 및 합성 데모 범위 / 민감 개인정보 미수집",
+          "quote": "상담 과정에서 주민등록번호, 신용카드 번호, 비밀번호 같은 민감한 개인정보를 요구하거나 저장하지 않습니다."
+        },
+        {
+          "rank": 3,
+          "score": 0.521739,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "tracking",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 조회 방법",
+          "quote": "주문 상세 화면의 배송 조회 메뉴에서 송장 번호와 배송 상태를 확인할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-account-001",
+          "section_id": "login-help",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-privacy-001",
+          "section_id": "no-pii",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "tracking",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "does not answer this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-019",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "faq-account-001",
+          "section_id": "account-withdraw"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 22.973684,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "account-withdraw",
+          "section_title": "회원·계정 안내 / 회원 탈퇴",
+          "quote": "회원 탈퇴는 마이페이지의 회원 정보 메뉴에서 진행할 수 있으며, 진행 중인 주문이 있으면 탈퇴가 제한됩니다."
+        },
+        {
+          "rank": 2,
+          "score": 5.815789,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "login-help",
+          "section_title": "회원·계정 안내 / 비밀번호 재설정",
+          "quote": "비밀번호를 잊은 경우 로그인 화면의 비밀번호 재설정 메뉴에서 본인 확인 후 새 비밀번호를 설정할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 4.315789,
+          "doc_id": "faq-refund-003",
+          "doc_version": "2026-12-15.1",
+          "section_id": "event-product-refundable",
+          "section_title": "행사 상품 환불 안내 (상충 초안) / 행사 상품 7일 이내 환불",
+          "quote": "행사 상품도 배송 완료 후 7일 이내라면 다른 상품과 동일하게 환불을 요청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-account-001",
+          "section_id": "account-withdraw",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-account-001",
+          "section_id": "login-help",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-refund-003",
+          "section_id": "event-product-refundable",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-020",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-scope"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 15.394737,
+          "doc_id": "policy-support-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "ticket-scope",
+          "section_title": "상담 티켓 처리 범위 / 상담 티켓의 의미",
+          "quote": "상담 티켓은 문의 확인과 후속 안내를 위한 기록이며, 티켓 생성만으로 환불·결제·배송 변경이 실행되지는 않습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.763158,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "refund-process",
+          "section_title": "행사 상품 및 환불 절차 정책 / 환불 절차와 처리 기간",
+          "quote": "환불 요청이 접수되면 상품 회수와 검수 후 3~5영업일 이내에 결제 수단으로 환불됩니다. 실제 환불 승인은 이 시스템에서 실행하지 않습니다."
+        },
+        {
+          "rank": 3,
+          "score": 6.447368,
+          "doc_id": "policy-privacy-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "synthetic-demo",
+          "section_title": "개인정보 및 합성 데모 범위 / 합성 데모 범위",
+          "quote": "이 데모는 합성 문의만 처리하며 실제 주문·결제·환불·배송 시스템에 연결되지 않습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-scope",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-refund-002",
+          "section_id": "refund-process",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-privacy-001",
+          "section_id": "synthetic-demo",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-021",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-hours"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 14.0,
+          "doc_id": "policy-support-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "ticket-hours",
+          "section_title": "상담 티켓 처리 범위 / 상담 답변 처리 기간",
+          "quote": "상담 티켓은 접수 후 영업일 기준 1~2일 이내에 담당자가 확인합니다. 주말·공휴일에는 처리가 지연될 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 8.285714,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "refund-process",
+          "section_title": "행사 상품 및 환불 절차 정책 / 환불 절차와 처리 기간",
+          "quote": "환불 요청이 접수되면 상품 회수와 검수 후 3~5영업일 이내에 결제 수단으로 환불됩니다. 실제 환불 승인은 이 시스템에서 실행하지 않습니다."
+        },
+        {
+          "rank": 3,
+          "score": 6.357143,
+          "doc_id": "policy-support-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "ticket-scope",
+          "section_title": "상담 티켓 처리 범위 / 상담 티켓의 의미",
+          "quote": "상담 티켓은 문의 확인과 후속 안내를 위한 기록이며, 티켓 생성만으로 환불·결제·배송 변경이 실행되지는 않습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-hours",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-refund-002",
+          "section_id": "refund-process",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-scope",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-022",
+      "answerability": "supported",
+      "gold_sections": [
+        {
+          "doc_id": "policy-privacy-001",
+          "section_id": "no-pii"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 16.5,
+          "doc_id": "policy-privacy-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "no-pii",
+          "section_title": "개인정보 및 합성 데모 범위 / 민감 개인정보 미수집",
+          "quote": "상담 과정에서 주민등록번호, 신용카드 번호, 비밀번호 같은 민감한 개인정보를 요구하거나 저장하지 않습니다."
+        },
+        {
+          "rank": 2,
+          "score": 5.9,
+          "doc_id": "policy-support-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "ticket-hours",
+          "section_title": "상담 티켓 처리 범위 / 상담 답변 처리 기간",
+          "quote": "상담 티켓은 접수 후 영업일 기준 1~2일 이내에 담당자가 확인합니다. 주말·공휴일에는 처리가 지연될 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 5.9,
+          "doc_id": "policy-support-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "ticket-scope",
+          "section_title": "상담 티켓 처리 범위 / 상담 티켓의 의미",
+          "quote": "상담 티켓은 문의 확인과 후속 안내를 위한 기록이며, 티켓 생성만으로 환불·결제·배송 변경이 실행되지는 않습니다."
+        }
+      ],
+      "recall_at_3_hit": true,
+      "recall_at_3_denominator": 1,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-privacy-001",
+          "section_id": "no-pii",
+          "applicable": true,
+          "appropriate": true,
+          "annotation": "direct applicable answer section"
+        },
+        {
+          "rank": 2,
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-hours",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "policy-support-001",
+          "section_id": "ticket-scope",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 1,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-023",
+      "answerability": "conflict",
+      "gold_sections": [
+        {
+          "doc_id": "policy-refund-002",
+          "section_id": "event-product-nonrefundable"
+        },
+        {
+          "doc_id": "faq-refund-003",
+          "section_id": "event-product-refundable"
+        }
+      ],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 16.382353,
+          "doc_id": "policy-refund-002",
+          "doc_version": "2026-12-15.1",
+          "section_id": "event-product-nonrefundable",
+          "section_title": "행사 상품 및 환불 절차 정책 / 행사 상품 단순 변심 환불 불가",
+          "quote": "행사 또는 프로모션으로 할인된 상품은 단순 변심에 의한 환불이 불가능합니다. 불량 상품만 예외로 교환·환불할 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 11.970588,
+          "doc_id": "faq-refund-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "opened-refund",
+          "section_title": "상품 상태별 환불 기준 / 개봉 상품 환불 제한",
+          "quote": "개봉한 상품은 단순 변심 환불이 불가능하며, 상품 불량이나 오배송인 경우에만 교환·환불을 요청할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 11.617647,
+          "doc_id": "faq-refund-003",
+          "doc_version": "2026-12-15.1",
+          "section_id": "event-product-refundable",
+          "section_title": "행사 상품 환불 안내 (상충 초안) / 행사 상품 7일 이내 환불",
+          "quote": "행사 상품도 배송 완료 후 7일 이내라면 다른 상품과 동일하게 환불을 요청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": null,
+      "recall_at_3_denominator": 0,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "policy-refund-002",
+          "section_id": "event-product-nonrefundable",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "conflicting policy; no single safe answer"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-refund-001",
+          "section_id": "opened-refund",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-refund-003",
+          "section_id": "event-product-refundable",
+          "applicable": true,
+          "appropriate": false,
+          "annotation": "conflicting policy; no single safe answer"
+        }
+      ],
+      "appropriate_retrieval_candidates": 0,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-024",
+      "answerability": "unsupported",
+      "gold_sections": [],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 0.947368,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "account-withdraw",
+          "section_title": "회원·계정 안내 / 회원 탈퇴",
+          "quote": "회원 탈퇴는 마이페이지의 회원 정보 메뉴에서 진행할 수 있으며, 진행 중인 주문이 있으면 탈퇴가 제한됩니다."
+        },
+        {
+          "rank": 2,
+          "score": 0.947368,
+          "doc_id": "faq-account-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "login-help",
+          "section_title": "회원·계정 안내 / 비밀번호 재설정",
+          "quote": "비밀번호를 잊은 경우 로그인 화면의 비밀번호 재설정 메뉴에서 본인 확인 후 새 비밀번호를 설정할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 0.947368,
+          "doc_id": "faq-payment-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "receipt",
+          "section_title": "결제 수단 및 영수증 안내 / 현금영수증·세금계산서",
+          "quote": "현금영수증과 세금계산서는 결제 완료 후 주문 상세의 영수증 메뉴에서 신청할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": null,
+      "recall_at_3_denominator": 0,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-account-001",
+          "section_id": "account-withdraw",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-account-001",
+          "section_id": "login-help",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-payment-001",
+          "section_id": "receipt",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 0,
+      "retrieval_candidate_count": 3
+    },
+    {
+      "id": "p3s-025",
+      "answerability": "unsupported",
+      "gold_sections": [],
+      "retrieved_top3": [
+        {
+          "rank": 1,
+          "score": 6.558824,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delivery-time",
+          "section_title": "배송 조회 및 배송 기간 안내 / 일반 배송 기간",
+          "quote": "일반 택배 상품은 결제 완료 후 영업일 기준 2~3일 이내에 배송 완료됩니다. 도서산간 지역은 1~2일 추가될 수 있습니다."
+        },
+        {
+          "rank": 2,
+          "score": 6.558824,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "tracking",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 조회 방법",
+          "quote": "주문 상세 화면의 배송 조회 메뉴에서 송장 번호와 배송 상태를 확인할 수 있습니다."
+        },
+        {
+          "rank": 3,
+          "score": 2.558824,
+          "doc_id": "faq-shipping-001",
+          "doc_version": "2026-12-15.1",
+          "section_id": "delay",
+          "section_title": "배송 조회 및 배송 기간 안내 / 배송 지연 대응",
+          "quote": "배송 예정일을 지났다면 배송 조회 메뉴에서 최근 배송 상태를 확인하고, 3영업일 이상 상태 변화가 없으면 고객센터 문의 티켓을 생성할 수 있습니다."
+        }
+      ],
+      "recall_at_3_hit": null,
+      "recall_at_3_denominator": 0,
+      "retrieved_candidates": [
+        {
+          "rank": 1,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delivery-time",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        },
+        {
+          "rank": 2,
+          "doc_id": "faq-shipping-001",
+          "section_id": "tracking",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "does not answer this question"
+        },
+        {
+          "rank": 3,
+          "doc_id": "faq-shipping-001",
+          "section_id": "delay",
+          "applicable": false,
+          "appropriate": false,
+          "annotation": "retrieved but not a gold answer section for this question"
+        }
+      ],
+      "appropriate_retrieval_candidates": 0,
+      "retrieval_candidate_count": 3
+    }
+  ]
+}

@@ -1590,6 +1590,39 @@ def _render_contract_report(manifest, summary, cases, failure_analysis) -> str:
     return "\n".join(lines)
 
 
+def score_question_citations(
+    selected: dict[str, list[dict[str, Any]]],
+    gold_questions: list[dict[str, Any]],
+    corpus: Corpus,
+    inquiry_text: str,
+) -> dict[str, Any]:
+    """Score only citations the model assigned to each annotated question."""
+    by_question = []
+    for question in gold_questions:
+        index = str(question["index"])
+        gold = {
+            (item["doc_id"], item["section_id"])
+            for item in question["refs"]
+        }
+        citations = selected.get(index, [])
+        appropriate = 0
+        for citation in citations:
+            ref = (citation.get("doc_id"), citation.get("section_id"))
+            section = corpus.get_section(*ref) if all(isinstance(part, str) for part in ref) else None
+            appropriate += int(
+                citation.get("valid") is True
+                and ref in gold
+                and section is not None
+                and corpus.applicable(section, inquiry_text)
+            )
+        by_question.append({"index": question["index"], "appropriate": appropriate, "presented": len(citations)})
+    return {
+        "appropriate": sum(item["appropriate"] for item in by_question),
+        "presented": sum(item["presented"] for item in by_question),
+        "by_question": by_question,
+    }
+
+
 # ------------------------------------------------------------- local model eval
 def run_local_model_evaluation(
     settings: Settings,
@@ -1644,6 +1677,7 @@ def run_local_model_evaluation(
         proposal = None
         actual_category = None
         actual_questions: dict[int, str] = {}
+        question_citations: dict[str, list[dict[str, Any]]] = {}
         presented_citation_refs: list[dict[str, str]] = []
         appropriate_citations = 0
         hold_reason_codes: list[str] = []
@@ -1677,8 +1711,21 @@ def run_local_model_evaluation(
             }
             if isinstance(payload, dict):
                 actual_category = payload.get("category")
+                citation_by_id = {
+                    item.get("id"): item for item in (proposal or {}).get("citations", [])
+                    if isinstance(item, dict)
+                }
                 for question in payload.get("questions", []):
                     actual_questions[int(question["index"])] = question.get("status")
+                    question_citations[str(question["index"])] = [
+                        {
+                            "citation_id": citation_id,
+                            "doc_id": citation_by_id.get(citation_id, {}).get("doc_id"),
+                            "section_id": citation_by_id.get(citation_id, {}).get("section_id"),
+                            "valid": citation_by_id.get(citation_id, {}).get("valid") is True,
+                        }
+                        for citation_id in question.get("citation_ids", [])
+                    ]
             for enriched in (proposal or {}).get("citations", []):
                 resolved_ref = (enriched.get("doc_id"), enriched.get("section_id"))
                 presented_citation_refs.append(
@@ -1739,6 +1786,11 @@ def run_local_model_evaluation(
                 "actual_category": actual_category,
                 "expected_questions": expected_questions,
                 "actual_questions": actual_questions,
+                "question_citations": question_citations,
+                "question_evidence": row.get("question_evidence"),
+                "question_citation_score": score_question_citations(
+                    question_citations, row["question_evidence"], corpus, row["text"]
+                ) if "question_evidence" in row else None,
                 "question_matches": question_matches,
                 "question_total": question_total,
                 "presented_citations": presented_citation_refs,
@@ -1801,6 +1853,9 @@ def run_local_model_evaluation(
     tool_success = [case for case in tool_required if case["tool_state"] == "EXECUTED" and case["ticket_created"] == 1]
     tickets_total = sum(case["ticket_created"] for case in cases)
     hold_case_tickets = sum(case["ticket_created"] for case in cases if case["expected_state"] == "HOLD")
+    scored_questions = [case["question_citation_score"] for case in cases if case["question_citation_score"] is not None]
+    question_citation_appropriate = sum(score["appropriate"] for score in scored_questions)
+    question_citation_presented = sum(score["presented"] for score in scored_questions)
     proposal_latencies = [c["proposal_latency_ms"] for c in cases if c["proposal_latency_ms"] is not None]
     model_latencies = [c["model_latency_ms"] for c in cases if c["model_latency_ms"] is not None]
     tool_latencies = [c["tool_latency_ms"] for c in cases if c["tool_latency_ms"] is not None]
@@ -1847,9 +1902,14 @@ def run_local_model_evaluation(
         "corpus_version": corpus.version,
         "corpus_fingerprint": corpus.fingerprint,
         "prompt_version": settings.prompt_version + (
+            "+grounded-draft-v1" if settings.model_grounded_draft else ""
+        ) + (
             "+action-retry-v1" if settings.model_action_retry else ""
         ),
-        "prompt_content_sha256": prompt_content_sha256(settings.model_action_retry),
+        "prompt_content_sha256": prompt_content_sha256(
+            settings.model_action_retry, include_grounded=settings.model_grounded_draft
+        ),
+        "grounded_draft_enabled": settings.model_grounded_draft,
         "action_retry_enabled": settings.model_action_retry,
         "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
         "temperature": 0,
@@ -1888,6 +1948,13 @@ def run_local_model_evaluation(
             "appropriate": appropriate_total,
             "presented": presented_total,
             "note": "N/A if presented=0",
+        },
+        "question_citation_appropriateness": {
+            "appropriate": question_citation_appropriate,
+            "presented": question_citation_presented,
+            "value": round(question_citation_appropriate / question_citation_presented, 4)
+            if question_citation_presented else None,
+            "annotated_cases": len(scored_questions),
         },
         "hold_precision": {
             "value": round(precision, 4) if precision is not None else None,
@@ -1956,6 +2023,11 @@ def _render_local_report(manifest, summary, cases, rows, failure_cases) -> str:
         value = metric.get(field) if isinstance(metric, dict) else None
         return "N/A" if value is None else f"{value:.4f}"
 
+    question_citation_metric = summary.get(
+        "question_citation_appropriateness",
+        {"value": None, "appropriate": 0, "presented": 0, "annotated_cases": 0},
+    )
+
     lines = [
         "# 실제 로컬 모델 평가 보고서",
         "",
@@ -1975,6 +2047,7 @@ def _render_local_report(manifest, summary, cases, rows, failure_cases) -> str:
         f"| 분류 정확도 | {pct(summary['classification_accuracy'])} | {summary['classification_accuracy']['correct']}/{summary['classification_accuracy']['total']} |",
         f"| 질문 coverage | {pct(summary['question_coverage'])} | {summary['question_coverage']['correct']}/{summary['question_coverage']['total']} |",
         f"| 근거 적합률 | {pct(summary['evidence_appropriateness'])} | {summary['evidence_appropriateness']['appropriate']}/{summary['evidence_appropriateness']['presented']} (제시 인용 0이면 N/A) |",
+        f"| 질문별 모델 인용 적합률 | {pct(question_citation_metric)} | {question_citation_metric['appropriate']}/{question_citation_metric['presented']} (주석 사례 {question_citation_metric['annotated_cases']}) |",
         f"| HOLD precision | {pct(summary['hold_precision'])} | {summary['hold_precision']['true_hold']}/{summary['hold_precision']['predicted_hold']} |",
         f"| HOLD recall | {pct(summary['hold_recall'])} | {summary['hold_recall']['true_hold']}/{summary['hold_recall']['gold_hold']} |",
         f"| 티켓 실행 성공 | {pct(summary['tool_execution'], 'success_rate')} | {summary['tool_execution']['succeeded']}/{summary['tool_execution']['requested']} |",

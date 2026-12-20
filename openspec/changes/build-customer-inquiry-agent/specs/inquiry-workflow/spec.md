@@ -174,6 +174,11 @@
 - **WHEN** 모델 재제안 후보의 품질을 주장하려 하면
 - **THEN** 기존 공개 holdout과 분리해 버전·해시를 사전 고정한 새 합성 holdout에서 같은 사례의 baseline/후보를 각각 평가하고, 호출·프롬프트 출처, 성공 분모, 정답 HOLD, 지연·타임아웃을 함께 보고한다.
 
+#### Scenario: P3 question retrieval and grounded draft comparison
+
+- **WHEN** P3 검색·초안 후보를 평가하면
+- **THEN** 질문별 정답 섹션을 별도 잠긴 합성셋에서 검사하고, 기본 off 초안 프롬프트와 후보 on을 새 잠긴 holdout에서 실제 로컬 모델·샌드박스로 짝 비교한다. 후보 미달 시 기본값을 유지한다.
+
 #### Scenario: Inconsistent evaluation summary or safety evidence
 
 - **WHEN** 평가 요약의 성공·지연·HOLD·타임아웃·티켓 수가 사례별 기록과 다르거나 승인 이벤트·HTTP POST·DB 티켓 관계가 맞지 않으면
