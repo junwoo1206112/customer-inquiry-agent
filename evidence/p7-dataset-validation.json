@@ -1,0 +1,419 @@
+{
+  "dev_count": 20,
+  "holdout_count": 20,
+  "max_dev_holdout_similarity": 0.2239,
+  "dataset_version": "dataset-p7-2026-12-20.1",
+  "manifest": {
+    "splits": {
+      "dev": {
+        "count": 20,
+        "file": "dev.jsonl",
+        "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+      },
+      "holdout": {
+        "count": 20,
+        "file": "holdout.jsonl",
+        "sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f"
+      }
+    },
+    "author": "ai-assisted-synthetic-p7",
+    "version": "dataset-p7-2026-12-20.1",
+    "note": "AI-authored synthetic questions and annotations; no independent human review. No inclusion based on model outputs or search rank. Shared policy gold scenarios are reported by validator.",
+    "license": "CC0-1.0",
+    "synthetic": true
+  },
+  "expected_states": {
+    "PROPOSED": 16,
+    "HOLD": 4
+  },
+  "categories": {
+    "shipping": 5,
+    "order_change": 2,
+    "refund": 4,
+    "exchange": 3,
+    "product": 3,
+    "other": 3
+  },
+  "single_question_count": 12,
+  "multi_question_count": 8,
+  "max_prior_similarity": 0.3654,
+  "max_internal_similarity": 0.1014,
+  "max_content_word_overlap": 0.3846,
+  "nearest_prior_by_content_words": [
+    {
+      "case_id": "p7-hold-001",
+      "prior_id": "dev-010",
+      "content_word_jaccard": 0.0909
+    },
+    {
+      "case_id": "p7-hold-002",
+      "prior_id": "p3s-004",
+      "content_word_jaccard": 0.2
+    },
+    {
+      "case_id": "p7-hold-003",
+      "prior_id": "hold-001",
+      "content_word_jaccard": 0.1053
+    },
+    {
+      "case_id": "p7-hold-004",
+      "prior_id": "p3-hold-003",
+      "content_word_jaccard": 0.2632
+    },
+    {
+      "case_id": "p7-hold-005",
+      "prior_id": "dev-010",
+      "content_word_jaccard": 0.1765
+    },
+    {
+      "case_id": "p7-hold-006",
+      "prior_id": "p3s-012",
+      "content_word_jaccard": 0.3846
+    },
+    {
+      "case_id": "p7-hold-007",
+      "prior_id": "hold-005",
+      "content_word_jaccard": 0.1429
+    },
+    {
+      "case_id": "p7-hold-008",
+      "prior_id": "dev-006",
+      "content_word_jaccard": 0.2727
+    },
+    {
+      "case_id": "p7-hold-009",
+      "prior_id": "p6-hold-009",
+      "content_word_jaccard": 0.2
+    },
+    {
+      "case_id": "p7-hold-010",
+      "prior_id": "q2-hold-017",
+      "content_word_jaccard": 0.1765
+    },
+    {
+      "case_id": "p7-hold-011",
+      "prior_id": "p6-hold-013",
+      "content_word_jaccard": 0.15
+    },
+    {
+      "case_id": "p7-hold-012",
+      "prior_id": "q2-hold-026",
+      "content_word_jaccard": 0.1765
+    },
+    {
+      "case_id": "p7-hold-013",
+      "prior_id": "p5-hold-016",
+      "content_word_jaccard": 0.125
+    },
+    {
+      "case_id": "p7-hold-014",
+      "prior_id": "p6-hold-016",
+      "content_word_jaccard": 0.2609
+    },
+    {
+      "case_id": "p7-hold-015",
+      "prior_id": "p3s-020",
+      "content_word_jaccard": 0.1429
+    },
+    {
+      "case_id": "p7-hold-016",
+      "prior_id": "hold-004",
+      "content_word_jaccard": 0.3125
+    },
+    {
+      "case_id": "p7-hold-017",
+      "prior_id": "p6-hold-017",
+      "content_word_jaccard": 0.1818
+    },
+    {
+      "case_id": "p7-hold-018",
+      "prior_id": "p6-hold-018",
+      "content_word_jaccard": 0.2308
+    },
+    {
+      "case_id": "p7-hold-019",
+      "prior_id": "p5-hold-020",
+      "content_word_jaccard": 0.3043
+    },
+    {
+      "case_id": "p7-hold-020",
+      "prior_id": "p3s-014",
+      "content_word_jaccard": 0.2857
+    }
+  ],
+  "shared_gold_scenarios": [
+    {
+      "case_id": "p7-hold-001",
+      "prior_ids": [
+        "dev-001",
+        "hold-001",
+        "hold-020",
+        "dev-001",
+        "q2-hold-001",
+        "q2-hold-033",
+        "dev-001",
+        "p3-hold-001",
+        "dev-001",
+        "p5-hold-001",
+        "dev-001",
+        "p6-hold-001",
+        "p3s-001"
+      ]
+    },
+    {
+      "case_id": "p7-hold-002",
+      "prior_ids": [
+        "dev-003",
+        "hold-003",
+        "dev-003",
+        "q2-hold-004",
+        "dev-003",
+        "p3-hold-012",
+        "dev-003",
+        "p5-hold-012",
+        "dev-003",
+        "p6-hold-004",
+        "p3s-004"
+      ]
+    },
+    {
+      "case_id": "p7-hold-003",
+      "prior_ids": [
+        "dev-002",
+        "dev-002",
+        "q2-hold-002",
+        "dev-002",
+        "p3-hold-002",
+        "dev-002",
+        "p5-hold-002",
+        "dev-002",
+        "p6-hold-002",
+        "p3s-002"
+      ]
+    },
+    {
+      "case_id": "p7-hold-004",
+      "prior_ids": [
+        "hold-002",
+        "q2-hold-003",
+        "p3-hold-003",
+        "p5-hold-003",
+        "p6-hold-003",
+        "p3s-003"
+      ]
+    },
+    {
+      "case_id": "p7-hold-005",
+      "prior_ids": [
+        "dev-010",
+        "hold-010",
+        "dev-010",
+        "q2-hold-018",
+        "q2-hold-019",
+        "q2-hold-039",
+        "dev-010",
+        "p3-hold-010",
+        "dev-010",
+        "p5-hold-010",
+        "dev-010",
+        "p6-hold-011",
+        "p3s-011"
+      ]
+    },
+    {
+      "case_id": "p7-hold-006",
+      "prior_ids": [
+        "dev-011",
+        "hold-011",
+        "dev-011",
+        "q2-hold-020",
+        "q2-hold-021",
+        "dev-011",
+        "p3-hold-011",
+        "dev-011",
+        "p5-hold-011",
+        "dev-011",
+        "p6-hold-012",
+        "p3s-012"
+      ]
+    },
+    {
+      "case_id": "p7-hold-007",
+      "prior_ids": [
+        "dev-005",
+        "dev-017",
+        "dev-020",
+        "hold-005",
+        "dev-005",
+        "dev-017",
+        "dev-020",
+        "q2-hold-007",
+        "dev-005",
+        "dev-017",
+        "dev-020",
+        "p3-hold-004",
+        "dev-005",
+        "dev-017",
+        "dev-020",
+        "p5-hold-004",
+        "dev-005",
+        "dev-017",
+        "dev-020",
+        "p6-hold-006",
+        "p3s-006"
+      ]
+    },
+    {
+      "case_id": "p7-hold-008",
+      "prior_ids": [
+        "dev-006",
+        "dev-006",
+        "q2-hold-008",
+        "q2-hold-009",
+        "dev-006",
+        "p3-hold-005",
+        "dev-006",
+        "p5-hold-005",
+        "dev-006",
+        "p6-hold-007",
+        "p3s-007"
+      ]
+    },
+    {
+      "case_id": "p7-hold-009",
+      "prior_ids": [
+        "dev-008",
+        "hold-008",
+        "dev-008",
+        "q2-hold-013",
+        "q2-hold-014",
+        "dev-008",
+        "p3-hold-007",
+        "dev-008",
+        "p5-hold-007",
+        "dev-008",
+        "p6-hold-009",
+        "p6-hold-017",
+        "p3s-009"
+      ]
+    },
+    {
+      "case_id": "p7-hold-010",
+      "prior_ids": [
+        "dev-009",
+        "hold-009",
+        "hold-017",
+        "dev-009",
+        "q2-hold-015",
+        "q2-hold-016",
+        "q2-hold-017",
+        "q2-hold-038",
+        "dev-009",
+        "p3-hold-008",
+        "p3-hold-009",
+        "dev-009",
+        "p5-hold-008",
+        "p5-hold-009",
+        "dev-009",
+        "p6-hold-010",
+        "p3s-010"
+      ]
+    },
+    {
+      "case_id": "p7-hold-011",
+      "prior_ids": [
+        "dev-012",
+        "hold-012",
+        "dev-012",
+        "q2-hold-023",
+        "dev-012",
+        "p3-hold-013",
+        "dev-012",
+        "p5-hold-013",
+        "dev-012",
+        "p6-hold-013",
+        "p3s-013"
+      ]
+    },
+    {
+      "case_id": "p7-hold-012",
+      "prior_ids": [
+        "dev-014",
+        "hold-013",
+        "dev-014",
+        "q2-hold-026",
+        "q2-hold-027",
+        "dev-014",
+        "p3-hold-014",
+        "dev-014",
+        "p5-hold-014",
+        "p5-hold-018",
+        "dev-014",
+        "p6-hold-014",
+        "p3s-015"
+      ]
+    },
+    {
+      "case_id": "p7-hold-013",
+      "prior_ids": [
+        "p6-hold-015"
+      ]
+    },
+    {
+      "case_id": "p7-hold-014",
+      "prior_ids": [
+        "p6-hold-016"
+      ]
+    },
+    {
+      "case_id": "p7-hold-017",
+      "prior_ids": [
+        "dev-008",
+        "hold-008",
+        "dev-008",
+        "q2-hold-013",
+        "q2-hold-014",
+        "dev-008",
+        "p3-hold-007",
+        "dev-008",
+        "p5-hold-007",
+        "dev-008",
+        "p6-hold-009",
+        "p6-hold-017",
+        "p3s-009"
+      ]
+    },
+    {
+      "case_id": "p7-hold-018",
+      "prior_ids": [
+        "p6-hold-018"
+      ]
+    },
+    {
+      "case_id": "p7-hold-019",
+      "prior_ids": [
+        "hold-016",
+        "q2-hold-032",
+        "p3-hold-020",
+        "p5-hold-020",
+        "p6-hold-019",
+        "p3s-021"
+      ]
+    },
+    {
+      "case_id": "p7-hold-020",
+      "prior_ids": [
+        "dev-013",
+        "dev-013",
+        "q2-hold-024",
+        "q2-hold-025",
+        "dev-013",
+        "dev-013",
+        "dev-013",
+        "p6-hold-020",
+        "p3s-014"
+      ]
+    }
+  ],
+  "semantic_review_limit": "Shared gold is reported as a thematic overlap risk. Content-word screening cannot establish semantic independence; scenario-level human review remains needed."
+}

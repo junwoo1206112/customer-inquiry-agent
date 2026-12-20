@@ -1,0 +1,19 @@
+{
+  "splits": {
+    "dev": {
+      "count": 20,
+      "file": "dev.jsonl",
+      "sha256": "fc7b677fa60309ddf2bf2a3cb6600bbcdde6b8f73d658e9860de18deee06040c"
+    },
+    "holdout": {
+      "count": 20,
+      "file": "holdout.jsonl",
+      "sha256": "81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f"
+    }
+  },
+  "author": "ai-assisted-synthetic-p7",
+  "version": "dataset-p7-2026-12-20.1",
+  "note": "AI-authored synthetic questions and annotations; no independent human review. No inclusion based on model outputs or search rank. Shared policy gold scenarios are reported by validator.",
+  "license": "CC0-1.0",
+  "synthetic": true
+}

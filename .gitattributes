@@ -3,5 +3,6 @@ fixtures/datasets_p3/*.jsonl text eol=lf
 fixtures/datasets_p3_search/*.jsonl text eol=lf
 fixtures/datasets_p5/*.jsonl text eol=lf
 fixtures/datasets_p6/*.jsonl text eol=lf
+fixtures/datasets_p7/*.jsonl text eol=lf
 evidence/runs/p5-*/cases.jsonl text eol=lf
 evidence/runs/p6-*/cases.jsonl text eol=lf

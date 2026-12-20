@@ -68,6 +68,7 @@ class Settings:
     ollama_url: str = DEFAULT_OLLAMA_URL
     ollama_model: str = DEFAULT_OLLAMA_MODEL
     model_timeout_seconds: float = 120.0
+    model_multi_read_timeout_seconds: float | None = None
     model_seed: int = 42
     prompt_version: str = DEFAULT_PROMPT_VERSION
     model_action_retry: bool = False
@@ -91,6 +92,7 @@ class Settings:
     @classmethod
     def from_env(cls) -> Settings:
         secret = os.getenv("SESSION_SECRET", "").strip() or secrets.token_hex(32)
+        multi_read_seconds = _env_float("MODEL_MULTI_READ_TIMEOUT_SECONDS", 0.0)
         return cls(
             db_path=_env_path("INQUIRY_DB_PATH", DEFAULT_DB_PATH),
             corpus_dir=_env_path("CORPUS_DIR", DEFAULT_CORPUS_DIR),
@@ -104,6 +106,7 @@ class Settings:
             ollama_model=os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL).strip()
             or DEFAULT_OLLAMA_MODEL,
             model_timeout_seconds=_env_float("MODEL_TIMEOUT_SECONDS", 120.0),
+            model_multi_read_timeout_seconds=multi_read_seconds if 0 < multi_read_seconds <= 120 else None,
             model_seed=_env_int("MODEL_SEED", 42),
             prompt_version=os.getenv("PROMPT_VERSION", DEFAULT_PROMPT_VERSION).strip()
             or DEFAULT_PROMPT_VERSION,

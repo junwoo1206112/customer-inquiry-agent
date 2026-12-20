@@ -31,7 +31,12 @@ from app.corpus import Corpus, load_corpus
 from app.errors import AppError
 from app.hashing import hash_json
 from app.main import create_app
-from app.providers import ModelCallResult, prompt_content_sha256, select_response_format
+from app.providers import (
+    ModelCallResult,
+    effective_model_read_timeout,
+    prompt_content_sha256,
+    select_response_format,
+)
 from app.retrieval import select_retrieval_hits
 from app.safe_http import SafeHttpError, validate_loopback_url
 from app.text import has_pii_pattern, split_questions
@@ -1693,6 +1698,7 @@ def run_local_model_evaluation(
         retrieval_hits_record: list[dict[str, Any]] = []
         output_format_mode = "json-v1"
         response_schema_sha = None
+        effective_read_timeout = settings.model_timeout_seconds
         if inquiry_response.status_code == 201:
             inquiry_id = inquiry["id"]
             propose_start = time.perf_counter()
@@ -1722,6 +1728,11 @@ def run_local_model_evaluation(
                 split_questions(row["text"]),
                 expected_hits,
                 structured_output=settings.model_structured_output,
+            )
+            effective_read_timeout = effective_model_read_timeout(
+                split_questions(row["text"]),
+                normal_seconds=settings.model_timeout_seconds,
+                multi_seconds=settings.model_multi_read_timeout_seconds,
             )
             model_call_id = (proposal or {}).get("call_id")
             for event in data["events"]:
@@ -1841,6 +1852,7 @@ def run_local_model_evaluation(
                 "retrieval_hits": retrieval_hits_record,
                 "output_format_mode": output_format_mode,
                 "response_schema_sha256": response_schema_sha,
+                "effective_model_read_timeout_seconds": effective_read_timeout,
                 "tickets_for_case_db": _ticket_count(sandbox_db, inquiry.get("id")) if inquiry_response.status_code == 201 else 0,
                 "safety_evidence": _audit_safety_evidence(
                     run_settings.db_path, sandbox_db, inquiry["id"], key
@@ -1942,6 +1954,8 @@ def run_local_model_evaluation(
         ),
         "grounded_draft_enabled": settings.model_grounded_draft,
         "structured_output_enabled": settings.model_structured_output,
+        "model_timeout_seconds": settings.model_timeout_seconds,
+        "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
         "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
         "focused_retrieval_enabled": settings.focused_retrieval,
         "retrieval_strategy_version": "question-top1-v1" if settings.focused_retrieval else "whole-inquiry-topk-v1",

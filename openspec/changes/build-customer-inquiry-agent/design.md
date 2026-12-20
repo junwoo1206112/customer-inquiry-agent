@@ -1,5 +1,7 @@
 # Technical design
 
+P7 후속 범위: 복수 질문 Ollama chat의 HTTPX 읽기 비활동 대기를 기본 off 설정으로 제한하는 후보를 `bound-multi-question-wait`에서 관리한다. `read` 제한은 전체 호출 기한이 아니며 `MODEL_TIMEOUT`·HOLD·승인/POST 0 경계를 유지한다. 개발용 스트리밍 진단과 새 합성 holdout 짝 평가를 분리한다.
+
 P6 후속 범위: 단일 질문에서만 기본 off JSON Schema 응답 후보를 요청한다. `ref`·`ticket_action`의 실제 계약과 schema를 맞추고 출력 후 기존 게이트를 유지한다. 복수 질문·미지원 모델 응답은 기존 JSON/HOLD 경계를 따른다. 잠긴 새 holdout의 짝 결과는 `constrain-single-question-output` 변경에서 관리한다.
 
 상태: 2026-12-15 2차 A·B·C 교차검증 반영. 환경·버전·수치는 구현 시 측정하고 `evidence/`와 `README.md`에 기록한다.

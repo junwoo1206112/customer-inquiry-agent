@@ -1,5 +1,14 @@
 ## ADDED Requirements
 
+### Requirement: QA-07 P7 model wait evidence
+
+시스템은 복수 질문의 모델 읽기 대기를 진단하고 기본 off 후보의 실제 지연·티켓 성공 비열화·HOLD/POST 안전을 새 합성 holdout에서 검증해야 한다(SHALL). HTTPX 읽기 제한을 전체 시간 보장으로 주장해서는 안 된다(MUST).
+
+#### Scenario: Wait candidate audit
+
+- **WHEN** 읽기 제한 후보를 짝 평가하면
+- **THEN** 사례별 실효 제한·모델 경과·타임아웃·승인/POST/티켓 관계를 검산하고 기준 미달 시 기본 off를 유지한다.
+
 ### Requirement: QA-06 P6 model output contract audit
 
 시스템은 모델 출력 형식 후보를 기본 off로 두고 실제 제안 스키마·검색 ref와 일치하도록 검증해야 한다(SHALL). 새로운 합성 holdout에서 같은 코드·모델 조건으로 짝 평가하고 안전·성공·지연 기준 미달 시 승급해서는 안 된다(MUST).

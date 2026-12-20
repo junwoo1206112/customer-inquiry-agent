@@ -209,6 +209,15 @@ def select_response_format(
     return "json", "json-v1", None
 
 
+def effective_model_read_timeout(
+    questions: list[str], *, normal_seconds: float,
+    multi_seconds: float | None, retry: bool = False,
+) -> float:
+    if multi_seconds is not None and not retry and len(questions) >= 2:
+        return min(normal_seconds, multi_seconds)
+    return normal_seconds
+
+
 def _extract_json_text(content: str) -> str:
     text = content.strip()
     if text.startswith("```"):
@@ -226,6 +235,7 @@ class OllamaProvider:
         self.base_url = settings.ollama_url.rstrip("/")
         self.model = settings.ollama_model
         self.timeout = settings.model_timeout_seconds
+        self.multi_read_timeout = settings.model_multi_read_timeout_seconds
         self.retry_timeout = min(15.0, max(0.1, settings.model_retry_timeout_seconds))
         self.seed = settings.model_seed
         self.prompt_version = settings.prompt_version
@@ -299,14 +309,22 @@ class OllamaProvider:
             "format": response_format,
             "options": {"temperature": 0, "seed": self.seed, "num_ctx": 4096},
         }
+        base_timeout = self.retry_timeout if _retry else self.timeout
+        read_timeout = effective_model_read_timeout(
+            questions, normal_seconds=base_timeout,
+            multi_seconds=self.multi_read_timeout, retry=_retry,
+        )
         try:
             with httpx.Client(
                 trust_env=False,
                 follow_redirects=False,
-                timeout=self.retry_timeout if _retry else self.timeout,
+                timeout=base_timeout,
             ) as client:
                 digest = self._fetch_digest(client, base)
-                response = client.post(base + "/api/chat", json=request_body)
+                response = client.post(
+                    base + "/api/chat", json=request_body,
+                    timeout=httpx.Timeout(base_timeout, read=read_timeout),
+                )
                 if 300 <= response.status_code < 400:
                     return ModelCallResult(
                         call_id=call_id,

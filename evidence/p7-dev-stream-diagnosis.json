@@ -1,0 +1,10 @@
+{
+  "case_id": "dev-017",
+  "first_chunk_ms": null,
+  "chunk_count": 0,
+  "character_count": 0,
+  "done": false,
+  "done_stats": {},
+  "elapsed_ms": 25016.0,
+  "error": "PARENT_TIMEOUT"
+}

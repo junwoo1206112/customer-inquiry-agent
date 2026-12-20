@@ -28,6 +28,11 @@
 - **WHEN** 모델이 잘못된 JSON, 스키마 위반, 허용되지 않는 명령, 시간 초과, 연결 실패를 반환하면
 - **THEN** 시스템은 `HOLD`와 구체적 보류 이유를 기록하고 티켓 POST는 0건이다.
 
+#### Scenario: Optional multi-question read wait
+
+- **WHEN** P7 복수 질문 읽기 대기 후보가 켜진 Ollama 호출이 제한에 도달하면
+- **THEN** 부분 출력 없이 `MODEL_TIMEOUT` HOLD로 기록하고 기존 승인·실행 차단을 유지한다. 기본 대기 설정은 유지한다.
+
 #### Scenario: Bounded full reproposal for missing action
 
 - **WHEN** 첫 제안의 유일한 게이트 이유가 `NO_TICKET_ACTION`이고 로컬 재시도 설정이 켜져 있으면

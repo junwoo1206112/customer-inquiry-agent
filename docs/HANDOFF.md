@@ -271,6 +271,8 @@ P6 착수: P5 실제 모델 실패는 기대 실행 16건 중 초안·인용 불
 
 P6 완료: 고정 커밋 `45dbae9271274054f6fc688389abe6e894eb0b9a`의 [Actions run 50630103336](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50630103336)은 Python 테스트·Compose 노출 검사·OpenSpec strict 성공이다. 새 LF SHA 잠금 합성 holdout 20건에서 같은 코드·모델 digest로 JSON/schema off/on을 각 1회 실행하고 `python scripts/compare_p6_runs.py evidence/runs/p6-baseline-holdout evidence/runs/p6-candidate-holdout --output evidence/p6-paired-comparison.json`으로 새 정답·검색/형식 trace·승인/POST/티켓 감사를 검산했다. 기대 티켓 성공 3/16→4/16(후보만 1·기준선만 0), 정답 HOLD 양쪽 4/4·티켓 0, 무승인 POST/중복 티켓 0, 타임아웃 각 3, 후보 p95 120.25초다. 순증 ≥4와 p95 ≤30초 기준에 실패해 기본 off를 유지한다. [P6 결과](../evidence/p6-structured-output-evaluation.md)와 [사전 등록](../evidence/p6-preregistration.md)에 분모·실패 사례·한계를 기록했다. 복수 질문 타임아웃 원인은 미확정이며, 다음 실험에 P6 holdout을 튜닝 자료로 재사용하지 않는다.
 
+P7 착수: P6 복수 질문 세 건의 약 120초 타임아웃을 개발 진단으로 사용한다. 개발셋 `dev-017`의 스트리밍 시험에서는 12초 동안 첫 청크가 오지 않았지만 원인은 확정되지 않았다. A/B/C는 단순 HTTPX 25초 설정이 전체 호출 25초 보장이 아님을 교차 확인했다. 그래서 개발용 스트리밍 진단과 기본 off 복수 질문 chat 읽기 대기 25초 후보를 구분하고, 새 holdout의 성공 비열화·실제 지연·안전으로 판정한다. 영향 범위는 Ollama 어댑터·평가 추적·새 자료·비교기이며 서버 게이트·승인·검색·샌드박스는 유지한다. `bound-multi-question-wait` spec/design/tasks와 원본·감사 계약을 코드 전에 갱신했다.
+
 ## 참고 출처
 
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)

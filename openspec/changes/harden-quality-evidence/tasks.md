@@ -70,3 +70,11 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 - [x] 실제 모델 출력 실패·schema 불일치·타임아웃을 A/B/C로 분해하고 후보와 수용 기준을 고정한다. (`docs/INTERVIEW_LEDGER.md`, `evidence/p6-preregistration.md`)
 - [x] 새 holdout SHA와 기본 off 구현·게이트 회귀를 검증한다. (`python scripts/validate_p6_dataset.py`, `python -m pytest -q`)
 - [x] 실제 로컬 모델 짝 run·감사 비교·승급 판정·원격 CI·인수 증거를 기록한다. (`evidence/p6-structured-output-evaluation.md`, [Actions run 50630103336](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50630103336) 성공)
+
+## P7 — 복수 질문 모델 대기 진단·제한
+
+사용자가 같은 방식의 다음 구현을 위임했다. 후보·사전 기준은 `bound-multi-question-wait` 변경에서 관리한다. 이전 holdout은 개발 진단으로만 사용한다.
+
+- [ ] A/B/C 진단과 개발 자료 스트리밍 계측으로 복수 질문 정체를 분해한다.
+- [ ] 새 holdout 잠금, 기본 off read 제한 구현·HOLD 안전 회귀를 검증한다.
+- [ ] 실제 모델 짝 run·감사·기본값 판정·원격 CI·인수 증거를 기록한다.
