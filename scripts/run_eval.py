@@ -55,8 +55,12 @@ def main() -> int:
     parser.add_argument("--mode", choices=["contract", "local_model", "stability"], default="contract")
     parser.add_argument("--split", choices=["dev", "holdout"], default="holdout")
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--case-id", action="append", default=None,
+                        help="Select a synthetic development case (repeat option for multiple IDs)")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
+    if args.case_id is not None and (args.mode != "local_model" or args.split != "dev"):
+        parser.error("--case-id is available only for local_model --split dev")
 
     base_settings = Settings.from_env()
     sandbox_port = _free_port()
@@ -110,6 +114,7 @@ def main() -> int:
                 sandbox_url=sandbox_url,
                 sandbox_token=EVAL_SANDBOX_TOKEN,
                 sandbox_db_path=sandbox_db,
+                case_ids=tuple(args.case_id) if args.case_id is not None else None,
             )
         elif args.mode == "stability":
             result = run_stability_evaluation(settings, output_dir, repeats=args.repeats)

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.config import DEFAULT_CORPUS_DIR, DEFAULT_DATASET_DIR, Settings  # noqa: E402
+from app.config import DEFAULT_CORPUS_DIR, Settings  # noqa: E402
 from app.corpus import load_corpus  # noqa: E402
 from app.providers import build_messages  # noqa: E402
 from app.retrieval import select_retrieval_hits  # noqa: E402
@@ -27,10 +27,10 @@ STAT_KEYS = ("total_duration", "load_duration", "prompt_eval_count", "prompt_eva
 
 
 def dev_case(case_id: str) -> dict:
-    """Only original synthetic dev multi-question cases are eligible."""
+    """Only synthetic multi-question cases in the configured development split are eligible."""
     if not case_id.startswith("dev-"):
         raise ValueError("case ID must be an original dev case")
-    path = DEFAULT_DATASET_DIR / "dev.jsonl"
+    path = Settings.from_env().dataset_dir / "dev.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         if row.get("id") == case_id:
@@ -47,7 +47,7 @@ def _safe_stats(event: dict) -> dict[str, int]:
 def probe_stream(case_id: str) -> dict:
     """Runs in a disposable process; returns an allowlisted summary only."""
     started = time.monotonic()
-    result: dict = {"case_id": case_id, "first_chunk_ms": None, "chunk_count": 0,
+    result: dict = {"case_id": case_id, "first_chunk_ms": None, "first_content_ms": None, "chunk_count": 0,
                     "character_count": 0, "done": False, "done_stats": {}, "elapsed_ms": 0, "error": None}
     try:
         row = dev_case(case_id)
@@ -78,6 +78,8 @@ def probe_stream(case_id: str) -> dict:
                         result["chunk_count"] += 1
                         content = event.get("message", {}).get("content", "")
                         if isinstance(content, str):
+                            if content and result["first_content_ms"] is None:
+                                result["first_content_ms"] = round((time.monotonic() - started) * 1000, 2)
                             result["character_count"] += len(content)
                         if event.get("done") is True:
                             result["done"] = True
@@ -110,6 +112,7 @@ def _sanitize(case_id: str, raw: dict, elapsed_ms: float) -> dict:
     errors = {None, "HTTP_STATUS", "HTTP_TIMEOUT", "HTTP_ERROR", "PROBE_ERROR", "WORKER_ERROR", "PARENT_TIMEOUT"}
     return {"case_id": case_id,
             "first_chunk_ms": nonnegative_number(raw.get("first_chunk_ms")),
+            "first_content_ms": nonnegative_number(raw.get("first_content_ms")),
             "chunk_count": raw.get("chunk_count") if type(raw.get("chunk_count")) is int and raw["chunk_count"] >= 0 else 0,
             "character_count": raw.get("character_count") if type(raw.get("character_count")) is int and raw["character_count"] >= 0 else 0,
             "done": raw.get("done") is True,

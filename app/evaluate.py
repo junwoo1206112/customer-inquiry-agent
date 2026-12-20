@@ -96,6 +96,22 @@ def load_split(dataset_dir: Path, split: str) -> list[dict[str, Any]]:
     return rows
 
 
+def select_development_cases(rows: list[dict[str, Any]], case_ids: tuple[str, ...] | None) -> list[dict[str, Any]]:
+    """Select locked synthetic development cases without changing the source split."""
+    if case_ids is None:
+        return rows
+    if not case_ids or len(case_ids) != len(set(case_ids)):
+        raise DatasetError("development case selection must be nonempty and unique")
+    by_id = {row["id"]: row for row in rows}
+    missing = [case_id for case_id in case_ids if case_id not in by_id]
+    if missing:
+        raise DatasetError(f"unknown development case IDs: {missing}")
+    selected = [by_id[case_id] for case_id in case_ids]
+    if any(row.get("split") != "dev" or row.get("synthetic") is not True for row in selected):
+        raise DatasetError("selected cases must be synthetic development rows")
+    return selected
+
+
 def _lexical_similarity(left: str, right: str) -> float:
     def ngrams(text: str) -> set[str]:
         compact = "".join(text.split())
@@ -1638,11 +1654,14 @@ def run_local_model_evaluation(
     sandbox_url: str,
     sandbox_token: str,
     sandbox_db_path: Path | str | None = None,
+    case_ids: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     if split not in {"dev", "holdout"}:
         raise ValueError("split must be dev or holdout")
     validation = validate_dataset(settings.dataset_dir)
-    rows = load_split(settings.dataset_dir, split)
+    if case_ids is not None and split != "dev":
+        raise DatasetError("case selection is development-only")
+    rows = select_development_cases(load_split(settings.dataset_dir, split), case_ids)
     corpus = load_corpus(settings.corpus_dir)
     model_digest = _fetch_ollama_digest(settings)
     started_at = _utc_now()
@@ -1974,6 +1993,8 @@ def run_local_model_evaluation(
         "finished_at": finished_at,
         "case_count": len(cases),
         "sandbox_mode": "real_loopback_http",
+        "diagnostic_only": case_ids is not None or validation["manifest"].get("purpose") == "development diagnosis only; no promotion holdout",
+        "selected_case_ids": list(case_ids) if case_ids is not None else None,
         "split_lock": {
             "file": f"{split}.jsonl",
             "sha256": _dataset_sha256(settings.dataset_dir, split),

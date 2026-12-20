@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p8-diagnostic-2026-12-20.1",
+  "author": "ai-assisted-synthetic-p8",
+  "synthetic": true,
+  "purpose": "development diagnosis only; no promotion holdout",
+  "provenance": {
+    "dev-017": "fixtures/datasets/dev.jsonl; unchanged text and gold, added question_evidence"
+  },
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 3,
+      "sha256": "fe1db4f00a84003fbe61da2a355d8b74280f227a62bffa01856d11f770a3baa0"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

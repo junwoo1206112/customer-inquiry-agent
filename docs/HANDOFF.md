@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+P8 착수 이유·영향: P7 복수 질문 0/4와 모델 정체 원인이 미확정이므로 [새 진단 OpenSpec](../openspec/changes/diagnose-multi-question-failures/)에서 개발 사례 반복·첫 출력·게이트 원인을 분리한다. 평가 도구와 증거/인수 문서만 바꾸며 제품 기본값·승인·샌드박스 경계는 그대로다. 원인 확인 전 P9 품질 후보는 선택하지 않는다.
+
 **현재 상태 (2026-12-20 22:44 UTC):** F0 공개 카드와 F1 영상 플레이어가 사이트에 게시됐다. [PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)·[PR #2](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/2)의 Pages 배포와 공개 브라우저 검증은 [F1 마감 증거](../evidence/f1-portfolio-publication.md)를 따른다. 아래 ‘초안/미게시’ 표현은 당시 진행 기록이다. 다음 선택 작업은 P8 원인 진단이며, 공개 실행 서버는 여전히 별도 결정이다.
 
 작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P7 로컬 범위 완료** (공개 실행 서버 배포 제외). P7 복수 질문 25초 읽기 대기 후보는 새 합성 holdout의 제안 p95를 120.39초→25.41초로 낮췄으나 복수 질문 기대 티켓 성공은 양쪽 0/4, 예비 짝에서는 기준선 성공 손실 1건이 있어 기본 off로 유지한다. [P7 증거](../evidence/p7-model-wait-evaluation.md), `bound-multi-question-wait`·`harden-quality-evidence` OpenSpec 변경을 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.

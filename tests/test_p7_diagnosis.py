@@ -70,6 +70,7 @@ def test_stream_probe_counts_content_without_returning_it(monkeypatch):
             return None
 
         def iter_lines(self):
+            yield json.dumps({"message": {"content": ""}, "done": False})
             yield json.dumps({"message": {"content": secret}, "done": False})
             yield json.dumps({"message": {"content": "!"}, "done": True,
                               "eval_count": 4, "eval_duration": 100, "prompt": secret})
@@ -93,7 +94,9 @@ def test_stream_probe_counts_content_without_returning_it(monkeypatch):
     monkeypatch.setattr(diagnosis.httpx, "Client", FakeClient)
     result = diagnosis.probe_stream("dev-017")
     assert result["done"] is True
-    assert result["chunk_count"] == 2
+    assert result["chunk_count"] == 3
     assert result["character_count"] == len(secret) + 1
+    assert result["first_content_ms"] is not None
+    assert result["first_content_ms"] >= result["first_chunk_ms"]
     assert result["done_stats"] == {"eval_count": 4, "eval_duration": 100}
     assert secret not in json.dumps(result)
