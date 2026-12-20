@@ -22,6 +22,7 @@
 - 영상 [`r3-demo.webm`](../docs/media/r3-demo.webm)의 SHA-256은 `f1e1c754ab1149e6df37b977a2de183e85df14a1a9a04bad03fe2fa1e6ace27c`로 [R3 manifest](r3-video-manifest.json)와 일치한다. 이번 점검은 공개 영상의 브라우저 재생을 다시 실행하지 않았다. 2026-12-19의 전체 재생 증거는 [R3 기록](r3-publication.md)에 있다.
 - P7 holdout LF SHA-256은 `81883c1f04b4517c2c4141e0e6e9e29887e1bdbc15b56a6720aeba09b155dd7f`로 사전 등록과 일치한다. [최종 비교](p7-paired-comparison.json)의 기대 티켓 1/16→1/16, 타임아웃 각 5건, p95 120,394.56→25,405.47ms를 재확인했다. 서로 다른 holdout의 5/16과 1/16은 성능 추세가 아니다.
 - 초안 PR 브랜치 `codex/portfolio-release-audit`의 `portfolio.html`을 로컬 Chromium/Playwright로 1440×900·390×844에 렌더링했다. 첫 웹 카드 1개를 [데스크톱](portfolio-draft-card-desktop.png)·[모바일](portfolio-draft-card-mobile.png)로 저장했다. 두 화면에서 카드 링크 4개·가로 넘침 없음·JavaScript 오류 0을 확인했다. 이는 게시 후 GitHub Pages 렌더링 검증의 대체가 아니다.
+- 점검 커밋 `70d0f49f4f5d5d3046392a3695590e03ffa927ba`의 [Actions run 50669703607](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50669703607)은 Python 테스트·Compose 노출 검사·OpenSpec CLI 2.4.1 strict 단계 모두 성공했다. CI는 실제 Ollama 평가나 사이트 초안 렌더링을 실행하지 않는다.
 
 ## 마감 전 공개 단계
 

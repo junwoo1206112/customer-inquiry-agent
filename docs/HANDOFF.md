@@ -3,6 +3,7 @@
 작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P7 로컬 범위 완료** (공개 실행 서버 배포 제외). P7 복수 질문 25초 읽기 대기 후보는 새 합성 holdout의 제안 p95를 120.39초→25.41초로 낮췄으나 복수 질문 기대 티켓 성공은 양쪽 0/4, 예비 짝에서는 기준선 성공 손실 1건이 있어 기본 off로 유지한다. [P7 증거](../evidence/p7-model-wait-evaluation.md), `bound-multi-question-wait`·`harden-quality-evidence` OpenSpec 변경을 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 포트폴리오 마감 전 [점검 기록](../evidence/portfolio-release-audit.md)에서 최신 합성 평가의 표현·재현 명령과 로컬 신뢰 경계를 보강했다. 공개 사이트 카드의 최신 수치·링크 수정은 [초안 PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)에 준비했으며 **아직 공개 페이지에 반영되지 않았다**. 병합 후 Pages 배포와 실제 화면 재확인이 남았다.
+점검 커밋 `70d0f49`의 [Actions run 50669703607](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50669703607)은 Python 테스트·Compose 노출 검사·OpenSpec strict 모두 성공했다. 원격 CI는 사이트 게시나 실제 Ollama 평가를 실행하지 않는다.
 
 ## 다음 인수자의 실행 순서
 
