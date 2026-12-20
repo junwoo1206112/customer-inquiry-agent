@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 프로젝트 저장소의 로컬 합성 MVP·P0–P7 및 마감 전 감사 문서가 완료됐다. 최종 프로젝트 CI는 [run 50669889939](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50669889939) 성공이다. CI는 실제 Ollama나 GitHub Pages 게시를 실행하지 않는다.
+- 프로젝트 저장소의 로컬 합성 MVP·P0–P7 및 마감 전 감사 문서가 완료됐다. 계획 갱신 커밋 `e49c6e969079ecd70f626d831c604344a6219dfa`의 [Actions run 50671700527](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50671700527)은 Python 테스트·Compose 노출 검사·OpenSpec CLI strict 성공이다. CI는 실제 Ollama나 GitHub Pages 게시를 실행하지 않는다.
 - [사이트 초안 PR #1](https://github.com/junwoo1206112/junwoo1206112.github.io/pull/1)은 **open/draft/미병합**이다. 2026-12-20 19:45 UTC에 공개 `script.js?v=7`에는 최신 P7 문구가 없음을 확인했다. 초안의 1440/390 렌더링만 [점검 증거](../evidence/portfolio-release-audit.md)에 있다.
 - 최신 별도 합성 P7 최종 짝은 기대 티켓 1/16→1/16, 복수 질문 0/4→0/4였다. 25초 옵션과 P5/P6 등 품질 후보는 기본 off다. 2026-12-15의 5/16은 다른 자료·안전 보강 전 코드 결과로, 성능 추세가 아니다.
 - 실제 고객 자료·실무 시스템·공개 실행 서버는 이 저장소의 현재 범위 밖이다. `synthetic=true`와 PII 패턴 검사는 실제 개인정보 부재의 증명이 아니다.
