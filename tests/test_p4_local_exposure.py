@@ -53,7 +53,7 @@ def _local_compose() -> dict:
     return {
         "services": {
             "gateway": {
-                "environment": {"MODEL_PROVIDER": "fixture"},
+                "environment": {"MODEL_PROVIDER": "fixture", "LOCAL_CONTAINER_DEMO": "1"},
                 "ports": [{
                     "host_ip": "127.0.0.1", "target": 8000,
                     "published": "8000", "protocol": "tcp",
@@ -80,6 +80,9 @@ def test_compose_config_rejects_external_or_extra_publication() -> None:
     assert check_local_exposure.validate_compose_config(config)
     config = _local_compose()
     config["services"]["gateway"]["ports"] = ["127.0.0.1:8000:8000"]
+    assert check_local_exposure.validate_compose_config(config)
+    config = _local_compose()
+    del config["services"]["gateway"]["environment"]["LOCAL_CONTAINER_DEMO"]
     assert check_local_exposure.validate_compose_config(config)
 
 

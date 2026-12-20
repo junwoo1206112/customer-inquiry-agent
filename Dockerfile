@@ -10,8 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SANDBOX_URL=http://127.0.0.1:8090 \
     SANDBOX_TOKEN=local-sandbox-token \
     REVIEWER_ID=demo-reviewer \
-    REVIEWER_TOKEN=local-reviewer-token \
-    LOCAL_CONTAINER_DEMO=1
+    REVIEWER_TOKEN=local-reviewer-token
 
 WORKDIR /app
 

@@ -4,7 +4,7 @@
 
 지원되는 네이티브 시작점 `scripts/run_local.py`는 `--host`가 정확한 IPv4 loopback `127.0.0.1`이 아니면 `argparse` 오류로 종료한다. 포트·모델/샌드박스 설정 검증보다 먼저 실행해 자식 프로세스·DB 변경을 막는다. `localhost` 문자열이나 다른 loopback 별칭은 모호한 DNS/주소 선택을 피하기 위해 허용하지 않는다.
 
-Docker Compose는 컨테이너 내부 게이트웨이 `0.0.0.0:8000`이 필요하다. `--container-local-demo` 경로는 `LOCAL_CONTAINER_DEMO=1`와 Docker 컨테이너 표식 `/.dockerenv`가 모두 있을 때만 그 주소를 허용한다. 이 표식은 악성 설정자를 막는 인증 경계가 아니라 실수 방지 조건이다. 실제 호스트 공개 범위는 Compose `ports`의 `host_ip=127.0.0.1` 검증으로 결정한다. 샌드박스는 계속 컨테이너 loopback `8090`이며 게시하지 않는다. 직접 `uvicorn` 실행, 별도 Compose override, 호스트 네트워크 등 지원 경로 밖의 명령은 이 가드의 보장 범위가 아니다.
+Docker Compose는 컨테이너 내부 게이트웨이 `0.0.0.0:8000`이 필요하다. `--container-local-demo` 경로는 Compose 서비스 설정에서만 주입하는 `LOCAL_CONTAINER_DEMO=1`와 Docker 컨테이너 표식 `/.dockerenv`가 모두 있을 때만 그 주소를 허용한다. 기본 이미지에는 이 표식이 없어 단순 `docker run -p ...`은 시작을 거부한다. 이 조건은 악성 설정자를 막는 인증 경계가 아니라 실수 방지 조건이다. 실제 호스트 공개 범위는 Compose `ports`의 `host_ip=127.0.0.1` 검증으로 결정한다. 샌드박스는 계속 컨테이너 loopback `8090`이며 게시하지 않는다. 직접 `uvicorn` 실행, 별도 Compose override, 호스트 네트워크 등 지원 경로 밖의 명령은 이 가드의 보장 범위가 아니다.
 
 ## 구성 검증
 

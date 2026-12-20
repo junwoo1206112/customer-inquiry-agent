@@ -37,6 +37,8 @@ def validate_compose_config(config: dict) -> list[str]:
         environment = service.get("environment") or {}
         if not isinstance(environment, dict) or environment.get("MODEL_PROVIDER") != "fixture":
             errors.append("gateway: local Compose demo must use fixture provider")
+        if not isinstance(environment, dict) or environment.get("LOCAL_CONTAINER_DEMO") != "1":
+            errors.append("gateway: local container demo marker is required")
         if service.get("privileged"):
             errors.append("gateway: privileged container is not allowed")
     return errors

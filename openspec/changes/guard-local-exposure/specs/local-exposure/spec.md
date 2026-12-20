@@ -33,6 +33,11 @@ Compose fixture 데모는 컨테이너 내부 wildcard 바인딩과 호스트 lo
 - **WHEN** 컨테이너 전용 표식과 명시적 데모 옵션 없이 `--host 0.0.0.0`을 지정하면
 - **THEN** 네이티브 실행기와 동일하게 시작 전 거부한다.
 
+#### Scenario: Direct image start without Compose marker
+
+- **WHEN** 기본 이미지를 Compose 설정 없이 직접 실행하면
+- **THEN** 이미지에 데모 허용 표식이 없어 게이트웨이 wildcard 시작을 거부한다.
+
 ### Requirement: LE-03 Public readiness is reported honestly
 
 문서는 현재 로컬 노출 검증과 공개 서비스의 인증·권한·비밀·요청 제한·저장·네트워크·품질 준비 상태를 구분해야 한다(SHALL). 공개 실행 서버를 배포하거나 준비 완료로 표시해서는 안 된다(MUST).

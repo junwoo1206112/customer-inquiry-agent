@@ -1,6 +1,6 @@
 # 인수인계 및 작업 기록
 
-작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P3 완료, P4 로컬 노출 방지 구현·검증 진행** (공개 실행 서버 배포 제외). P3 실제 모델 새 holdout은 기대 티켓 성공 1/16→1/16로 후보를 승급하지 않았다. [P3 증거](../evidence/p3-search-model-quality.md), `harden-quality-evidence` 및 `guard-local-exposure` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
+작성일: 2026-12-20. 현재 단계: **로컬 MVP·R0~R4·Q1/Q2·P0~P4 로컬 범위 완료** (공개 실행 서버 배포 제외). P3 실제 모델 새 holdout은 기대 티켓 성공 1/16→1/16로 후보를 승급하지 않았다. [P3 증거](../evidence/p3-search-model-quality.md), [P4 노출·준비 증거](../evidence/p4-local-exposure-readiness.md), `harden-quality-evidence` 및 `guard-local-exposure` OpenSpec 변경을 먼저 확인한다. 2026-12-15 실제 모델 평가 수치는 보강 전 코드의 결과다.
 
 ## 다음 인수자의 실행 순서
 
@@ -12,7 +12,7 @@
 | R1 | 완료: Docker Compose fixture 빌드·HTTP·재시작 검증 | `evidence/r1-compose-runtime.md` |
 | R2 | 완료: GitHub Actions 원격 run 성공 | `evidence/r2-remote-ci.md`, 커밋 SHA·run ID·pytest·strict 단계 결과 |
 | R3 | 완료: 57.6초 영상 전체 재생·실제 게시 카드 확인 | `evidence/r3-publication.md`, 영상 SHA·길이, 카드 위치·출처 |
-| R4/P4 | R4 로컬 전용 결정 완료; P4 로컬 노출 방지 검증 진행, 공개 실행 배포 범위 밖 | `evidence/p4-local-exposure-readiness.md`, 공개 실행 필요 시 별도 OpenSpec |
+| R4/P4 | R4 로컬 전용 결정·P4 노출 방지 검증 완료, 공개 실행 배포 범위 밖 | `evidence/p4-local-exposure-readiness.md`, 공개 실행 필요 시 별도 OpenSpec |
 
 ### R0 완료·R1 당시 진행 기록 — 2026-12-19 19:46 KST
 
@@ -254,6 +254,10 @@ P3 완료: LF 고정 커밋 `99a8ff0`의 [Actions run 50613934374](https://githu
 P4 범위 결정: 사용자가 로컬 전용 노출 방지 구현과 공개 배포 준비 검증을 선택했다. `run_local.py --host`의 비loopback 허용과 Compose 게시 조건의 자동 검사 부재를 확인해 새 `openspec/changes/guard-local-exposure/`에 계약·설계·작업을 코드보다 먼저 고정했다. 인증 없는 생성·조회·제안 경로, 데모 자격 증명, 공개용 요청 제한·저장·TLS 부재로 실제 공개 실행 배포는 이번 범위에 없다. 영향 범위는 로컬 실행기·Compose 구성/검증·테스트·README·인수 증거다.
 
 P4 로컬 구현: 네이티브 외부 바인딩은 자식 생성 전에 거부하며 컨테이너 내부 wildcard에는 별도 데모 경로가 필요하다. `check_local_exposure.py`는 해석된 Compose 설정의 호스트 게시와 샌드박스 미게시를 검증하며 CI에서도 실행한다. 로컬 Docker fixture에서 실제 빌드·health·`127.0.0.1:8000` 게시·승인/HOLD·중복·재시작 후 보존을 확인했다. 이는 공개 배포나 인터넷 접근 차단을 증명하는 검사가 아니며 구체적 명령·제한은 `evidence/p4-local-exposure-readiness.md`에 기록한다.
+
+P4 원격 검증: 구현 커밋 `f1677832c186afad9d6b64e455d3ad24b05417d2`의 [Actions run 50615822743](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50615822743)은 Python 테스트·Compose 노출 검사·OpenSpec strict 전부 성공했다. 최종 계약 run은 이 커밋에서 22/22·무승인 실행 POST 0·중복 티켓 추가 0이다. 공개 실행 필요 여부와 그에 따른 운영 설계는 미결정이며 지금은 로컬 전용이다.
+
+P4 후속 점검에서 Docker 이미지에 `LOCAL_CONTAINER_DEMO=1`이 기본 탑재되어 직접 `docker run`도 내부 wildcard를 허용하는 공백을 발견했다. 이 표식을 `docker-compose.yml`의 서비스 환경으로 옮기고 최종 Compose 검사에 필수 조건을 추가했다. 기본 이미지 직접 실행은 비영 종료하고 Compose fixture 경로는 재빌드·포트·HTTP·재시작 검증을 통과했다. 영향을 받는 OpenSpec `guard-local-exposure` spec/design과 테스트를 갱신했으며 최종 CI 근거는 후속 커밋에 기록한다.
 
 ## 참고 출처
 
