@@ -475,6 +475,8 @@ class WorkflowService:
                             "error_code": item.error_code,
                             **({"phase_diagnostic": item.phase_diagnostic.to_record()}
                                if isinstance(item.phase_diagnostic, ModelPhaseDiagnostic) else {}),
+                            **({"http_boundary_diagnostic": item.http_boundary_diagnostic.to_record()}
+                               if item.http_boundary_diagnostic is not None else {}),
                         }
                         for item in model_calls
                     ],

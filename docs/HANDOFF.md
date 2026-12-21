@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.3 착수 이유·영향 (2026-12-21):** P8.2의 read timeout과 검색·게이트 HOLD가 중첩되지만 단일 원인은 확인되지 않았다. [새 OpenSpec](../openspec/changes/discriminate-product-http-and-gates/)에 제품 `stream:false` 헤더 수신 경계의 기본 off·고정 필드와 잠긴 개발 자료의 분리 검산을 먼저 계약화했다. 영향은 Ollama 어댑터, 제안 시도 이벤트, 평가 manifest, 합성 HTTP 테스트, 개발 증거와 인수 문서다. HTTP 헤더 경계는 Ollama 내부 생성 단계가 아니므로 P9 판정은 결과에 따른다.
+
 **이번 일괄 작업 결과 (2026-12-21):** [P8.2 원시·교차 검산](../evidence/p82-repeated-product-diagnosis.md)은 잠긴 합성 개발 5건×3회에서 chat read timeout 9/15와 응답 후 게이트 HOLD 6/15, 기대 티켓 0/12·POST 0을 확인했다. 원인이 혼재하고 read 내부 위치도 미확정이라 [P9는 후보·새 holdout 없이 보류](../evidence/p9-candidate-decision.md)했다. [S1 제한 로컬 모드](../evidence/s1-local-trust-boundary.md)는 비공개 비밀·API/UI 서버 인증/CSRF·샌드박스 서명 POST를 구현했고 기본 demo는 유지한다. 사용자가 선택한 D1 범위는 [공개용 계약·준비 검토](D1_PUBLIC_READINESS.md)까지만이며 실제 배포는 보류한다. 다음 작업은 모델 서버 처리/전송과 검색·게이트 실패를 분리하는 개발 판별 실험이다.
 
 **원격 검증:** 증거·구현 커밋 `3390841f4e8061a06b97787807c1307b18c5a599`의 [Actions run 50733274409](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50733274409)는 Python·Compose 로컬 노출·OpenSpec CLI 2.4.1 strict 성공이다. 실제 모델 15호출은 원시 run으로 별도 보존했다.

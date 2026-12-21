@@ -70,6 +70,7 @@ class Settings:
     model_timeout_seconds: float = 120.0
     model_multi_read_timeout_seconds: float | None = None
     model_phase_diagnostics: bool = False
+    model_http_boundary_diagnostics: bool = False
     model_seed: int = 42
     prompt_version: str = DEFAULT_PROMPT_VERSION
     model_action_retry: bool = False
@@ -113,6 +114,7 @@ class Settings:
             model_timeout_seconds=_env_float("MODEL_TIMEOUT_SECONDS", 120.0),
             model_multi_read_timeout_seconds=multi_read_seconds if 0 < multi_read_seconds <= 120 else None,
             model_phase_diagnostics=_env_bool("MODEL_PHASE_DIAGNOSTICS"),
+            model_http_boundary_diagnostics=_env_bool("MODEL_HTTP_BOUNDARY_DIAGNOSTICS"),
             model_seed=_env_int("MODEL_SEED", 42),
             prompt_version=os.getenv("PROMPT_VERSION", DEFAULT_PROMPT_VERSION).strip()
             or DEFAULT_PROMPT_VERSION,

@@ -1,0 +1,420 @@
+{
+  "source": "locked P8.2 development runs; offline recomputation, no new product run",
+  "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+  "code_sha": "tree-sha256:6f0a4baa5f50526ad95cf9c146ebf2cfd9d60fd39dd38276a8ce382c0a9d2d2b",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "rows": [
+    {
+      "case_id": "dev-021",
+      "repeat": 1,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "tracking",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            2
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "case_id": "dev-021",
+      "repeat": 2,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "tracking",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            2
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "case_id": "dev-021",
+      "repeat": 3,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "tracking",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            2
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delay",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-account-001",
+              "section_id": "account-withdraw",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "case_id": "dev-023",
+      "repeat": 1,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            5
+          ],
+          "gold_exposed_count": 0,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "case_id": "dev-023",
+      "repeat": 2,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            5
+          ],
+          "gold_exposed_count": 0,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "case_id": "dev-023",
+      "repeat": 3,
+      "questions": [
+        {
+          "index": 0,
+          "gold_ranks_full": [
+            1
+          ],
+          "gold_exposed_count": 1,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": true
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "gold_ranks_full": [
+            5
+          ],
+          "gold_exposed_count": 0,
+          "gold_total": 1,
+          "citations": [
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "faq-shipping-001",
+              "section_id": "delivery-time",
+              "gate_valid": true,
+              "matches_question_gold": false
+            },
+            {
+              "doc_id": "policy-support-001",
+              "section_id": "ticket-scope",
+              "gate_valid": false,
+              "matches_question_gold": false
+            }
+          ]
+        }
+      ],
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH",
+        "NO_TICKET_ACTION"
+      ],
+      "ticket_action_present": "unknown_from_saved_row",
+      "draft_mismatch_subreason": "unknown_from_saved_row",
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    }
+  ],
+  "single_cause_confirmed": false
+}

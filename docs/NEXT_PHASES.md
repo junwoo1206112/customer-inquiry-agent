@@ -1,5 +1,7 @@
 # 남은 구현 페이즈 — P8.2 진단 뒤 인수 계획
 
+**P8.3 진행 (2026-12-21):** [제품 HTTP 경계·검색/게이트 분리 OpenSpec](../openspec/changes/discriminate-product-http-and-gates/)을 먼저 고정했다. 기본 off 계측·합성 계약·실제 로컬 개발 호출의 검산 뒤 P9 보류 여부를 다시 판정한다. 헤더 전후 구분만으로 Ollama 내부 처리 원인을 확정하지 않는다.
+
 **현재 갱신 (2026-12-21):** [P8.2 제품 5건×3회](../evidence/p82-repeated-product-diagnosis.md)에서 chat read timeout 9/15, 응답 후 게이트 실패 6/15와 새 사례의 검색 근거 누락이 함께 재현됐다. 단일 내부 원인이 미확정이라 [P9 후보는 보류](../evidence/p9-candidate-decision.md)한다. S1은 [제한 로컬 모드](../evidence/s1-local-trust-boundary.md)를 구현했다. D1은 사용자 결정에 따라 [공개용 계약·준비 검토](D1_PUBLIC_READINESS.md)까지만 진행하고 실제 배포는 보류한다. 아래 이전 ‘P8.2 미착수’ 문장은 초기 계획 당시 기록이다.
 
 **현재 갱신 (2026-12-21):** [P8.1 계측](../openspec/changes/instrument-local-model-phases/)과 [실제 모델 단회 관측](../evidence/p81-nonstream-phase-diagnostics.md)을 완료했다. 합성 개발 3호출 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 제품 내부 생성 원인은 미확정이다. 다음 권장 단계는 **P8.2 새 개발 사례 잠금·최소 3회 반복·원인 판정**이다. 아래 초기 상태·절차의 P8.1 ‘미착수’ 문장은 계획 당시 기록이다.

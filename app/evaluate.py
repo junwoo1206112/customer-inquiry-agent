@@ -1975,6 +1975,7 @@ def run_local_model_evaluation(
         "structured_output_enabled": settings.model_structured_output,
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
+        "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
         "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
         "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
         "focused_retrieval_enabled": settings.focused_retrieval,

@@ -185,7 +185,8 @@ def test_timeout_event_is_content_free_and_cannot_post(tmp_path, sandbox_server)
     try:
         settings = make_settings(tmp_path, CORPUS_SRC, ollama_url=server.url, model_provider="ollama",
                                  model_timeout_seconds=1, model_multi_read_timeout_seconds=0.05,
-                                 model_phase_diagnostics=True, sandbox_url=sandbox_server["url"],
+                                 model_phase_diagnostics=True, model_http_boundary_diagnostics=True,
+                                 sandbox_url=sandbox_server["url"],
                                  sandbox_token=sandbox_server["token"])
         client = TestClient(create_app(settings, provider=OllamaProvider(settings)))
         text = INQUIRY + " 영수증은 어디에서 확인하나요?"
@@ -196,6 +197,9 @@ def test_timeout_event_is_content_free_and_cannot_post(tmp_path, sandbox_server)
         attempts = next(item["payload"]["model_attempts"] for item in proposed["events"]
                         if item["event_type"] == "PROPOSAL_CREATED")
         record = attempts[0]["phase_diagnostic"]
+        boundary = attempts[0]["http_boundary_diagnostic"]
+        assert set(boundary) == {"schema_version", "request_mode", "chat_headers_observed", "chat_headers_ms"}
+        assert boundary["chat_headers_observed"] is False
         assert record["request_mode"] == "nonstream"
         assert record["chat_outcome"] == "timeout" and record["chat_timeout_kind"] == "read"
         assert "영수증" not in json.dumps(record, ensure_ascii=False)

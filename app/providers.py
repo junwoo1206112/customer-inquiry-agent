@@ -88,6 +88,7 @@ class ModelCallResult:
     error_detail: str | None = None
     latency_ms: float = 0.0
     phase_diagnostic: ModelPhaseDiagnostic | None = None
+    http_boundary_diagnostic: ModelHttpBoundaryDiagnostic | None = None
 
 
 def _timeout_kind(exc: httpx.TimeoutException) -> str:
@@ -141,6 +142,29 @@ class ModelPhaseDiagnostic:
             "parse_outcome": choice(self.parse_outcome, {"not_started", "ok", "http_json_invalid", "missing_content", "model_json_invalid"}, "not_started"),
             "parse_ms": duration(self.parse_ms),
             "read_timeout_seconds": duration(self.read_timeout_seconds),
+        }
+
+
+@dataclass(frozen=True)
+class ModelHttpBoundaryDiagnostic:
+    """Content-free chat response-header observation for one product attempt."""
+
+    chat_headers_observed: bool
+    chat_headers_ms: float | None
+
+    def to_record(self) -> dict[str, str | int | bool | float | None]:
+        elapsed = self.chat_headers_ms
+        safe_elapsed = (
+            round(float(elapsed), 2)
+            if type(elapsed) in (int, float) and math.isfinite(elapsed) and 0 <= elapsed <= 1e9
+            else None
+        )
+        observed = self.chat_headers_observed is True and safe_elapsed is not None
+        return {
+            "schema_version": 1,
+            "request_mode": "nonstream",
+            "chat_headers_observed": observed,
+            "chat_headers_ms": safe_elapsed if observed else None,
         }
 
 
@@ -301,6 +325,7 @@ class OllamaProvider:
             self.prompt_version += "+grounded-draft-v1"
         self.max_bytes = settings.max_http_response_bytes
         self.phase_diagnostics_enabled = settings.model_phase_diagnostics
+        self.http_boundary_diagnostics_enabled = settings.model_http_boundary_diagnostics
 
     def _validate_base(self) -> str:
         target = validate_loopback_url(self.base_url)
@@ -353,6 +378,13 @@ class OllamaProvider:
             "read_timeout_seconds": read_timeout,
         }
         digest = "unverified"
+        chat_headers_at: float | None = None
+        chat_start: float | None = None
+
+        def observe_response_headers(response: httpx.Response) -> None:
+            nonlocal chat_headers_at
+            if response.request.url.path == "/api/chat" and chat_start is not None:
+                chat_headers_at = time.perf_counter()
 
         def result(*, error_code: str | None = None, error_detail: str | None = None,
                    raw_text: str | None = None, parsed: dict[str, Any] | None = None) -> ModelCallResult:
@@ -362,6 +394,13 @@ class OllamaProvider:
                 error_code=error_code, error_detail=error_detail,
                 latency_ms=(time.perf_counter() - start) * 1000,
                 phase_diagnostic=ModelPhaseDiagnostic(**phase) if self.phase_diagnostics_enabled else None,
+                http_boundary_diagnostic=(
+                    ModelHttpBoundaryDiagnostic(
+                        chat_headers_observed=chat_headers_at is not None,
+                        chat_headers_ms=(chat_headers_at - chat_start) * 1000
+                        if chat_headers_at is not None and chat_start is not None else None,
+                    ) if self.http_boundary_diagnostics_enabled else None
+                ),
             )
 
         try:
@@ -387,13 +426,14 @@ class OllamaProvider:
             "options": {"temperature": 0, "seed": self.seed, "num_ctx": 4096},
         }
         digest_start = time.perf_counter()
-        chat_start: float | None = None
         phase["last_boundary"] = "digest_lookup"
         try:
             with httpx.Client(
                 trust_env=False,
                 follow_redirects=False,
                 timeout=base_timeout,
+                event_hooks={"response": [observe_response_headers]}
+                if self.http_boundary_diagnostics_enabled else None,
             ) as client:
                 digest, phase["digest_outcome"], phase["digest_timeout_kind"] = self._fetch_digest(client, base)
                 phase["digest_ms"] = (time.perf_counter() - digest_start) * 1000
