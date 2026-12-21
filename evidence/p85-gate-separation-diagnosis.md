@@ -21,8 +21,31 @@ dev-021의 검색 누락은 실패 설명이 될 수 없고, dev-023의 검색 �
 
 ## 재현·검증
 
-1. DATASET_DIR=fixtures/datasets_p82, MODEL_PHASE_DIAGNOSTICS=1, MODEL_HTTP_BOUNDARY_DIAGNOSTICS=1, 나머지 후보 off, seed 42·기본 Ollama qwen2.5:3b에서 python scripts/run_eval.py --mode local_model --split dev --case-id dev-021 --case-id dev-023 --output evidence/runs/p85-dev-repeat-N 을 N=1,2,3으로 순차 실행한다.
-2. python scripts/analyze_p85_gate_repeats.py evidence/runs/p85-dev-repeat-1 evidence/runs/p85-dev-repeat-2 evidence/runs/p85-dev-repeat-3 --output evidence/p85-gate-separation-audit.json
-3. python -m pytest -q tests/test_p85_gate_diagnosis.py. 전체 Python·OpenSpec strict는 [원격 Actions 50803163301](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50803163301) 성공이다. 실제 모델 평가와 CI는 별개다.
+저장소 루트에서 실행한다. 기존 산출물 경로는 덮어쓰지 말고 새 경로를 지정한다.
+
+```powershell
+$env:PYTHONUTF8='1'
+$env:DATASET_DIR='C:\AI\customer-inquiry-agent\fixtures\datasets_p82'
+$env:CORPUS_DIR='C:\AI\customer-inquiry-agent\fixtures\corpus'
+$env:OLLAMA_URL='http://127.0.0.1:11434'
+$env:OLLAMA_MODEL='qwen2.5:3b'
+$env:MODEL_SEED='42'
+$env:MODEL_TIMEOUT_SECONDS='120'
+$env:MODEL_MULTI_READ_TIMEOUT_SECONDS='0'
+$env:MODEL_PHASE_DIAGNOSTICS='1'
+$env:MODEL_HTTP_BOUNDARY_DIAGNOSTICS='1'
+$env:FOCUSED_RETRIEVAL='0'
+$env:MODEL_STRUCTURED_OUTPUT='0'
+$env:MODEL_GROUNDED_DRAFT='0'
+$env:MODEL_ACTION_RETRY='0'
+foreach ($n in 1..3) {
+  python scripts/run_eval.py --mode local_model --split dev --case-id dev-021 --case-id dev-023 --output "evidence/runs/p85-dev-repeat-$n"
+  if ($LASTEXITCODE -ne 0) { throw "product run failed" }
+}
+python scripts/analyze_p85_gate_repeats.py evidence/runs/p85-dev-repeat-1 evidence/runs/p85-dev-repeat-2 evidence/runs/p85-dev-repeat-3 --output evidence/p85-gate-separation-audit.json
+python -m pytest -q tests/test_p85_gate_diagnosis.py
+```
+
+전체 Python·OpenSpec strict는 [원격 Actions 50803163301](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50803163301) 성공이다. 실제 모델 평가와 CI는 별개다.
 
 **A/B/C AI 판정:** A(모델/게이트)는 두 사례 모두 잘못된 추가 인용과 초안 제한 규칙이 별도로 차단함을 확인했다. B(자료/검색)는 dev-021의 완전 노출, dev-023의 부분 노출과 질문 gold/게이트 유효성 차이를 분리했다. C(안전/인수)는 6/6 HOLD·승인/POST/티켓 0과 원시/요약 관계를 확인했다. 이들은 AI 검토 관점이며 독립 인간 전문가·정답 심사가 아니다.
