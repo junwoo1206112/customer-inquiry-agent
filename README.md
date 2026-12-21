@@ -30,6 +30,8 @@ P8.3은 기본 off HTTP 응답 헤더 경계 계측과 잠긴 개발 run의 검�
 
 P8.4의 [서버 경계 진단](evidence/p84-server-boundary-diagnosis.md)은 잠긴 개발 3건×3회에서 헤더 전 timeout 6/9와 응답 후 스키마 HOLD 3/9를 관찰했다. Ollama Gin 완료 로그는 각 제품 호출 시간창에 1건씩 있었지만 요청 ID·응답 시작 시각이 없어 내부 병목은 판정하지 못했다. P8.5의 [검색·게이트 분리](evidence/p85-gate-separation-diagnosis.md)는 개발 2건×3회에서 무효 인용과 초안 근거 불일치가 각각 6/6, 티켓 명령 존재 6/6, 승인·POST·티켓 0을 확인했다. 검색 누락은 사례별로 달랐다. 두 진단 모두 새 승급 holdout이나 제품 성공 평가가 아니며 P9는 보류한다.
 
+P8.6의 [게이트 반사실 진단](evidence/p86-gate-counterfactual-diagnosis.md)은 같은 개발 2건×3회의 실제 모델 제안을 메모리에서 재평가했다. 인용과 초안을 하나씩 통제하면 다른 HOLD가 남고, 두 통제를 조합하면 가상 게이트 PASS 6/6이지만 내용 없는 초안과 질문별 정답 근거 누락이 남는다. 원래 제품은 HOLD 6/6, 승인·POST·티켓 0이며 P9 후보는 계속 보류한다.
+
 P8.2에서는 새 합성 개발 2건을 결과 전 잠근 뒤 총 5건을 제품 경로로 3회씩 순차 실행했다. [원시·감사 결과](evidence/p82-repeated-product-diagnosis.md)는 chat read timeout **9/15**, 응답 후 게이트 실패 **6/15**, 기대 티켓 **0/12**, 티켓·인증 POST **0**이다. 복수 실패가 재현돼 [P9 단일 후보는 보류](evidence/p9-candidate-decision.md)했다. 이는 새 holdout의 제품 성공 평가가 아니다.
 
 S1은 기본 `demo`와 별도로 `LOCAL_TRUST_MODE=restricted`를 추가했다. 비공개·고유 검토자/샌드박스/세션/게이트웨이 증명 비밀을 지정해야 시작하며, 데이터 API·UI 조회/변경과 샌드박스 POST에 서버 인증을 적용한다. 합성 입력과 로컬 전제, 남은 동일 호스트·개인정보·공개 운영 위험은 [S1 경계 증거](evidence/s1-local-trust-boundary.md)에 명시했다. 공개 실행 서버는 배포하지 않았다.

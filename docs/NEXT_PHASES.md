@@ -1,6 +1,6 @@
 # 남은 구현 페이즈 — P8.6 진단 이후
 
-기준: 2026-12-21, 진단 코드 커밋 2fcb1abd60c8e78800d3f6eae01ee65b65eda77a. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md), 수치의 원본은 [P8.4](../evidence/p84-server-boundary-diagnosis.md)·[P8.5](../evidence/p85-gate-separation-diagnosis.md)의 원시 run/감사다. [코드 CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50803163301)는 Python·Compose 로컬 노출·OpenSpec strict 성공이며 실제 Ollama 평가는 로컬에서 수행했다.
+기준: 2026-12-21, P8.6 진단 코드 커밋 6adc9da7ce295e301cca04f60cbeed41de935772. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P8.6 tasks](../openspec/changes/diagnose-gate-counterfactuals/tasks.md), 수치의 원본은 [P8.4](../evidence/p84-server-boundary-diagnosis.md)·[P8.5](../evidence/p85-gate-separation-diagnosis.md)·[P8.6](../evidence/p86-gate-counterfactual-diagnosis.md)의 원시 run/감사다. [코드 CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50813129971)는 Python·Compose 로컬 노출·OpenSpec strict 성공이며 실제 Ollama 평가는 로컬에서 수행했다.
 
 ## 현재 판정
 
