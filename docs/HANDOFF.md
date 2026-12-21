@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.6 착수 이유·영향 (2026-12-21):** P8.5의 dev-021/023에서는 실제 모델 무효 인용과 초안 불일치가 동시에 반복되어 한쪽을 제거했을 때 다른 HOLD 사유가 남는지 판정할 수 없었다. [P8.6 OpenSpec](../openspec/changes/diagnose-gate-counterfactuals/)에 실제 제품 제안의 메모리 내 인용 제거·내용 없는 중립 초안·조합 통제, 개발 전용 CLI, 원문 없는 증거와 가상 PASS의 해석 금지를 먼저 고정했다. 영향은 개발 평가 코드·진단 테스트·새 원시 증거·인수 문서다. 진단 평가기는 원본 제안도 자동 승인/execute하지 않고, 실제 제품 게이트/승인/도구/기본값과 P9 보류는 유지한다.
+
 **P8.4/P8.5 일괄 결과 (2026-12-21):** [서버 경계 진단](../evidence/p84-server-boundary-diagnosis.md)은 제품 개발 9호출 중 dev-017/024의 헤더 전 read timeout 6과 dev-022의 응답 후 스키마 HOLD 3을 확인했다. Gin 로그는 각 시간창에 1행씩 일치했지만 요청 ID·응답 시작·내부 단계가 없어 **시간상 조건부 연계**까지만 주장한다. 모델 캐시/외부 부하는 미계측이다. [검색·게이트 분리](../evidence/p85-gate-separation-diagnosis.md)는 개발 6호출에서 두 사례 모두 무효 인용·민감 주장 초안 불일치 HOLD, 명령 존재 6/6을 확인했다. dev-021 gold는 전부, dev-023은 절반만 검색 노출됐다. 합성 반례는 게이트 각 조건을 분리해 차단했다. 15호출의 승인·인증 POST·티켓은 0이고 HOLD를 성공으로 세지 않았다. [P9 보류](../evidence/p9-candidate-decision.md)와 D1 실제 배포 보류를 유지한다.
 
 **원격 검증:** 코드·사전 계약 커밋 `2fcb1abd60c8e78800d3f6eae01ee65b65eda77a`의 [Actions 50803163301](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50803163301)은 Python·Compose 로컬 노출·OpenSpec strict 성공이다. 실제 Ollama 15호출은 같은 코드 SHA의 로컬 run이며 CI가 대신 실행한 결과가 아니다.

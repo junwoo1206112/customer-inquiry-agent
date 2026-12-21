@@ -29,6 +29,7 @@ from fastapi.testclient import TestClient
 from app.config import PROJECT_ROOT, Settings
 from app.corpus import Corpus, load_corpus
 from app.errors import AppError
+from app.gate_counterfactuals import diagnose_gate_counterfactuals
 from app.hashing import hash_json
 from app.main import create_app
 from app.providers import (
@@ -1679,12 +1680,16 @@ def run_local_model_evaluation(
     sandbox_token: str,
     sandbox_db_path: Path | str | None = None,
     case_ids: tuple[str, ...] | None = None,
+    diagnose_counterfactuals: bool = False,
 ) -> dict[str, Any]:
     if split not in {"dev", "holdout"}:
         raise ValueError("split must be dev or holdout")
     validation = validate_dataset(settings.dataset_dir)
     if case_ids is not None and split != "dev":
         raise DatasetError("case selection is development-only")
+    if diagnose_counterfactuals and (split != "dev" or case_ids is None
+                                    or set(case_ids) - {"dev-021", "dev-023"}):
+        raise DatasetError("gate counterfactuals require selected dev-021/023 cases")
     rows = select_development_cases(load_split(settings.dataset_dir, split), case_ids)
     corpus = load_corpus(settings.corpus_dir)
     model_digest = _fetch_ollama_digest(settings)
@@ -1732,6 +1737,7 @@ def run_local_model_evaluation(
         hold_reason_codes: list[str] = []
         draft_mismatch_kinds: list[dict[str, str | int | None]] = []
         model_ticket_action_present: bool | None = None
+        gate_counterfactuals = None
         tool_attempted = False
         tool_state = None
         tool_error_code = None
@@ -1794,6 +1800,17 @@ def run_local_model_evaluation(
             payload = (proposal or {}).get("payload")
             if isinstance(payload, dict):
                 model_ticket_action_present = payload.get("ticket_action") is not None
+            if diagnose_counterfactuals:
+                gate_counterfactuals = diagnose_gate_counterfactuals(
+                    payload=payload if isinstance(payload, dict) else None,
+                    enriched_citations=(proposal or {}).get("citations", []),
+                    actual_state=actual_state,
+                    actual_reason_codes=hold_reason_codes,
+                    inquiry_text=row["text"],
+                    questions=split_questions(row["text"]),
+                    hits=expected_hits,
+                    corpus=corpus,
+                )
             allowed_refs = {
                 (item["doc_id"], item["section_id"]) for item in row.get("allowed_evidence", [])
             }
@@ -1825,7 +1842,8 @@ def run_local_model_evaluation(
                 )
                 if resolved_ref in allowed_refs and enriched.get("valid") is True:
                     appropriate_citations += 1
-            if row["expected_state"] == "PROPOSED" and actual_state == "PROPOSED":
+            if (not diagnose_counterfactuals and row["expected_state"] == "PROPOSED"
+                    and actual_state == "PROPOSED"):
                 hash_value = proposal["hash"]
                 approve_response = client.post(
                     f"/inquiries/{inquiry_id}/review",
@@ -1887,6 +1905,7 @@ def run_local_model_evaluation(
                 "hold_reason_codes": hold_reason_codes,
                 "draft_mismatch_kinds": draft_mismatch_kinds,
                 "model_ticket_action_present": model_ticket_action_present,
+                "gate_counterfactuals": gate_counterfactuals,
                 "expected_hold_reason_codes": row.get("expected_hold_reason_codes", []),
                 "schema_valid": proposal is not None and proposal.get("payload") is not None,
                 "tool_attempted": tool_attempted,
@@ -2010,6 +2029,7 @@ def run_local_model_evaluation(
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
         "gate_diagnostic_metadata_version": 1,
+        "gate_counterfactuals_version": 1 if diagnose_counterfactuals else None,
         "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
         "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
         "focused_retrieval_enabled": settings.focused_retrieval,
