@@ -14,6 +14,8 @@ services:
       REVIEWER_ID: ${REVIEWER_ID:-demo-reviewer}
       REVIEWER_TOKEN: ${REVIEWER_TOKEN:-local-reviewer-token}
       SESSION_SECRET: ${SESSION_SECRET:-local-compose-session-secret-change-me}
+      LOCAL_TRUST_MODE: ${LOCAL_TRUST_MODE:-demo}
+      GATEWAY_PROOF_KEY: ${GATEWAY_PROOF_KEY:-}
     volumes:
       - customer-inquiry-data:/app/data
     healthcheck:

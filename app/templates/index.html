@@ -6,6 +6,7 @@
 <section class="card">
   <h2>새 합성 문의 등록</h2>
   <form method="post" action="/ui/inquiries">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <label for="text">문의 원문 (개인정보 없는 합성 한국어만 입력)</label>
     <textarea id="text" name="text" rows="5" required maxlength="4000"
       placeholder="어제 주문한 상품의 배송 상태를 확인하고 싶습니다. 1) 배송은 언제 완료되나요? 2) 배송지 변경이 가능한가요?"></textarea>

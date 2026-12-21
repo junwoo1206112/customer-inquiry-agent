@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.config import Settings
+from app.gateway_proof import sign_gateway_request
 from app.safe_http import SafeHttpError, base_port, validate_loopback_url
 
 
@@ -36,6 +37,7 @@ class SandboxClient:
         self.max_retries = max(0, settings.sandbox_max_retries)
         self.backoff = max(0.0, settings.sandbox_retry_backoff_seconds)
         self.max_bytes = settings.max_http_response_bytes
+        self.gateway_proof_key = settings.gateway_proof_key if settings.local_trust_mode == "restricted" else ""
         self._expected_port = base_port(self.base_url)
 
     def _validate(self) -> str:
@@ -55,6 +57,15 @@ class SandboxClient:
             "X-Request-Id": request_id,
             "Accept": "application/json",
         }
+        content: bytes | None = None
+        if method == "POST" and self.gateway_proof_key and json_body is not None:
+            content = json.dumps(json_body, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            timestamp = str(int(time.time()))
+            headers.update({
+                "Content-Type": "application/json",
+                "X-Gateway-Timestamp": timestamp,
+                "X-Gateway-Proof": sign_gateway_request(self.gateway_proof_key, timestamp, request_id, content),
+            })
         try:
             base = self._validate()
             url = base + path
@@ -62,7 +73,8 @@ class SandboxClient:
                 trust_env=False,
                 follow_redirects=False,
                 timeout=self.timeout,
-            ) as client, client.stream(method, url, headers=headers, json=json_body) as response:
+            ) as client, client.stream(method, url, headers=headers, json=json_body if content is None else None,
+                                       content=content) as response:
                 status = response.status_code
                 if 300 <= status < 400:
                     return "failed", status, None, "REDIRECT_BLOCKED", "리다이렉트는 허용하지 않습니다."

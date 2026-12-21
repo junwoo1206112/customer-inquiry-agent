@@ -85,6 +85,8 @@ class Settings:
     reviewer_id: str = DEFAULT_REVIEWER_ID
     reviewer_token: str = DEFAULT_REVIEWER_TOKEN
     session_secret: str = field(default_factory=lambda: secrets.token_hex(32))
+    local_trust_mode: str = "demo"
+    gateway_proof_key: str = ""
     max_inquiry_chars: int = 4000
     max_http_response_bytes: int = 128 * 1024
     max_retrieval_hits: int = 3
@@ -92,6 +94,8 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
+        if os.getenv("LOCAL_TRUST_MODE", "demo").strip().lower() == "restricted" and not os.getenv("SESSION_SECRET", "").strip():
+            raise ValueError("restricted local mode requires explicit SESSION_SECRET")
         secret = os.getenv("SESSION_SECRET", "").strip() or secrets.token_hex(32)
         multi_read_seconds = _env_float("MODEL_MULTI_READ_TIMEOUT_SECONDS", 0.0)
         return cls(
@@ -128,6 +132,8 @@ class Settings:
             reviewer_token=os.getenv("REVIEWER_TOKEN", DEFAULT_REVIEWER_TOKEN).strip()
             or DEFAULT_REVIEWER_TOKEN,
             session_secret=secret,
+            local_trust_mode=os.getenv("LOCAL_TRUST_MODE", "demo").strip().lower() or "demo",
+            gateway_proof_key=os.getenv("GATEWAY_PROOF_KEY", "").strip(),
             max_inquiry_chars=_env_int("MAX_INQUIRY_CHARS", 4000),
             max_http_response_bytes=_env_int("MAX_HTTP_RESPONSE_BYTES", 128 * 1024),
             max_retrieval_hits=_env_int("MAX_RETRIEVAL_HITS", 3),
@@ -138,3 +144,17 @@ class Settings:
     def ensure_dirs(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.evidence_dir.mkdir(parents=True, exist_ok=True)
+
+    def validate_local_trust(self) -> None:
+        if self.local_trust_mode not in {"demo", "restricted"}:
+            raise ValueError("invalid LOCAL_TRUST_MODE")
+        if self.local_trust_mode != "restricted":
+            return
+        secrets_to_check = (self.reviewer_token, self.sandbox_token, self.session_secret, self.gateway_proof_key)
+        if (any(len(value) < 24 for value in secrets_to_check)
+                or len(set(secrets_to_check)) != len(secrets_to_check)
+                or self.reviewer_token == DEFAULT_REVIEWER_TOKEN
+                or self.sandbox_token == DEFAULT_SANDBOX_TOKEN
+                or self.session_secret in {"local-compose-session-secret-change-me",
+                                           "replace-with-a-long-random-local-secret"}):
+            raise ValueError("restricted local mode requires distinct non-demo secrets of at least 24 characters")

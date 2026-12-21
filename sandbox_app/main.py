@@ -16,6 +16,8 @@ from fastapi import Depends, FastAPI, Header, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.gateway_proof import verify_gateway_request
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SANDBOX_DB = PROJECT_ROOT / "data" / "sandbox_tickets.db"
 DEFAULT_SANDBOX_TOKEN = "local-sandbox-token"
@@ -81,6 +83,8 @@ class SandboxSettings:
     db_path: Path = DEFAULT_SANDBOX_DB
     token: str = DEFAULT_SANDBOX_TOKEN
     max_body_bytes: int = 64 * 1024
+    local_trust_mode: str = "demo"
+    gateway_proof_key: str = ""
 
     @classmethod
     def from_env(cls) -> SandboxSettings:
@@ -93,7 +97,18 @@ class SandboxSettings:
             token=os.getenv("SANDBOX_TOKEN", DEFAULT_SANDBOX_TOKEN).strip()
             or DEFAULT_SANDBOX_TOKEN,
             max_body_bytes=int(os.getenv("SANDBOX_MAX_BODY_BYTES", str(64 * 1024))),
+            local_trust_mode=os.getenv("LOCAL_TRUST_MODE", "demo").strip().lower() or "demo",
+            gateway_proof_key=os.getenv("GATEWAY_PROOF_KEY", "").strip(),
         )
+
+    def validate_local_trust(self) -> None:
+        if self.local_trust_mode not in {"demo", "restricted"}:
+            raise ValueError("invalid LOCAL_TRUST_MODE")
+        if self.local_trust_mode == "restricted" and (
+            len(self.token) < 24 or self.token == DEFAULT_SANDBOX_TOKEN
+            or len(self.gateway_proof_key) < 24 or self.gateway_proof_key == self.token
+        ):
+            raise ValueError("restricted sandbox requires distinct non-demo secrets")
 
 
 class TicketCreate(BaseModel):
@@ -140,11 +155,23 @@ class SandboxDB:
 
 def create_app(settings: SandboxSettings | None = None) -> FastAPI:
     cfg = settings or SandboxSettings.from_env()
+    cfg.validate_local_trust()
     db = SandboxDB(cfg.db_path)
     app = FastAPI(title="Customer Inquiry Sandbox Ticket API", version="0.1.0")
 
     def require_token(x_sandbox_token: str | None = Header(default=None)) -> None:
         if not x_sandbox_token or not hmac.compare_digest(x_sandbox_token, cfg.token):
+            raise SandboxAuthError()
+
+    async def require_gateway_proof(
+        request: Request,
+        x_request_id: str | None = Header(default=None),
+        x_gateway_timestamp: str | None = Header(default=None),
+        x_gateway_proof: str | None = Header(default=None),
+    ) -> None:
+        if cfg.local_trust_mode == "restricted" and not verify_gateway_request(
+            cfg.gateway_proof_key, x_gateway_timestamp, x_request_id, await request.body(), x_gateway_proof
+        ):
             raise SandboxAuthError()
 
     class SandboxAuthError(Exception):
@@ -168,7 +195,7 @@ def create_app(settings: SandboxSettings | None = None) -> FastAPI:
     def health() -> dict:
         return {"status": "ok", "service": "sandbox-ticket-api", "synthetic_only": True}
 
-    @app.post("/tickets", dependencies=[Depends(require_token)])
+    @app.post("/tickets", dependencies=[Depends(require_token), Depends(require_gateway_proof)])
     async def create_ticket(
         request: Request,
         body: TicketCreate,

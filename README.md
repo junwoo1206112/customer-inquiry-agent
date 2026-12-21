@@ -26,6 +26,8 @@ P8은 진단용 합성 복수 질문 3건을 실제 모델·서버·loopback 샌
 
 P8.1은 기본 off인 `MODEL_PHASE_DIAGNOSTICS`로 제품 `stream:false` 호출의 digest/chat/parse 경계와 HTTP timeout 작업 종류만 계측했다. [실제 모델 단회 관측](evidence/p81-nonstream-phase-diagnostics.md) 3건 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 이 단계로 Ollama 내부 생성 위치를 단정할 수 없어 [P8.2 반복 진단](docs/NEXT_PHASES.md)이 다음 작업이다.
 
+S1은 기본 `demo`와 별도로 `LOCAL_TRUST_MODE=restricted`를 추가했다. 비공개·고유 검토자/샌드박스/세션/게이트웨이 증명 비밀을 지정해야 시작하며, 데이터 API·UI 조회/변경과 샌드박스 POST에 서버 인증을 적용한다. 합성 입력과 로컬 전제, 남은 동일 호스트·개인정보·공개 운영 위험은 [S1 경계 증거](evidence/s1-local-trust-boundary.md)에 명시했다. 공개 실행 서버는 배포하지 않았다.
+
 포트폴리오 [공개 카드](https://junwoo1206112.github.io/portfolio.html)에는 최신 합성 평가의 한계와 [fixture 시연 영상](https://junwoo1206112.github.io/customer-inquiry-demo.html)을 연결했다. 게시·공개 화면 검증은 [F1 기록](evidence/f1-portfolio-publication.md), 후속 선택 작업은 [페이즈 계획](docs/NEXT_PHASES.md)에 남겼다. 공개 실행 서버는 없다.
 
 ## 무엇을 증명하는가

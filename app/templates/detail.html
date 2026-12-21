@@ -15,6 +15,7 @@
   <pre class="text-block">{{ data.inquiry.text }}</pre>
   {% if data.inquiry.state in ['RECEIVED', 'PROPOSED', 'HOLD', 'REJECTED'] %}
   <form method="post" action="/ui/inquiries/{{ data.inquiry.id }}/propose">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <button type="submit">{% if data.proposal %}새 제안으로 재검토{% else %}제안 생성{% endif %}</button>
   </form>
   {% endif %}
@@ -147,6 +148,7 @@
   {% if data.inquiry.state in ['PROPOSED', 'HOLD'] %}
     {% if reviewer %}
     <form method="post" action="/ui/inquiries/{{ data.inquiry.id }}/review" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="proposal_hash" value="{{ p.hash }}">
       {% if data.inquiry.state == 'PROPOSED' and p.gate_status == 'PASS' %}
       <button type="submit" name="decision" value="APPROVE" class="approve">승인</button>
@@ -186,6 +188,7 @@
   {% if data.inquiry.state == 'APPROVED' %}
     {% if reviewer %}
     <form method="post" action="/ui/inquiries/{{ data.inquiry.id }}/execute">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
       <button type="submit">승인된 티켓 생성 실행</button>
     </form>
@@ -196,6 +199,7 @@
   {% elif data.inquiry.state == 'EXECUTION_UNCERTAIN' %}
     {% if reviewer %}
     <form method="post" action="/ui/inquiries/{{ data.inquiry.id }}/reconcile">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button type="submit">샌드박스 조회로 재조정</button>
     </form>
     {% endif %}

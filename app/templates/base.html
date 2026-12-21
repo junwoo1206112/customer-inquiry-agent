@@ -12,7 +12,7 @@
     <nav>
       {% if reviewer %}
         <span class="reviewer">검토자: {{ reviewer }}</span>
-        <form method="post" action="/ui/logout" class="inline"><button type="submit" class="link-button">로그아웃</button></form>
+        <form method="post" action="/ui/logout" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="link-button">로그아웃</button></form>
       {% else %}
         <a href="/ui/login">검토자 로그인</a>
       {% endif %}
