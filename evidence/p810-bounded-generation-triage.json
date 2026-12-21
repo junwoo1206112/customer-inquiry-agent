@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "P8.10 one-call diagnostic, not product or P9 evidence",
+  "case_id": "dev-021",
+  "retrieval_strategy": "question-top1-v1",
+  "sections": [
+    "tracking",
+    "delay"
+  ],
+  "model": "qwen2.5:3b",
+  "seed": 42,
+  "num_predict": 768,
+  "read_timeout_seconds": 45,
+  "response_observed": true,
+  "elapsed_ms": 11556.82,
+  "http_status": 200,
+  "done_reason": "length",
+  "eval_count": 768,
+  "json_object_parsed": false,
+  "error_kind": "transport_or_parse"
+}

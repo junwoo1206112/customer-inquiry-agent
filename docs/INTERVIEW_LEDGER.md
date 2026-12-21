@@ -1,5 +1,9 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P8.10 출력 상한 단회 진단 — 2026-12-21
+
+[사전 계약](../openspec/changes/probe-bounded-generation/)의 `num_predict=768` 1호출은 [11.6초 응답 후 완전 JSON 실패](../evidence/p810-bounded-generation-triage.md)로 중단했다. A 관점은 헤더 응답과 답변 완결을 분리, B 관점은 다른 read 제한·단회·동일 digest 자체 미검증, C 관점은 제품 게이트/승인/티켓 미실행을 한계로 기록한다. 병렬 A/B/C 에이전트는 도구 사용 한도로 실패했고 이 검산은 주 작업자의 역할별 점검이다. 정책·인간 gold·내부 지연 위치는 미결정이며 P9는 보류한다.
+
 ## P8.9 질문별 검색 개발 판정 — 2026-12-21
 
 합성 dev-021/023의 검색 스냅샷만 바꾸면 질문별 정답 근거가 모두 노출된다는 가설을 [사전 OpenSpec](../openspec/changes/probe-question-retrieval-for-p9/)에 고정했다. [실측](../evidence/p89-focused-retrieval-development.md)은 후보 6/6 timeout, 각 사례 완결 0/3으로 관문 실패다. A(모델·게이트)는 응답 후 인용·초안 개선 미관측, B(자료·재현)는 동일 조건·질문별 gold와 과거 자료 분모 분리, C(안전·인수)는 승인·POST·티켓 0과 timeout HOLD의 해석 제한을 점검했다. 병렬 하위 에이전트 셋 모두 도구 사용 한도로 실패했으므로 이 표기는 **주 작업자의 세 관점 검산**이며 독립 검토가 아니다. 실제 정책 권위·인간 gold 검토는 여전히 미결정이고 P9·D1 실제 배포는 보류한다.
