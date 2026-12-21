@@ -2,6 +2,8 @@
 
 **S1 착수 이유·영향:** 기본 데모의 익명 데이터 경로·예시 토큰·샌드박스 직접 POST를 [S1 OpenSpec](../openspec/changes/restrict-local-trust/)에서 먼저 계약화하고 `LOCAL_TRUST_MODE=restricted`의 서버 인증·UI CSRF·서명된 샌드박스 POST를 구현했다. 영향은 설정·게이트웨이/UI·샌드박스/클라이언트·합성 HTTP 테스트·[S1 증거](../evidence/s1-local-trust-boundary.md)다. 기본 demo 평가 계약은 유지하며 실제 개인정보 차단·동일 호스트 비밀 탈취·공개 실행 보장은 하지 않는다. D1은 사용자의 이번 결정에 따라 공개용 계약/검증까지만 진행하고 배포는 보류한다.
 
+**P8.2 자료 체크아웃 수정:** 새 Windows 작업 공간에서 P8/P8.2 JSONL이 CRLF로 체크아웃되어 잠긴 LF SHA 검사가 실패하는 문제를 발견했다. [자료 검증](../evidence/p82-dataset-audit.json)은 원본 P8 gold 보존·새 질문별 근거·P7 공개 holdout과의 어휘 중첩 위험을 검사한다. `.gitattributes`에 LF 규칙과 CI 회귀 테스트를 추가했다. 원래 모델 run의 자료 파일과 정답은 바꾸지 않았다.
+
 **P8.2 착수 이유·영향:** 사용자가 P8.2→P9→S1→D1 남은 단계를 일괄 요청했다. [P8.2 OpenSpec](../openspec/changes/diagnose-repeated-product-failures/)에 코드·자료·모델 고정, 새 합성 개발 2건, 5건×3회 순차 제품 실행, 독립 실패가 남을 때 P9 보류 조건을 결과 전에 고정했다. 영향은 개발 자료·평가/감사 도구·증거·인수 문서이며 제품 승인·HOLD·샌드박스 동작은 바꾸지 않는다. S1/D1은 신뢰 경계와 공개용 계약을 별도로 검증하며 P8.2 결과를 공개 배포 근거로 사용하지 않는다.
 
 **P8.1 완료 (2026-12-21):** [계측 OpenSpec](../openspec/changes/instrument-local-model-phases/)에 따라 기본 off `MODEL_PHASE_DIAGNOSTICS`를 구현했다. 실제 로컬 모델 단회 3건의 [원시 run·검산·한계](../evidence/p81-nonstream-phase-diagnostics.md)에서 digest 조회는 모두 성공, chat read timeout 2건, chat 응답 후 인용/초안 게이트 HOLD 1건, 티켓·인증 POST 0건이었다. HTTPX read timeout은 내부 생성 위치를 뜻하지 않는다. 다음 작업은 [P8.2](NEXT_PHASES.md)의 결과 전 개발 사례 잠금·최소 3회 반복이다. P9 후보는 보류한다. 코드 커밋 `1f32ff218481e7ea5fa6b881215ef763eee1604c`의 [Actions run 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420), 증거·문서 커밋 `1caa2de06c290912514f86525531e67ace201711`의 [Actions run 50729505492](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50729505492)는 Python·Compose·OpenSpec strict 성공이다.

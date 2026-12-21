@@ -1,6 +1,6 @@
 # P8.2 설계
 
-`fixtures/datasets_p82/`는 P8의 3건을 텍스트·gold 그대로 복사하고 새 복수 질문 2건을 추가한다. `holdout.jsonl`은 빈 파일이다. 버전·출처·각 질문의 기대 상태와 근거·LF SHA를 `manifest.json`에 잠근다. 독립 인간 주석은 없다. 공개 P7 holdout은 사용하지 않는다.
+`fixtures/datasets_p82/`는 P8의 3건을 텍스트·gold 그대로 복사하고 새 복수 질문 2건을 추가한다. `holdout.jsonl`은 빈 파일이다. 버전·출처·각 질문의 기대 상태와 근거·LF SHA를 `manifest.json`에 잠근다. `.gitattributes`에서 P8/P8.2 JSONL의 LF 체크아웃을 강제하고 CI에서 자료 검증기를 실행한다. 독립 인간 주석은 없다. 공개 P7 holdout은 사용하지 않는다.
 
 실행 전 코드·자료를 커밋한다. `DATASET_DIR=fixtures/datasets_p82`, `MODEL_PHASE_DIAGNOSTICS=1`, P5/P6/P7/Q2 후보 off, top 3, seed 42, temperature 0, read timeout 120초에서 `run_eval.py --mode local_model --split dev`를 **순차 3회** 실행한다. 같은 호스트에서 동시 모델 실험을 하지 않는다. 각 run은 자체 loopback 샌드박스와 새 DB를 쓴다. 순서, 모델 digest, 코드/프롬프트/코퍼스 SHA, 장치, 환경 설정, 사건별 단계와 검색/게이트/POST/티켓을 원시 산출물로 보존한다.
 
