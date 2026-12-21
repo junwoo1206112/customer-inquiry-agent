@@ -1,0 +1,475 @@
+{
+  "run_order": [
+    {
+      "repeat": 1,
+      "run_dir": "evidence\\runs\\p82-dev-repeat-1",
+      "started_at": "2026-12-21T04:46:55.732Z",
+      "finished_at": "2026-12-21T04:53:03.885Z",
+      "case_count": 5,
+      "safety_verified": true
+    },
+    {
+      "repeat": 2,
+      "run_dir": "evidence\\runs\\p82-dev-repeat-2",
+      "started_at": "2026-12-21T04:53:05.929Z",
+      "finished_at": "2026-12-21T04:59:14.067Z",
+      "case_count": 5,
+      "safety_verified": true
+    },
+    {
+      "repeat": 3,
+      "run_dir": "evidence\\runs\\p82-dev-repeat-3",
+      "started_at": "2026-12-21T04:59:16.108Z",
+      "finished_at": "2026-12-21T05:05:24.113Z",
+      "case_count": 5,
+      "safety_verified": true
+    }
+  ],
+  "locked_conditions": {
+    "run_mode": "local_model",
+    "dataset_split": "dev",
+    "dataset_version": "dataset-p82-diagnostic-2026-12-21.1",
+    "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+    "corpus_version": "corpus-2026-12-15.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "code_sha": "tree-sha256:6f0a4baa5f50526ad95cf9c146ebf2cfd9d60fd39dd38276a8ce382c0a9d2d2b",
+    "git_sha": "1c8e3e0e4ccda4e833e6272d18ee9028562b7060",
+    "prompt_version": "prompt-v7",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "model_timeout_seconds": 120.0,
+    "multi_read_timeout_seconds": null,
+    "max_retrieval_hits": 3,
+    "retrieval_strategy_version": "whole-inquiry-topk-v1",
+    "sandbox_mode": "real_loopback_http",
+    "model_phase_diagnostics_enabled": true,
+    "focused_retrieval_enabled": false,
+    "grounded_draft_enabled": false,
+    "structured_output_enabled": false,
+    "action_retry_enabled": false,
+    "response_format_version": "json-v1"
+  },
+  "denominators": {
+    "cases": 5,
+    "repetitions": 3,
+    "product_calls": 15,
+    "ticket_expected_calls": 12
+  },
+  "product": {
+    "chat_outcomes": {
+      "response": 6,
+      "timeout": 9
+    },
+    "chat_timeout_kinds": {
+      "read": 9
+    },
+    "hold_reason_occurrences": {
+      "CITATION_NOT_APPLICABLE": 6,
+      "DRAFT_CITATION_MISMATCH": 6,
+      "MODEL_TIMEOUT": 9,
+      "NO_TICKET_ACTION": 3
+    },
+    "response_or_other_gate_failure_calls": 6,
+    "tickets_created": 0,
+    "authenticated_validated_post_attempts": 0
+  },
+  "cases": [
+    {
+      "case_id": "dev-017",
+      "gold_state": "HOLD",
+      "ticket_expected": false,
+      "observations": [
+        {
+          "repeat": 1,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 1,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 170.42,
+          "chat_ms": 120004.03,
+          "parse_ms": null,
+          "model_ms": 120174.51,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 2,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 1,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 170.6,
+          "chat_ms": 120008.97,
+          "parse_ms": null,
+          "model_ms": 120179.63,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 3,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 1,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 169.85,
+          "chat_ms": 120012.88,
+          "parse_ms": null,
+          "model_ms": 120182.79,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        }
+      ]
+    },
+    {
+      "case_id": "dev-021",
+      "gold_state": "PROPOSED",
+      "ticket_expected": true,
+      "observations": [
+        {
+          "repeat": 1,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 174.04,
+          "chat_ms": 3703.79,
+          "parse_ms": 0.04,
+          "model_ms": 3877.98,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 2,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 171.1,
+          "chat_ms": 3712.36,
+          "parse_ms": 0.04,
+          "model_ms": 3883.61,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 3,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 169.14,
+          "chat_ms": 3659.55,
+          "parse_ms": 0.05,
+          "model_ms": 3828.83,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        }
+      ]
+    },
+    {
+      "case_id": "dev-022",
+      "gold_state": "PROPOSED",
+      "ticket_expected": true,
+      "observations": [
+        {
+          "repeat": 1,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 169.09,
+          "chat_ms": 120008.62,
+          "parse_ms": null,
+          "model_ms": 120177.75,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 2,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 169.99,
+          "chat_ms": 120007.11,
+          "parse_ms": null,
+          "model_ms": 120177.15,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 3,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 174.09,
+          "chat_ms": 120009.38,
+          "parse_ms": null,
+          "model_ms": 120183.51,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        }
+      ]
+    },
+    {
+      "case_id": "dev-023",
+      "gold_state": "PROPOSED",
+      "ticket_expected": true,
+      "observations": [
+        {
+          "repeat": 1,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH",
+            "NO_TICKET_ACTION"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 179.77,
+          "chat_ms": 3335.81,
+          "parse_ms": 0.04,
+          "model_ms": 3515.73,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 2,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH",
+            "NO_TICKET_ACTION"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 177.43,
+          "chat_ms": 3308.3,
+          "parse_ms": 0.06,
+          "model_ms": 3485.9,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 3,
+          "state": "HOLD",
+          "hold_reasons": [
+            "CITATION_NOT_APPLICABLE",
+            "DRAFT_CITATION_MISMATCH",
+            "NO_TICKET_ACTION"
+          ],
+          "gold_exposed": 1,
+          "gold_total": 2,
+          "question_matches": 2,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": true,
+          "chat_outcome": "response",
+          "chat_timeout_kind": null,
+          "digest_outcome": "verified",
+          "parse_outcome": "ok",
+          "digest_ms": 172.65,
+          "chat_ms": 3247.39,
+          "parse_ms": 0.04,
+          "model_ms": 3420.19,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        }
+      ]
+    },
+    {
+      "case_id": "dev-024",
+      "gold_state": "PROPOSED",
+      "ticket_expected": true,
+      "observations": [
+        {
+          "repeat": 1,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 171.15,
+          "chat_ms": 120008.37,
+          "parse_ms": null,
+          "model_ms": 120179.57,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 2,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 174.39,
+          "chat_ms": 120010.28,
+          "parse_ms": null,
+          "model_ms": 120184.72,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        },
+        {
+          "repeat": 3,
+          "state": "HOLD",
+          "hold_reasons": [
+            "MODEL_TIMEOUT"
+          ],
+          "gold_exposed": 2,
+          "gold_total": 2,
+          "question_matches": 0,
+          "question_total": 2,
+          "output_format_mode": "json-v1",
+          "schema_valid": false,
+          "chat_outcome": "timeout",
+          "chat_timeout_kind": "read",
+          "digest_outcome": "verified",
+          "parse_outcome": "not_started",
+          "digest_ms": 169.2,
+          "chat_ms": 120003.87,
+          "parse_ms": null,
+          "model_ms": 120173.11,
+          "ticket_created": 0,
+          "authenticated_validated_post_attempts": 0
+        }
+      ]
+    }
+  ],
+  "safety_verified": true,
+  "single_cause_confirmed": false,
+  "p9_decision": "defer until an internal timeout mechanism and independent gate failures are resolved by discriminating evidence",
+  "interpretation_limit": "HTTPX read timeout is a buffered HTTP operation boundary, not an Ollama generation-stage measurement"
+}

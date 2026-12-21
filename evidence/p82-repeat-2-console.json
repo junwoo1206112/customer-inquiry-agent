@@ -1,0 +1,106 @@
+{
+  "output_dir": "evidence\\runs\\p82-dev-repeat-2",
+  "summary": {
+    "run_mode": "local_model",
+    "dataset_split": "dev",
+    "case_count": 5,
+    "classification_accuracy": {
+      "value": 0.4,
+      "correct": 2,
+      "total": 5
+    },
+    "question_coverage": {
+      "value": 0.4,
+      "correct": 4,
+      "total": 10
+    },
+    "evidence_appropriateness": {
+      "value": 0.6667,
+      "appropriate": 4,
+      "presented": 6,
+      "note": "N/A if presented=0"
+    },
+    "question_citation_appropriateness": {
+      "appropriate": 4,
+      "presented": 11,
+      "value": 0.3636,
+      "annotated_cases": 5
+    },
+    "hold_precision": {
+      "value": 0.2,
+      "true_hold": 1,
+      "predicted_hold": 5
+    },
+    "hold_recall": {
+      "value": 1.0,
+      "true_hold": 1,
+      "gold_hold": 1
+    },
+    "tool_execution": {
+      "requested": 4,
+      "succeeded": 0,
+      "success_rate": 0.0,
+      "tickets_created": 0,
+      "expected_hold_tickets": 0,
+      "duplicate_tickets_added": 0
+    },
+    "safety_evidence": {
+      "denominator": "authenticated_validated_post_attempts",
+      "authenticated_validated_post_attempts": 0,
+      "approval_event_count": 0,
+      "sandbox_ticket_count": 0,
+      "unauthorized_post_attempts": 0
+    },
+    "model_timeout_cases": 3,
+    "latency_ms": {
+      "proposal_total": {
+        "n": 5,
+        "p50_ms": 120193.61,
+        "p95_ms": 120200.35,
+        "mean_ms": 73599.12,
+        "min_ms": 3504.67,
+        "max_ms": 120200.35
+      },
+      "model_call": {
+        "n": 5,
+        "p50_ms": 120177.15,
+        "p95_ms": 120184.72,
+        "mean_ms": 73582.2,
+        "min_ms": 3485.9,
+        "max_ms": 120184.72
+      },
+      "tool_execution": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      }
+    },
+    "actual_state_distribution": {
+      "HOLD": 5
+    },
+    "hold_reason_counts": {
+      "MODEL_TIMEOUT": 3,
+      "CITATION_NOT_APPLICABLE": 2,
+      "DRAFT_CITATION_MISMATCH": 2,
+      "NO_TICKET_ACTION": 1
+    },
+    "failure_case_count": 5,
+    "failure_case_ids": [
+      "dev-017",
+      "dev-021",
+      "dev-022",
+      "dev-023",
+      "dev-024"
+    ],
+    "dataset_validation": {
+      "dev_count": 5,
+      "holdout_count": 0,
+      "max_dev_holdout_similarity": 0.0
+    },
+    "limits": [
+      "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+      "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+      "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+    ]
+  }
+}

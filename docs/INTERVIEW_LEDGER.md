@@ -352,3 +352,15 @@ AI 역할 교차 검토이며 독립 인간 전문가 심사가 아니다. Ourob
 | C — 공개/운영 | 로컬 인증은 사용자별 소유권, 공개 TLS/CSRF/세션/남용/복구·품질 수용을 대체하지 못한다. D1은 [공개 준비 계약](../openspec/changes/prepare-public-runtime/)을 검증하되 실제 배포는 보류한다. |
 
 A/B/C는 AI 역할 교차 검토이며 독립 인간 보안 심사가 아니다. 공개 서버에 실제 고객 자료를 허용한다는 결정은 없다. [S1 경계 증거](../evidence/s1-local-trust-boundary.md)의 HTTP 반례와 [D1 준비 상태](../docs/D1_PUBLIC_READINESS.md)를 별도로 확인한다.
+
+## P8.2 반복 판정·P9 관문 — 2026-12-21
+
+사용자의 일괄 진행 요청에 따라 P8.2 자료·실험 조건은 결과 전에 [OpenSpec](../openspec/changes/diagnose-repeated-product-failures/)과 커밋 `03cb962`에 고정했다. 모호성은 **HTTPX read timeout이 Ollama 내부 생성 원인인지**, 응답 후 게이트·검색 누락과 하나의 개선 대상으로 묶을 수 있는지였다. 제품 경로 5건×3회 결과와 안전 감사는 [P8.2 증거](../evidence/p82-repeated-product-diagnosis.md)에 있다.
+
+| AI 관점 | 독립 검토·교차 결론 |
+|---|---|
+| A — 모델/게이트 | `dev-017`·`dev-022`·`dev-024`는 read timeout 각 3/3, `dev-021`·`dev-023`은 응답/파싱 뒤 게이트 HOLD 각 3/3. timeout 단축은 성공 증가 증거가 아니다. |
+| B — 자료/검색 | 기존 P8 3건의 텍스트/gold 불변, 새 2건의 질문별 근거 검증. `dev-023`은 기대 근거 1/2만 검색 노출되어 출력/게이트 실패와 중첩. 개발 자료·기존 공개 holdout을 승급에 쓰지 않는다. |
+| C — 안전/해석 | 원시 15행·요약/샌드박스 감사에서 티켓·인증 POST 0. HTTPX read는 내부 서버 생성 시점을 식별하지 못한다. 혼재/미확정으로 [P9 후보 선택은 보류](../evidence/p9-candidate-decision.md). |
+
+이 역할은 독립 인간 전문가 심사가 아니다. Ouroboros 스킬/MCP는 이 환경에서 사용할 수 없어 모호성 원장 방식으로 기록했다. 실제 고객 정책·독립 인간 정답 검토·D1 접속 대상/호스팅은 계속 미결정이다.

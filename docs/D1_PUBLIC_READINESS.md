@@ -9,7 +9,7 @@
 | 입력/남용 | 합성 표지 자기 선언과 제한 PII 패턴 | 합성 전용 운영 통제, 사용자/출처별 rate limit·모델 동시성/자원 한도 반례 |
 | 내부 서비스·비밀 | 로컬 loopback/Compose 호스트 게시 검사 | 호스팅 TLS/프록시·샌드박스/Ollama 격리, 비밀 공급·회전/접근권한 실측 |
 | 영속성·복구 | 로컬 SQLite/멱등/재조정 계약 | 배포 환경 백업·복원·장애 재조정·감사 일치·롤백 실습 |
-| 모델 품질 | P8.2 원인 판정 진행 중. P7 공개 holdout 기대 티켓 1/16·복수 질문 0/4 | 원인 확인 뒤 P9 새 잠긴 평가·사전 수치 게이트와 반복 짝, 정답 HOLD·무승인 POST·중복·지연/timeout 검산 |
+| 모델 품질 | P8.2 15호출의 timeout 9·응답 후 게이트 실패 6으로 [P9 후보 보류](../evidence/p9-candidate-decision.md). P7 공개 holdout 기대 티켓 1/16·복수 질문 0/4 | 원인 확인 뒤 P9 새 잠긴 평가·사전 수치 게이트와 반복 짝, 정답 HOLD·무승인 POST·중복·지연/timeout 검산 |
 | 실제 공개 배포 | 사용자 요청으로 보류 | 위 관문 통과 후 별도 호스트/운영 결정과 배포·롤백·공개 URL 확인 |
 
-계약의 구조/엄격 검사는 `python scripts/validate_openspec.py`와 원격 OpenSpec CLI strict CI로 확인한다. 로컬 노출 상태는 `python scripts/check_local_exposure.py`와 `docker compose config --quiet`로 재현한다. S1 합성 HTTP 반례는 [S1 증거](../evidence/s1-local-trust-boundary.md)를 따른다. 이 검증은 공개 서버의 외부 HTTP·운영 복구·품질 수용 시험을 대체하지 않는다. **D1 준비 판정은 현재 보류이며 공개 배포 완료 체크박스는 비어 있다.**
+계약의 구조/엄격 검사는 `python scripts/validate_openspec.py`와 원격 OpenSpec CLI strict CI로 확인한다. `python scripts/check_local_exposure.py`는 gateway `127.0.0.1:8000`만 게시·샌드박스 미게시, `docker compose config --quiet`는 exit 0이었다. S1 합성 HTTP 반례는 [S1 증거](../evidence/s1-local-trust-boundary.md)를 따른다. 이 검증은 공개 서버의 외부 HTTP·운영 복구·품질 수용 시험을 대체하지 않는다. **D1 준비 판정은 현재 보류이며 공개 배포 완료 체크박스는 비어 있다.**

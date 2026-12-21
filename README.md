@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·안전/품질 감사·P8.1 제품 호출 단계 계측 완료** (2026-12-21, 공개 실행 서버 제외)
+상태: **로컬 MVP·P8.2 반복 진단·S1 제한 로컬 모드 완료, P9 보류** (2026-12-21, 공개 실행 서버 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -24,9 +24,13 @@ P7에서는 복수 질문 Ollama chat의 읽기 비활동 제한 25초를 기본
 
 P8은 진단용 합성 복수 질문 3건을 실제 모델·서버·loopback 샌드박스 경로로 2회 반복했다. 총 6호출에서 `MODEL_TIMEOUT` 4, 응답 후 게이트 HOLD 2, 티켓 0이었다. 별도 스트리밍 6호출 중 4건은 25초 안에 첫 이벤트가 없었다. [P8 원시 증거와 한계](evidence/p8-multi-question-diagnosis.md)에 단계별 분해와 A/B/C 검토를 남겼다. 내부 병목의 단일 원인은 확정되지 않아 P9 후보 선택을 보류한다. 이 개발 진단은 P7 holdout이나 실제 고객 품질 결과가 아니다.
 
-P8.1은 기본 off인 `MODEL_PHASE_DIAGNOSTICS`로 제품 `stream:false` 호출의 digest/chat/parse 경계와 HTTP timeout 작업 종류만 계측했다. [실제 모델 단회 관측](evidence/p81-nonstream-phase-diagnostics.md) 3건 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 이 단계로 Ollama 내부 생성 위치를 단정할 수 없어 [P8.2 반복 진단](docs/NEXT_PHASES.md)이 다음 작업이다.
+P8.1은 기본 off인 `MODEL_PHASE_DIAGNOSTICS`로 제품 `stream:false` 호출의 digest/chat/parse 경계와 HTTP timeout 작업 종류만 계측했다. [실제 모델 단회 관측](evidence/p81-nonstream-phase-diagnostics.md) 3건 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 이 계측을 [P8.2 반복 진단](evidence/p82-repeated-product-diagnosis.md)에 사용했다.
+
+P8.2에서는 새 합성 개발 2건을 결과 전 잠근 뒤 총 5건을 제품 경로로 3회씩 순차 실행했다. [원시·감사 결과](evidence/p82-repeated-product-diagnosis.md)는 chat read timeout **9/15**, 응답 후 게이트 실패 **6/15**, 기대 티켓 **0/12**, 티켓·인증 POST **0**이다. 복수 실패가 재현돼 [P9 단일 후보는 보류](evidence/p9-candidate-decision.md)했다. 이는 새 holdout의 제품 성공 평가가 아니다.
 
 S1은 기본 `demo`와 별도로 `LOCAL_TRUST_MODE=restricted`를 추가했다. 비공개·고유 검토자/샌드박스/세션/게이트웨이 증명 비밀을 지정해야 시작하며, 데이터 API·UI 조회/변경과 샌드박스 POST에 서버 인증을 적용한다. 합성 입력과 로컬 전제, 남은 동일 호스트·개인정보·공개 운영 위험은 [S1 경계 증거](evidence/s1-local-trust-boundary.md)에 명시했다. 공개 실행 서버는 배포하지 않았다.
+
+D1은 사용자의 이번 선택에 따라 [공개용 계약과 준비 검토](docs/D1_PUBLIC_READINESS.md)까지만 진행했다. 접속 대상·호스팅·운영 복구·모델 품질 관문이 미충족이라 실제 공개 배포는 보류한다.
 
 포트폴리오 [공개 카드](https://junwoo1206112.github.io/portfolio.html)에는 최신 합성 평가의 한계와 [fixture 시연 영상](https://junwoo1206112.github.io/customer-inquiry-demo.html)을 연결했다. 게시·공개 화면 검증은 [F1 기록](evidence/f1-portfolio-publication.md), 후속 선택 작업은 [페이즈 계획](docs/NEXT_PHASES.md)에 남겼다. 공개 실행 서버는 없다.
 

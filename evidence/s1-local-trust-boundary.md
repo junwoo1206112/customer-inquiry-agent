@@ -15,6 +15,6 @@
 
 ## 합성 HTTP 검증
 
-`python -m pytest -q tests/test_s1_restricted_local.py tests/test_tool_execution.py tests/test_ui_and_docs.py`는 익명 API/UI 데이터 차단, 잘못된/기본 비밀 시작 실패, 무증명·만료·본문 변조 직접 POST의 티켓/감사 0, 승인 게이트웨이 POST 1·동일 키 중복 티켓 0, HOLD 승인 409, 유효 세션·CSRF와 누락 토큰 403을 확인한다. 전체 회귀·Ruff·OpenSpec strict/원격 CI는 최종 커밋의 결과를 따른다.
+`python -m pytest -q tests/test_s1_restricted_local.py tests/test_tool_execution.py tests/test_ui_and_docs.py`는 익명 API/UI 데이터 차단, 잘못된/기본 비밀 시작 실패, 무증명·만료·본문 변조 직접 POST의 티켓/감사 0, 승인 게이트웨이 POST 1·동일 키 중복 티켓 0, HOLD 승인 409, 유효 세션·CSRF와 누락/교차 Origin 토큰 403을 확인한다. `python -m pytest -q` 전체 회귀, `python -m ruff check .`, `python scripts/validate_openspec.py`, `python scripts/check_local_exposure.py`, `docker compose config --quiet`도 통과했다. 원격 OpenSpec strict/CI는 최종 커밋에서 확인한다.
 
 이 결과는 로컬 환경에서 비밀을 공유하지 않는 프로세스 사이의 경계를 보강한 증거다. 동일 사용자 권한으로 프로세스 환경 비밀을 읽는 악성 프로그램, 실제 개인정보의 모든 변형, 다중 사용자 소유권, 공개 노출과 운영 복구는 검증하지 않았다. [D1 공개 준비 계약](../openspec/changes/prepare-public-runtime/)에서 별도 관문으로 유지한다.
