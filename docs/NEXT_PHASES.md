@@ -1,6 +1,6 @@
 # 남은 구현 페이즈 — P9 잠긴 평가 이후
 
-기준: 2026-12-21, P9 사전 등록 커밋 `5233e198c596ca627ff75893c93d2e2072d6395d`. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P9 tasks](../openspec/changes/evaluate-locked-p9-candidate/tasks.md), 최신 수치 원본은 [P9 잠긴 평가](../evidence/p9-locked-holdout-evaluation.md)와 4개 원시 run이다. 실제 Ollama 평가는 로컬에서 수행했다. 사전 등록 커밋의 [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50919795275)는 성공했으며 결과 문서 커밋 CI는 별도 확인한다.
+기준: 2026-12-21, P9 사전 등록 커밋 `5233e198c596ca627ff75893c93d2e2072d6395d`, 결과 커밋 `b929e20ff4af68dde73866d3286be047876d6dd7`. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P9 tasks](../openspec/changes/evaluate-locked-p9-candidate/tasks.md), 최신 수치 원본은 [P9 잠긴 평가](../evidence/p9-locked-holdout-evaluation.md)와 4개 원시 run이다. 실제 Ollama 평가는 로컬에서 수행했다. 결과 커밋의 [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50921052490)는 모두 성공했다.
 
 ## 현재 판정
 

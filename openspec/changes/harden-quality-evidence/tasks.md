@@ -148,7 +148,7 @@ P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counte
 - [x] P8.16의 확인된 개발 실패에 맞춰 후보 한 구성과 실패 시 기본 off, 안전·전체/복수 질문 성공·지연/타임아웃의 수치 게이트를 **실제 후보 run 전** 새 OpenSpec spec·design·tasks에 고정했다. ([P9 사전 계약](../evaluate-locked-p9-candidate/design.md), 커밋 `5233e19`)
 - [x] 새 합성 holdout의 질문별 정답·출처·LF SHA·ID/원문/정책 주제 중복을 잠그고, 독립 인간 주석 검토 부재를 밝혔다. 기존 공개 holdout은 승급에 재사용하지 않았다. ([자료 manifest](../../../fixtures/datasets_p9/manifest.json), [평가](../../../evidence/p9-locked-holdout-evaluation.md))
 - [x] 같은 commit/code SHA·모델 digest·프롬프트·코퍼스·장치·샌드박스에서 기준선/후보 2쌍을 수집해 성공 전이, HOLD/승인/POST/중복, 타임아웃·p95를 검산했다. ([원시·감사](../../../evidence/p9-locked-holdout-evaluation.md))
-- [ ] 사전 게이트에 따라 기본값을 결정하고 원시 run·비교 JSON·한계·README/HANDOFF·원격 Python/OpenSpec strict CI를 기록한다. (기본 off 판정 기록, 최종 CI 대기)
+- [x] 사전 게이트와 A/B/C 한계를 분리해 기본 off를 결정하고 원시 run·비교 JSON·한계·README/HANDOFF·원격 Python/OpenSpec strict CI를 기록했다. ([평가](../../../evidence/p9-locked-holdout-evaluation.md), [CI 성공](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50921052490))
 
 완료 증거: 사전 등록 시각/해시, 새 자료 manifest, 원시 run의 동일 조건·반복 분모, 비교기 검산, 안전/품질 판정과 CI. P8의 진단 성공은 P9의 제품 품질 성공이 아니다.
 

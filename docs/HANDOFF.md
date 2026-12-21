@@ -2,6 +2,8 @@
 
 **P9 결과·기본값 판정 (2026-12-21):** [새 잠긴 합성 holdout 4건×2쌍](../evidence/p9-locked-holdout-evaluation.md)은 매 반복 기준선 검증 티켓 0/3→후보 2/3, 정답 HOLD 승인/POST/티켓 0, 후보 timeout 0, p95 3.86초·3.45초로 사전 기계 관문을 통과했다. 다만 후보 지원 1건과 정답 HOLD 1건은 매번 `MODEL_INVALID_JSON`이었다. 정답 HOLD의 의미적 판별과 후보 결합 오류의 원인이 미확정이므로 **기본 off 유지**를 권장한다. run manifest의 git SHA는 사전 등록 커밋 `5233e19`이며, [기계 감사](../evidence/p9-locked-comparison.json)의 `promote=true`는 사전 수치 관문만 뜻한다. 실제 고객·공개 서버 성과가 아니다.
 
+**P9 검증·원격 CI:** 로컬 전체 `python -m pytest -q`와 Ruff, OpenSpec 구조 검사 성공. 결과 커밋 `b929e20ff4af68dde73866d3286be047876d6dd7`의 [GitHub Actions 50921052490](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50921052490)에서 Python 테스트·Compose 노출 점검·OpenSpec CLI strict가 모두 성공했다. CI는 실제 Ollama 호출을 실행하지 않는다.
+
 **P9 착수·영향 (2026-12-21, 실제 모델 실행 전):** [새 P9 OpenSpec](../openspec/changes/evaluate-locked-p9-candidate/)에 현재 기본 경로 대 P8.16 고정 3옵션 구성 한 후보, 새 자체 합성 복수 질문 4건의 질문별 gold·LF SHA `2e0c8505a09b7ec52252dd8cfe7e48b4fbcd485db4ddd7a479dbe407a581f53c`, 2쌍 각각의 실제 티켓 성공·정답 HOLD·무승인 POST/중복·timeout·p95 수치 관문을 잠갔다. 영향은 새 자료·평가 비교기·결과 증거이며 제품 게이트와 기본값은 판정 전 불변이다. 독립 인간 gold 검토는 없다.
 
 **P8.16 결과·P9 진입 판정 (2026-12-21):** [정확 인용 초안 제품 개발 3쌍](../evidence/p816-exact-quote-development.md)은 후보 dev-021/023 각각 `PROPOSED` 3/3·질문 gold 2/2, p95 4.28초, 승인·인증 POST·티켓 0/12로 사전 **개발 필요조건을 충족**했다. 이제 P9 새 holdout/수치 게이트의 사전 설계를 시작할 수 있으나 P9 평가·기본값 승급은 미완료다. 인용 원문을 초안으로 사용하는 방식의 가독성과 독립 인간 정답 검토는 한계로 남는다.
