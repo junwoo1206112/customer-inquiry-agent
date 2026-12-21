@@ -89,6 +89,7 @@ class ModelCallResult:
     latency_ms: float = 0.0
     phase_diagnostic: ModelPhaseDiagnostic | None = None
     http_boundary_diagnostic: ModelHttpBoundaryDiagnostic | None = None
+    trusted_draft_segments: list[str] | None = None
 
 
 def _timeout_kind(exc: httpx.TimeoutException) -> str:
@@ -661,4 +662,7 @@ def build_provider(settings: Settings) -> ModelProvider:
         return FixtureProvider.from_file(
             settings.fixture_responses_path, prompt_version=settings.prompt_version
         )
+    if settings.model_per_question:
+        from app.per_question import PerQuestionOllamaProvider
+        return PerQuestionOllamaProvider(settings)
     return OllamaProvider(settings)

@@ -336,6 +336,7 @@ class WorkflowService:
             questions=questions,
             hits=hits,
             corpus=corpus,
+            trusted_draft_segments=call.trusted_draft_segments,
         )
         model_calls = [call]
         retry_reason = None

@@ -138,6 +138,8 @@ P5 후속 선택(2026-12-20): 사용자는 로컬 모델·검색 품질 개선�
 
 ### 후속 품질 트랙 — 별도 OpenSpec 변경이 필요한 후보
 
+P8.14 질문별 서버 결합 기본 off 후보는 [별도 OpenSpec](../compose-per-question-proposals/)의 사전 안전·개발 관문과 원시 증거를 따른다. 이 작업 목록의 기존 MVP 완료 체크는 후보 승급이나 제품 성공을 뜻하지 않는다.
+
 실제 모델 holdout의 티켓 성공 5/16, `ticket_action` 누락, 부정 조건 오판, 다중 질문 타임아웃, 과잉 인용은 해결된 항목이 아니다. 모델·프롬프트·검색·게이트를 바꾸려면 별도 변경의 spec·design·tasks에 목표 지표와 새 평가셋/버전을 먼저 기록한다. 기존 holdout을 반복 튜닝에 사용하지 않고 개발셋 비교와 새 고정 평가를 구분한다. 단순 교차검토나 기존 22/22 계약 결과를 실제 모델 품질 개선으로 표시하지 않는다.
 
 - [x] 첫 품질 변경 `openspec/changes/hold-missing-ticket-action/`: 모든 질문이 `SUPPORTED`인데 명령이 없는 제안은 PASS가 아니라 HOLD로 기록한다. 결정론적 HTTP 경계와 별도 실제 모델 개발셋 관찰을 `evidence/`에 남긴다. 이 변경으로 모델 티켓 성공률이 개선됐다고 주장하지 않는다. (`evidence/q1-proposal-integrity.md`)

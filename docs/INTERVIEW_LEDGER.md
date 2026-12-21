@@ -1,5 +1,9 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P8.13 질문별 생성 필요조건 — 2026-12-21
+
+[단회 직접 모델 실측](../evidence/p813-per-question-feasibility.md)에서 두 질문은 각각 완전 JSON으로 종료했다. A는 전체 답변/게이트 미검증, B는 개발 1건·반복 없음, C는 제품 승인·도구 경로 미실행을 분리했다. 세 역할은 주 작업자 검산이고 독립 전문가 심사가 아니다. [P8.14 제품 결합 OpenSpec](../openspec/changes/compose-per-question-proposals/)으로 다음 필요조건을 고정했으나 P9는 아직 보류다.
+
 ## P8.12 복수 질문 JSON Schema 판별 — 2026-12-21
 
 [단회 실측](../evidence/p812-multi-schema-triage.md)은 헤더 전 45초 read timeout으로 사전 중단했다. A는 인용·초안·명령 미관측, B는 단회·다른 제한의 비교 불가, C는 직접 모델 요청과 제품 게이트/승인 경계 분리를 검산했다. 이는 주 작업자의 역할별 점검이며 독립 전문가 검토가 아니다. P9와 공개 실행 서버는 보류한다.

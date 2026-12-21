@@ -224,6 +224,7 @@ def evaluate_proposal(
     questions: list[str],
     hits: list[RetrievalHit],
     corpus: Corpus,
+    trusted_draft_segments: list[str] | None = None,
 ) -> GateResult:
     reasons: list[dict[str, Any]] = []
 
@@ -294,6 +295,14 @@ def evaluate_proposal(
 
     payload = proposal.model_dump(mode="json")
     proposal_hash = hash_json(payload)
+    scope_valid = trusted_draft_segments is None or (
+        isinstance(trusted_draft_segments, list)
+        and len(trusted_draft_segments) == len(questions)
+        and all(isinstance(segment, str) and segment for segment in trusted_draft_segments)
+        and "\n".join(trusted_draft_segments) == payload["draft"]
+    )
+    if not scope_valid:
+        reasons.append(_reason("SCHEMA_INVALID", "질문별 초안 결합 범위가 제안과 일치하지 않습니다."))
     hits_by_ref = {f"D{hit.rank}": hit for hit in hits}
 
     # Duplicate citation ids are a schema-level integrity failure.
@@ -408,7 +417,9 @@ def evaluate_proposal(
                 )
             reasons.extend(
                 _draft_grounding_errors(
-                    payload=payload,
+                    payload={**payload, "draft": trusted_draft_segments[q_index]}
+                    if scope_valid and trusted_draft_segments is not None
+                    and 0 <= q_index < len(trusted_draft_segments) else payload,
                     question=question,
                     citation_map=citation_map,
                 )

@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.14 착수 이유·영향 (2026-12-21):** [P8.13 두 질문 단회](../evidence/p813-per-question-triage.json)는 각각 약 2.2초·1.9초 완전 JSON이었다. [P8.14 OpenSpec](../openspec/changes/compose-per-question-proposals/)에 기본 off 제품 결합, 신뢰된 질문별 초안 세그먼트와 원래 인용·정책·승인 게이트, 같은 코드 3쌍 개발 필요조건을 결과 전에 고정했다. 영향은 로컬 모델 어댑터/게이트/평가 manifest·합성 테스트/개발 증거이며 P9/새 holdout/기본값은 관문 전까지 보류한다.
+
 **P8.13 착수 이유·영향 (2026-12-21):** 복수 질문 단일 생성은 P8.9~P8.12에서 완전 응답을 얻지 못했다. [P8.13 OpenSpec](../openspec/changes/probe-per-question-generation/)에 합성 dev-021 두 질문의 독립 호출·기존 단일 질문 스키마·45초 순차 중단·원문 비저장과 서버 결합 전 필요조건을 고정했다. 직접 진단만 수행하며 제품/게이트/기본값·P9를 유지한다.
 
 **P8.12 결과 (2026-12-21):** [복수 질문 JSON Schema 단회 진단](../evidence/p812-multi-schema-triage.md)은 약 45.17초 헤더 전 read timeout으로 완전 JSON을 얻지 못했다. 사전 조건대로 반복·제품 적용을 중단한다. P8.11과 함께 출력 형식/스트리밍 변경만으로 P9 시작 조건을 충족한 증거가 없으며 기본값을 유지한다.

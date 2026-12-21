@@ -35,8 +35,10 @@ from app.hashing import hash_json
 from app.main import create_app
 from app.providers import (
     ModelCallResult,
+    build_response_schema,
     effective_model_read_timeout,
     prompt_content_sha256,
+    response_schema_sha256,
     select_response_format,
 )
 from app.retrieval import select_retrieval_hits
@@ -1793,6 +1795,12 @@ def run_local_model_evaluation(
                 expected_hits,
                 structured_output=settings.model_structured_output,
             )
+            if settings.model_per_question and len(split_questions(row["text"])) >= 2:
+                component_schemas = [build_response_schema(
+                    [question], [replace(corpus.search(question, top_k=1)[0], rank=1)])
+                    for question in split_questions(row["text"])]
+                output_format_mode = "per-question-schema-v1"
+                response_schema_sha = response_schema_sha256({"components": component_schemas})
             effective_read_timeout = effective_model_read_timeout(
                 split_questions(row["text"]),
                 normal_seconds=settings.model_timeout_seconds,
@@ -2039,6 +2047,8 @@ def run_local_model_evaluation(
         "prompt_version": settings.prompt_version + (
             "+grounded-draft-v1" if settings.model_grounded_draft else ""
         ) + (
+            "+per-question-v1" if settings.model_per_question else ""
+        ) + (
             "+action-retry-v1" if settings.model_action_retry else ""
         ),
         "prompt_content_sha256": prompt_content_sha256(
@@ -2046,6 +2056,7 @@ def run_local_model_evaluation(
         ),
         "grounded_draft_enabled": settings.model_grounded_draft,
         "structured_output_enabled": settings.model_structured_output,
+        "model_per_question_enabled": settings.model_per_question,
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
@@ -2053,7 +2064,8 @@ def run_local_model_evaluation(
         "gate_counterfactuals_version": 1 if diagnose_counterfactuals else None,
         "draft_scope_diagnostics_version": 1 if diagnose_draft_scope else None,
         "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
-        "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
+        "response_format_version": "per-question-schema-v1" if settings.model_per_question else (
+            "single-question-schema-v1" if settings.model_structured_output else "json-v1"),
         "focused_retrieval_enabled": settings.focused_retrieval,
         "retrieval_strategy_version": "question-top1-v1" if settings.focused_retrieval else "whole-inquiry-topk-v1",
         "max_retrieval_hits": settings.max_retrieval_hits,

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "P8.13 independent question triage, not product or P9 evidence",
+  "git_sha": "c64063efe545426d5a1a075f6bce357f246231e3",
+  "code_sha": "tree-sha256:a7c6de37b284ce3bfd5c19838ea790f1faab1674e889462379fe5a414481cd05",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "case_id": "dev-021",
+  "seed": 42,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "read_timeout_seconds_per_question": 45,
+  "calls": [
+    {
+      "question_index": 0,
+      "section_id": "tracking",
+      "response_schema_sha256": "4d7538505b68f665c4198e259cbeac57ccb17d3ae2c7b188d2d9d502c5580fef",
+      "elapsed_ms": 2203.0,
+      "http_status": 200,
+      "done_reason": "stop",
+      "eval_count": 203,
+      "json_object_parsed": true,
+      "single_response_shape_valid": true,
+      "error_kind": null
+    },
+    {
+      "question_index": 1,
+      "section_id": "delay",
+      "response_schema_sha256": "55970fbcdc1f62164ffd62199b16878e74c1fa21dd93037bbdae43080376c6bf",
+      "elapsed_ms": 1938.0,
+      "http_status": 200,
+      "done_reason": "stop",
+      "eval_count": 208,
+      "json_object_parsed": true,
+      "single_response_shape_valid": true,
+      "error_kind": null
+    }
+  ],
+  "both_complete": true
+}
