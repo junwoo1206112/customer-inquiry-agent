@@ -46,7 +46,7 @@ def analyze(run_dirs: list[Path], dataset_dir: Path) -> dict:
     )) or reference.get("model_phase_diagnostics_enabled") is not True:
         raise ValueError("P8.2 candidate or diagnostic flag mismatch")
     summaries = []
-    for repeat, ((manifest, summary, rows), path) in enumerate(zip(runs, run_dirs, strict=True), 1):
+    for repeat, ((manifest, _summary, rows), path) in enumerate(zip(runs, run_dirs, strict=True), 1):
         validate_phase_run(path)
         if (any(manifest.get(key) != reference.get(key) for key in LOCKED)
                 or manifest.get("selected_case_ids") is not None

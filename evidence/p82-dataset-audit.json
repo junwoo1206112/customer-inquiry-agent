@@ -1,0 +1,36 @@
+{
+  "dataset_version": "dataset-p82-diagnostic-2026-12-21.1",
+  "dev_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+  "dev_count": 5,
+  "holdout_count": 0,
+  "human_gold_review": false,
+  "question_refs_verified": true,
+  "previous_p8_gold_unchanged": true,
+  "prior_public_holdout_overlap_risk": [
+    {
+      "case_id": "dev-017",
+      "nearest_p7_holdout_id": "p7-hold-009",
+      "lexical_similarity": 0.0513
+    },
+    {
+      "case_id": "dev-021",
+      "nearest_p7_holdout_id": "p7-hold-017",
+      "lexical_similarity": 0.0674
+    },
+    {
+      "case_id": "dev-022",
+      "nearest_p7_holdout_id": "p7-hold-014",
+      "lexical_similarity": 0.0562
+    },
+    {
+      "case_id": "dev-023",
+      "nearest_p7_holdout_id": "p7-hold-017",
+      "lexical_similarity": 0.0444
+    },
+    {
+      "case_id": "dev-024",
+      "nearest_p7_holdout_id": "p7-hold-010",
+      "lexical_similarity": 0.1014
+    }
+  ]
+}

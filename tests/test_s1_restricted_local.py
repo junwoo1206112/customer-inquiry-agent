@@ -150,6 +150,8 @@ def test_restricted_http_boundary_and_approved_gateway_write(tmp_path):
         assert token_match
         assert client.post("/ui/inquiries", data={"text": INQUIRY}).status_code == 403
         assert client.post("/ui/inquiries", data={"text": INQUIRY, "csrf_token": token_match.group(1)},
+                           headers={"Origin": "http://evil.example"}).status_code == 403
+        assert client.post("/ui/inquiries", data={"text": INQUIRY, "csrf_token": token_match.group(1)},
                            follow_redirects=False).status_code == 303
         assert client.post("/ui/logout", data={"csrf_token": token_match.group(1)},
                            follow_redirects=False).status_code == 303

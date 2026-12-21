@@ -97,6 +97,8 @@ def create_app(
     def require_ui_csrf(request: Request, submitted: str | None) -> None:
         if cfg.local_trust_mode == "restricted" and (
             not submitted or not hmac.compare_digest(submitted, csrf_for_request(request))
+            or (request.headers.get("Origin") is not None
+                and request.headers["Origin"].rstrip("/") != str(request.base_url).rstrip("/"))
         ):
             raise AppError(403, "INVALID_CSRF_TOKEN", "요청 검증 토큰이 올바르지 않습니다.")
 
