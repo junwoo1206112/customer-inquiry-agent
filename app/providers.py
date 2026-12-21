@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import time
 import uuid
 from dataclasses import dataclass
@@ -86,6 +87,61 @@ class ModelCallResult:
     error_code: str | None = None
     error_detail: str | None = None
     latency_ms: float = 0.0
+    phase_diagnostic: ModelPhaseDiagnostic | None = None
+
+
+def _timeout_kind(exc: httpx.TimeoutException) -> str:
+    if isinstance(exc, httpx.ConnectTimeout):
+        return "connect"
+    if isinstance(exc, httpx.WriteTimeout):
+        return "write"
+    if isinstance(exc, httpx.ReadTimeout):
+        return "read"
+    if isinstance(exc, httpx.PoolTimeout):
+        return "pool"
+    return "other"
+
+
+@dataclass(frozen=True)
+class ModelPhaseDiagnostic:
+    """Fixed, content-free metadata for one nonstreaming Ollama attempt."""
+
+    last_boundary: str
+    digest_outcome: str
+    digest_timeout_kind: str | None
+    digest_ms: float | None
+    chat_outcome: str
+    chat_timeout_kind: str | None
+    chat_ms: float | None
+    parse_outcome: str
+    parse_ms: float | None
+    read_timeout_seconds: float
+
+    def to_record(self) -> dict[str, str | float | int | None]:
+        """Validate again at persistence; never serialize free-form values."""
+        def choice(value: object, allowed: set[str], fallback: str) -> str:
+            return value if type(value) is str and value in allowed else fallback
+
+        def duration(value: object) -> float | None:
+            if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1e9:
+                return None
+            return round(float(value), 2)
+
+        timeout_kinds = {"connect", "write", "read", "pool", "other"}
+        return {
+            "schema_version": 1,
+            "request_mode": "nonstream",
+            "last_boundary": choice(self.last_boundary, {"target_validation", "digest_lookup", "chat_request", "chat_response", "response_parse", "complete"}, "target_validation"),
+            "digest_outcome": choice(self.digest_outcome, {"not_started", "verified", "not_installed", "unverified", "timeout", "transport_error", "invalid_response"}, "unverified"),
+            "digest_timeout_kind": self.digest_timeout_kind if type(self.digest_timeout_kind) is str and self.digest_timeout_kind in timeout_kinds else None,
+            "digest_ms": duration(self.digest_ms),
+            "chat_outcome": choice(self.chat_outcome, {"not_started", "response", "timeout", "transport_error", "redirect", "response_too_large", "http_status"}, "not_started"),
+            "chat_timeout_kind": self.chat_timeout_kind if type(self.chat_timeout_kind) is str and self.chat_timeout_kind in timeout_kinds else None,
+            "chat_ms": duration(self.chat_ms),
+            "parse_outcome": choice(self.parse_outcome, {"not_started", "ok", "http_json_invalid", "missing_content", "model_json_invalid"}, "not_started"),
+            "parse_ms": duration(self.parse_ms),
+            "read_timeout_seconds": duration(self.read_timeout_seconds),
+        }
 
 
 class ModelProvider(Protocol):
@@ -244,16 +300,17 @@ class OllamaProvider:
         if self.grounded_draft:
             self.prompt_version += "+grounded-draft-v1"
         self.max_bytes = settings.max_http_response_bytes
+        self.phase_diagnostics_enabled = settings.model_phase_diagnostics
 
     def _validate_base(self) -> str:
         target = validate_loopback_url(self.base_url)
         return target.normalized_base
 
-    def _fetch_digest(self, client: httpx.Client, base: str) -> str:
+    def _fetch_digest(self, client: httpx.Client, base: str) -> tuple[str, str, str | None]:
         try:
             response = client.get(base + "/api/tags")
             if response.status_code != 200 or len(response.content) > self.max_bytes:
-                return "unverified"
+                return "unverified", "unverified", None
             payload = response.json()
             models = payload.get("models", []) if isinstance(payload, dict) else []
             for item in models:
@@ -262,10 +319,14 @@ class OllamaProvider:
                 name = item.get("name") or item.get("model")
                 if name == self.model or name == f"{self.model}:latest":
                     digest = item.get("digest")
-                    return str(digest) if digest else "unverified"
-            return "not-installed"
-        except (httpx.HTTPError, ValueError, SafeHttpError):
-            return "unverified"
+                    return (str(digest), "verified", None) if digest else ("unverified", "unverified", None)
+            return "not-installed", "not_installed", None
+        except httpx.TimeoutException as exc:
+            return "unverified", "timeout", _timeout_kind(exc)
+        except httpx.HTTPError:
+            return "unverified", "transport_error", None
+        except (ValueError, SafeHttpError):
+            return "unverified", "invalid_response", None
 
     def propose(
         self,
@@ -279,18 +340,34 @@ class OllamaProvider:
     ) -> ModelCallResult:
         call_id = "ollama-" + uuid.uuid4().hex[:16]
         start = time.perf_counter()
+        base_timeout = self.retry_timeout if _retry else self.timeout
+        read_timeout = effective_model_read_timeout(
+            questions, normal_seconds=base_timeout,
+            multi_seconds=self.multi_read_timeout, retry=_retry,
+        )
+        phase: dict[str, Any] = {
+            "last_boundary": "target_validation",
+            "digest_outcome": "not_started", "digest_timeout_kind": None, "digest_ms": None,
+            "chat_outcome": "not_started", "chat_timeout_kind": None, "chat_ms": None,
+            "parse_outcome": "not_started", "parse_ms": None,
+            "read_timeout_seconds": read_timeout,
+        }
+        digest = "unverified"
+
+        def result(*, error_code: str | None = None, error_detail: str | None = None,
+                   raw_text: str | None = None, parsed: dict[str, Any] | None = None) -> ModelCallResult:
+            return ModelCallResult(
+                call_id=call_id, model_name=self.model, model_digest=digest,
+                prompt_version=self.prompt_version, raw_text=raw_text, parsed=parsed,
+                error_code=error_code, error_detail=error_detail,
+                latency_ms=(time.perf_counter() - start) * 1000,
+                phase_diagnostic=ModelPhaseDiagnostic(**phase) if self.phase_diagnostics_enabled else None,
+            )
+
         try:
             base = self._validate_base()
         except SafeHttpError as exc:
-            return ModelCallResult(
-                call_id=call_id,
-                model_name=self.model,
-                model_digest="unverified",
-                prompt_version=self.prompt_version,
-                error_code="MODEL_UNAVAILABLE",
-                error_detail=exc.message,
-                latency_ms=(time.perf_counter() - start) * 1000,
-            )
+            return result(error_code="MODEL_UNAVAILABLE", error_detail=exc.message)
         messages = build_messages(
             inquiry_text=inquiry_text,
             questions=questions,
@@ -309,111 +386,86 @@ class OllamaProvider:
             "format": response_format,
             "options": {"temperature": 0, "seed": self.seed, "num_ctx": 4096},
         }
-        base_timeout = self.retry_timeout if _retry else self.timeout
-        read_timeout = effective_model_read_timeout(
-            questions, normal_seconds=base_timeout,
-            multi_seconds=self.multi_read_timeout, retry=_retry,
-        )
+        digest_start = time.perf_counter()
+        chat_start: float | None = None
+        phase["last_boundary"] = "digest_lookup"
         try:
             with httpx.Client(
                 trust_env=False,
                 follow_redirects=False,
                 timeout=base_timeout,
             ) as client:
-                digest = self._fetch_digest(client, base)
+                digest, phase["digest_outcome"], phase["digest_timeout_kind"] = self._fetch_digest(client, base)
+                phase["digest_ms"] = (time.perf_counter() - digest_start) * 1000
+                phase["last_boundary"] = "chat_request"
+                chat_start = time.perf_counter()
                 response = client.post(
                     base + "/api/chat", json=request_body,
                     timeout=httpx.Timeout(base_timeout, read=read_timeout),
                 )
-                if 300 <= response.status_code < 400:
-                    return ModelCallResult(
-                        call_id=call_id,
-                        model_name=self.model,
-                        model_digest=digest,
-                        prompt_version=self.prompt_version,
-                        error_code="MODEL_UNAVAILABLE",
-                        error_detail="Ollama 리다이렉트는 허용하지 않습니다.",
-                        latency_ms=(time.perf_counter() - start) * 1000,
-                    )
-                if len(response.content) > self.max_bytes:
-                    return ModelCallResult(
-                        call_id=call_id,
-                        model_name=self.model,
-                        model_digest=digest,
-                        prompt_version=self.prompt_version,
-                        error_code="MODEL_UNAVAILABLE",
-                        error_detail="모델 응답 크기 제한 초과",
-                        latency_ms=(time.perf_counter() - start) * 1000,
-                    )
-                if response.status_code != 200:
-                    return ModelCallResult(
-                        call_id=call_id,
-                        model_name=self.model,
-                        model_digest=digest,
-                        prompt_version=self.prompt_version,
-                        error_code="MODEL_UNAVAILABLE",
-                        error_detail=f"Ollama HTTP {response.status_code}",
-                        latency_ms=(time.perf_counter() - start) * 1000,
-                    )
-                payload = response.json()
-        except httpx.TimeoutException:
-            return ModelCallResult(
-                call_id=call_id,
-                model_name=self.model,
-                model_digest="unverified",
-                prompt_version=self.prompt_version,
-                error_code="MODEL_TIMEOUT",
-                error_detail="로컬 모델 응답 시간 초과",
-                latency_ms=(time.perf_counter() - start) * 1000,
-            )
+                phase["chat_ms"] = (time.perf_counter() - chat_start) * 1000
+                phase["chat_outcome"] = "response"
+                phase["last_boundary"] = "chat_response"
+        except httpx.TimeoutException as exc:
+            if chat_start is None:
+                phase["digest_outcome"] = "timeout"
+                phase["digest_timeout_kind"] = _timeout_kind(exc)
+                phase["digest_ms"] = (time.perf_counter() - digest_start) * 1000
+            else:
+                phase["chat_outcome"] = "timeout"
+                phase["chat_timeout_kind"] = _timeout_kind(exc)
+                phase["chat_ms"] = (time.perf_counter() - chat_start) * 1000
+            digest = "unverified"
+            return result(error_code="MODEL_TIMEOUT", error_detail="로컬 모델 응답 시간 초과")
         except (httpx.HTTPError, ValueError, SafeHttpError) as exc:
-            return ModelCallResult(
-                call_id=call_id,
-                model_name=self.model,
-                model_digest="unverified",
-                prompt_version=self.prompt_version,
-                error_code="MODEL_UNAVAILABLE",
-                error_detail=f"로컬 모델 호출 실패: {type(exc).__name__}",
-                latency_ms=(time.perf_counter() - start) * 1000,
-            )
+            if chat_start is None:
+                phase["digest_outcome"] = "transport_error"
+                phase["digest_ms"] = (time.perf_counter() - digest_start) * 1000
+            else:
+                phase["chat_outcome"] = "transport_error"
+                phase["chat_ms"] = (time.perf_counter() - chat_start) * 1000
+            digest = "unverified"
+            return result(error_code="MODEL_UNAVAILABLE", error_detail=f"로컬 모델 호출 실패: {type(exc).__name__}")
 
-        latency_ms = (time.perf_counter() - start) * 1000
+        if 300 <= response.status_code < 400:
+            phase["chat_outcome"] = "redirect"
+            return result(error_code="MODEL_UNAVAILABLE", error_detail="Ollama 리다이렉트는 허용하지 않습니다.")
+        if len(response.content) > self.max_bytes:
+            phase["chat_outcome"] = "response_too_large"
+            return result(error_code="MODEL_UNAVAILABLE", error_detail="모델 응답 크기 제한 초과")
+        if response.status_code != 200:
+            phase["chat_outcome"] = "http_status"
+            return result(error_code="MODEL_UNAVAILABLE", error_detail=f"Ollama HTTP {response.status_code}")
+
+        parse_start = time.perf_counter()
+        phase["last_boundary"] = "response_parse"
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            phase["parse_outcome"] = "http_json_invalid"
+            phase["parse_ms"] = (time.perf_counter() - parse_start) * 1000
+            digest = "unverified"
+            return result(error_code="MODEL_UNAVAILABLE", error_detail=f"로컬 모델 호출 실패: {type(exc).__name__}")
         try:
             content = payload["message"]["content"]
             if not isinstance(content, str):
                 raise TypeError("content is not text")
         except (KeyError, TypeError):
-            return ModelCallResult(
-                call_id=call_id,
-                model_name=self.model,
-                model_digest=digest,
-                prompt_version=self.prompt_version,
-                error_code="MODEL_INVALID_JSON",
-                error_detail="Ollama 응답에 message.content가 없습니다.",
-                latency_ms=latency_ms,
-            )
+            phase["parse_outcome"] = "missing_content"
+            phase["parse_ms"] = (time.perf_counter() - parse_start) * 1000
+            return result(error_code="MODEL_INVALID_JSON", error_detail="Ollama 응답에 message.content가 없습니다.")
         try:
             parsed = json.loads(_extract_json_text(content))
         except json.JSONDecodeError:
-            return ModelCallResult(
-                call_id=call_id,
-                model_name=self.model,
-                model_digest=digest,
-                prompt_version=self.prompt_version,
-                raw_text=content[:2000],
-                error_code="MODEL_INVALID_JSON",
-                error_detail="모델 응답을 JSON으로 파싱하지 못했습니다.",
-                latency_ms=latency_ms,
-            )
-        return ModelCallResult(
-            call_id=call_id,
-            model_name=self.model,
-            model_digest=digest,
-            prompt_version=self.prompt_version,
-            raw_text=content[:2000],
-            parsed=parsed if isinstance(parsed, dict) else {"__non_object__": parsed},
-            latency_ms=latency_ms,
-        )
+            phase["parse_outcome"] = "model_json_invalid"
+            phase["parse_ms"] = (time.perf_counter() - parse_start) * 1000
+            return result(raw_text=content[:2000], error_code="MODEL_INVALID_JSON",
+                          error_detail="모델 응답을 JSON으로 파싱하지 못했습니다.")
+        phase["parse_outcome"] = "ok"
+        phase["parse_ms"] = (time.perf_counter() - parse_start) * 1000
+        phase["last_boundary"] = "complete"
+        return result(raw_text=content[:2000],
+                      parsed=parsed if isinstance(parsed, dict) else {"__non_object__": parsed})
 
     def repropose_missing_action(
         self,

@@ -19,7 +19,7 @@ from app.hashing import (
     hash_json,
     tool_args_hash,
 )
-from app.providers import ModelCallResult, ModelProvider, build_provider
+from app.providers import ModelCallResult, ModelPhaseDiagnostic, ModelProvider, build_provider
 from app.retrieval import select_retrieval_hits
 from app.safe_http import SafeHttpError, base_port, validate_loopback_url
 from app.sandbox_client import SandboxCallResult, SandboxClient
@@ -473,6 +473,8 @@ class WorkflowService:
                             "prompt_version": item.prompt_version,
                             "latency_ms": round(item.latency_ms, 2),
                             "error_code": item.error_code,
+                            **({"phase_diagnostic": item.phase_diagnostic.to_record()}
+                               if isinstance(item.phase_diagnostic, ModelPhaseDiagnostic) else {}),
                         }
                         for item in model_calls
                     ],
