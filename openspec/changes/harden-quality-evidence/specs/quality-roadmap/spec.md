@@ -1,5 +1,24 @@
 ## ADDED Requirements
 
+### Requirement: QA-11 Do not promote an ambiguous P8 diagnosis
+
+P8.3 이후 품질 작업은 제품 HTTP 경계·Ollama 서버 경계·검색 노출·모델 인용/초안/명령·서버 게이트를 각각 분리해 관측해야 한다(SHALL). 실제 제품과 다른 스트리밍 프로브 또는 헤더 전 read timeout만으로 내부 생성 원인을 확정해서는 안 된다(MUST). 원인 미확정 시 P9 후보 승급은 보류해야 한다(MUST).
+
+#### Scenario: Server timing cannot be correlated safely
+
+- **WHEN** 같은 제품 호출의 서버 수락/완료 시각을 프롬프트·출력·비밀을 저장하지 않고 연결할 수 없으면
+- **THEN** 관측 불가와 남은 가설을 기록하고 timeout 개선 대상을 확정하지 않는다.
+
+#### Scenario: Retrieval and gate failures overlap
+
+- **WHEN** 합성 개발 사례의 검색 gold 누락과 인용·초안·명령 게이트 실패가 중첩되면
+- **THEN** 고정 합성 게이트 반례와 실제 모델 반복을 별도로 검증하고 과거 저장 행에 없는 세부 원인을 추정하지 않는다.
+
+#### Scenario: P9 candidate prerequisite
+
+- **WHEN** 한 개선 대상이 개발 증거에서 재현 가능하게 확인되면
+- **THEN** 별도 변경에서 후보 한 가지·새 잠긴 holdout·수치 안전/성공/지연 게이트를 결과 전에 고정하며 진단 결과를 제품 품질 성공으로 환산하지 않는다.
+
 ### Requirement: QA-10 Gate post-P8 diagnosis before candidate work
 
 P8에서 제품 타임아웃 단계와 단일 원인이 확정되지 않으면 계획은 제품 비스트리밍 단계 계측과 개발 사례 반복을 P9보다 먼저 요구해야 한다(MUST). 단계 계측은 원문·프롬프트·비밀 없이 수행해야 하며(SHALL), 스트리밍 첫 출력의 부재를 비스트리밍 생성 원인의 증명으로 사용해서는 안 된다(MUST). P9는 확인된 단일 원인과 결과 전 고정한 새 holdout·수치 게이트가 있을 때만 시작해야 한다(MUST).
