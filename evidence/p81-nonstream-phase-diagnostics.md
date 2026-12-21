@@ -31,6 +31,6 @@ python scripts/validate_p81_run.py evidence/runs/p81-dev-phase-observation --out
 | B — 호출·재현 | `httpx.Client.post`는 `stream:false` 응답을 버퍼링하므로 read timeout을 모델 첫 토큰 시점으로 해석할 수 없다. digest 실패는 기존처럼 `unverified`로 계속 진행하며 별도 계측한다. |
 | C — 안전·증거 | 가짜 HTTP의 connect/write/read/pool·digest/응답/파싱 실패, 원문 없는 allowlist, HOLD 승인 409·샌드박스 POST 0을 테스트했다. 진단 외 필드를 넣은 원시 행은 감사에서 거부된다. |
 
-A/B/C는 AI 역할 교차 검토이며 독립 인간 전문가 심사가 아니다. 이 환경에서 Ouroboros 인터뷰 스킬/MCP는 사용할 수 없어 [인터뷰 원장](../docs/INTERVIEW_LEDGER.md)의 모호성·판정 방식을 적용했다. `python -m pytest -q`, `python -m ruff check .`, `python scripts/validate_p81_run.py ...`, `git diff --check`와 [원격 Actions run 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420)의 Python·Compose·OpenSpec CLI 2.4.1 strict는 통과했다. 이 원격 run은 **계측 코드 커밋**의 검사이며, 최종 증거·문서 커밋의 CI는 별도로 확인한다.
+A/B/C는 AI 역할 교차 검토이며 독립 인간 전문가 심사가 아니다. 이 환경에서 Ouroboros 인터뷰 스킬/MCP는 사용할 수 없어 [인터뷰 원장](../docs/INTERVIEW_LEDGER.md)의 모호성·판정 방식을 적용했다. `python -m pytest -q`, `python -m ruff check .`, `python scripts/validate_p81_run.py ...`, `git diff --check`가 통과했다. 계측 코드 커밋의 [Actions run 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420)과 증거·문서 커밋 `1caa2de06c290912514f86525531e67ace201711`의 [Actions run 50729505492](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50729505492)는 모두 Python·Compose·OpenSpec CLI 2.4.1 strict 성공이다. 원격 CI는 실제 Ollama 실행을 대신하지 않는다.
 
 다음 [P8.2](../docs/NEXT_PHASES.md)는 새 개발 사례를 결과 전 잠그고 동일 조건에서 최소 3회씩 반복해 단계·게이트 실패의 재현성을 판정한다. 내부 원인이 혼재·미확정이면 P9는 계속 보류한다.
