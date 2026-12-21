@@ -2045,9 +2045,9 @@ def run_local_model_evaluation(
         "corpus_version": corpus.version,
         "corpus_fingerprint": corpus.fingerprint,
         "prompt_version": settings.prompt_version + (
-            "+grounded-draft-v1" if settings.model_grounded_draft else ""
-        ) + (
             "+per-question-v1" if settings.model_per_question else ""
+        ) + (
+            "+grounded-draft-v1" if settings.model_grounded_draft else ""
         ) + (
             "+action-retry-v1" if settings.model_action_retry else ""
         ),

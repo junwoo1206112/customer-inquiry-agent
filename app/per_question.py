@@ -86,7 +86,8 @@ class PerQuestionOllamaProvider:
                 questions=questions, hits=hits, corpus=corpus)
         started = time.perf_counter()
         call_id = "compose-" + uuid.uuid4().hex[:16]
-        prompt_version = self.settings.prompt_version + "+per-question-v1"
+        prompt_version = self.settings.prompt_version + "+per-question-v1" + (
+            "+grounded-draft-v1" if self.settings.model_grounded_draft else "")
         digests: list[str] = []
 
         def result(*, parsed: dict[str, Any] | None = None,
