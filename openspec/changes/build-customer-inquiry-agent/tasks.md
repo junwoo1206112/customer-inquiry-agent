@@ -1,5 +1,7 @@
 # Phase plan and tasks
 
+P9 새 합성 holdout·반복 짝 평가와 기본값 판정은 [P9 변경](../evaluate-locked-p9-candidate/tasks.md)을 따른다. P8.16 개발 통과는 P9 승급을 뜻하지 않는다.
+
 P7 복수 질문 읽기 대기 후보의 구현·평가 상태는 `openspec/changes/bound-multi-question-wait/tasks.md`를 따른다.
 
 P6 단일 질문 구조화 출력 후보의 구현·평가 상태는 `openspec/changes/constrain-single-question-output/tasks.md`를 따른다. 기존 로컬 MVP의 기본 JSON 모드는 유지한다.

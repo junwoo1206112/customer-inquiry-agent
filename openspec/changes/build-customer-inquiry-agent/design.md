@@ -1,5 +1,7 @@
 # Technical design
 
+P9 후속 평가: P8.16 기본 off 질문별 호출·정확 인용 초안·집중 검색의 **고정 구성 한 가지**를 새 합성 4건 holdout에서 현재 기본 경로와 짝 비교한다. [P9 사전 설계](../evaluate-locked-p9-candidate/design.md)의 LF SHA·2쌍·성공/안전/지연 관문을 실제 모델 결과 전에 잠근다. 제품 게이트·승인·실행 코드는 바꾸지 않는다. 두 반복이 모두 통과하지 않으면 세 플래그의 기본 off를 유지한다.
+
 P7 후속 범위: 복수 질문 Ollama chat의 HTTPX 읽기 비활동 대기를 기본 off 설정으로 제한하는 후보를 `bound-multi-question-wait`에서 관리한다. `read` 제한은 전체 호출 기한이 아니며 `MODEL_TIMEOUT`·HOLD·승인/POST 0 경계를 유지한다. 개발용 스트리밍 진단과 새 합성 holdout 짝 평가를 분리한다.
 
 P6 후속 범위: 단일 질문에서만 기본 off JSON Schema 응답 후보를 요청한다. `ref`·`ticket_action`의 실제 계약과 schema를 맞추고 출력 후 기존 게이트를 유지한다. 복수 질문·미지원 모델 응답은 기존 JSON/HOLD 경계를 따른다. 잠긴 새 holdout의 짝 결과는 `constrain-single-question-output` 변경에서 관리한다.

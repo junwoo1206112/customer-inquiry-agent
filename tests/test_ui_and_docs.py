@@ -123,7 +123,7 @@ def test_openspec_artifacts_use_parseable_requirement_headers() -> None:
     assert spec.startswith("## ADDED Requirements\n")
     requirements = re.findall(r"^### Requirement: (.+)$", spec, flags=re.MULTILINE)
     assert requirements and all(req.startswith(f"CI-0{i}") for i, req in enumerate(requirements, start=1))
-    assert len(requirements) == 6
+    assert len(requirements) == 7
     for block in re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]:
         assert "SHALL" in block or "MUST" in block
         assert "#### Scenario:" in block

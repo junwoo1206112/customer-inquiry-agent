@@ -233,3 +233,11 @@
 
 - **WHEN** Docker 데몬 등 실행 환경이 없어 검증하지 못한 재현 경로가 있으면
 - **THEN** 문서와 작업 목록은 이를 검증 완료로 표시하지 않고 미완료 사유를 기록한다.
+### Requirement: CI-07 Locked P9 candidate comparison
+
+P8.16 후보의 품질을 주장하려면 새 자체 합성 holdout·질문별 정답과 수치 관문을 모델 결과 전에 잠그고 현재 기본 경로와 같은 환경에서 반복 짝 비교해야 한다(MUST). 실행 티켓은 승인과 샌드박스 GET 검증을 모두 마친 경우만 성공으로 세어야 한다(MUST).
+
+#### Scenario: Candidate misses a preregistered gate
+
+- **WHEN** 후보가 성공·정답 HOLD·무승인 POST·중복·timeout·지연 관문 중 하나라도 놓친다.
+- **THEN** 기본값을 변경하지 않고 원시 실행과 실패 이유를 보존한다.

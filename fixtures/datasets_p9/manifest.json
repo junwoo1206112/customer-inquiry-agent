@@ -1,0 +1,13 @@
+{
+  "version": "dataset-p9-2026-12-21.1",
+  "author": "ai-assisted-synthetic-p9",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "P9 fresh paired promotion holdout; locked before model runs",
+  "human_gold_review": false,
+  "source": "AI-authored paraphrases against versioned fixtures/corpus policy sections; no real customer data",
+  "splits": {
+    "dev": {"file": "dev.jsonl", "count": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    "holdout": {"file": "holdout.jsonl", "count": 4, "sha256": "2e0c8505a09b7ec52252dd8cfe7e48b4fbcd485db4ddd7a479dbe407a581f53c"}
+  }
+}

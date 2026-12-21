@@ -75,11 +75,11 @@ def structural_validate() -> list[str]:
         if not spec.startswith("## ADDED Requirements\n"):
             errors.append("spec.md must start with '## ADDED Requirements'")
         requirements = re.findall(r"^### Requirement: (.+)$", spec, flags=re.MULTILINE)
-        expected = [f"CI-0{index}" for index in range(1, 7)]
-        if len(requirements) != 6 or not all(
-            req.startswith(prefix) for req, prefix in zip(requirements, expected, strict=False)
+        expected = [f"CI-0{index}" for index in range(1, 8)]
+        if len(requirements) != len(expected) or not all(
+            req.startswith(prefix) for req, prefix in zip(requirements, expected, strict=True)
         ):
-            errors.append(f"expected CI-01..CI-06 requirement headers, got {requirements}")
+            errors.append(f"expected CI-01..CI-07 requirement headers, got {requirements}")
         for block in re.split(r"^### Requirement: ", spec, flags=re.MULTILINE)[1:]:
             if "SHALL" not in block and "MUST" not in block:
                 errors.append("requirement without SHALL/MUST")
