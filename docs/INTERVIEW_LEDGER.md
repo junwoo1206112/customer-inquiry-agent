@@ -1,5 +1,9 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P8.3 A/B/C 판별 인터뷰 (2026-12-21)
+
+AI 관점 A(HTTP·모델)는 response hook이 본문 수신 전 헤더 경계만 보여 주므로 `read timeout=Ollama 생성 지연`이라는 단정을 기각했다. B(자료·재현)는 잠긴 개발 3회에서 `dev-021` gold 2/2 노출에도 인용·초안 실패, `dev-023` gold 1/2 노출과 인용·초안·명령 실패 중첩을 확인했다. C(안전·인수)는 [P8.3 실제 제품 5호출](../evidence/p83-product-boundary-diagnosis.md)의 HOLD 5, 승인·POST·티켓 0을 검산하고 품질 성공으로 취급하지 않았다. `dev-022`는 과거 3/3 timeout에서 이번 응답 후 스키마 HOLD로 바뀌었고, `dev-017`·`dev-024`는 이번에도 헤더 전 timeout이었다. A/B/C 합의는 **단일 내부 원인 미확정, P9 보류**다. 이들은 독립 인간 전문가가 아닌 AI 교차 검토 역할이며 인간 gold 검토는 여전히 미결정이다.
+
 상태: 2026-12-15 2차 교차검증 및 구현 착수 기준. 1차 기록은 사용자 요청과 기존 포트폴리오 문서로 채웠고, 2차에서는 Ouroboros `interview` 스킬의 Path B(로컬 `socratic-interviewer` 프롬프트와 모호성 원장) 방식으로 남은 결정을 점검했다. 이 세션에는 Ouroboros MCP 서버가 연결되지 않아 MCP 세션·Seed 생성은 수행하지 않았다.
 
 ## 목표 재진술

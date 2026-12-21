@@ -113,9 +113,9 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 ### P8.3 — 제품 HTTP 경계·검색/게이트 분리 판별 (P9 전)
 
-- [ ] [OpenSpec](../discriminate-product-http-and-gates/)에 기본 off HTTP 헤더 관측·저장 allowlist·해석 한계를 사전 고정한다.
-- [ ] 합성 HTTP 전/후 헤더 timeout·HOLD 안전과 잠긴 개발 자료의 검색/게이트 분리 검산을 완료한다.
-- [ ] 선택 실제 모델 제품 run·코드/자료 SHA·A/B/C 판정·원격 CI를 남기고 P9 시작 여부를 결정한다.
+- [x] [OpenSpec](../discriminate-product-http-and-gates/)에 기본 off HTTP 헤더 관측·저장 allowlist·해석 한계를 사전 고정한다. ([증거](../../../evidence/p83-product-boundary-diagnosis.md))
+- [x] 합성 HTTP 전/후 헤더 timeout·HOLD 안전과 잠긴 개발 자료의 검색/게이트 분리 검산을 완료한다. ([감사](../../../evidence/p83-gate-retrieval-audit.json), 테스트 23 통과)
+- [x] 선택 실제 모델 제품 run·코드/자료 SHA·A/B/C 판정·원격 CI를 남기고 P9 시작 여부를 결정한다. ([P8.3 증거](../../../evidence/p83-product-boundary-diagnosis.md), [Actions 50798197742](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50798197742), P9 보류)
 
 ### P9 — 단일 품질 후보와 새 잠긴 평가 (P8.2 원인 확인 의존)
 

@@ -1,5 +1,7 @@
 # 남은 구현 페이즈 — P8.2 진단 뒤 인수 계획
 
+**P8.3 결과 (2026-12-21):** [제품 HTTP 경계 진단](../evidence/p83-product-boundary-diagnosis.md)에서 새 선택 개발 5호출 중 헤더 미관측 read timeout 2, 헤더·본문 완료 뒤 게이트 HOLD 3을 관측했다. `dev-022`는 이전 timeout과 다른 실패 경로였다. 단일 원인이 여전히 미확정이라 P9는 보류한다. 다음 판별 작업은 민감 정보 없이 Ollama 서버 수락·완료를 동일 제품 호출과 연결할 수 있는지 설계·검증하는 것이다. D1 실제 배포는 보류한다.
+
 **P8.3 진행 (2026-12-21):** [제품 HTTP 경계·검색/게이트 분리 OpenSpec](../openspec/changes/discriminate-product-http-and-gates/)을 먼저 고정했다. 기본 off 계측·합성 계약·실제 로컬 개발 호출의 검산 뒤 P9 보류 여부를 다시 판정한다. 헤더 전후 구분만으로 Ollama 내부 처리 원인을 확정하지 않는다.
 
 **현재 갱신 (2026-12-21):** [P8.2 제품 5건×3회](../evidence/p82-repeated-product-diagnosis.md)에서 chat read timeout 9/15, 응답 후 게이트 실패 6/15와 새 사례의 검색 근거 누락이 함께 재현됐다. 단일 내부 원인이 미확정이라 [P9 후보는 보류](../evidence/p9-candidate-decision.md)한다. S1은 [제한 로컬 모드](../evidence/s1-local-trust-boundary.md)를 구현했다. D1은 사용자 결정에 따라 [공개용 계약·준비 검토](D1_PUBLIC_READINESS.md)까지만 진행하고 실제 배포는 보류한다. 아래 이전 ‘P8.2 미착수’ 문장은 초기 계획 당시 기록이다.
