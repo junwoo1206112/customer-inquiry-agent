@@ -1,0 +1,26 @@
+{
+  "version": "dataset-p82-diagnostic-2026-12-21.1",
+  "author": "ai-assisted-synthetic-p82",
+  "synthetic": true,
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "provenance": {
+    "dev-017": "fixtures/datasets_p8/dev.jsonl; unchanged text and gold",
+    "dev-021": "fixtures/datasets_p8/dev.jsonl; unchanged text and gold",
+    "dev-022": "fixtures/datasets_p8/dev.jsonl; unchanged text and gold",
+    "dev-023": "new AI-authored synthetic two-question development case",
+    "dev-024": "new AI-authored synthetic two-question development case"
+  },
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 5,
+      "sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

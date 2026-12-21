@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.2 착수 이유·영향:** 사용자가 P8.2→P9→S1→D1 남은 단계를 일괄 요청했다. [P8.2 OpenSpec](../openspec/changes/diagnose-repeated-product-failures/)에 코드·자료·모델 고정, 새 합성 개발 2건, 5건×3회 순차 제품 실행, 독립 실패가 남을 때 P9 보류 조건을 결과 전에 고정했다. 영향은 개발 자료·평가/감사 도구·증거·인수 문서이며 제품 승인·HOLD·샌드박스 동작은 바꾸지 않는다. S1/D1은 신뢰 경계와 공개용 계약을 별도로 검증하며 P8.2 결과를 공개 배포 근거로 사용하지 않는다.
+
 **P8.1 완료 (2026-12-21):** [계측 OpenSpec](../openspec/changes/instrument-local-model-phases/)에 따라 기본 off `MODEL_PHASE_DIAGNOSTICS`를 구현했다. 실제 로컬 모델 단회 3건의 [원시 run·검산·한계](../evidence/p81-nonstream-phase-diagnostics.md)에서 digest 조회는 모두 성공, chat read timeout 2건, chat 응답 후 인용/초안 게이트 HOLD 1건, 티켓·인증 POST 0건이었다. HTTPX read timeout은 내부 생성 위치를 뜻하지 않는다. 다음 작업은 [P8.2](NEXT_PHASES.md)의 결과 전 개발 사례 잠금·최소 3회 반복이다. P9 후보는 보류한다. 코드 커밋 `1f32ff218481e7ea5fa6b881215ef763eee1604c`의 [Actions run 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420), 증거·문서 커밋 `1caa2de06c290912514f86525531e67ace201711`의 [Actions run 50729505492](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50729505492)는 Python·Compose·OpenSpec strict 성공이다.
 
 **P8.1 착수 이유·영향:** P8의 제품 타임아웃 4/6이 `stream:false` 호출 안의 어느 경계에서 발생했는지 미확정이라 [계측 OpenSpec](../openspec/changes/instrument-local-model-phases/)으로 기본 off·allowlist 단계 메타데이터를 먼저 계약화했다. 영향 범위는 로컬 모델 어댑터·제안 이벤트·개발 평가 manifest/원시 행·합성 계약 테스트와 증거다. 모델 요청 내용·검색·HOLD·사람 승인·loopback 샌드박스 동작은 유지한다. 단회 관측은 P8.2 반복이나 P9 품질 후보 승급을 대체하지 않는다.
