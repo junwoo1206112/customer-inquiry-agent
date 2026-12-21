@@ -33,4 +33,4 @@ python scripts/analyze_p87_draft_scope.py evidence/runs/p87-dev-repeat-1 evidenc
 python -m pytest -q tests/test_p87_draft_scope.py
 ```
 
-실제 Ollama 평가와 원격 Python/OpenSpec strict CI는 서로 다른 검증이다.
+실제 Ollama 평가는 로컬에서 수행했다. [Actions 50865881922](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50865881922)의 Python·Compose 로컬 노출·OpenSpec strict 단계는 모두 성공했다.

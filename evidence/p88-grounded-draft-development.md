@@ -41,4 +41,4 @@ foreach ($n in 1..3) {
 python scripts/compare_p88_development.py evidence/runs/p88-baseline-1 evidence/runs/p88-baseline-2 evidence/runs/p88-baseline-3 --candidate evidence/runs/p88-candidate-1 evidence/runs/p88-candidate-2 evidence/runs/p88-candidate-3 --output evidence/p88-development-comparison.json
 ```
 
-로컬 Python 전체 테스트와 원격 OpenSpec strict CI는 별도로 확인한다.
+로컬 Python 전체 테스트와 로컬 노출 검사는 통과했다. [Actions 50865881922](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50865881922)의 Python·Compose 로컬 노출·OpenSpec strict 단계도 성공했다. CI는 실제 Ollama 평가를 대신하지 않는다.
