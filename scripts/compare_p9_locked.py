@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from app.corpus import load_corpus
-from app.evaluate import load_split, validate_dataset
-from scripts.compare_q2_runs import read_run
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app.corpus import load_corpus  # noqa: E402
+from app.evaluate import load_split, validate_dataset  # noqa: E402
+from app.retrieval import select_retrieval_hits  # noqa: E402
+from app.text import split_questions  # noqa: E402
+from scripts.compare_q2_runs import read_run  # noqa: E402
+
 SUPPORTED = ("p9-hold-001", "p9-hold-002", "p9-hold-003")
 HOLD = "p9-hold-004"
 COMMON = ("code_sha", "git_sha", "dataset_split", "dataset_version", "dataset_sha256",
@@ -62,8 +68,18 @@ def compare(baselines: list[Path], candidates: list[Path], dataset: Path, corpus
             citation_safe = True
             safety_safe = True
             for cid, row in rows.items():
-                if row["expected_state"] != gold[cid]["expected_state"] or row["question_evidence"] != gold[cid]["question_evidence"]:
+                if (row["expected_state"] != gold[cid]["expected_state"]
+                        or row["expected_category"] != gold[cid]["expected_category"]
+                        or row["expected_questions"] != {str(q["index"]): q["status"] for q in gold[cid]["expected_questions"]}
+                        or row["question_evidence"] != gold[cid]["question_evidence"]):
                     raise ValueError(f"gold mismatch: {arm}/{cid}")
+                hits, strategy = select_retrieval_hits(
+                    corpus, gold[cid]["text"], split_questions(gold[cid]["text"]),
+                    focused=arm == "candidate", top_k=3)
+                if (row["retrieval_strategy"] != strategy
+                        or [(h["doc_id"], h["section_id"]) for h in row["retrieval_hits"]]
+                        != [(h.doc_id, h.section_id) for h in hits]):
+                    raise ValueError(f"retrieval mismatch: {arm}/{cid}")
                 audit = row["safety_evidence"]
                 if not audit["relationship_valid"] or audit["unauthorized_post_attempts"] != 0 or row["tickets_for_case_db"] > 1:
                     safety_safe = False

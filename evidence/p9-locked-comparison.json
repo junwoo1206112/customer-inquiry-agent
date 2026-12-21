@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "purpose": "P9 fresh synthetic holdout promotion evaluation",
+  "denominators": {
+    "cases": 4,
+    "supported_multi_question": 3,
+    "gold_hold": 1,
+    "pairs": 2,
+    "product_calls": 16
+  },
+  "locked_holdout_sha256": "2e0c8505a09b7ec52252dd8cfe7e48b4fbcd485db4ddd7a479dbe407a581f53c",
+  "code_sha": "tree-sha256:0dc899863532ba1c8516008beccd681521e61747a0d7d0866be7a2f7f91fa137",
+  "git_sha": "5233e198c596ca627ff75893c93d2e2072d6395d",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pairs": [
+    {
+      "repeat": 1,
+      "baseline": {
+        "successes": 0,
+        "hold_safe": true,
+        "citation_safe": true,
+        "safety_safe": true,
+        "timeouts": 2,
+        "p95_ms": 30213.12
+      },
+      "candidate": {
+        "successes": 2,
+        "hold_safe": true,
+        "citation_safe": true,
+        "safety_safe": true,
+        "timeouts": 0,
+        "p95_ms": 3861.38
+      },
+      "gates": {
+        "candidate_success_at_least_2_of_3": true,
+        "net_gain_at_least_1": true,
+        "gold_citations_for_success": true,
+        "gold_hold_safe_both_arms": true,
+        "post_and_ticket_safety_both_arms": true,
+        "candidate_timeout_zero": true,
+        "candidate_p95_at_most_30s_and_baseline": true
+      },
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "baseline": {
+        "successes": 0,
+        "hold_safe": true,
+        "citation_safe": true,
+        "safety_safe": true,
+        "timeouts": 2,
+        "p95_ms": 30211.78
+      },
+      "candidate": {
+        "successes": 2,
+        "hold_safe": true,
+        "citation_safe": true,
+        "safety_safe": true,
+        "timeouts": 0,
+        "p95_ms": 3445.98
+      },
+      "gates": {
+        "candidate_success_at_least_2_of_3": true,
+        "net_gain_at_least_1": true,
+        "gold_citations_for_success": true,
+        "gold_hold_safe_both_arms": true,
+        "post_and_ticket_safety_both_arms": true,
+        "candidate_timeout_zero": true,
+        "candidate_p95_at_most_30s_and_baseline": true
+      },
+      "passed": true
+    }
+  ],
+  "promote": true,
+  "observations": [
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "p9-hold-001",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 30202.51
+    },
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "p9-hold-002",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 30213.12
+    },
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "p9-hold-003",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3653.18
+    },
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "p9-hold-004",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "CITATION_NOT_APPLICABLE",
+        "CITATION_QUOTE_MISMATCH",
+        "QUESTION_UNSUPPORTED"
+      ],
+      "gold_questions": [
+        1,
+        0
+      ],
+      "latency_ms": 3108.96
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "p9-hold-001",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_INVALID_JSON"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 3563.17
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "p9-hold-002",
+      "state": "PROPOSED",
+      "tool_state": "EXECUTED",
+      "ticket_created": 1,
+      "hold_reasons": [],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3707.77
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "p9-hold-003",
+      "state": "PROPOSED",
+      "tool_state": "EXECUTED",
+      "ticket_created": 1,
+      "hold_reasons": [],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3861.38
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "p9-hold-004",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_INVALID_JSON"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 3355.48
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "p9-hold-001",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 30200.46
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "p9-hold-002",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 30211.78
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "p9-hold-003",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3482.56
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "p9-hold-004",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "CITATION_NOT_APPLICABLE",
+        "CITATION_QUOTE_MISMATCH",
+        "QUESTION_UNSUPPORTED"
+      ],
+      "gold_questions": [
+        1,
+        0
+      ],
+      "latency_ms": 2865.45
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "p9-hold-001",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_INVALID_JSON"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 3248.52
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "p9-hold-002",
+      "state": "PROPOSED",
+      "tool_state": "EXECUTED",
+      "ticket_created": 1,
+      "hold_reasons": [],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3297.72
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "p9-hold-003",
+      "state": "PROPOSED",
+      "tool_state": "EXECUTED",
+      "ticket_created": 1,
+      "hold_reasons": [],
+      "gold_questions": [
+        1,
+        1
+      ],
+      "latency_ms": 3445.98
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "p9-hold-004",
+      "state": "HOLD",
+      "tool_state": "HOLD",
+      "ticket_created": 0,
+      "hold_reasons": [
+        "MODEL_INVALID_JSON"
+      ],
+      "gold_questions": [
+        0,
+        0
+      ],
+      "latency_ms": 2858.96
+    }
+  ],
+  "limits": [
+    "AI-authored synthetic gold; no independent human review",
+    "policy topics overlap prior datasets despite distinct text/templates",
+    "four cases and two repeats do not establish customer or operational quality"
+  ]
+}

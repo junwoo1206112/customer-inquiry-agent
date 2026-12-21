@@ -1,0 +1,136 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 2,
+    "PROPOSED": 2
+  },
+  "case_count": 4,
+  "classification_accuracy": {
+    "correct": 2,
+    "total": 4,
+    "value": 0.5
+  },
+  "dataset_split": "holdout",
+  "dataset_validation": {
+    "dev_count": 0,
+    "holdout_count": 4,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 4,
+    "note": "N/A if presented=0",
+    "presented": 4,
+    "value": 1.0
+  },
+  "failure_case_count": 2,
+  "failure_case_ids": [
+    "p9-hold-001",
+    "p9-hold-004"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p9-hold-001",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:product->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "전자기기를 구입했는데 보증과 재고 안내를 함께 확인하려고 합니다.\n1) 고장 난 전자제품의 무상 품질보증 기간은 얼마나 되나요?\n2) 품절된 옵션의 재입고 알림은 어디에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p9-hold-004",
+      "expected_category": "shipping",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "배송 조회와 오프라인 매장 안내를 함께 알고 싶습니다.\n1) 택배 송장을 주문 화면 어디서 볼 수 있나요?\n2) 오프라인 매장의 주차장 운영 시간은 몇 시인가요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 2,
+    "true_hold": 1,
+    "value": 0.5
+  },
+  "hold_reason_counts": {
+    "MODEL_INVALID_JSON": 2
+  },
+  "hold_recall": {
+    "gold_hold": 1,
+    "true_hold": 1,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 3823.09,
+      "mean_ms": 3587.04,
+      "min_ms": 3307.99,
+      "n": 4,
+      "p50_ms": 3540.77,
+      "p95_ms": 3823.09
+    },
+    "proposal_total": {
+      "max_ms": 3861.38,
+      "mean_ms": 3621.95,
+      "min_ms": 3355.48,
+      "n": 4,
+      "p50_ms": 3563.17,
+      "p95_ms": 3861.38
+    },
+    "tool_execution": {
+      "max_ms": 763.76,
+      "mean_ms": 675.86,
+      "min_ms": 587.96,
+      "n": 2,
+      "p50_ms": 587.96,
+      "p95_ms": 763.76
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 4,
+    "appropriate": 4,
+    "presented": 4,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 4,
+    "total": 8,
+    "value": 0.5
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 2,
+    "authenticated_validated_post_attempts": 2,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 2,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 2,
+    "success_rate": 0.6667,
+    "tickets_created": 2
+  }
+}

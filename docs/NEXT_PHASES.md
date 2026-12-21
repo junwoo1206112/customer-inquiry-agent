@@ -1,6 +1,6 @@
-# 남은 구현 페이즈 — P8.16 개발 관문 이후
+# 남은 구현 페이즈 — P9 잠긴 평가 이후
 
-기준: 2026-12-21, P8.16 개발 결과 커밋 56a7a44d246e8e72b06e50242bc20fc4f4b0973f. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P8.13](../openspec/changes/probe-per-question-generation/tasks.md)·[P8.14](../openspec/changes/compose-per-question-proposals/tasks.md)·[P8.15](../openspec/changes/ground-per-question-drafts/tasks.md)·[P8.16](../openspec/changes/compose-exact-citation-drafts/tasks.md) tasks, 최신 수치 원본은 [P8.16 개발 감사](../evidence/p816-exact-quote-development.md)와 원시 run이다. 실제 Ollama 평가는 로컬에서, [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50883391673)는 별도로 수행했고 모두 성공했다.
+기준: 2026-12-21, P9 사전 등록 커밋 `5233e198c596ca627ff75893c93d2e2072d6395d`. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P9 tasks](../openspec/changes/evaluate-locked-p9-candidate/tasks.md), 최신 수치 원본은 [P9 잠긴 평가](../evidence/p9-locked-holdout-evaluation.md)와 4개 원시 run이다. 실제 Ollama 평가는 로컬에서 수행했다. 사전 등록 커밋의 [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50919795275)는 성공했으며 결과 문서 커밋 CI는 별도 확인한다.
 
 ## 현재 판정
 
@@ -17,7 +17,8 @@
 - [P8.11 스트리밍 완결 단회](../evidence/p811-stream-completion-diagnosis.md): 첫 내용 약 3.75초, 45초간 6,455문자 뒤에도 완전 JSON·서버 종료 없음. 사전 중단.
 - [P8.12 복수 질문 JSON Schema 단회](../evidence/p812-multi-schema-triage.md): 45.17초 헤더 전 read timeout. 사전 중단.
 - [P8.13 질문별 직접 생성](../evidence/p813-per-question-feasibility.md)은 두 질문 완전 JSON을 각각 약 2.2초·1.9초에 얻었다. [P8.14 제품 결합](../evidence/p814-per-question-product-development.md)은 dev-021 3/3 완결, dev-023 초안 불일치 3/3이었다. [P8.15 근거 초안 지시](../evidence/p815-grounded-per-question-development.md)도 dev-023 불일치 3/3으로 실패했다.
-- [P8.16 정확 인용 초안 개발 비교](../evidence/p816-exact-quote-development.md)는 두 사례 후보 각 3/3 `PROPOSED`·질문 gold 2/2·p95 4.28초·승인/POST/티켓 0/12로 사전 개발 필요조건을 충족했다. **P9 새 holdout과 승급 수치 게이트/실측은 아직 없다.** 기본값은 off다.
+- [P8.16 정확 인용 초안 개발 비교](../evidence/p816-exact-quote-development.md)는 두 사례 후보 각 3/3 `PROPOSED`·질문 gold 2/2·p95 4.28초·승인/POST/티켓 0/12로 사전 개발 필요조건을 충족했다.
+- [P9 새 잠긴 합성 4건×2쌍](../evidence/p9-locked-holdout-evaluation.md)은 매 반복 기준선 검증 티켓 0/3→후보 2/3, 후보 timeout 0·p95 3.86/3.45초, 정답 HOLD 승인/POST/티켓 0으로 사전 수치 관문 통과다. 지원 1건과 정답 HOLD 1건은 모두 `MODEL_INVALID_JSON`이므로 기본값은 off로 유지한다.
 
 ## 남은 페이즈
 
@@ -34,16 +35,18 @@
 | 완료 | **P8.12 복수 질문 JSON Schema 경계** | 같은 개발 입력의 `format`만 스키마로 바꾼 직접 요청 1회를 관측했다. | [결과](../evidence/p812-multi-schema-triage.md): 헤더 전 read timeout. 제품 승급 보류. |
 | 완료 | **P8.13~P8.15 질문별 생성·초안 지시** | 직접 완결 가능성을 확인하고 제품 결합·프롬프트 지시를 분리 평가했다. | [P8.14](../evidence/p814-per-question-product-development.md)·[P8.15](../evidence/p815-grounded-per-question-development.md): dev-023 초안 불일치가 각각 3/3 남았다. |
 | 완료 | **P8.16 정확 인용 초안 개발 관문** | 모델 선택 인용 quote를 서버가 초안으로 결합하고 원래 게이트에서 다시 검증했다. | [개발 실측](../evidence/p816-exact-quote-development.md): 두 사례 각 3/3, 질문 gold 2/2, p95 4.28초, 안전 0/12. P9 설계 시작 가능, 기본 off. |
-| 다음 | **P9 단일 후보·새 잠긴 평가** — 미착수 | P8.16 후보 구성 한 가지와 새 합성 holdout의 질문별 정답·중복 위험·LF SHA 및 성공/안전/지연 수치 게이트를 결과 전에 고정한다. 같은 조건의 기본값/후보 짝·반복 실측 후 기본값을 결정한다. | 새 OpenSpec 사전 등록, 모델 digest·코드/프롬프트/코퍼스·자료 SHA가 있는 원시 run, 성공 전이·정답 HOLD·승인/POST/중복·timeout/p95 검산, CI. 실패 시 기본 off. |
+| 완료 | **P9 단일 후보·새 잠긴 평가** | 새 4건 holdout을 사전 등록하고 기준선/후보 2쌍을 실제 제품·샌드박스에서 실행했다. | [원시·감사](../evidence/p9-locked-holdout-evaluation.md): 수치 관문 통과, 미지원 질문 판별은 미입증·기본 off. |
+| 다음 권장 | **P10 결합 오류·미지원 판별 개발 진단** | 새 개발 사례에서 `MODEL_INVALID_JSON`을 하위 모델 형식·카테고리 불일치·서버 결합 등 안전한 이유 코드로 분리한다. 원문·비밀을 계측에 저장하지 않는다. 정답 HOLD의 사유 정확도와 지원 제품 질문의 실패를 별개로 측정한다. | 새 OpenSpec에 관측 필드·중단 조건을 먼저 고정한다. P9 holdout은 튜닝 자료로 재사용하지 않는다. 게이트·기본 off·loopback을 유지하고 결정론적 HTTP 반례와 실제 모델 개발 반복을 분리한다. |
+| 후속 선택 | **P11 사용자용 초안·독립 정답 검토** | 인용 전문을 초안으로 쓰는 방식의 읽기 편함과 질문별 의미적 정답을 새 합성 자료로 검토한다. | 별도 사전 자료·사람 검토 여부·사례별 근거를 명시한다. 기존 P9 4건으로 승급 주장을 반복하지 않는다. |
 | 별도 사용자 범위 결정 뒤 | **D1 공개 실행 서버** — 배포 보류 | [준비 검토](D1_PUBLIC_READINESS.md)의 접속 주체·호스팅·보존/운영 책임을 정하고 인증/인가·TLS·요청 제한·비밀·격리·백업/복구·품질 수용 수치를 설계/검증한다. | 공개용 OpenSpec·실제 환경 HTTP/운영/복구 결과·배포/롤백·URL 확인. 현재의 S1 로컬 모드나 GitHub Pages 카드는 공개 실행 증거가 아니다. 실고객 자료·외부 실무 시스템은 현 범위 밖이다. |
 
-다음 품질 단계는 **P8.16 후보 구성 한 가지**를 새 OpenSpec과 새 합성 holdout·수치 게이트에 결과 전에 고정하는 P9다. P8.16 개발 2건과 P7 등 과거 공개 holdout을 P9 승급 분모로 재사용하지 않는다. 인용 전문 초안의 가독성, 정답 HOLD, 실제 승인 후 티켓, 지연을 새 자료에서 검증한다.
+다음 품질 단계는 P9에서 관측한 두 `MODEL_INVALID_JSON` 경로를 **새 개발 자료**에서 분리하는 P10이다. P9는 사전 수치 관문을 통과했지만 정답 HOLD의 이유 정확도와 지원 상품 문의의 실패 원인은 미확정이다. 기본 off를 유지하며 P9 holdout에 맞춰 모델·게이트를 수정하지 않는다.
 
 ## 다음 작업자·LLM 시작 순서
 
-1. Git 상태와 [README](../README.md), [원래 기능 spec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md)·[설계](../openspec/changes/build-customer-inquiry-agent/design.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [P8.4](../evidence/p84-server-boundary-diagnosis.md)·[P8.5](../evidence/p85-gate-separation-diagnosis.md) 원시 증거, [P9 보류 판정](../evidence/p9-candidate-decision.md), [S1 경계](../evidence/s1-local-trust-boundary.md), [D1 준비 상태](D1_PUBLIC_READINESS.md)를 읽는다.
+1. Git 상태와 [README](../README.md), [원래 기능 spec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md)·[설계](../openspec/changes/build-customer-inquiry-agent/design.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [P9 원시 판정](../evidence/p9-locked-holdout-evaluation.md), [S1 경계](../evidence/s1-local-trust-boundary.md), [D1 준비 상태](D1_PUBLIC_READINESS.md)를 읽는다.
 2. 다음 원인별 개발 실험의 **한 가설**·관측 필드·중단 조건을 새 OpenSpec spec/design/tasks에 코드보다 먼저 고정하고 [HANDOFF](HANDOFF.md)에 이유·영향을 적는다. A(모델/게이트), B(자료/재현), C(안전/인수)는 AI 교차 검토 관점이며 독립 인간 심사가 아니다.
 3. 합성 개발 자료만 사용하고 모델·코드·프롬프트·코퍼스·자료 SHA와 실행 순서/반복 수를 manifest에 남긴다. 프롬프트·모델 원문·비밀을 진단 메타데이터나 서버 로그로 Git에 넣지 않는다. 승인/권한/멱등/HOLD/loopback 샌드박스 경계를 검산한다.
-4. 결정론적/HTTP 테스트, 실제 로컬 Ollama run, 원시 감사, 원격 Python·OpenSpec strict CI를 구분한다. P9 시작 조건이 충족되지 않으면 관측된 한계와 다음 판별 가설을 기록하고 보류를 유지한다.
+4. 결정론적/HTTP 테스트, 실제 로컬 Ollama run, 원시 감사, 원격 Python·OpenSpec strict CI를 구분한다. 다음 후보를 평가하려면 새 합성 holdout·수치 관문을 결과 전에 다시 잠근다.
 
 실제 고객 정책, 독립 인간 정답 검토, 공개 서버 접속 대상/운영 범위는 미결정이다. 사람이 결정해야 할 항목은 [인터뷰 원장](INTERVIEW_LEDGER.md)에 남기며 AI 역할 검토를 사람 승인으로 바꾸지 않는다.

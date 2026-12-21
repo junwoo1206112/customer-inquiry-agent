@@ -1,0 +1,153 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 4
+  },
+  "case_count": 4,
+  "classification_accuracy": {
+    "correct": 2,
+    "total": 4,
+    "value": 0.5
+  },
+  "dataset_split": "holdout",
+  "dataset_validation": {
+    "dev_count": 0,
+    "holdout_count": 4,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 3,
+    "note": "N/A if presented=0",
+    "presented": 6,
+    "value": 0.5
+  },
+  "failure_case_count": 3,
+  "failure_case_ids": [
+    "p9-hold-001",
+    "p9-hold-002",
+    "p9-hold-003"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p9-hold-001",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:product->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "전자기기를 구입했는데 보증과 재고 안내를 함께 확인하려고 합니다.\n1) 고장 난 전자제품의 무상 품질보증 기간은 얼마나 되나요?\n2) 품절된 옵션의 재입고 알림은 어디에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p9-hold-002",
+      "expected_category": "exchange",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:exchange->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "서로 다른 교환 사유를 확인하고 싶습니다.\n1) 사용하지 않은 상품의 사이즈 교환은 배송 완료 후 언제까지 가능한가요?\n2) 불량품 교환을 신청할 때 사진 같은 확인 자료가 필요할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "p9-hold-003",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD"
+      ],
+      "synthetic_inquiry_text": "배송 관련 두 안내가 필요합니다.\n1) 주문 화면에서 송장과 현재 배송 상태를 어떤 메뉴로 확인하나요?\n2) 예정일이 지났고 사흘 넘게 배송 상태 변화가 없다면 문의 티켓을 만들 수 있나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 4,
+    "true_hold": 1,
+    "value": 0.25
+  },
+  "hold_reason_counts": {
+    "CITATION_NOT_APPLICABLE": 1,
+    "CITATION_QUOTE_MISMATCH": 1,
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_TIMEOUT": 2,
+    "QUESTION_UNSUPPORTED": 1
+  },
+  "hold_recall": {
+    "gold_hold": 1,
+    "true_hold": 1,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 30187.55,
+      "mean_ms": 16764.93,
+      "min_ms": 3073.39,
+      "n": 4,
+      "p50_ms": 3614.08,
+      "p95_ms": 30187.55
+    },
+    "proposal_total": {
+      "max_ms": 30213.12,
+      "mean_ms": 16794.44,
+      "min_ms": 3108.96,
+      "n": 4,
+      "p50_ms": 3653.18,
+      "p95_ms": 30213.12
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 2,
+  "question_citation_appropriateness": {
+    "annotated_cases": 4,
+    "appropriate": 3,
+    "presented": 8,
+    "value": 0.375
+  },
+  "question_coverage": {
+    "correct": 4,
+    "total": 8,
+    "value": 0.5
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}
