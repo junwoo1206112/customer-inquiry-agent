@@ -1,6 +1,6 @@
 # 남은 구현 페이즈 — P8.16 개발 관문 이후
 
-기준: 2026-12-21, P8.8 개발 비교 코드 커밋 73c227192806c76eaccb452df6826588ca266e3f. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 각 [P8.7](../openspec/changes/classify-cross-question-draft-claims/tasks.md)·[P8.8](../openspec/changes/probe-grounded-draft-development/tasks.md) tasks, 수치 원본은 [P8.7](../evidence/p87-draft-claim-scope-diagnosis.md)·[P8.8](../evidence/p88-grounded-draft-development.md)의 원시 run/감사다. 실제 Ollama 평가는 로컬에서, [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50865881922)는 별도로 수행했고 모두 성공했다.
+기준: 2026-12-21, P8.16 개발 결과 커밋 56a7a44d246e8e72b06e50242bc20fc4f4b0973f. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 [P8.13](../openspec/changes/probe-per-question-generation/tasks.md)·[P8.14](../openspec/changes/compose-per-question-proposals/tasks.md)·[P8.15](../openspec/changes/ground-per-question-drafts/tasks.md)·[P8.16](../openspec/changes/compose-exact-citation-drafts/tasks.md) tasks, 최신 수치 원본은 [P8.16 개발 감사](../evidence/p816-exact-quote-development.md)와 원시 run이다. 실제 Ollama 평가는 로컬에서, [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50883391673)는 별도로 수행했고 모두 성공했다.
 
 ## 현재 판정
 
