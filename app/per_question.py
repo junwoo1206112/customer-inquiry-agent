@@ -17,6 +17,7 @@ from app.providers import ModelCallResult, OllamaProvider
 
 def compose_question_proposals(
     components: list[dict[str, Any]], questions: list[str], hits: list[RetrievalHit],
+    *, quote_draft: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
     """Merge validated subproposals, preserving their evidence and draft scope."""
     if len(components) != len(questions) or len(questions) < 2:
@@ -46,7 +47,15 @@ def compose_question_proposals(
         merged_questions.append({"index": index, "text": question, "status": item.status,
                                  "citation_ids": [rename.get(cid, f"q{index + 1}_unknown")
                                                   for cid in item.citation_ids]})
-        drafts.append(proposal.draft)
+        if quote_draft and item.status == "SUPPORTED":
+            if not item.citation_ids or len(item.citation_ids) != len(set(item.citation_ids)):
+                raise ValueError("exact quote draft requires unique selected citations")
+            by_id = {citation.id: citation for citation in proposal.citations}
+            if any(cid not in by_id for cid in item.citation_ids):
+                raise ValueError("exact quote draft cited an unknown ID")
+            drafts.append(" ".join(by_id[cid].quote for cid in item.citation_ids))
+        else:
+            drafts.append(proposal.draft)
         if item.status == "SUPPORTED":
             if proposal.ticket_action is None or proposal.ticket_action.category != proposal.category:
                 raise ValueError("supported subproposal omitted a valid action")
@@ -87,7 +96,8 @@ class PerQuestionOllamaProvider:
         started = time.perf_counter()
         call_id = "compose-" + uuid.uuid4().hex[:16]
         prompt_version = self.settings.prompt_version + "+per-question-v1" + (
-            "+grounded-draft-v1" if self.settings.model_grounded_draft else "")
+            "+grounded-draft-v1" if self.settings.model_grounded_draft else "") + (
+            "+quote-draft-v1" if self.settings.model_quote_draft else "")
         digests: list[str] = []
 
         def result(*, parsed: dict[str, Any] | None = None,
@@ -131,7 +141,9 @@ class PerQuestionOllamaProvider:
         if time.perf_counter() - started > self.settings.model_timeout_seconds:
             return result(error_code="MODEL_TIMEOUT", error_detail="질문별 모델 전체 제한 초과")
         try:
-            combined, drafts = compose_question_proposals(components, questions, selected_hits)
+            combined, drafts = compose_question_proposals(
+                components, questions, selected_hits,
+                quote_draft=self.settings.model_quote_draft)
         except (ValueError, ValidationError, TypeError, KeyError):
             return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.")
         return result(parsed=combined, drafts=drafts)

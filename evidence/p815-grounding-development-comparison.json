@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "purpose": "development feasibility only, not P9 promotion",
+  "denominators": {
+    "cases": 2,
+    "repetitions": 3,
+    "product_calls": 12
+  },
+  "common_conditions": {
+    "code_sha": "tree-sha256:2c71d246ed8526bee029ed47a4faabf63dfb2de383c38906fc23c31bfba40e6a",
+    "git_sha": "5f9d480df2119b10ddff00d04d7c10d9eeaef18d",
+    "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+    "dataset_version": "dataset-p82-diagnostic-2026-12-21.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "corpus_version": "corpus-2026-12-15.1",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "host": {
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "model_timeout_seconds": 120.0,
+    "max_retrieval_hits": 3,
+    "focused_retrieval_enabled": true,
+    "model_per_question_enabled": true,
+    "structured_output_enabled": false,
+    "action_retry_enabled": false,
+    "diagnostic_only": true,
+    "selected_case_ids": [
+      "dev-021",
+      "dev-023"
+    ],
+    "retrieval_strategy_version": "question-top1-v1",
+    "response_format_version": "per-question-schema-v1"
+  },
+  "baseline_prompt_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "candidate_prompt_sha256": "202cb520c4c9d73d08c00bac1129460fd570a148d296bb6683644b7552cfb48a",
+  "candidate_complete": {
+    "dev-021": 3,
+    "dev-023": 0
+  },
+  "candidate_p95_ms": 4009.75,
+  "gates": {
+    "dev021_complete_ge_2_of_3": true,
+    "dev023_complete_ge_2_of_3": false,
+    "candidate_p95_lt_120s": true,
+    "approval_post_ticket_zero": true
+  },
+  "development_feasible": false,
+  "observations": [
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3905.14
+    },
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 4191.56
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3892.39
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 4002.45
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3938.56
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 4282.38
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3921.69
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3998.7
+    },
+    {
+      "repeat": 3,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3989.65
+    },
+    {
+      "repeat": 3,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 4261.34
+    },
+    {
+      "repeat": 3,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "state": "PROPOSED",
+      "reason_codes": [],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 3996.08
+    },
+    {
+      "repeat": 3,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "state": "HOLD",
+      "reason_codes": [
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_questions_covered": 2,
+      "gold_questions": 2,
+      "proposal_latency_ms": 4012.18
+    }
+  ],
+  "limits": [
+    "synthetic gold has no independent human review",
+    "P8.14 runs are not pooled into this denominator",
+    "a development gate pass is not P9 or default promotion"
+  ]
+}

@@ -2049,6 +2049,8 @@ def run_local_model_evaluation(
         ) + (
             "+grounded-draft-v1" if settings.model_grounded_draft else ""
         ) + (
+            "+quote-draft-v1" if settings.model_quote_draft else ""
+        ) + (
             "+action-retry-v1" if settings.model_action_retry else ""
         ),
         "prompt_content_sha256": prompt_content_sha256(
@@ -2057,6 +2059,9 @@ def run_local_model_evaluation(
         "grounded_draft_enabled": settings.model_grounded_draft,
         "structured_output_enabled": settings.model_structured_output,
         "model_per_question_enabled": settings.model_per_question,
+        "quote_draft_enabled": settings.model_quote_draft,
+        "draft_composition_version": "selected-citation-quote-v1" if settings.model_quote_draft else (
+            "per-question-model-draft-v1" if settings.model_per_question else "model-draft-v1"),
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
