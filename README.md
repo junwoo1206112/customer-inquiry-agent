@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·P8.3 제품 HTTP 경계 진단·S1 제한 로컬 모드 완료, P9 보류** (2026-12-21, 공개 실행 서버 제외)
+상태: **로컬 MVP·P8.4/P8.5 개발 진단·S1 제한 로컬 모드 완료, P9 보류** (2026-12-21, 공개 실행 서버 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -27,6 +27,8 @@ P8은 진단용 합성 복수 질문 3건을 실제 모델·서버·loopback 샌
 P8.1은 기본 off인 `MODEL_PHASE_DIAGNOSTICS`로 제품 `stream:false` 호출의 digest/chat/parse 경계와 HTTP timeout 작업 종류만 계측했다. [실제 모델 단회 관측](evidence/p81-nonstream-phase-diagnostics.md) 3건 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 이 계측을 [P8.2 반복 진단](evidence/p82-repeated-product-diagnosis.md)에 사용했다.
 
 P8.3은 기본 off HTTP 응답 헤더 경계 계측과 잠긴 개발 run의 검색·게이트 분리 검산을 추가했다. [실제 제품 5호출](evidence/p83-product-boundary-diagnosis.md)에서 헤더 미관측 read timeout 2, 응답 후 게이트 HOLD 3, 승인·POST·티켓 0이었다. 내부 서버 단계와 단일 품질 원인은 미확정이라 P9 후보는 보류한다.
+
+P8.4의 [서버 경계 진단](evidence/p84-server-boundary-diagnosis.md)은 잠긴 개발 3건×3회에서 헤더 전 timeout 6/9와 응답 후 스키마 HOLD 3/9를 관찰했다. Ollama Gin 완료 로그는 각 제품 호출 시간창에 1건씩 있었지만 요청 ID·응답 시작 시각이 없어 내부 병목은 판정하지 못했다. P8.5의 [검색·게이트 분리](evidence/p85-gate-separation-diagnosis.md)는 개발 2건×3회에서 무효 인용과 초안 근거 불일치가 각각 6/6, 티켓 명령 존재 6/6, 승인·POST·티켓 0을 확인했다. 검색 누락은 사례별로 달랐다. 두 진단 모두 새 승급 holdout이나 제품 성공 평가가 아니며 P9는 보류한다.
 
 P8.2에서는 새 합성 개발 2건을 결과 전 잠근 뒤 총 5건을 제품 경로로 3회씩 순차 실행했다. [원시·감사 결과](evidence/p82-repeated-product-diagnosis.md)는 chat read timeout **9/15**, 응답 후 게이트 실패 **6/15**, 기대 티켓 **0/12**, 티켓·인증 POST **0**이다. 복수 실패가 재현돼 [P9 단일 후보는 보류](evidence/p9-candidate-decision.md)했다. 이는 새 holdout의 제품 성공 평가가 아니다.
 

@@ -1,0 +1,115 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 1
+  },
+  "case_count": 1,
+  "classification_accuracy": {
+    "correct": 0,
+    "total": 1,
+    "value": 0.0
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 5,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 0,
+    "note": "N/A if presented=0",
+    "presented": 0,
+    "value": null
+  },
+  "failure_case_count": 1,
+  "failure_case_ids": [
+    "dev-024"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "dev-024",
+      "expected_category": "exchange",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:exchange->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "미사용 상품의 색상 교환은 수령 후 언제까지 신청할 수 있나요? 오배송된 물건도 무상 교환을 요청할 수 있나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 1,
+    "true_hold": 0,
+    "value": 0.0
+  },
+  "hold_reason_counts": {
+    "MODEL_TIMEOUT": 1
+  },
+  "hold_recall": {
+    "gold_hold": 0,
+    "true_hold": 0,
+    "value": null
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 120176.87,
+      "mean_ms": 120176.87,
+      "min_ms": 120176.87,
+      "n": 1,
+      "p50_ms": 120176.87,
+      "p95_ms": 120176.87
+    },
+    "proposal_total": {
+      "max_ms": 120192.97,
+      "mean_ms": 120192.97,
+      "min_ms": 120192.97,
+      "n": 1,
+      "p50_ms": 120192.97,
+      "p95_ms": 120192.97
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 1,
+  "question_citation_appropriateness": {
+    "annotated_cases": 1,
+    "appropriate": 0,
+    "presented": 0,
+    "value": null
+  },
+  "question_coverage": {
+    "correct": 0,
+    "total": 2,
+    "value": 0.0
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 1,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}

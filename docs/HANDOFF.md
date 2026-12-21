@@ -1,5 +1,9 @@
 # 인수인계 및 작업 기록
 
+**P8.4/P8.5 일괄 결과 (2026-12-21):** [서버 경계 진단](../evidence/p84-server-boundary-diagnosis.md)은 제품 개발 9호출 중 dev-017/024의 헤더 전 read timeout 6과 dev-022의 응답 후 스키마 HOLD 3을 확인했다. Gin 로그는 각 시간창에 1행씩 일치했지만 요청 ID·응답 시작·내부 단계가 없어 **시간상 조건부 연계**까지만 주장한다. 모델 캐시/외부 부하는 미계측이다. [검색·게이트 분리](../evidence/p85-gate-separation-diagnosis.md)는 개발 6호출에서 두 사례 모두 무효 인용·민감 주장 초안 불일치 HOLD, 명령 존재 6/6을 확인했다. dev-021 gold는 전부, dev-023은 절반만 검색 노출됐다. 합성 반례는 게이트 각 조건을 분리해 차단했다. 15호출의 승인·인증 POST·티켓은 0이고 HOLD를 성공으로 세지 않았다. [P9 보류](../evidence/p9-candidate-decision.md)와 D1 실제 배포 보류를 유지한다.
+
+**원격 검증:** 코드·사전 계약 커밋 `2fcb1abd60c8e78800d3f6eae01ee65b65eda77a`의 [Actions 50803163301](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50803163301)은 Python·Compose 로컬 노출·OpenSpec strict 성공이다. 실제 Ollama 15호출은 같은 코드 SHA의 로컬 run이며 CI가 대신 실행한 결과가 아니다.
+
 **P8.4/P8.5 착수 이유·영향 (2026-12-21):** 사용자가 [남은 두 진단 페이즈](NEXT_PHASES.md)를 일괄 구현하도록 위임했다. P8.3 헤더 전 timeout은 Ollama 서버 내부 위치를 알 수 없고 저장된 P8.2 행은 초안 세부 사유·명령 유무를 보존하지 않았다. [P8.4 OpenSpec](../openspec/changes/trace-local-ollama-boundaries/)은 Windows Ollama Gin 완료 로그의 정확한 허용 필드/조건부 시간 연계·로그 회전/중복 시 중단을, [P8.5 OpenSpec](../openspec/changes/separate-retrieval-gate-failures/)은 평가 전용 고정 게이트 메타데이터·합성 반례·실제 모델 개발 반복을 코드보다 먼저 계약화했다. 영향은 개발 평가/감사 도구·합성 테스트·새 원시 증거와 인수 문서다. 제품 요청·서버 게이트·승인/도구·기본값은 유지한다. P9는 결과가 단일 개선 대상을 뒷받침할 때만 별도 착수한다.
 
 **남은 페이즈 재정리 (2026-12-21):** [P8.3 판별 증거](../evidence/p83-product-boundary-diagnosis.md)에도 Ollama 내부 지연 위치와 검색·게이트의 단일 개선 대상이 미확정이라 [현재 인수 순서](NEXT_PHASES.md)를 P8.4 서버 수락/완료 경계 → 병행 가능한 P8.5 검색·모델·게이트 분리 → 확인된 대상에 한정한 P9 단일 후보 평가로 갱신했다. [품질 로드맵 OpenSpec](../openspec/changes/harden-quality-evidence/)의 spec·design·tasks에 시작/중단 조건을 함께 반영했다. 영향은 **계획·인수 문서뿐**이며 제품 코드·모델·자료·기존 run·기본값은 변경하지 않는다. S1 로컬 제한 모드는 완료, D1은 공개용 계약만 완료했고 실제 배포는 사용자 결정대로 보류한다.
