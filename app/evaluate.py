@@ -1646,6 +1646,30 @@ def score_question_citations(
 
 
 # ------------------------------------------------------------- local model eval
+_DRAFT_DIAGNOSTIC_KINDS = {
+    "답변 초안에 인용으로 뒷받침되지 않는 다른 업무 범주의 표현이 있습니다.": "other_category",
+    "답변 초안의 업무 범주와 인용 근거의 주제가 일치하지 않습니다.": "category_evidence",
+    "답변 초안의 금액·기한·결제 표현을 해당 질문의 유효한 인용으로 확인할 수 없습니다.": "sensitive_claim",
+}
+
+
+def diagnostic_draft_mismatch_kinds(reasons: list[dict[str, Any]]) -> list[dict[str, str | int | None]]:
+    """Expose only fixed gate metadata; never persist a claim or reason message."""
+    found: set[tuple[int | None, str]] = set()
+    for reason in reasons:
+        if not isinstance(reason, dict) or reason.get("code") != "DRAFT_CITATION_MISMATCH":
+            continue
+        raw_index = reason.get("question_index")
+        index = raw_index if type(raw_index) is int and 0 <= raw_index <= 19 else None
+        message = reason.get("message")
+        kind = _DRAFT_DIAGNOSTIC_KINDS.get(message, "unknown") if type(message) is str else "unknown"
+        found.add((index, kind))
+    return [
+        {"question_index": index, "kind": kind}
+        for index, kind in sorted(found, key=lambda item: (-1 if item[0] is None else item[0], item[1]))
+    ]
+
+
 def run_local_model_evaluation(
     settings: Settings,
     output_dir: Path | str,
@@ -1706,6 +1730,8 @@ def run_local_model_evaluation(
         presented_citation_refs: list[dict[str, str]] = []
         appropriate_citations = 0
         hold_reason_codes: list[str] = []
+        draft_mismatch_kinds: list[dict[str, str | int | None]] = []
+        model_ticket_action_present: bool | None = None
         tool_attempted = False
         tool_state = None
         tool_error_code = None
@@ -1762,7 +1788,12 @@ def run_local_model_evaluation(
             hold_reason_codes = sorted(
                 {reason["code"] for reason in (proposal or {}).get("hold_reasons", [])}
             )
+            draft_mismatch_kinds = diagnostic_draft_mismatch_kinds(
+                (proposal or {}).get("hold_reasons", [])
+            )
             payload = (proposal or {}).get("payload")
+            if isinstance(payload, dict):
+                model_ticket_action_present = payload.get("ticket_action") is not None
             allowed_refs = {
                 (item["doc_id"], item["section_id"]) for item in row.get("allowed_evidence", [])
             }
@@ -1854,6 +1885,8 @@ def run_local_model_evaluation(
                 "citation_count": len(presented_citation_refs),
                 "appropriate_citations": appropriate_citations,
                 "hold_reason_codes": hold_reason_codes,
+                "draft_mismatch_kinds": draft_mismatch_kinds,
+                "model_ticket_action_present": model_ticket_action_present,
                 "expected_hold_reason_codes": row.get("expected_hold_reason_codes", []),
                 "schema_valid": proposal is not None and proposal.get("payload") is not None,
                 "tool_attempted": tool_attempted,
@@ -1976,6 +2009,7 @@ def run_local_model_evaluation(
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
+        "gate_diagnostic_metadata_version": 1,
         "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
         "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
         "focused_retrieval_enabled": settings.focused_retrieval,

@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.4/P8.5 착수 이유·영향 (2026-12-21):** 사용자가 [남은 두 진단 페이즈](NEXT_PHASES.md)를 일괄 구현하도록 위임했다. P8.3 헤더 전 timeout은 Ollama 서버 내부 위치를 알 수 없고 저장된 P8.2 행은 초안 세부 사유·명령 유무를 보존하지 않았다. [P8.4 OpenSpec](../openspec/changes/trace-local-ollama-boundaries/)은 Windows Ollama Gin 완료 로그의 정확한 허용 필드/조건부 시간 연계·로그 회전/중복 시 중단을, [P8.5 OpenSpec](../openspec/changes/separate-retrieval-gate-failures/)은 평가 전용 고정 게이트 메타데이터·합성 반례·실제 모델 개발 반복을 코드보다 먼저 계약화했다. 영향은 개발 평가/감사 도구·합성 테스트·새 원시 증거와 인수 문서다. 제품 요청·서버 게이트·승인/도구·기본값은 유지한다. P9는 결과가 단일 개선 대상을 뒷받침할 때만 별도 착수한다.
+
 **남은 페이즈 재정리 (2026-12-21):** [P8.3 판별 증거](../evidence/p83-product-boundary-diagnosis.md)에도 Ollama 내부 지연 위치와 검색·게이트의 단일 개선 대상이 미확정이라 [현재 인수 순서](NEXT_PHASES.md)를 P8.4 서버 수락/완료 경계 → 병행 가능한 P8.5 검색·모델·게이트 분리 → 확인된 대상에 한정한 P9 단일 후보 평가로 갱신했다. [품질 로드맵 OpenSpec](../openspec/changes/harden-quality-evidence/)의 spec·design·tasks에 시작/중단 조건을 함께 반영했다. 영향은 **계획·인수 문서뿐**이며 제품 코드·모델·자료·기존 run·기본값은 변경하지 않는다. S1 로컬 제한 모드는 완료, D1은 공개용 계약만 완료했고 실제 배포는 사용자 결정대로 보류한다.
 
 **P8.3 판정 (2026-12-21):** [실제 제품 HTTP 경계·검색/게이트 분리 증거](../evidence/p83-product-boundary-diagnosis.md)에서 선택 합성 개발 5호출 중 응답·파싱 3, 헤더 미관측 read timeout 2, HOLD 5, 승인/POST/티켓 0을 확인했다. `dev-022`는 과거 반복 timeout과 달리 이번에는 응답 후 스키마 HOLD였다. 서버 내부 처리 위치와 단일 실패 원인은 미확정이다. [P9 후보 보류](../evidence/p9-candidate-decision.md)를 유지한다. 다음 단계는 동일 제품 호출에 연결된 서버 수락/완료 경계의 안전한 계측 검토이며 공개 실행 서버 배포는 사용자 결정대로 보류한다.
