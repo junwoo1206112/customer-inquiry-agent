@@ -59,6 +59,8 @@ def main() -> int:
                         help="Select a synthetic development case (repeat option for multiple IDs)")
     parser.add_argument("--diagnose-gate-counterfactuals", action="store_true",
                         help="Replay dev-021/023 product proposals in memory for gate diagnosis")
+    parser.add_argument("--diagnose-draft-scope", action="store_true",
+                        help="Classify sensitive claims in the original dev-021/023 draft")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     if args.case_id is not None and (args.mode != "local_model" or args.split != "dev"):
@@ -67,6 +69,11 @@ def main() -> int:
                                                or not args.case_id
                                                or set(args.case_id) - {"dev-021", "dev-023"}):
         parser.error("--diagnose-gate-counterfactuals requires selected dev-021/023 cases")
+    if args.diagnose_draft_scope and (args.diagnose_gate_counterfactuals
+                                      or args.mode != "local_model" or args.split != "dev"
+                                      or not args.case_id
+                                      or set(args.case_id) - {"dev-021", "dev-023"}):
+        parser.error("--diagnose-draft-scope requires only selected dev-021/023 cases")
 
     base_settings = Settings.from_env()
     sandbox_port = _free_port()
@@ -133,6 +140,7 @@ def main() -> int:
                 sandbox_db_path=sandbox_db,
                 case_ids=tuple(args.case_id) if args.case_id is not None else None,
                 diagnose_counterfactuals=args.diagnose_gate_counterfactuals,
+                diagnose_draft_scope=args.diagnose_draft_scope,
             )
         summary = result["summary"]
         print(json.dumps({"output_dir": str(output_dir), "summary": {k: v for k, v in summary.items() if k not in {"failure_cases"}}}, ensure_ascii=False, indent=2))

@@ -27,6 +27,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.testclient import TestClient
 
 from app.config import PROJECT_ROOT, Settings
+from app.draft_scope_diagnostics import classify_draft_claim_scope
 from app.corpus import Corpus, load_corpus
 from app.errors import AppError
 from app.gate_counterfactuals import diagnose_gate_counterfactuals
@@ -1688,6 +1689,7 @@ def run_local_model_evaluation(
     sandbox_db_path: Path | str | None = None,
     case_ids: tuple[str, ...] | None = None,
     diagnose_counterfactuals: bool = False,
+    diagnose_draft_scope: bool = False,
 ) -> dict[str, Any]:
     if split not in {"dev", "holdout"}:
         raise ValueError("split must be dev or holdout")
@@ -1697,6 +1699,9 @@ def run_local_model_evaluation(
     if diagnose_counterfactuals and (split != "dev" or case_ids is None
                                     or set(case_ids) - {"dev-021", "dev-023"}):
         raise DatasetError("gate counterfactuals require selected dev-021/023 cases")
+    if diagnose_draft_scope and (diagnose_counterfactuals or split != "dev" or case_ids is None
+                                 or set(case_ids) - {"dev-021", "dev-023"}):
+        raise DatasetError("draft scope diagnosis requires selected dev-021/023 cases only")
     rows = select_development_cases(load_split(settings.dataset_dir, split), case_ids)
     corpus = load_corpus(settings.corpus_dir)
     model_digest = _fetch_ollama_digest(settings)
@@ -1745,6 +1750,7 @@ def run_local_model_evaluation(
         draft_mismatch_kinds: list[dict[str, str | int | None]] = []
         model_ticket_action_present: bool | None = None
         gate_counterfactuals = None
+        draft_claim_scope = None
         tool_attempted = False
         tool_state = None
         tool_error_code = None
@@ -1818,6 +1824,11 @@ def run_local_model_evaluation(
                     hits=expected_hits,
                     corpus=corpus,
                 )
+            if diagnose_draft_scope:
+                draft_claim_scope = classify_draft_claim_scope(
+                    payload=payload if isinstance(payload, dict) else None,
+                    enriched_citations=(proposal or {}).get("citations", []),
+                )
             allowed_refs = {
                 (item["doc_id"], item["section_id"]) for item in row.get("allowed_evidence", [])
             }
@@ -1851,7 +1862,7 @@ def run_local_model_evaluation(
                     appropriate_citations += 1
             if should_auto_approve_evaluation(
                 expected_state=row["expected_state"], actual_state=actual_state,
-                diagnose_counterfactuals=diagnose_counterfactuals,
+                diagnose_counterfactuals=diagnose_counterfactuals or diagnose_draft_scope,
             ):
                 hash_value = proposal["hash"]
                 approve_response = client.post(
@@ -1915,6 +1926,7 @@ def run_local_model_evaluation(
                 "draft_mismatch_kinds": draft_mismatch_kinds,
                 "model_ticket_action_present": model_ticket_action_present,
                 "gate_counterfactuals": gate_counterfactuals,
+                "draft_claim_scope": draft_claim_scope,
                 "expected_hold_reason_codes": row.get("expected_hold_reason_codes", []),
                 "schema_valid": proposal is not None and proposal.get("payload") is not None,
                 "tool_attempted": tool_attempted,
@@ -2039,6 +2051,7 @@ def run_local_model_evaluation(
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
         "gate_diagnostic_metadata_version": 1,
         "gate_counterfactuals_version": 1 if diagnose_counterfactuals else None,
+        "draft_scope_diagnostics_version": 1 if diagnose_draft_scope else None,
         "multi_read_timeout_seconds": settings.model_multi_read_timeout_seconds,
         "response_format_version": "single-question-schema-v1" if settings.model_structured_output else "json-v1",
         "focused_retrieval_enabled": settings.focused_retrieval,
