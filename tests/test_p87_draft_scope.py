@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
+from pathlib import Path
 
 from app.draft_scope_diagnostics import classify_draft_claim_scope
 from app.evaluate import should_auto_approve_evaluation
@@ -42,3 +45,13 @@ def test_unavailable_and_diagnostic_pass_approval_boundary():
     assert should_auto_approve_evaluation(
         expected_state="PROPOSED", actual_state="PROPOSED", diagnose_counterfactuals=True,
     ) is False
+
+
+def test_cli_rejects_non_development_scope_before_starting_sandbox():
+    script = Path(__file__).resolve().parents[1] / "scripts" / "run_eval.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--mode", "contract", "--diagnose-draft-scope"],
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+    assert result.returncode == 2
+    assert "requires only selected dev-021/023 cases" in result.stderr

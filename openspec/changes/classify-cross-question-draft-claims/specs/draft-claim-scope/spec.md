@@ -20,7 +20,7 @@
 
 ### Requirement: DS-03 Preserve bounded repeat evidence
 
-진단 행은 고정 enum·인덱스·개수만 남기고 문장 원문/해시·인용문·reason message·비밀을 남기지 않아야 한다(MUST). 실행 순서·모델/코드/자료 SHA와 HOLD/승인/POST/티켓 분모를 감사해야 한다(MUST). 독립 실패가 남으면 P9를 보류해야 한다(MUST).
+진단 행은 고정 enum·인덱스·개수만 남기고 문장 원문/해시·인용문·reason message·비밀을 남기지 않아야 한다(MUST). 실행 순서·모델/코드/자료 SHA와 HOLD/승인/POST/티켓 분모를 감사해야 한다(MUST). 중복 인용 출현 횟수와 정답 인용을 보유한 질문 수를 혼동해서는 안 된다(MUST). 독립 실패가 남으면 P9를 보류해야 한다(MUST).
 
 #### Scenario: Unsupported globally
 

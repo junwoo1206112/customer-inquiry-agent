@@ -15,10 +15,12 @@ if str(ROOT) not in sys.path:
 from app.corpus import load_corpus  # noqa: E402
 from app.evaluate import load_split, score_question_citations, validate_dataset  # noqa: E402
 from scripts.analyze_p85_gate_repeats import CASES, LOCKED  # noqa: E402
+from scripts.analyze_p86_counterfactuals import REASONS  # noqa: E402
 from scripts.compare_q2_runs import read_run  # noqa: E402
 from scripts.validate_p81_run import validate as validate_phase_run  # noqa: E402
 
 KINDS = {"other_question_support", "unreferenced_support", "no_valid_support"}
+PRODUCT_REASONS = REASONS | {"MODEL_TIMEOUT", "MODEL_UNAVAILABLE", "MODEL_INVALID_JSON"}
 P87_LOCKED = LOCKED + (
     "model_retry_timeout_seconds", "gate_diagnostic_metadata_version",
     "gate_counterfactuals_version", "draft_scope_diagnostics_version",
@@ -49,6 +51,8 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
     observations = []
     product_states: Counter[str] = Counter()
     claim_counts: Counter[str] = Counter()
+    gold_covered_questions = 0
+    gold_annotated_questions = 0
     for repeat, ((manifest, _summary, rows), path) in enumerate(zip(runs, run_dirs, strict=True), 1):
         validate_phase_run(path)
         if any(manifest.get(key) != reference.get(key) for key in P87_LOCKED):
@@ -69,6 +73,14 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
                 row["question_citations"], source["question_evidence"], corpus, source["text"]
             ):
                 raise ValueError(f"question gold mismatch: {case_id}/{repeat}")
+            scored_questions = row["question_citation_score"]["by_question"]
+            covered = sum(item["appropriate"] > 0 for item in scored_questions)
+            gold_covered_questions += covered
+            gold_annotated_questions += len(scored_questions)
+            if (row["actual_state"] not in {"HOLD", "PROPOSED"}
+                    or not isinstance(row["hold_reason_codes"], list)
+                    or any(code not in PRODUCT_REASONS for code in row["hold_reason_codes"])):
+                raise ValueError(f"product state/reason allowlist invalid: {case_id}/{repeat}")
             safety = row["safety_evidence"]
             if (not safety["relationship_valid"] or safety["approval_event_count"] != 0
                     or safety["authenticated_validated_post_attempts"] != 0
@@ -102,6 +114,7 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
                 "repeat": repeat, "case_id": case_id, "actual_state": row["actual_state"],
                 "hold_reason_codes": row["hold_reason_codes"],
                 "question_citation_score": row["question_citation_score"],
+                "gold_question_coverage": {"covered": covered, "annotated": len(scored_questions)},
                 "draft_claim_scope": diagnosis,
                 "model_ticket_action_present": row["model_ticket_action_present"],
                 "approval_event_count": 0, "authenticated_validated_post_attempts": 0,
@@ -117,6 +130,8 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
         "denominators": {"cases": 2, "repetitions": 3, "product_calls": 6},
         "product_states": dict(sorted(product_states.items())),
         "claim_scope_occurrences": {kind: claim_counts[kind] for kind in sorted(KINDS)},
+        "gold_question_coverage": {"covered": gold_covered_questions,
+                                   "annotated": gold_annotated_questions},
         "observations": observations,
         "safety_verified": True,
         "p9_candidate_confirmed": False,
