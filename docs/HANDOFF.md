@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.9 착수 이유·영향 (2026-12-21):** P8.8의 프롬프트 개입은 실제 모델 6/6 timeout으로 실패했다. 검색 함수를 개발 자료에 대입하니 기존 기본 off 질문별 검색이 dev-021의 불필요한 계정 문서를 제거하고 dev-023의 누락된 지연 gold를 top3에 넣는다. [P8.9 OpenSpec](../openspec/changes/probe-question-retrieval-for-p9/)에 이 **단일 검색 스냅샷 개입**의 실제 제품 3쌍, 각 사례 2/3 완결/질문 gold·안전 필요조건을 결과 전에 고정했다. 영향은 개발 비교/증거와 인수 문서이며 제품 기본값·P9는 관문 전까지 유지한다. 이전 P5 holdout을 새 승급 증거로 이월하지 않는다.
+
 **P8.7/P8.8 결과·인수 (2026-12-21):** [P8.7 원시/감사](../evidence/p87-draft-claim-scope-diagnosis.md)는 실제 제품 dev-021/023 각 3회 모두 HOLD이며, 한 초안 전체를 질문별 유효 인용과 검사한 정확한 문장 불일치 중 `other_question_support` 0·`unreferenced_support` 0·`no_valid_support` 12(질문별 반복 판정)이다. 의미적 근거 부재나 12개의 고유 문장을 증명하지 않는다. A/B/C 검토 뒤 인용 출현 횟수와 정답 인용이 있는 질문 수를 감사에서 분리하고 reason code 허용 목록과 CLI 반례를 보강했다. [P8.8 짝 개발 비교](../evidence/p88-grounded-draft-development.md)는 같은 코드·자료·모델의 기존 기본 off 근거 초안 프롬프트만 바꿔 3쌍 실행했다. 기준선 6/6 응답 후 인용/초안 HOLD, 후보 6/6 헤더 전 read timeout HOLD, dev-021 완결 0/3으로 사전 2/3 관문 실패다. dev-023의 후보 HOLD 3/3은 모두 timeout이므로 검색 gold 누락을 게이트가 막았다는 증거가 아니다. 두 실험 모두 승인·인증 POST·티켓 0. [P9 보류](../evidence/p9-candidate-decision.md), P8.8 후보 기본 off, D1 실제 배포 보류를 유지한다.
 
 **P8.8 착수 이유·영향 (2026-12-21):** P8.7의 정확한 문장 포함 진단은 질문별 미지원 민감 문장과 인용 적용성 HOLD의 중첩을 보였으나 단일 개선책을 입증하지 않았다. [P8.8 OpenSpec](../openspec/changes/probe-grounded-draft-development/)에 이미 기본 off인 근거 초안 프롬프트만 변경하는 개발 짝 실험과 각 사례 2/3 동시 게이트·질문 gold 관문을 결과 전에 고정했다. 영향은 개발 감사/원시 증거/인수 문서이며 제품 기본값과 P9 보류는 유지한다. 과거 P3 결과는 이 새 개발 분모에 합치지 않는다.
