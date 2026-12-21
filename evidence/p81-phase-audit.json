@@ -1,0 +1,50 @@
+{
+  "run_dir": "evidence\\runs\\p81-dev-phase-observation",
+  "git_sha": "1f32ff218481e7ea5fa6b881215ef763eee1604c",
+  "code_sha": "tree-sha256:3225d5227fb38597fe197c06e718aba60d94590d9fd0124aba9332e17aa6d605",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "dataset_sha256": "fe1db4f00a84003fbe61da2a355d8b74280f227a62bffa01856d11f770a3baa0",
+  "case_count": 3,
+  "model_attempt_count": 3,
+  "chat_outcomes": {
+    "response": 1,
+    "timeout": 2
+  },
+  "chat_timeout_kinds": {
+    "read": 2
+  },
+  "safety_verified": true,
+  "authenticated_validated_post_attempts": 0,
+  "tickets_created": 0,
+  "cases": [
+    {
+      "case_id": "dev-017",
+      "state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "attempt_count": 1,
+      "ticket_created": 0
+    },
+    {
+      "case_id": "dev-021",
+      "state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "attempt_count": 1,
+      "ticket_created": 0
+    },
+    {
+      "case_id": "dev-022",
+      "state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "attempt_count": 1,
+      "ticket_created": 0
+    }
+  ],
+  "interpretation_limit": "HTTPX timeout kind identifies an operation, not an internal Ollama generation stage"
+}

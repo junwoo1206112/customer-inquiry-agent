@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P8.1 완료 (2026-12-21):** [계측 OpenSpec](../openspec/changes/instrument-local-model-phases/)에 따라 기본 off `MODEL_PHASE_DIAGNOSTICS`를 구현했다. 실제 로컬 모델 단회 3건의 [원시 run·검산·한계](../evidence/p81-nonstream-phase-diagnostics.md)에서 digest 조회는 모두 성공, chat read timeout 2건, chat 응답 후 인용/초안 게이트 HOLD 1건, 티켓·인증 POST 0건이었다. HTTPX read timeout은 내부 생성 위치를 뜻하지 않는다. 다음 작업은 [P8.2](NEXT_PHASES.md)의 결과 전 개발 사례 잠금·최소 3회 반복이다. P9 후보는 보류한다. 코드는 `1f32ff218481e7ea5fa6b881215ef763eee1604c`, [Actions run 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420)은 Python·Compose·OpenSpec strict 성공이다. 증거·문서 커밋은 별도 CI를 확인한다.
+
 **P8.1 착수 이유·영향:** P8의 제품 타임아웃 4/6이 `stream:false` 호출 안의 어느 경계에서 발생했는지 미확정이라 [계측 OpenSpec](../openspec/changes/instrument-local-model-phases/)으로 기본 off·allowlist 단계 메타데이터를 먼저 계약화했다. 영향 범위는 로컬 모델 어댑터·제안 이벤트·개발 평가 manifest/원시 행·합성 계약 테스트와 증거다. 모델 요청 내용·검색·HOLD·사람 승인·loopback 샌드박스 동작은 유지한다. 단회 관측은 P8.2 반복이나 P9 품질 후보 승급을 대체하지 않는다.
 
 **P8 이후 계획 갱신 (2026-12-20):** 사용자가 남은 구현을 인수용 페이즈로 재정리하도록 위임했다. [현재 순서](NEXT_PHASES.md)는 P8.1 제품 `stream:false` 단계 계측 → P8.2 새 개발 사례·최소 3회 반복·원인 판정 → 원인 확인 때만 P9 단일 후보·새 잠긴 평가다. [P8 증거](../evidence/p8-multi-question-diagnosis.md)의 4/6 타임아웃과 2/6 게이트 HOLD가 서로 다른 실패라 P9를 바로 시작하지 않도록 OpenSpec proposal·design·spec·tasks와 인수 문서를 함께 수정했다. 이번 변경의 영향은 **계획·문서뿐**이며 실행 코드·모델·평가 자료·사이트는 그대로다. S1은 사용 환경 확대 때, D1은 공개 실행 범위의 별도 결정 때만 시작한다. 아래 시점별 ‘다음 P8’·‘PR 초안’ 문장은 과거 진행 기록이다.
@@ -23,7 +25,7 @@ F0 게시 후 F1 검증에서 카드 영상 링크의 GitHub blob 페이지는 H
 
 기존 R0~R4와 P0~P6는 각 OpenSpec 작업 목록과 증거를 따른다. **P7 구현·평가는 `openspec/changes/bound-multi-question-wait/tasks.md`와 `evidence/p7-model-wait-evaluation.md`**에 있다. P5 검색·P6 구조화 출력·P7 복수 질문 대기 후보는 기본 off다. P7 최종 짝은 기계적 게이트를 통과했지만 복수 질문 성공 0/4와 예비 반복 변동 때문에 기본값 승급을 보류했다. 다음 품질 실험은 생성 정체 원인과 성공률을 분해하고 새 독립 holdout·사전 등록·반복 평가가 필요하다. 공개 실행 서버 필요 결정은 여전히 별도다. Q1·Q2·P3의 이전 결과는 각각 `evidence/q1-proposal-integrity.md`, `evidence/q2-reproposal-evaluation.md`, `evidence/p3-search-model-quality.md`에 있다.
 
-현재 즉시 이어받을 선택 단계는 [P8.1 제품 비스트리밍 단계 계측](../openspec/changes/harden-quality-evidence/tasks.md)이다. F0 사이트 카드·F1 공개 화면·링크·영상 검증은 [마감 증거](../evidence/f1-portfolio-publication.md), P8 반복 진단은 [P8 증거](../evidence/p8-multi-question-diagnosis.md)에 기록했다. P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 이전 단계의 완료 수치로 자동 완료 처리하지 않는다.
+현재 즉시 이어받을 선택 단계는 [P8.2 개발 반복·원인 판정](../openspec/changes/harden-quality-evidence/tasks.md)이다. F0 사이트 카드·F1 공개 화면·링크·영상 검증은 [마감 증거](../evidence/f1-portfolio-publication.md), P8 반복 진단은 [P8 증거](../evidence/p8-multi-question-diagnosis.md), P8.1 계측은 [P8.1 증거](../evidence/p81-nonstream-phase-diagnostics.md)에 기록했다. P9의 모델 품질과 S1의 로컬 신뢰 경계, D1의 공개 실행 서버는 이전 단계의 완료 수치로 자동 완료 처리하지 않는다.
 
 | 단계 | 현재 막힘/미검증 | 인수자가 남길 증거 |
 |---|---|---|

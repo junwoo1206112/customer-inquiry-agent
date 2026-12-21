@@ -1,6 +1,6 @@
 # 고객 문의 처리 AI Agent — 로컬 실행 MVP
 
-상태: **로컬 MVP·안전/품질 감사·P8 복수 질문 실패 진단 완료** (2026-12-20, 공개 실행 서버 제외)
+상태: **로컬 MVP·안전/품질 감사·P8.1 제품 호출 단계 계측 완료** (2026-12-21, 공개 실행 서버 제외)
 
 개인정보 없는 한국어 합성 고객 문의를 대상으로 **실제 로컬 Ollama 추론 → 서버 검증 게이트 → 사람 승인 → 실제 loopback 샌드박스 HTTP 티켓 생성·조회**까지의 완결 흐름을 재현 가능하게 구현한 로컬 전용 프로젝트다.
 
@@ -23,6 +23,8 @@ P6에서는 단일 질문의 Ollama 응답 스키마를 실제 `ref`·티켓 명
 P7에서는 복수 질문 Ollama chat의 읽기 비활동 제한 25초를 기본 off 후보로 구현했다. 고정 커밋의 새 합성 holdout에서 제안 지연 p95는 **120.39초→25.41초**였지만 기대 티켓 성공은 양쪽 **1/16**, 복수 질문 기대 티켓은 양쪽 **0/4**였다. [P7 결과](evidence/p7-model-wait-evaluation.md)에 안전 감사와 예비 반복에서의 성공 변동을 함께 기록했다. 기본값은 off로 유지한다.
 
 P8은 진단용 합성 복수 질문 3건을 실제 모델·서버·loopback 샌드박스 경로로 2회 반복했다. 총 6호출에서 `MODEL_TIMEOUT` 4, 응답 후 게이트 HOLD 2, 티켓 0이었다. 별도 스트리밍 6호출 중 4건은 25초 안에 첫 이벤트가 없었다. [P8 원시 증거와 한계](evidence/p8-multi-question-diagnosis.md)에 단계별 분해와 A/B/C 검토를 남겼다. 내부 병목의 단일 원인은 확정되지 않아 P9 후보 선택을 보류한다. 이 개발 진단은 P7 holdout이나 실제 고객 품질 결과가 아니다.
+
+P8.1은 기본 off인 `MODEL_PHASE_DIAGNOSTICS`로 제품 `stream:false` 호출의 digest/chat/parse 경계와 HTTP timeout 작업 종류만 계측했다. [실제 모델 단회 관측](evidence/p81-nonstream-phase-diagnostics.md) 3건 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 이 단계로 Ollama 내부 생성 위치를 단정할 수 없어 [P8.2 반복 진단](docs/NEXT_PHASES.md)이 다음 작업이다.
 
 포트폴리오 [공개 카드](https://junwoo1206112.github.io/portfolio.html)에는 최신 합성 평가의 한계와 [fixture 시연 영상](https://junwoo1206112.github.io/customer-inquiry-demo.html)을 연결했다. 게시·공개 화면 검증은 [F1 기록](evidence/f1-portfolio-publication.md), 후속 선택 작업은 [페이즈 계획](docs/NEXT_PHASES.md)에 남겼다. 공개 실행 서버는 없다.
 

@@ -1,4 +1,6 @@
-# 남은 구현 페이즈 — P8 완료 뒤 인수 계획
+# 남은 구현 페이즈 — P8.1 완료 뒤 인수 계획
+
+**현재 갱신 (2026-12-21):** [P8.1 계측](../openspec/changes/instrument-local-model-phases/)과 [실제 모델 단회 관측](../evidence/p81-nonstream-phase-diagnostics.md)을 완료했다. 합성 개발 3호출 중 chat read timeout 2, 응답 후 게이트 HOLD 1, 티켓·인증 POST 0이었다. 제품 내부 생성 원인은 미확정이다. 다음 권장 단계는 **P8.2 새 개발 사례 잠금·최소 3회 반복·원인 판정**이다. 아래 초기 상태·절차의 P8.1 ‘미착수’ 문장은 계획 당시 기록이다.
 
 기준: 2026-12-20, 계획 직전 커밋 `9c15f24e7e7b92103f63c3430e771eac38b44e1c`. 이 문서는 **착수 순서와 완료 기준**이다. 실제 체크박스의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)이며, 완료 수치의 원본은 [P8 진단](../evidence/p8-multi-question-diagnosis.md)과 각 `evidence/` run이다. 계획의 미착수 항목을 구현 완료로 표시하지 않는다.
 
@@ -12,8 +14,8 @@
 
 | 페이즈 | 시작 조건·상태 | 구현 범위 | 완료 증거·중단 조건 |
 |---|---|---|---|
-| **P8.1 제품 호출 단계 계측** — 다음 권장 | P8의 `MODEL_TIMEOUT` 단계 미확정. **미착수** | `stream:false` 제품 호출의 digest 조회, 연결/쓰기/읽기·응답, 해석 단계에 개발용 시간·오류 종류의 허용 목록 계측. 원문·프롬프트·토큰·비밀·예외 문자열 제외. 합성 HTTP 단계 오류/정상 테스트와 HOLD·승인/POST 회귀 | 새 OpenSpec spec/design/tasks 선행, 단계별 주입→관측 일치·민감 정보 부재·Python/OpenSpec strict CI·코드 SHA. 단계 식별 불가 시 P8.2 원인 판정 보류 |
-| **P8.2 개발 반복·원인 판정** — P8.1 뒤 | 계측 계약·테스트 완료. **미착수** | 기존 P8 3건에 새 합성 복수 질문 개발 사례를 결과 전 잠금. 같은 코드·모델 digest·문서·seed에서 각 사례 최소 3회 제품 실행. 순서·모델 온도/캐시·부하·단계/게이트/검색/티켓을 원시 행으로 검산하고 A/B/C 검토 | 개발 manifest/SHA, 원시 run·반복 분모·안전 감사·CI·판정. 내부 원인이 혼재하거나 미확정이면 P9 후보를 보류하고 다음 판별 실험 기록 |
+| **P8.1 제품 호출 단계 계측** — 완료 | `stream:false`의 digest/chat/parse 경계와 timeout 작업 종류를 기본 off로 계측. 실제 단회에서 chat read timeout 2/3. **내부 생성 원인은 미확정** | [OpenSpec](../openspec/changes/instrument-local-model-phases/), [원시 run·검산](../evidence/p81-nonstream-phase-diagnostics.md), 코드 `1f32ff2`·원격 CI |
+| **P8.2 개발 반복·원인 판정** — 다음 권장 | 계측 계약·테스트 완료. **미착수** | 기존 P8 3건에 새 합성 복수 질문 개발 사례를 결과 전 잠금. 같은 코드·모델 digest·문서·seed에서 각 사례 최소 3회 제품 실행. 순서·모델 온도/캐시·부하·단계/게이트/검색/티켓을 원시 행으로 검산하고 A/B/C 검토 | 개발 manifest/SHA, 원시 run·반복 분모·안전 감사·CI·판정. 내부 원인이 혼재하거나 미확정이면 P9 후보를 보류하고 다음 판별 실험 기록 |
 | **P9 단일 후보·새 잠긴 평가** — 조건 충족 뒤 | P8.2가 **한 개선 대상**을 근거로 확인할 때만. 현재 **보류** | 별도 OpenSpec에서 후보 1종·기본 off·전체/복수 질문 성공·정답 HOLD·승인/POST/중복·타임아웃·지연의 수치 게이트를 결과 전에 확정. 새 독립 합성 holdout의 질문별 정답·SHA를 잠그고 동일 조건의 실제 모델 기준선/후보 짝·반복 평가 | 사전 등록 시각/해시, 독립 인간 주석 여부, 동일 commit/digest·원시 run·비교 JSON·분모·안전 검산·CI. 게이트 하나라도 미달하면 기본 off. 기존 공개 holdout 재사용 금지 |
 | **S1 로컬 신뢰 경계 보강** — 조건부 | 신뢰하는 단일 호스트 외 사용 또는 더 넓은 보안 주장이 필요할 때만. **미착수** | 자기 선언 `synthetic=true`, 불완전 PII 패턴, 인증 없는 조회, 샌드박스 직접 POST·기본 토큰을 별도 위협 모델·OpenSpec으로 다룸 | 합성 실패 전후 HTTP 반례, 인증/직접 POST·승인/HOLD/멱등 회귀, 남은 공격 경로·CI. 실제 개인정보 입력 허가나 D1 승인 아님 |
 | **D1 공개 실행 서버** — 별도 결정 | 사용자가 정적 사이트와 다른 실제 실행 서버를 명시적으로 원하고 S1 등 보안 선행 조건이 충족될 때만. **범위 미결정** | 인증·인가·비밀·rate limit·TLS/네트워크·영속성/복구·모델 품질 기준을 새 OpenSpec과 위협 모델로 설계·검증 | 범위 결정, HTTP/운영 검증, 배포·되돌림 기록. Pages·로컬 Compose·P8/P9 결과를 공개 배포 증거로 대체 금지 |
@@ -22,8 +24,8 @@ P8.1→P8.2→P9가 **로컬 품질 경로**다. S1은 사용 환경 확대에 �
 
 ## 다음 작업자·LLM 인수 순서
 
-1. `git status --short`로 작업 상태를 확인하고 [README](../README.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [P8 원시 증거](../evidence/p8-multi-question-diagnosis.md), [P8 진단 OpenSpec](../openspec/changes/diagnose-multi-question-failures/), [남은 체크박스](../openspec/changes/harden-quality-evidence/tasks.md)를 읽는다. 기능·구조 계약은 [원래 spec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md)과 [design](../openspec/changes/build-customer-inquiry-agent/design.md)이다.
-2. P8.1의 관측 필드·테스트·중단 조건을 새 OpenSpec spec/design/tasks에 **코드보다 먼저** 고정하고 [HANDOFF](HANDOFF.md)에 이유·영향을 기록한다. 제품 승인·권한·멱등·HOLD·loopback 경계를 유지한다. 모델·검색 문서를 HTTP 명령으로 사용하지 않는다.
+1. `git status --short`로 작업 상태를 확인하고 [README](../README.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [P8 원시 증거](../evidence/p8-multi-question-diagnosis.md), [P8.1 실측 증거](../evidence/p81-nonstream-phase-diagnostics.md), [P8.1 OpenSpec](../openspec/changes/instrument-local-model-phases/), [남은 체크박스](../openspec/changes/harden-quality-evidence/tasks.md)를 읽는다. 기능·구조 계약은 [원래 spec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md)과 [design](../openspec/changes/build-customer-inquiry-agent/design.md)이다.
+2. P8.2 새 개발 사례·반복 조건·원인 판정/보류 기준을 별도 OpenSpec spec/design/tasks에 **코드와 실제 결과보다 먼저** 고정하고 [HANDOFF](HANDOFF.md)에 이유·영향을 기록한다. 제품 승인·권한·멱등·HOLD·loopback 경계를 유지한다. 모델·검색 문서를 HTTP 명령으로 사용하지 않는다.
 3. P8.2의 새 자료는 개발용으로 잠그고 기존 P7 공개 holdout을 후보 선택에 쓰지 않는다. 실제 모델 run의 코드 SHA·모델 digest·프롬프트/코퍼스·자료 SHA·장치·반복 수·시간을 보존한다. 분모·중첩 HOLD·승인/POST/DB 티켓을 검산한다.
 4. P9는 P8.2의 단일 원인 판정이 있을 때만 별도 변경으로 착수한다. 후보·새 holdout·수치 게이트를 모델 결과 전에 고정한다. S1/D1은 각각의 시작 조건이 충족될 때만 범위를 새로 결정한다. 체크박스는 재현 명령·결과·원격 CI가 있을 때만 닫는다.
 

@@ -93,13 +93,13 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 완료 증거: 진단 명령·환경, 사례 ID·원인/중첩 사유·첫 출력/완료/타임아웃 분모, 코드 SHA·모델 digest, 재현 결과. P7 공개 holdout으로 후보를 선택하지 않는다.
 
-### P8.1 — 제품 비스트리밍 호출 단계 계측 (다음 권장 구현)
+### P8.1 — 제품 비스트리밍 호출 단계 계측 (구현·단회 관측 완료)
 
 시작 조건: [P8 진단](../../../evidence/p8-multi-question-diagnosis.md)의 4/6 타임아웃이 digest 조회·연결·쓰기·읽기/응답·해석 중 어디서 발생했는지 미확정이다. 기존 25초 스트리밍 부모 제한 결과는 다른 요청 방식이다.
 
-- [ ] 새 OpenSpec에서 관측 필드·허용 값·정상/타임아웃 단계·출처·민감 정보 제외 범위를 코드보다 먼저 고정하고 HANDOFF에 이유/영향을 기록한다.
-- [ ] 제품 `stream:false` 경로에 단계별 경과·오류 종류만 남기는 개발용 메타데이터 계측을 구현한다. 원문·프롬프트·토큰·비밀·예외 문자열은 저장하지 않고, 모델 출력이 HTTP/도구를 직접 실행하게 하지 않는다.
-- [ ] digest 조회·연결/쓰기/읽기/풀 제한·HTTP 오류·JSON 해석의 합성 반례와 정상 경로에서 단계 표지, `MODEL_TIMEOUT`/HOLD, 승인·POST 0을 검증한다. 기존 전체 계약 테스트·원격 Python/OpenSpec strict CI를 확인한다.
+- [x] 새 OpenSpec에서 관측 필드·허용 값·정상/타임아웃 단계·출처·민감 정보 제외 범위를 코드보다 먼저 고정하고 HANDOFF에 이유/영향을 기록한다. ([P8.1 OpenSpec](../instrument-local-model-phases/), [증거](../../../evidence/p81-nonstream-phase-diagnostics.md))
+- [x] 제품 `stream:false` 경로에 단계별 경과·오류 종류만 남기는 개발용 메타데이터 계측을 구현한다. 원문·프롬프트·토큰·비밀·예외 문자열은 저장하지 않고, 모델 출력이 HTTP/도구를 직접 실행하게 하지 않는다. (코드 `1f32ff2`)
+- [x] digest 조회·연결/쓰기/읽기/풀 제한·HTTP 오류·JSON 해석의 합성 반례와 정상 경로에서 단계 표지, `MODEL_TIMEOUT`/HOLD, 승인·POST 0을 검증한다. 기존 전체 계약 테스트·원격 Python/OpenSpec strict CI를 확인한다. ([기계 감사](../../../evidence/p81-phase-audit.json), [Actions 50728209420](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50728209420))
 
 종료 증거: 테스트별 주입 단계와 관측 단계의 일치, allowlist 산출물, 코드 SHA·설정·재현 명령·CI. `MODEL_TIMEOUT` 발생 위치를 알 수 없으면 P8.2 원인 판정을 보류한다.
 

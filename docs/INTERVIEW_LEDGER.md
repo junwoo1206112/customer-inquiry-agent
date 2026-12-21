@@ -328,3 +328,15 @@ P7 개발 진단에서 `dev-017` 스트리밍 첫 청크는 25초 내 없었다.
 | C — 안전·인수 | 스트리밍 첫 이벤트 0을 제품 생성 내부 원인으로 단정하거나 빠른 HOLD를 성공으로 세기 쉽다. 현재 문서에는 P8 미착수 문장이 남아 있었다 | `stream:false`/`stream:true` 관측을 분리하고 민감 정보 제외·HOLD/POST 회귀를 P8.1 관문에 둔다. 현재 인수 계획을 재작성하고 S1/D1 조건부 범위를 분리한다 |
 
 A/B/C는 AI 역할 검토이며 독립 인간 전문가 심사가 아니다. P8.2에서 단일 개선 대상이 확인되지 않으면 P9 후보를 계속 보류한다. 실제 고객 정책 권위, 독립 인간 정답 검토, 공개 실행 필요 여부는 기존 미결정으로 유지한다. Ouroboros 스킬/MCP는 현재 환경에서 사용할 수 없어 기존 인터뷰 원장의 모호성 기록 방식을 적용했다.
+
+## P8.1 제품 호출 단계 계측 인터뷰·A/B/C — 2026-12-21
+
+사용자가 P8.1을 같은 방식으로 구현하도록 위임했다. 모호성 원장은 목표를 **제품 `stream:false` 호출의 timeout 발생 경계 구분**, 제약을 기본 off·합성 자료·로컬 Ollama/loopback·원문/토큰/예외 문자열 배제·서버 HOLD/승인/POST 불변, 산출물을 [선행 OpenSpec](../openspec/changes/instrument-local-model-phases/)·허용 목록 계측·합성 HTTP 반례·실제 모델 단회·[기계 감사](../evidence/p81-phase-audit.json)로 고정했다. `httpx.Client.post`의 buffered 읽기라 read timeout은 내부 모델 생성 시점을 특정하지 못한다.
+
+| AI 관점 | 교차 관찰·결정 |
+|---|---|
+| A — 모델·게이트 | 실제 개발 3건에서 digest 조회 3/3 성공, chat read timeout 2/3, 응답·parse 성공 뒤 인용/초안 HOLD 1/3. 서로 다른 실패를 하나의 품질 후보로 묶지 않고 P8.2 반복을 요구한다. |
+| B — 호출·재현 | HTTPX connect/write/read/pool은 실패한 네트워크 작업의 분류다. digest 조회 실패는 이전처럼 unverified로 chat을 계속한다. 시도별 경계/경과와 manifest SHA를 분리해 재현성을 보존한다. |
+| C — 안전·증거 | 진단 필드 allowlist·기본 off, 악성 임의 필드 배제, 실제 샌드박스의 HOLD 승인 409·POST 0을 확인했다. 원시 run 감사도 허용 목록 밖 필드를 거부한다. |
+
+AI 역할 교차 검토이며 독립 인간 전문가 심사가 아니다. Ouroboros 인터뷰 스킬/MCP는 이 환경에서 사용할 수 없어 기존 원장 방식으로 불확실성과 중단 조건을 기록했다. 실제 정책 판단·독립 인간 정답 검토는 미결정이다. [P8.1 증거](../evidence/p81-nonstream-phase-diagnostics.md)의 단회 관측만으로 내부 생성 원인이나 P9 후보를 확정하지 않는다.

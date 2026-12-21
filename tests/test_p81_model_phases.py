@@ -208,3 +208,19 @@ def test_timeout_event_is_content_free_and_cannot_post(tmp_path, sandbox_server)
             assert conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 0
     finally:
         server.stop()
+
+
+def test_p81_run_audit_rejects_extra_diagnostic_field(tmp_path):
+    from scripts.validate_p81_run import validate
+
+    source = Path(__file__).resolve().parents[1] / "evidence/runs/p81-dev-phase-observation"
+    for name in ("manifest.json", "summary.json", "cases.jsonl"):
+        (tmp_path / name).write_bytes((source / name).read_bytes())
+    assert validate(tmp_path)["chat_timeout_kinds"] == {"read": 2}
+    rows = (tmp_path / "cases.jsonl").read_text(encoding="utf-8").splitlines()
+    changed = json.loads(rows[0])
+    changed["model_attempts"][0]["phase_diagnostic"]["secret"] = "do-not-emit"
+    rows[0] = json.dumps(changed, ensure_ascii=False)
+    (tmp_path / "cases.jsonl").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="allowlist"):
+        validate(tmp_path)
