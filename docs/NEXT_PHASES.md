@@ -1,10 +1,10 @@
-# 남은 구현 페이즈 — P8.12 개발 판별 이후
+# 남은 구현 페이즈 — P8.16 개발 관문 이후
 
 기준: 2026-12-21, P8.8 개발 비교 코드 커밋 73c227192806c76eaccb452df6826588ca266e3f. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 각 [P8.7](../openspec/changes/classify-cross-question-draft-claims/tasks.md)·[P8.8](../openspec/changes/probe-grounded-draft-development/tasks.md) tasks, 수치 원본은 [P8.7](../evidence/p87-draft-claim-scope-diagnosis.md)·[P8.8](../evidence/p88-grounded-draft-development.md)의 원시 run/감사다. 실제 Ollama 평가는 로컬에서, [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50865881922)는 별도로 수행했고 모두 성공했다.
 
 ## 현재 판정
 
-- P8.1~P8.8 개발 진단, S1 제한 로컬 신뢰 경계, D1 공개용 계약·준비 검토는 완료했다. D1의 실제 공개 서버 배포는 사용자가 보류했다.
+- P8.1~P8.16 개발 진단·후보, S1 제한 로컬 신뢰 경계, D1 공개용 계약·준비 검토는 완료했다. D1의 실제 공개 서버 배포는 사용자가 보류했다.
 - [P8.2 잠긴 합성 개발 5건×3회](../evidence/p82-repeated-product-diagnosis.md): chat read timeout 9/15, 응답 후 게이트 HOLD 6/15, 기대 티켓 0/12, 인증 POST·티켓 0.
 - [P8.3 선택 개발 5호출](../evidence/p83-product-boundary-diagnosis.md): 헤더 전 read timeout 2, 응답 후 게이트 HOLD 3, 승인·POST·티켓 0. dev-022는 P8.2의 timeout 3/3과 달리 이번에는 응답 후 스키마 HOLD였다. 이 두 실험은 서로 다른 실행 조건/반복 수의 개발 진단이며 품질 추세가 아니다.
 - [P8.4 잠긴 개발 3건×3회](../evidence/p84-server-boundary-diagnosis.md): 헤더 전 read timeout 6/9, 응답 후 스키마 HOLD 3/9. Gin 완료 행은 각 시간창에 1개였으나 요청 ID·응답 시작·모델 내부 단계가 없어 시간상 연계까지만 가능하다. 캐시/외부 부하는 미계측이다.
@@ -16,7 +16,8 @@
 - [P8.10 출력 상한 단회 진단](../evidence/p810-bounded-generation-triage.md): 768토큰 상한에서 11.6초 HTTP 200·`length` 종료·완전 JSON 실패. 사전 중단했고 제품 비교나 P9 승급 분모가 아니다.
 - [P8.11 스트리밍 완결 단회](../evidence/p811-stream-completion-diagnosis.md): 첫 내용 약 3.75초, 45초간 6,455문자 뒤에도 완전 JSON·서버 종료 없음. 사전 중단.
 - [P8.12 복수 질문 JSON Schema 단회](../evidence/p812-multi-schema-triage.md): 45.17초 헤더 전 read timeout. 사전 중단.
-- timeout 내부 위치와 두 사례의 단일 개선 대상은 미확정이다. P9 후보·새 승급 holdout·기본값 변경은 [보류](../evidence/p9-candidate-decision.md)한다. 빠른 HOLD나 검색 노출은 티켓 성공이 아니다.
+- [P8.13 질문별 직접 생성](../evidence/p813-per-question-feasibility.md)은 두 질문 완전 JSON을 각각 약 2.2초·1.9초에 얻었다. [P8.14 제품 결합](../evidence/p814-per-question-product-development.md)은 dev-021 3/3 완결, dev-023 초안 불일치 3/3이었다. [P8.15 근거 초안 지시](../evidence/p815-grounded-per-question-development.md)도 dev-023 불일치 3/3으로 실패했다.
+- [P8.16 정확 인용 초안 개발 비교](../evidence/p816-exact-quote-development.md)는 두 사례 후보 각 3/3 `PROPOSED`·질문 gold 2/2·p95 4.28초·승인/POST/티켓 0/12로 사전 개발 필요조건을 충족했다. **P9 새 holdout과 승급 수치 게이트/실측은 아직 없다.** 기본값은 off다.
 
 ## 남은 페이즈
 
@@ -31,11 +32,12 @@
 | 완료 | **P8.10 출력 상한 단회 진단** | 합성 dev-021에 상한 768토큰을 둔 직접 Ollama 호출 1회를 했다. | [경계 결과](../evidence/p810-bounded-generation-triage.md): 헤더 수신 11.6초, `length` 종료·완전 JSON 실패로 중단. |
 | 완료 | **P8.11 스트리밍 완결 경계** | 합성 dev-021의 출력 상한 없는 스트림 1회를 원문 없이 관측했다. | [결과](../evidence/p811-stream-completion-diagnosis.md): 45초 내 완전 JSON 없음. 제품 승급 보류. |
 | 완료 | **P8.12 복수 질문 JSON Schema 경계** | 같은 개발 입력의 `format`만 스키마로 바꾼 직접 요청 1회를 관측했다. | [결과](../evidence/p812-multi-schema-triage.md): 헤더 전 read timeout. 제품 승급 보류. |
-| 다음 판별 후보 | **질문별 모델 호출·서버 결합** — 미착수 | 각 질문의 작은 응답을 별도 생성해 서버가 결합하는 한 가설을 계약화한다. 결합된 초안·질문별 인용·전체 티켓 명령·전체 지연과 승인/멱등 경계를 먼저 설계한다. | 새 OpenSpec·합성 개발 반복·안전 게이트 결과. 이 후보도 완전 제품 답변을 얻기 전 P9 승급 금지. |
-| 원인별 추가 판별 뒤 | **P9 단일 후보 평가** — 보류 | 다음 개발 실험에서 확인된 한 개선 대상에 후보 한 가지만 정한다. 새 합성 holdout의 질문별 정답·중복 위험·LF SHA와 성공/안전/지연 수치 게이트를 결과 전에 고정한다. 같은 조건의 기준선/후보 짝·반복 실측 후 기본값을 결정한다. | 새 OpenSpec 사전 등록, 모델 digest·코드/프롬프트/코퍼스·자료 SHA가 있는 원시 run, 성공 전이·정답 HOLD·승인/POST/중복·timeout/p95 검산, CI. 실패·원인 미확정이면 기본 off/보류. |
+| 완료 | **P8.13~P8.15 질문별 생성·초안 지시** | 직접 완결 가능성을 확인하고 제품 결합·프롬프트 지시를 분리 평가했다. | [P8.14](../evidence/p814-per-question-product-development.md)·[P8.15](../evidence/p815-grounded-per-question-development.md): dev-023 초안 불일치가 각각 3/3 남았다. |
+| 완료 | **P8.16 정확 인용 초안 개발 관문** | 모델 선택 인용 quote를 서버가 초안으로 결합하고 원래 게이트에서 다시 검증했다. | [개발 실측](../evidence/p816-exact-quote-development.md): 두 사례 각 3/3, 질문 gold 2/2, p95 4.28초, 안전 0/12. P9 설계 시작 가능, 기본 off. |
+| 다음 | **P9 단일 후보·새 잠긴 평가** — 미착수 | P8.16 후보 구성 한 가지와 새 합성 holdout의 질문별 정답·중복 위험·LF SHA 및 성공/안전/지연 수치 게이트를 결과 전에 고정한다. 같은 조건의 기본값/후보 짝·반복 실측 후 기본값을 결정한다. | 새 OpenSpec 사전 등록, 모델 digest·코드/프롬프트/코퍼스·자료 SHA가 있는 원시 run, 성공 전이·정답 HOLD·승인/POST/중복·timeout/p95 검산, CI. 실패 시 기본 off. |
 | 별도 사용자 범위 결정 뒤 | **D1 공개 실행 서버** — 배포 보류 | [준비 검토](D1_PUBLIC_READINESS.md)의 접속 주체·호스팅·보존/운영 책임을 정하고 인증/인가·TLS·요청 제한·비밀·격리·백업/복구·품질 수용 수치를 설계/검증한다. | 공개용 OpenSpec·실제 환경 HTTP/운영/복구 결과·배포/롤백·URL 확인. 현재의 S1 로컬 모드나 GitHub Pages 카드는 공개 실행 증거가 아니다. 실고객 자료·외부 실무 시스템은 현 범위 밖이다. |
 
-다음 품질 실험은 **한 가설**을 사전 고정해야 한다. P8.8 프롬프트 후보는 개발 관문에 실패했고, 현재 Gin 로그는 내부 단계 계측을 제공하지 않는다. 다음 작업자는 실제 모델 응답을 얻으면서 인용 적용성·초안 근거를 함께 개선할 단일 개입의 가능성을 개발 자료에서 먼저 확인한다. 재현 가능한 단일 개선 대상이 확인되면 그 대상에 한정한 P9를 설계한다. P7 등 과거 공개 holdout은 후보 진단 참고만 하며 P9 승급 자료로 재사용하지 않는다.
+다음 품질 단계는 **P8.16 후보 구성 한 가지**를 새 OpenSpec과 새 합성 holdout·수치 게이트에 결과 전에 고정하는 P9다. P8.16 개발 2건과 P7 등 과거 공개 holdout을 P9 승급 분모로 재사용하지 않는다. 인용 전문 초안의 가독성, 정답 HOLD, 실제 승인 후 티켓, 지연을 새 자료에서 검증한다.
 
 ## 다음 작업자·LLM 시작 순서
 
