@@ -8,4 +8,4 @@ A(모델·게이트): 빠른 헤더가 완전 초안이나 게이트 통과를 �
 
 P9 후보·새 승급 holdout·기본값 변경은 보류한다. 다음 실험은 **종료한 단회 가설과 구분하여** 출력 완결성과 모델 내부 생성 진행을 원문 없이 판별하는 사전 계약이 필요하다. 예를 들면 스트리밍 첫/마지막 청크 시각과 완결 여부를 분리하되, 기존 `stream:false` 제품과 직접 속도 비교하지 않아야 한다. 이 제안은 아직 구현·승급 근거가 아니다.
 
-재현: `python scripts/probe_p810_generation_bound.py` (로컬 Ollama 설치·기동 필요). 출력이 달라질 수 있으므로 기존 증거를 덮어쓰지 말고 스크립트의 출력 경로를 별도 복사본으로 지정한다. 로컬 OpenSpec 구조 검증은 통과했으며 strict는 원격 CI 결과로 별도 확인한다.
+재현: `python scripts/probe_p810_generation_bound.py` (로컬 Ollama 설치·기동 필요). 스크립트는 고정 출력 경로를 사용하므로 기존 JSON을 먼저 보관해야 한다. 로컬 OpenSpec 구조 검증과 [Actions 50874753729](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50874753729)의 Python·Compose·OpenSpec strict가 통과했다. CI는 로컬 Ollama 호출을 재실행하지 않는다.
