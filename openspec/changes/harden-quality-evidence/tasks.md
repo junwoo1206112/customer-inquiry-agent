@@ -133,6 +133,8 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 ### P9 — 단일 품질 후보와 새 잠긴 평가 (P8.4/8.5 원인 증거 의존)
 
+P8.9 [질문별 검색 개발 비교](../../../evidence/p89-focused-retrieval-development.md)는 후보 6/6 read timeout, dev-021/023 각각 완결 0/3으로 사전 필요조건 2/3에 실패했다. 이 개입은 P9 후보가 아니며 새 승급 holdout·기본값 변경을 보류한다. 병렬 A/B/C 하위 에이전트는 사용 한도로 실행되지 않아 주 작업자 검산만 기록했다.
+
 P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counterfactuals/)에서 게이트 통제 실험으로 먼저 수행한다. 내용 없는 중립 초안의 가상 PASS는 P9 후보 성공 근거가 아니다.
 
 [P8.7 원래 초안 범위 진단](../classify-cross-question-draft-claims/)과 [P8.8 기존 프롬프트 개발 짝 비교](../probe-grounded-draft-development/)는 각 변경의 tasks/원시 증거를 따른다. P8.8 후보는 dev-021 완결 0/3으로 사전 2/3 필요조건에 실패했고 dev-023 HOLD 3/3은 전부 timeout이었다. 따라서 P9의 아래 미완료 체크를 승급하거나 새 holdout을 작성하지 않는다.

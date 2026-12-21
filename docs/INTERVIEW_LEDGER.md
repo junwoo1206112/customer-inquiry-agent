@@ -1,5 +1,9 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P8.9 질문별 검색 개발 판정 — 2026-12-21
+
+합성 dev-021/023의 검색 스냅샷만 바꾸면 질문별 정답 근거가 모두 노출된다는 가설을 [사전 OpenSpec](../openspec/changes/probe-question-retrieval-for-p9/)에 고정했다. [실측](../evidence/p89-focused-retrieval-development.md)은 후보 6/6 timeout, 각 사례 완결 0/3으로 관문 실패다. A(모델·게이트)는 응답 후 인용·초안 개선 미관측, B(자료·재현)는 동일 조건·질문별 gold와 과거 자료 분모 분리, C(안전·인수)는 승인·POST·티켓 0과 timeout HOLD의 해석 제한을 점검했다. 병렬 하위 에이전트 셋 모두 도구 사용 한도로 실패했으므로 이 표기는 **주 작업자의 세 관점 검산**이며 독립 검토가 아니다. 실제 정책 권위·인간 gold 검토는 여전히 미결정이고 P9·D1 실제 배포는 보류한다.
+
 ## P8.7/P8.8 인터뷰·A/B/C 교차 판정 — 2026-12-21
 
 사용자의 남은 작업 일괄 위임을 P9 시작 조건의 개발 판별로 해석했다. [P8.7 OpenSpec](../openspec/changes/classify-cross-question-draft-claims/)은 원래 초안의 민감 문장이 다른 질문의 **유효 인용과 정확히 일치하는지**를, [P8.8 OpenSpec](../openspec/changes/probe-grounded-draft-development/)은 기존 기본 off 근거 초안 프롬프트 하나로 완전 근거 노출 사례의 인용·초안 문제를 함께 줄이는지 고정했다. 합성 개발 자료·원문 없는 진단·승인/POST 차단·P7 등 기존 holdout 재사용 금지·D1 실제 배포 보류가 제약이다. Ouroboros 스킬/MCP는 이 환경에 없어 기존 모호성 원장 방식으로 기록한다.
