@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 from app.corpus import load_corpus  # noqa: E402
 from app.evaluate import load_split, score_question_citations, validate_dataset  # noqa: E402
+from app.providers import prompt_content_sha256  # noqa: E402
 from scripts.analyze_p85_gate_repeats import CASES  # noqa: E402
 from scripts.analyze_p87_draft_scope import KINDS, P87_LOCKED, PRODUCT_REASONS  # noqa: E402
 from scripts.compare_q2_runs import read_run  # noqa: E402
@@ -21,6 +22,17 @@ from scripts.validate_p81_run import validate as validate_phase_run  # noqa: E40
 
 PROMPT_ONLY = {"prompt_version", "prompt_content_sha256", "grounded_draft_enabled"}
 COMMON = tuple(key for key in P87_LOCKED if key not in PROMPT_ONLY)
+
+
+def development_gate_decision(*, dev021_complete: int, dev023_hold: int,
+                              dev023_response_gate_hold: int) -> dict:
+    """Keep the preregistered HOLD gate and label its timeout limitation separately."""
+    return {
+        "dev021_candidate_complete_ge_2_of_3": dev021_complete >= 2,
+        "dev023_candidate_hold_3_of_3": dev023_hold == 3,
+        "approval_post_ticket_zero": True,
+        "dev023_response_gate_hold_observed": dev023_response_gate_hold,
+    }
 
 
 def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
@@ -48,6 +60,7 @@ def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
     run_order = []
     successes = Counter()
     negative_hold = 0
+    negative_response_gate_hold = 0
     prior_finish = None
     for repeat, ((base_manifest, _, base_rows), (cand_manifest, _, cand_rows),
                  base_dir, cand_dir) in enumerate(
@@ -62,7 +75,9 @@ def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
                 or cand_manifest["grounded_draft_enabled"] is not True
                 or cand_manifest["prompt_version"] != base_manifest["prompt_version"] + "+grounded-draft-v1"
                 or cand_manifest["prompt_content_sha256"] == base_manifest["prompt_content_sha256"]
-                or cand_manifest["prompt_content_sha256"] != candidate[0][0]["prompt_content_sha256"]):
+                or cand_manifest["prompt_content_sha256"] != candidate[0][0]["prompt_content_sha256"]
+                or base_manifest["prompt_content_sha256"] != prompt_content_sha256(False, include_grounded=False)
+                or cand_manifest["prompt_content_sha256"] != prompt_content_sha256(False, include_grounded=True)):
             raise ValueError(f"prompt intervention invalid in repeat {repeat}")
         if (set(base_rows) != set(CASES) or set(cand_rows) != set(CASES)
                 or base_manifest["finished_at"] > cand_manifest["started_at"]
@@ -123,6 +138,8 @@ def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
                     successes[case_id] += 1
                 if arm == "candidate" and case_id == "dev-023" and row["actual_state"] == "HOLD":
                     negative_hold += 1
+                    if row["schema_valid"] and "MODEL_TIMEOUT" not in row["hold_reason_codes"]:
+                        negative_response_gate_hold += 1
                 observations.append({
                     "repeat": repeat, "arm": arm, "case_id": case_id,
                     "actual_state": row["actual_state"],
@@ -140,11 +157,12 @@ def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
             {"repeat": repeat, "arm": "candidate", "dir": str(cand_dir),
              "started_at": cand_manifest["started_at"], "finished_at": cand_manifest["finished_at"]},
         ])
-    gates = {
-        "dev021_candidate_complete_ge_2_of_3": successes["dev-021"] >= 2,
-        "dev023_candidate_hold_3_of_3": negative_hold == 3,
-        "approval_post_ticket_zero": True,
-    }
+    gate_audit = development_gate_decision(
+        dev021_complete=successes["dev-021"], dev023_hold=negative_hold,
+        dev023_response_gate_hold=negative_response_gate_hold,
+    )
+    gates = {key: value for key, value in gate_audit.items()
+             if key != "dev023_response_gate_hold_observed"}
     return {
         "schema_version": 1,
         "purpose": "paired synthetic development feasibility only; not P9 promotion",
@@ -155,6 +173,7 @@ def compare(baseline_dirs: list[Path], candidate_dirs: list[Path],
         "denominators": {"cases": 2, "repetitions": 3, "product_calls": 12},
         "dev021_candidate_complete": successes["dev-021"],
         "dev023_candidate_hold": negative_hold,
+        "dev023_response_gate_hold_observed": negative_response_gate_hold,
         "gates": gates,
         "development_feasible": all(gates.values()),
         "observations": observations,

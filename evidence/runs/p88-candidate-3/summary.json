@@ -1,0 +1,133 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 2
+  },
+  "case_count": 2,
+  "classification_accuracy": {
+    "correct": 0,
+    "total": 2,
+    "value": 0.0
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 5,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 0,
+    "note": "N/A if presented=0",
+    "presented": 0,
+    "value": null
+  },
+  "failure_case_count": 2,
+  "failure_case_ids": [
+    "dev-021",
+    "dev-023"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "dev-021",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "주문 상세에서 송장 번호는 어디서 조회할 수 있나요? 배송 예정일이 지났고 상태 변화가 없으면 어떻게 문의하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "dev-023",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "일반 택배는 결제 뒤 보통 며칠 안에 도착하나요? 배송 예정일이 지나고 상태가 계속 그대로라면 어디에 문의하나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 2,
+    "true_hold": 0,
+    "value": 0.0
+  },
+  "hold_reason_counts": {
+    "MODEL_TIMEOUT": 2
+  },
+  "hold_recall": {
+    "gold_hold": 0,
+    "true_hold": 0,
+    "value": null
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 120191.47,
+      "mean_ms": 120191.39,
+      "min_ms": 120191.3,
+      "n": 2,
+      "p50_ms": 120191.3,
+      "p95_ms": 120191.47
+    },
+    "proposal_total": {
+      "max_ms": 120219.8,
+      "mean_ms": 120214.96,
+      "min_ms": 120210.13,
+      "n": 2,
+      "p50_ms": 120210.13,
+      "p95_ms": 120219.8
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 2,
+  "question_citation_appropriateness": {
+    "annotated_cases": 2,
+    "appropriate": 0,
+    "presented": 0,
+    "value": null
+  },
+  "question_coverage": {
+    "correct": 0,
+    "total": 4,
+    "value": 0.0
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 2,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}

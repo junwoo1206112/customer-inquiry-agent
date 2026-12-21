@@ -135,6 +135,8 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 
 P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counterfactuals/)에서 게이트 통제 실험으로 먼저 수행한다. 내용 없는 중립 초안의 가상 PASS는 P9 후보 성공 근거가 아니다.
 
+[P8.7 원래 초안 범위 진단](../classify-cross-question-draft-claims/)과 [P8.8 기존 프롬프트 개발 짝 비교](../probe-grounded-draft-development/)는 각 변경의 tasks/원시 증거를 따른다. P8.8 후보는 dev-021 완결 0/3으로 사전 2/3 필요조건에 실패했고 dev-023 HOLD 3/3은 전부 timeout이었다. 따라서 P9의 아래 미완료 체크를 승급하거나 새 holdout을 작성하지 않는다.
+
 - [ ] P8의 확인된 원인에 맞춰 후보 한 가지와 실패 시 기본 off, 안전·전체/복수 질문 성공·지연/타임아웃의 수치 게이트를 **실제 후보 run 전** 새 OpenSpec spec·design·tasks에 고정한다.
 - [ ] 새 합성 holdout의 질문별 정답·출처·LF SHA·ID/원문/정책 주제 중복을 잠그고, 독립 인간 주석 검토 여부를 밝힌다. 기존 공개 holdout은 승급에 재사용하지 않는다.
 - [ ] 같은 commit/code SHA·모델 digest·프롬프트·코퍼스·장치·샌드박스에서 기준선/후보 짝과 반복 run을 수집해 성공 전이, HOLD/승인/POST/중복, 타임아웃·p95를 검산한다.

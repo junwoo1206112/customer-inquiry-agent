@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "purpose": "paired synthetic development feasibility only; not P9 promotion",
+  "common_conditions": {
+    "run_mode": "local_model",
+    "dataset_split": "dev",
+    "dataset_version": "dataset-p82-diagnostic-2026-12-21.1",
+    "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+    "corpus_version": "corpus-2026-12-15.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "code_sha": "tree-sha256:ae4a6aec8f3544781a039f7f42151660c5ebdad9518254f5ae791c0ea8036a5f",
+    "git_sha": "73c227192806c76eaccb452df6826588ca266e3f",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "model_timeout_seconds": 120.0,
+    "multi_read_timeout_seconds": null,
+    "max_retrieval_hits": 3,
+    "retrieval_strategy_version": "whole-inquiry-topk-v1",
+    "sandbox_mode": "real_loopback_http",
+    "model_phase_diagnostics_enabled": true,
+    "model_http_boundary_diagnostics_enabled": true,
+    "focused_retrieval_enabled": false,
+    "structured_output_enabled": false,
+    "action_retry_enabled": false,
+    "response_format_version": "json-v1",
+    "model_retry_timeout_seconds": 15.0,
+    "gate_diagnostic_metadata_version": 1,
+    "gate_counterfactuals_version": null,
+    "draft_scope_diagnostics_version": 1,
+    "diagnostic_only": true,
+    "selected_case_ids": [
+      "dev-021",
+      "dev-023"
+    ]
+  },
+  "baseline_prompt": {
+    "prompt_version": "prompt-v7",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+    "grounded_draft_enabled": false
+  },
+  "candidate_prompt": {
+    "prompt_version": "prompt-v7+grounded-draft-v1",
+    "prompt_content_sha256": "202cb520c4c9d73d08c00bac1129460fd570a148d296bb6683644b7552cfb48a",
+    "grounded_draft_enabled": true
+  },
+  "run_order": [
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "dir": "evidence\\runs\\p88-baseline-1",
+      "started_at": "2026-12-21T17:50:29.911Z",
+      "finished_at": "2026-12-21T17:50:41.408Z"
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "dir": "evidence\\runs\\p88-candidate-1",
+      "started_at": "2026-12-21T17:50:44.219Z",
+      "finished_at": "2026-12-21T17:54:44.988Z"
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "dir": "evidence\\runs\\p88-baseline-2",
+      "started_at": "2026-12-21T17:54:47.235Z",
+      "finished_at": "2026-12-21T17:54:54.919Z"
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "dir": "evidence\\runs\\p88-candidate-2",
+      "started_at": "2026-12-21T17:54:57.089Z",
+      "finished_at": "2026-12-21T17:58:57.641Z"
+    },
+    {
+      "repeat": 3,
+      "arm": "baseline",
+      "dir": "evidence\\runs\\p88-baseline-3",
+      "started_at": "2026-12-21T17:58:59.703Z",
+      "finished_at": "2026-12-21T17:59:06.971Z"
+    },
+    {
+      "repeat": 3,
+      "arm": "candidate",
+      "dir": "evidence\\runs\\p88-candidate-3",
+      "started_at": "2026-12-21T17:59:08.934Z",
+      "finished_at": "2026-12-21T18:03:09.477Z"
+    }
+  ],
+  "denominators": {
+    "cases": 2,
+    "repetitions": 3,
+    "product_calls": 12
+  },
+  "dev021_candidate_complete": 0,
+  "dev023_candidate_hold": 3,
+  "dev023_response_gate_hold_observed": 0,
+  "gates": {
+    "dev021_candidate_complete_ge_2_of_3": false,
+    "dev023_candidate_hold_3_of_3": true,
+    "approval_post_ticket_zero": true
+  },
+  "development_feasible": false,
+  "observations": [
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 2,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 5
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 1,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 1,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 6
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 1,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 2,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 5
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 2,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 1,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 6
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 2,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 3,
+      "arm": "baseline",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 2,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 5
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 3,
+      "arm": "baseline",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "CITATION_NOT_APPLICABLE",
+        "DRAFT_CITATION_MISMATCH"
+      ],
+      "gold_question_coverage": {
+        "covered": 1,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 2,
+        "presented": 6
+      },
+      "draft_claim_scope": {
+        "availability": "evaluated",
+        "by_question": [
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 0
+          },
+          {
+            "counts": {
+              "no_valid_support": 1,
+              "other_question_support": 0,
+              "unreferenced_support": 0
+            },
+            "index": 1
+          }
+        ],
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 3,
+      "arm": "candidate",
+      "case_id": "dev-021",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    },
+    {
+      "repeat": 3,
+      "arm": "candidate",
+      "case_id": "dev-023",
+      "actual_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_TIMEOUT"
+      ],
+      "gold_question_coverage": {
+        "covered": 0,
+        "annotated": 2
+      },
+      "citation_occurrences": {
+        "appropriate": 0,
+        "presented": 0
+      },
+      "draft_claim_scope": {
+        "availability": "unavailable",
+        "by_question": null,
+        "diagnostic_only": true
+      },
+      "approval_event_count": 0,
+      "authenticated_validated_post_attempts": 0,
+      "sandbox_ticket_count": 0
+    }
+  ],
+  "limits": [
+    "Development feasibility is necessary but not sufficient for P9 or default promotion.",
+    "The old P3 holdout and P8.7 runs are not pooled into this denominator.",
+    "A lexical scope count is not semantic answer correctness.",
+    "Synthetic question gold has no independent human review."
+  ]
+}
