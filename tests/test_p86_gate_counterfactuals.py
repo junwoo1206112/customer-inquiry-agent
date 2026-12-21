@@ -9,6 +9,7 @@ from dataclasses import replace
 import pytest
 
 from app.corpus import RetrievalHit, load_corpus
+from app.evaluate import should_auto_approve_evaluation
 from app.gate import evaluate_proposal
 from app.gate_counterfactuals import diagnose_gate_counterfactuals
 from tests.conftest import CORPUS_SRC, valid_response
@@ -78,3 +79,15 @@ def test_unavailable_and_mismatched_baseline_fail_closed():
             actual_reason_codes=[], inquiry_text=question, questions=[question],
             hits=hits, corpus=corpus,
         )
+
+
+def test_diagnostic_mode_suppresses_auto_approval_even_on_product_pass():
+    assert should_auto_approve_evaluation(
+        expected_state="PROPOSED", actual_state="PROPOSED", diagnose_counterfactuals=False,
+    ) is True
+    assert should_auto_approve_evaluation(
+        expected_state="PROPOSED", actual_state="PROPOSED", diagnose_counterfactuals=True,
+    ) is False
+    assert should_auto_approve_evaluation(
+        expected_state="PROPOSED", actual_state="HOLD", diagnose_counterfactuals=True,
+    ) is False

@@ -1671,6 +1671,13 @@ def diagnostic_draft_mismatch_kinds(reasons: list[dict[str, Any]]) -> list[dict[
     ]
 
 
+def should_auto_approve_evaluation(*, expected_state: str, actual_state: str,
+                                   diagnose_counterfactuals: bool) -> bool:
+    """Diagnostic replay never creates an approval, even on a real PASS proposal."""
+    return (not diagnose_counterfactuals and expected_state == "PROPOSED"
+            and actual_state == "PROPOSED")
+
+
 def run_local_model_evaluation(
     settings: Settings,
     output_dir: Path | str,
@@ -1842,8 +1849,10 @@ def run_local_model_evaluation(
                 )
                 if resolved_ref in allowed_refs and enriched.get("valid") is True:
                     appropriate_citations += 1
-            if (not diagnose_counterfactuals and row["expected_state"] == "PROPOSED"
-                    and actual_state == "PROPOSED"):
+            if should_auto_approve_evaluation(
+                expected_state=row["expected_state"], actual_state=actual_state,
+                diagnose_counterfactuals=diagnose_counterfactuals,
+            ):
                 hash_value = proposal["hash"]
                 approve_response = client.post(
                     f"/inquiries/{inquiry_id}/review",

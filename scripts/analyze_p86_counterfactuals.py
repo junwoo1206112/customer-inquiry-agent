@@ -19,6 +19,10 @@ from scripts.compare_q2_runs import read_run  # noqa: E402
 from scripts.validate_p81_run import validate as validate_phase_run  # noqa: E402
 
 VARIANTS = {"citation_pruned", "neutral_draft", "both"}
+P86_LOCKED = LOCKED + (
+    "model_retry_timeout_seconds", "gate_diagnostic_metadata_version",
+    "gate_counterfactuals_version", "diagnostic_only", "selected_case_ids",
+)
 REASONS = {
     "INSTRUCTION_IN_INPUT", "POLICY_CONFLICT", "SCHEMA_INVALID", "CITATION_UNKNOWN",
     "CITATION_NOT_APPLICABLE", "CITATION_QUOTE_MISMATCH", "CITATION_VERSION_MISMATCH",
@@ -51,7 +55,7 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
     control_passes: Counter[str] = Counter()
     for repeat, ((manifest, _summary, rows), path) in enumerate(zip(runs, run_dirs, strict=True), 1):
         validate_phase_run(path)
-        if any(manifest.get(key) != reference.get(key) for key in LOCKED):
+        if any(manifest.get(key) != reference.get(key) for key in P86_LOCKED):
             raise ValueError(f"locked model/run conditions changed in repeat {repeat}")
         if manifest.get("selected_case_ids") != list(CASES) or set(rows) != set(CASES):
             raise ValueError(f"selected cases changed in repeat {repeat}")
@@ -109,7 +113,7 @@ def analyze(run_dirs: list[Path], dataset_dir: Path, corpus_dir: Path) -> dict:
     return {
         "schema_version": 1,
         "purpose": "synthetic development gate diagnosis; no answer or P9 promotion",
-        "locked_conditions": {key: reference.get(key) for key in LOCKED},
+        "locked_conditions": {key: reference.get(key) for key in P86_LOCKED},
         "gate_counterfactuals_version": 1,
         "run_order": [{"repeat": index, "run_dir": str(path),
                        "started_at": manifest["started_at"], "finished_at": manifest["finished_at"]}
