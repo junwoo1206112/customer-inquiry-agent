@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "P8.11 one-call streaming boundary diagnosis, not product or P9 evidence",
+  "case_id": "dev-021",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "git_sha": "ce3df2e4b00dfd18bbb504dc76dd478e6147ae16",
+  "code_sha": "tree-sha256:fd12b85ea265b866371f7626b9fb80aceca3aef26a56f2d910ef26bb3b1933c2",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "machine": "AMD64"
+  },
+  "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "retrieval_strategy": "question-top1-v1",
+  "sections": [
+    "tracking",
+    "delay"
+  ],
+  "seed": 42,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "wall_read_limit_seconds": 45.0,
+  "max_content_bytes": 65536,
+  "http_status": 200,
+  "first_event_ms": 3750.0,
+  "first_content_ms": 3750.0,
+  "first_object_open_ms": 3750.0,
+  "first_complete_json_ms": null,
+  "done_ms": null,
+  "done_reason": null,
+  "eval_count": null,
+  "event_count": 4762,
+  "content_characters": 6455,
+  "whitespace_characters": 829,
+  "elapsed_ms": 45000.0,
+  "error_kind": "wall_limit"
+}

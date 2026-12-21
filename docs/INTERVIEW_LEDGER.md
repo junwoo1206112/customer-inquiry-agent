@@ -1,5 +1,13 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P8.12 복수 질문 JSON Schema 판별 — 2026-12-21
+
+[단회 실측](../evidence/p812-multi-schema-triage.md)은 헤더 전 45초 read timeout으로 사전 중단했다. A는 인용·초안·명령 미관측, B는 단회·다른 제한의 비교 불가, C는 직접 모델 요청과 제품 게이트/승인 경계 분리를 검산했다. 이는 주 작업자의 역할별 점검이며 독립 전문가 검토가 아니다. P9와 공개 실행 서버는 보류한다.
+
+## P8.11 스트리밍 완결 판별 — 2026-12-21
+
+[사전 계약](../openspec/changes/diagnose-streamed-json-completion/)의 단회 실측은 첫 내용 3.75초 뒤 45초 내 완전 JSON·서버 완료가 없었다. [증거](../evidence/p811-stream-completion-diagnosis.md). A는 첫 토큰과 답변 완결을, B는 비스트리밍·상한 진단과의 조건 차이를, C는 직접 모델 호출과 제품 게이트·승인 경계를 분리했다. 이는 주 작업자의 세 관점 검산이며 독립 전문가 심사가 아니다. 완전 답변을 얻지 못해 P9는 보류한다.
+
 ## P8.10 출력 상한 단회 진단 — 2026-12-21
 
 [사전 계약](../openspec/changes/probe-bounded-generation/)의 `num_predict=768` 1호출은 [11.6초 응답 후 완전 JSON 실패](../evidence/p810-bounded-generation-triage.md)로 중단했다. A 관점은 헤더 응답과 답변 완결을 분리, B 관점은 다른 read 제한·단회·동일 digest 자체 미검증, C 관점은 제품 게이트/승인/티켓 미실행을 한계로 기록한다. 병렬 A/B/C 에이전트는 도구 사용 한도로 실패했고 이 검산은 주 작업자의 역할별 점검이다. 정책·인간 gold·내부 지연 위치는 미결정이며 P9는 보류한다.

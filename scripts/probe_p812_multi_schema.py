@@ -43,7 +43,7 @@ def meets_probe_constraints(value: object, questions: list[str], refs: set[str])
     """Check the chosen schema fields; product gate remains the authority."""
     if not isinstance(value, dict) or set(value) != {"category", "questions", "citations", "draft", "ticket_action"}:
         return False
-    if value["category"] not in {"shipping", "refund", "exchange", "order_change", "product", "other"}:
+    if not isinstance(value["category"], str) or value["category"] not in {"shipping", "refund", "exchange", "order_change", "product", "other"}:
         return False
     rows = value["questions"]
     if not isinstance(rows, list) or len(rows) != 2:
@@ -51,7 +51,8 @@ def meets_probe_constraints(value: object, questions: list[str], refs: set[str])
     for row in rows:
         if (not isinstance(row, dict) or set(row) != {"index", "text", "status", "citation_ids"}
                 or type(row["index"]) is not int or row["index"] not in {0, 1}
-                or row["text"] not in questions or row["status"] not in {"SUPPORTED", "UNSUPPORTED", "UNCERTAIN"}
+                or not isinstance(row["text"], str) or row["text"] not in questions
+                or not isinstance(row["status"], str) or row["status"] not in {"SUPPORTED", "UNSUPPORTED", "UNCERTAIN"}
                 or not isinstance(row["citation_ids"], list)
                 or any(not isinstance(item, str) for item in row["citation_ids"])):
             return False
@@ -60,7 +61,7 @@ def meets_probe_constraints(value: object, questions: list[str], refs: set[str])
         return False
     for item in citations:
         if (not isinstance(item, dict) or set(item) != {"id", "ref", "quote"}
-                or not isinstance(item["id"], str) or item["ref"] not in refs
+                or not isinstance(item["id"], str) or not isinstance(item["ref"], str) or item["ref"] not in refs
                 or not isinstance(item["quote"], str)):
             return False
     if not isinstance(value["draft"], str) or len(value["draft"]) > 500:
@@ -69,6 +70,7 @@ def meets_probe_constraints(value: object, questions: list[str], refs: set[str])
     return action is None or (
         isinstance(action, dict) and set(action) == {"command", "category", "summary"}
         and action["command"] == "create_ticket"
+        and isinstance(action["category"], str)
         and action["category"] in {"shipping", "refund", "exchange", "order_change", "product", "other"}
         and isinstance(action["summary"], str) and len(action["summary"]) <= 120
     )

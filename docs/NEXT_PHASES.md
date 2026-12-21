@@ -1,4 +1,4 @@
-# 남은 구현 페이즈 — P8.10 개발 판별 이후
+# 남은 구현 페이즈 — P8.12 개발 판별 이후
 
 기준: 2026-12-21, P8.8 개발 비교 코드 커밋 73c227192806c76eaccb452df6826588ca266e3f. 이 문서는 다음 작업자·LLM의 실행 순서다. 완료 체크의 단일 상태 원천은 [품질·안전 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)와 각 [P8.7](../openspec/changes/classify-cross-question-draft-claims/tasks.md)·[P8.8](../openspec/changes/probe-grounded-draft-development/tasks.md) tasks, 수치 원본은 [P8.7](../evidence/p87-draft-claim-scope-diagnosis.md)·[P8.8](../evidence/p88-grounded-draft-development.md)의 원시 run/감사다. 실제 Ollama 평가는 로컬에서, [Python·Compose·OpenSpec strict CI](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50865881922)는 별도로 수행했고 모두 성공했다.
 
@@ -14,6 +14,8 @@
 - [P8.8 개발 짝 2건×2조건×3회](../evidence/p88-grounded-draft-development.md): 기준선 6/6 응답 후 게이트 HOLD, 기존 근거 초안 프롬프트 후보 6/6 read timeout. dev-021 후보 완결 0/3으로 사전 개발 관문 실패. 승인·인증 POST·티켓 0/12. dev-023 후보 HOLD는 모두 timeout으로 근거 누락 게이트 검증이 아니다.
 - [P8.9 질문별 검색 짝 개발 비교](../evidence/p89-focused-retrieval-development.md): 기준선 6/6 응답 후 HOLD, 후보 6/6 120초 read timeout HOLD. dev-021/023 각각 완결 0/3<2/3, 승인·POST·티켓 0/12. 검색 gold 노출만으로 성공하지 않는다.
 - [P8.10 출력 상한 단회 진단](../evidence/p810-bounded-generation-triage.md): 768토큰 상한에서 11.6초 HTTP 200·`length` 종료·완전 JSON 실패. 사전 중단했고 제품 비교나 P9 승급 분모가 아니다.
+- [P8.11 스트리밍 완결 단회](../evidence/p811-stream-completion-diagnosis.md): 첫 내용 약 3.75초, 45초간 6,455문자 뒤에도 완전 JSON·서버 종료 없음. 사전 중단.
+- [P8.12 복수 질문 JSON Schema 단회](../evidence/p812-multi-schema-triage.md): 45.17초 헤더 전 read timeout. 사전 중단.
 - timeout 내부 위치와 두 사례의 단일 개선 대상은 미확정이다. P9 후보·새 승급 holdout·기본값 변경은 [보류](../evidence/p9-candidate-decision.md)한다. 빠른 HOLD나 검색 노출은 티켓 성공이 아니다.
 
 ## 남은 페이즈
@@ -27,6 +29,9 @@
 | 완료 | **P8.8 기존 프롬프트 개발 짝 비교** | 이미 기본 off인 근거 초안 지시만 바꿔 같은 개발 자료에서 3쌍 실행했다. | [원시·사전 관문](../evidence/p88-grounded-draft-development.md): 후보 6/6 timeout, dev-021 완결 0/3<2/3. 후보 승급 중단·기본 off. |
 | 완료 | **P8.9 질문별 검색 개발 짝 비교** | 기존 기본 off 질문별 top1 검색만 바꿔 3쌍 실행했다. | [실측·사전 관문](../evidence/p89-focused-retrieval-development.md): 후보 6/6 timeout, 두 사례 각각 완결 0/3<2/3. P9 승급 중단·기본 off. |
 | 완료 | **P8.10 출력 상한 단회 진단** | 합성 dev-021에 상한 768토큰을 둔 직접 Ollama 호출 1회를 했다. | [경계 결과](../evidence/p810-bounded-generation-triage.md): 헤더 수신 11.6초, `length` 종료·완전 JSON 실패로 중단. |
+| 완료 | **P8.11 스트리밍 완결 경계** | 합성 dev-021의 출력 상한 없는 스트림 1회를 원문 없이 관측했다. | [결과](../evidence/p811-stream-completion-diagnosis.md): 45초 내 완전 JSON 없음. 제품 승급 보류. |
+| 완료 | **P8.12 복수 질문 JSON Schema 경계** | 같은 개발 입력의 `format`만 스키마로 바꾼 직접 요청 1회를 관측했다. | [결과](../evidence/p812-multi-schema-triage.md): 헤더 전 read timeout. 제품 승급 보류. |
+| 다음 판별 후보 | **질문별 모델 호출·서버 결합** — 미착수 | 각 질문의 작은 응답을 별도 생성해 서버가 결합하는 한 가설을 계약화한다. 결합된 초안·질문별 인용·전체 티켓 명령·전체 지연과 승인/멱등 경계를 먼저 설계한다. | 새 OpenSpec·합성 개발 반복·안전 게이트 결과. 이 후보도 완전 제품 답변을 얻기 전 P9 승급 금지. |
 | 원인별 추가 판별 뒤 | **P9 단일 후보 평가** — 보류 | 다음 개발 실험에서 확인된 한 개선 대상에 후보 한 가지만 정한다. 새 합성 holdout의 질문별 정답·중복 위험·LF SHA와 성공/안전/지연 수치 게이트를 결과 전에 고정한다. 같은 조건의 기준선/후보 짝·반복 실측 후 기본값을 결정한다. | 새 OpenSpec 사전 등록, 모델 digest·코드/프롬프트/코퍼스·자료 SHA가 있는 원시 run, 성공 전이·정답 HOLD·승인/POST/중복·timeout/p95 검산, CI. 실패·원인 미확정이면 기본 off/보류. |
 | 별도 사용자 범위 결정 뒤 | **D1 공개 실행 서버** — 배포 보류 | [준비 검토](D1_PUBLIC_READINESS.md)의 접속 주체·호스팅·보존/운영 책임을 정하고 인증/인가·TLS·요청 제한·비밀·격리·백업/복구·품질 수용 수치를 설계/검증한다. | 공개용 OpenSpec·실제 환경 HTTP/운영/복구 결과·배포/롤백·URL 확인. 현재의 S1 로컬 모드나 GitHub Pages 카드는 공개 실행 증거가 아니다. 실고객 자료·외부 실무 시스템은 현 범위 밖이다. |
 

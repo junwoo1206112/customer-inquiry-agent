@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "P8.12 one-call schema triage, not P9 evidence",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "git_sha": "0ddd231ee66963a2021268070e455e45258e13ba",
+  "code_sha": "tree-sha256:cb63407c0a7d66a8a2f1c95a873a1bc777b6e44ad09287188796a0d7a53abb15",
+  "dataset_sha256": "509fb554ebf6ff273f618f5d8544112a76ac9217e6fa38e37caa69d574cc4e53",
+  "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "response_schema_sha256": "ab637c7f41c01a68f486b0ae0a44d7562ece40b19b6ea098ad300b89d2e9bd05",
+  "case_id": "dev-021",
+  "retrieval_strategy": "question-top1-v1",
+  "sections": [
+    "tracking",
+    "delay"
+  ],
+  "seed": 42,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "read_timeout_seconds": 45,
+  "http_status": null,
+  "elapsed_ms": 45172.0,
+  "done_reason": null,
+  "eval_count": null,
+  "json_object_parsed": false,
+  "schema_constraints_met": false,
+  "error_kind": "read_timeout"
+}

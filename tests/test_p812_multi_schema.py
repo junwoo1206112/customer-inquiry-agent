@@ -11,3 +11,4 @@ def test_probe_constraints_reject_missing_and_oversize():
     assert meets_probe_constraints(value, ["q1", "q2"], {"D1", "D2"})
     assert not meets_probe_constraints({**value, "draft": "x" * 501}, ["q1", "q2"], {"D1", "D2"})
     assert not meets_probe_constraints({**value, "citations": [] , "unexpected": True}, ["q1", "q2"], {"D1", "D2"})
+    assert not meets_probe_constraints({**value, "category": []}, ["q1", "q2"], {"D1", "D2"})

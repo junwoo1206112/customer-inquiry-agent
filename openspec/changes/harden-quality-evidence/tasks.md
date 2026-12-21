@@ -137,6 +137,8 @@ P8.9 [질문별 검색 개발 비교](../../../evidence/p89-focused-retrieval-de
 
 P8.10 [출력 상한 단회 진단](../../../evidence/p810-bounded-generation-triage.md)은 11.6초에 응답했지만 768토큰 `length` 종료로 완전 JSON이 아니어서 사전 중단했다. 직접 모델 호출 1회는 제품 제안·안전·P9 품질 후보의 근거가 아니다.
 
+P8.11 [스트리밍 완결 단회](../../../evidence/p811-stream-completion-diagnosis.md)는 첫 내용 3.75초에도 45초 내 완전 JSON·서버 종료가 없었고, P8.12 [복수 질문 JSON Schema 단회](../../../evidence/p812-multi-schema-triage.md)는 헤더 전 45초 read timeout이었다. 두 직접 모델 진단 모두 제품 게이트를 통과한 답변/티켓 근거가 아니므로 P9는 보류한다. 다음 후보는 질문별 호출·서버 결합의 전체 계약/안전/지연을 사전 설계하는 것이다.
+
 P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counterfactuals/)에서 게이트 통제 실험으로 먼저 수행한다. 내용 없는 중립 초안의 가상 PASS는 P9 후보 성공 근거가 아니다.
 
 [P8.7 원래 초안 범위 진단](../classify-cross-question-draft-claims/)과 [P8.8 기존 프롬프트 개발 짝 비교](../probe-grounded-draft-development/)는 각 변경의 tasks/원시 증거를 따른다. P8.8 후보는 dev-021 완결 0/3으로 사전 2/3 필요조건에 실패했고 dev-023 HOLD 3/3은 전부 timeout이었다. 따라서 P9의 아래 미완료 체크를 승급하거나 새 holdout을 작성하지 않는다.
