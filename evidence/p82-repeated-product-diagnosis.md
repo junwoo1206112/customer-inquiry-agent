@@ -41,3 +41,5 @@ python scripts/analyze_p82_repeats.py evidence/runs/p82-recheck-1 evidence/runs/
 | C — 안전·해석 | 원시 15행과 요약/DB 감사의 티켓·POST 0을 대조했다. `ReadTimeout`은 내부 생성 원인이 아니며 HOLD를 성공으로 세지 않는다. 다중 독립 실패와 위치 미확정으로 P9 사전 후보/새 holdout을 만들지 않는다. |
 
 A/B/C는 AI 역할 교차 검토이며 독립 인간 전문가 심사가 아니다. Ouroboros 스킬/MCP가 이 환경에서 사용 불가하여 [인터뷰 원장](../docs/INTERVIEW_LEDGER.md)에 모호성·판정 조건을 기록했다. **단일 개선 대상은 확정되지 않았고 P9는 보류**한다. 다음 판별은 제품과 동일한 입력/옵션에서 격리된 Ollama 서버 처리/전송 시각을 관측하고, 별도로 `dev-021`·`dev-023`의 검색 근거·인용/초안/명령 실패를 분리하는 개발 실험이다. 어떤 후보도 새 holdout과 수치 게이트를 결과 전에 고정하기 전에는 승급하지 않는다.
+
+`python -m pytest -q`, `python -m ruff check .`, 자료/반복 감사, OpenSpec 구조 검사, Compose 로컬 노출 검사가 통과했다. 증거·구현 커밋 `3390841f4e8061a06b97787807c1307b18c5a599`의 [Actions run 50733274409](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50733274409)는 Python 전체 테스트·Compose 노출·OpenSpec CLI 2.4.1 strict 성공이다. 원격 CI는 실제 Ollama 15호출을 재실행하지 않으며 위 원시 run과 분리해 확인한다.

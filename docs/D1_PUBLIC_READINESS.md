@@ -13,3 +13,5 @@
 | 실제 공개 배포 | 사용자 요청으로 보류 | 위 관문 통과 후 별도 호스트/운영 결정과 배포·롤백·공개 URL 확인 |
 
 계약의 구조/엄격 검사는 `python scripts/validate_openspec.py`와 원격 OpenSpec CLI strict CI로 확인한다. `python scripts/check_local_exposure.py`는 gateway `127.0.0.1:8000`만 게시·샌드박스 미게시, `docker compose config --quiet`는 exit 0이었다. S1 합성 HTTP 반례는 [S1 증거](../evidence/s1-local-trust-boundary.md)를 따른다. 이 검증은 공개 서버의 외부 HTTP·운영 복구·품질 수용 시험을 대체하지 않는다. **D1 준비 판정은 현재 보류이며 공개 배포 완료 체크박스는 비어 있다.**
+
+[Actions run 50733274409](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50733274409)는 D1 OpenSpec strict·Python/Compose 로컬 검사를 통과했다. 공개 HTTP/운영/품질 관문과 배포는 실행하지 않았다.
