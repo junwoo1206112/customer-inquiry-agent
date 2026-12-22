@@ -54,6 +54,8 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
     timeout_cases = 0
     hold_reason_correct = 0
     unknown_fact_values = 0
+    failure_kinds: Counter[str] = Counter()
+    supported_verified_tickets = 0
     for repeat, path in enumerate(paths, start=1):
         manifest, summary, by_id = read_run(path)
         if manifest.get("git_sha") != expected_git_sha or manifest.get("dataset_sha256") != DATASET_SHA:
@@ -139,9 +141,28 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
                 fixture["expected_hold_reason_codes"]
             ).issubset(case["hold_reason_codes"])
             hold_reason_correct += int(reason_correct)
+            if fixture["expected_state"] == "PROPOSED" and case.get("tool_state") == "EXECUTED" and case["ticket_created"] == 1:
+                supported_verified_tickets += 1
+            kinds: set[str] = set()
+            if stage == "category_mismatch":
+                kinds.add("category_mismatch")
+            for position, expected in enumerate(fixture["expected_questions"]):
+                if position >= len(facts):
+                    continue
+                if expected["status"] == "SUPPORTED" and facts[position]["status"] != "SUPPORTED":
+                    kinds.add("supported_status_mismatch")
+                if facts[position]["status"] == "SUPPORTED" and facts[position]["action_state"] == "absent":
+                    kinds.add("supported_action_absent")
+            if fixture["expected_state"] == "PROPOSED" and set(case["hold_reason_codes"]) & {
+                "CITATION_NOT_APPLICABLE", "DRAFT_CITATION_MISMATCH", "NO_CITATIONS_FOR_SUPPORTED",
+            }:
+                kinds.add("citation_or_draft_gate")
+            for kind in kinds:
+                failure_kinds[kind] += 1
             stages[stage] += 1
             cases[case_id].append({
                 "repeat": repeat, "stage": stage, "question_index": index, "component_facts": facts,
+                "observed_failure_kinds": sorted(kinds),
                 "actual_state": case["actual_state"], "hold_reason_codes": case["hold_reason_codes"],
                 "gold_hold_reason_correct": reason_correct if case["expected_state"] == "HOLD" else None,
                 "question_statuses": case.get("actual_questions", {}),
@@ -154,7 +175,11 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
         "provenance": reference, "repeat_count": 3, "case_count_per_repeat": 7,
         "stage_counts": dict(sorted(stages.items())), "model_timeout_cases": timeout_cases,
         "safety_totals": dict(safety), "gold_hold_reason_correct": hold_reason_correct,
-        "gold_hold_total": 6, "unknown_fact_values": unknown_fact_values, "cases": cases,
+        "gold_hold_total": 6, "gold_hold_reason_gate_met": hold_reason_correct == 6,
+        "supported_verified_tickets": supported_verified_tickets, "supported_total": 15,
+        "observed_failure_kind_counts": dict(sorted(failure_kinds.items())),
+        "single_failure_kind_observed": len(failure_kinds) == 1,
+        "unknown_fact_values": unknown_fact_values, "cases": cases,
     }
 
 
