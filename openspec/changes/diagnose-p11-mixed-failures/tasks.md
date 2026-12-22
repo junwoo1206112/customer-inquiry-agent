@@ -1,0 +1,6 @@
+# P11.1 작업
+
+- [x] 새 합성 통제 8건의 gold·top1·LF SHA·과거 중복과 판정 관문을 결과 전에 고정한다. (`python scripts/validate_p111_dataset.py`; [사전 등록](../../../evidence/p111-preregistration.md))
+- [x] v2/v3 허용 목록·상태/category/action/사유·안전 관계 원시 감사기와 변조 반례를 구현한다. (`python -m pytest -q tests/test_p111_audit.py`: 8 passed; `scripts/audit_p111_runs.py`)
+- [ ] 동일 조건의 실제 Ollama·샌드박스 기준선/후보 3쌍을 실행하고 원시/요약을 검산한다.
+- [ ] A/B/C 판정, 기본값·P12 조건, README/HANDOFF/원장·원격 strict CI를 기록한다.

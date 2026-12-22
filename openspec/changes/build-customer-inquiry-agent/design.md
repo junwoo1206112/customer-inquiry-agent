@@ -239,6 +239,8 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 
 ## 12. 검증 추적
 
+P11.1은 [새 혼합 실패 진단](../diagnose-p11-mixed-failures/design.md)에 따라 질문별 상태 오판, action 누락, category 충돌과 최종 HOLD 사유를 별도 개발 자료에서 검산한다. 제품 동작·기본값은 변경하지 않고 P12 승급 근거로 쓰지 않는다.
+
 P11 국소 후보는 [별도 설계](../repair-supported-component-action/design.md)의 지원 하위 action 누락만 재제안한다. 독립 상태·범주·인용 실패는 그대로 HOLD이며 개발 관문은 P12 승급 근거가 아니다.
 
 요구사항 CI-01~CI-06은 `tests/`의 테스트 이름과 `docs/HANDOFF.md`의 실행 명령·결과 파일에 연결한다. OpenSpec CLI strict 검증 결과와 실제 모델·샌드박스 평가 결과를 별도로 기록한다. 결과 없는 체크박스는 완료로 표시하지 않는다.
