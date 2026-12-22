@@ -99,6 +99,7 @@ def compose_question_proposals(
     summaries: list[str] = []
     all_supported = True
     supported_category: str | None = None
+    validated_components: list[ModelProposal] = []
     for index, (raw, question, hit) in enumerate(zip(components, questions, hits, strict=True)):
         try:
             proposal = ModelProposal.model_validate(raw)
@@ -108,15 +109,14 @@ def compose_question_proposals(
                 or proposal.questions[0].text != question):
             raise CompositionError("question_coverage", "single question coverage mismatch", index)
         item = proposal.questions[0]
-        if unsupported_category_hold and item.status == "UNSUPPORTED":
-            if item.citation_ids or proposal.citations or proposal.ticket_action is not None:
-                raise CompositionError("citation_contract", "unsupported component carries evidence or action", index)
-        else:
-            categories.add(proposal.category)
-            if len(categories) != 1:
-                raise CompositionError("category_mismatch", "question categories differ", index)
-            if item.status == "SUPPORTED":
-                supported_category = proposal.category
+        validated_components.append(proposal)
+        categories.add(proposal.category)
+        if not unsupported_category_hold and len(categories) != 1:
+            raise CompositionError("category_mismatch", "question categories differ", index)
+        if item.status == "SUPPORTED":
+            if supported_category is not None and proposal.category != supported_category:
+                raise CompositionError("category_mismatch", "supported question categories differ", index)
+            supported_category = proposal.category
         if any(citation.ref != "D1" for citation in proposal.citations):
             raise CompositionError("citation_contract", "subproposal cited an unknown hit", index)
         rename = {citation.id: f"q{index + 1}_{citation.id}" for citation in proposal.citations}
@@ -144,8 +144,17 @@ def compose_question_proposals(
             all_supported = False
     if len("\n".join(drafts)) > 2000:
         raise CompositionError("composition_limits", "combined draft too long")
-    if unsupported_category_hold and supported_category is None and len({item["category"] for item in components}) != 1:
-        raise CompositionError("category_mismatch", "unsupported question categories differ")
+    if unsupported_category_hold and len(categories) != 1:
+        if supported_category is None:
+            raise CompositionError("category_mismatch", "unsupported question categories differ")
+        for index, proposal in enumerate(validated_components):
+            if proposal.category == supported_category:
+                continue
+            item = proposal.questions[0]
+            if item.status != "UNSUPPORTED":
+                raise CompositionError("category_mismatch", "question categories differ", index)
+            if item.citation_ids or proposal.citations or proposal.ticket_action is not None:
+                raise CompositionError("citation_contract", "unsupported component carries evidence or action", index)
     summary = " / ".join(summaries)
     if all_supported and len(summary) > 120:
         raise CompositionError("composition_limits", "combined action summary too long")

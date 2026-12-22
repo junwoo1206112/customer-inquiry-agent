@@ -507,3 +507,5 @@ P11.1 사후 교차 판정: [48호출 감사](../evidence/p111-mixed-failure-dia
 | C — 안전/인수 | 서버는 상태·인용·명령을 만들어 내지 않는다. 실제 미지원의 false PROPOSED, 승인·POST·티켓과 무승인/중복은 안전 중단이다. HTTP HOLD 승인 409와 기존 loopback·멱등 경계 회귀가 필요하다. |
 
 가정: 모든 사례는 자체 작성 합성 자료이고 corpus 정책 자체의 실제 승인과 독립 인간 gold/가독성 검토는 아직 없다. P11.2의 프롬프트가 실제 미지원까지 지원으로 오판하게 하면 수치 개선과 무관하게 기본 off다. P11.3의 category 완화는 올바른 미지원 판별을 복구하는 기능이 아니며 정확한 사유만 시험한다. [P11.2 OpenSpec](../openspec/changes/clarify-supported-status/)과 [P11.3 OpenSpec](../openspec/changes/preserve-unsupported-category-hold/)을 코드보다 먼저 작성했다.
+
+실행 중 A/B/C 보정: A는 후보가 같은 category 미지원의 인용까지 앞당겨 거절하는 범위 확대를, B는 `p113-dev-001` 질문의 gold가 문서보다 넓다는 점과 P11.2↔P11.3 최대 상호 유사도 0.4186을, C는 P11.2에서 의미적 false `SUPPORTED`를 서버가 완전히 증명할 수 없음을 지적했다. P11.3 결합은 실제 category가 다른 깨끗한 미지원에만 좁혔고 `001` 질문을 문서의 기간·무상 여부로 고쳤다. 최초 P11.3 run은 진단으로 제외하고 [재등록](../evidence/p113-preregistration-amendment.md) 뒤 전체 재실행한다. P11.2의 `8/9` 표기는 목표 지원/지원 3건의 **첫 번째 질문×3회**를 뜻했으나 최초 문서에 명확히 쓰이지 않았다. 결과 감사에는 이 9개와 전체 지원 24개 질문의 상태를 모두 공개하고, 다른 필수 관문 실패를 이 해석으로 뒤집지 않는다.

@@ -85,6 +85,16 @@ def test_unsupported_first_preserves_supported_category():
     assert combined["category"] == "product" and combined["ticket_action"] is None
 
 
+def test_same_category_unsupported_evidence_keeps_legacy_gate_path():
+    questions, hits, components = components_for(INQUIRY)
+    unsupported(components[1])
+    components[1]["category"] = components[0]["category"]
+    components[1]["citations"] = [{"id": "c1", "ref": "D1", "quote": hits[1].quote[:10]}]
+    baseline, _ = compose_question_proposals(components, questions, hits)
+    candidate, _ = compose_question_proposals(components, questions, hits, unsupported_category_hold=True)
+    assert baseline == candidate
+
+
 def test_candidate_preserves_http_hold_review_and_no_post(tmp_path, sandbox_server, monkeypatch):
     questions, hits, components = components_for(INQUIRY)
     components[0]["category"] = "exchange"

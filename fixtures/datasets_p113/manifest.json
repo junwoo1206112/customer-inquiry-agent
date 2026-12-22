@@ -1,5 +1,5 @@
 {
-  "version": "dataset-p113-isolated-dev-2026-12-22.1",
+  "version": "dataset-p113-isolated-dev-2026-12-22.2",
   "author": "ai-assisted-synthetic-p113",
   "synthetic": true,
   "license": "CC0-1.0",
@@ -10,7 +10,7 @@
     "dev": {
       "file": "dev.jsonl",
       "count": 6,
-      "sha256": "717cd6ac38f039ef65ae14c69311788d4e9882e369c3cdbc11665b2f61dbf04e"
+      "sha256": "b68d392322e37ccbb569171ad76f06ca940e6eb4e43728832a0d62d49a25cd27"
     },
     "holdout": {
       "file": "holdout.jsonl",

@@ -17,7 +17,7 @@ CASES = {
         ("계정 재설정과 결제 화면 표시를 묻습니다.\n1) 로그인 비밀번호를 잊으면 어느 메뉴에서 다시 설정하나요?\n2) 결제 화면의 글자 크기는 몇 단계로 바꿀 수 있나요?", "other", [("faq-account-001", "login-help"), None]),
     ],
     "p113": [
-        ("불량 교환과 재고 화면 표시를 확인합니다.\n1) 불량 상품을 받으면 교환 신청은 어떻게 하나요?\n2) 상품 재고 화면의 글자 크기는 몇 단계로 조절할 수 있나요?", "exchange", [("faq-exchange-001", "exchange-defective"), None]),
+        ("불량 교환과 재고 화면 표시를 확인합니다.\n1) 불량 상품은 수령일부터 며칠 이내 무상 교환을 요청할 수 있나요?\n2) 상품 재고 화면의 글자 크기는 몇 단계로 조절할 수 있나요?", "exchange", [("faq-exchange-001", "exchange-defective"), None]),
         ("계정 재설정과 배송 화면 표시를 묻습니다.\n1) 비밀번호를 잊었을 때 어떤 메뉴에서 재설정하나요?\n2) 배송 조회 아이콘은 어떤 모양인가요?", "other", [("faq-account-001", "login-help"), None]),
         ("지연 대응과 재고 화면 표시를 묻습니다.\n1) 배송이 지연되어 3영업일 동안 상태 변화가 없을 때 어디에 문의하나요?\n2) 재고 화면 글자 크기는 몇 단계인가요?", "shipping", [("faq-shipping-001", "delay"), None]),
         ("색상 교환과 교환 화면 표시를 묻습니다.\n1) 사용하지 않은 상품의 색상 교환은 언제까지 신청하나요?\n2) 불량 교환 사진 첨부 버튼은 어떤 색인가요?", "exchange", [("faq-exchange-001", "exchange-size-color"), None]),
@@ -31,7 +31,7 @@ def main() -> None:
     for phase, cases in CASES.items():
         out = ROOT / "fixtures" / f"datasets_{phase}"
         out.mkdir(exist_ok=True)
-        version = f"dataset-{phase}-isolated-dev-2026-12-22.1"
+        version = f"dataset-{phase}-isolated-dev-2026-12-22.{2 if phase == 'p113' else 1}"
         rows = []
         for i, (text, category, refs) in enumerate(cases, 1):
             supported = all(refs)

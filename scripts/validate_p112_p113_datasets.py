@@ -67,12 +67,22 @@ def validate(phase: str) -> dict:
         return " ".join(str(item.get("text") or item.get("question") or "").split())
     if {normalized(row) for row in rows} & {normalized(item) for _, item in history}:
         raise ValueError("historical text overlap")
+    other_phase = "p113" if phase == "p112" else "p112"
+    other_rows = [json.loads(line) for line in (ROOT / "fixtures" / f"datasets_{other_phase}" / "dev.jsonl")
+                  .read_text(encoding="utf-8").splitlines()]
+    if any({row[field] for row in rows} & {item[field] for item in other_rows}
+           for field in ("id", "template_id")) or {normalized(row) for row in rows} & {
+            normalized(item) for item in other_rows}:
+        raise ValueError("P11.2/P11.3 exact overlap")
     best = max((_lexical_similarity(row["text"], str(item.get("text") or item.get("question") or "")),
                 row["id"], item.get("id"), str(path.relative_to(ROOT)))
                for row in rows for path, item in history)
+    cross_best = max((_lexical_similarity(row["text"], item["text"]), row["id"], item["id"])
+                     for row in rows for item in other_rows)
     return {"phase": phase, "dataset_sha256": lock["manifest"]["splits"]["dev"]["sha256"],
             "historical_rows": len(history), "supported_top1": supported_top1,
             "category_relations": relations, "max_historical_similarity": best,
+            "max_cross_phase_similarity": cross_best,
             "corpus_fingerprint": corpus.fingerprint}
 
 
