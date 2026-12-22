@@ -1,0 +1,13 @@
+{
+  "version": "dataset-p102-controlled-2026-12-22.1",
+  "author": "ai-assisted-synthetic-p102",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "controlled development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored synthetic contrast pairs against fixtures/corpus; no real customer data",
+  "splits": {
+    "dev": {"file": "dev.jsonl", "count": 7, "sha256": "c3295d13a78e2bb25fcae8356a13913a6b8810c2587e931cf20a505df7b34c4a"},
+    "holdout": {"file": "holdout.jsonl", "count": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  }
+}

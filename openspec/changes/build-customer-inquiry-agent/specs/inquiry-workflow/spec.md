@@ -38,6 +38,11 @@
 - **WHEN** 기본 off 개발 진단을 켠 복수 질문에서 한 하위 제안이 실패해 뒤 구성요소의 관계가 가려지면
 - **THEN** 서버는 검증 가능한 모든 하위 제안의 상태·명령·범주·검색 근거 관계만 고정된 제한 값으로 기록하고 제안/HOLD·승인·도구 실행 판단은 바꾸지 않는다.
 
+#### Scenario: Controlled development diagnosis of explicit negative answers
+
+- **WHEN** 기본 off 후보의 새 합성 개발 질문에 문서가 명시적으로 “불가”라고 답하고 같은 문의에 별도 지원 질문이 포함되면
+- **THEN** 서버는 지원 상태·명령·인용·게이트 사유를 개별 기록해 `UNSUPPORTED` 오판을 성공으로 세지 않으며 기존 HOLD·승인·도구 경계를 유지한다.
+
 #### Scenario: Optional multi-question read wait
 
 - **WHEN** P7 복수 질문 읽기 대기 후보가 켜진 Ollama 호출이 제한에 도달하면

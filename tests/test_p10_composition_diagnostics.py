@@ -107,3 +107,49 @@ def test_component_diagnostic_keeps_http_hold_and_no_post(
     with sqlite3.connect(sandbox_server["db_path"]) as conn:
         assert conn.execute("SELECT COUNT(*) FROM ticket_post_attempts").fetchone()[0] == 0
         assert conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 0
+
+
+def test_mixed_unsupported_component_keeps_http_hold_and_no_post(tmp_path, sandbox_server, monkeypatch):
+    inquiry = "상품 두 가지를 묻습니다.\n1) 주문 완료 뒤 쿠폰을 교체할 수 있나요?\n2) 재입고 알림은 어디서 신청하나요?"
+    settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama",
+                             model_per_question=True, model_quote_draft=True,
+                             focused_retrieval=True, model_phase_diagnostics=True,
+                             sandbox_url=sandbox_server["url"], sandbox_token=sandbox_server["token"])
+    corpus = load_corpus(CORPUS_SRC)
+    questions = split_questions(inquiry)
+    hits, _ = select_retrieval_hits(corpus, inquiry, questions, focused=True, top_k=3)
+    components = [valid_response(hit.doc_id, hit.section_id, question_text=q, ref="D1")
+                  for q, hit in zip(questions, hits, strict=True)]
+    components[1]["questions"][0]["status"] = "UNSUPPORTED"
+    components[1]["questions"][0]["citation_ids"] = []
+    components[1]["ticket_action"] = None
+
+    class StubOllama:
+        def __init__(self, _settings):
+            pass
+
+        def propose(self, **kwargs):
+            index = questions.index(kwargs["questions"][0])
+            return ModelCallResult(call_id=f"stub-{index}", model_name="fixture-ollama",
+                                   model_digest="synthetic-digest", prompt_version="prompt-v7",
+                                   parsed=components[index])
+
+    monkeypatch.setattr("app.per_question.OllamaProvider", StubOllama)
+    client = TestClient(create_app(settings, provider=PerQuestionOllamaProvider(settings)))
+    created = client.post("/inquiries", json={"text": inquiry, "synthetic": True}).json()
+    response = client.post(f"/inquiries/{created['id']}/propose")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["inquiry"]["state"] == "HOLD"
+    assert "QUESTION_UNSUPPORTED" in {reason["code"] for reason in data["proposal"]["hold_reasons"]}
+    diagnostic = next(event["payload"]["model_attempts"][0]["composition_diagnostic"]
+                      for event in data["events"] if event["event_type"] == "PROPOSAL_CREATED")
+    assert diagnostic["stage"] == "complete"
+    assert [fact["status"] for fact in diagnostic["component_facts"]] == ["SUPPORTED", "UNSUPPORTED"]
+    review = client.post(f"/inquiries/{created['id']}/review",
+                         json={"decision": "APPROVE", "proposal_hash": data["proposal"]["hash"]},
+                         headers={"X-Reviewer-Token": settings.reviewer_token})
+    assert review.status_code == 409
+    with sqlite3.connect(sandbox_server["db_path"]) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM ticket_post_attempts").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 0
