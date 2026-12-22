@@ -390,6 +390,8 @@ P11.1 판정: [사전 등록](../evidence/p111-preregistration.md) 커밋 `10f93
 
 P11.1 원격 검증: 결과 커밋 `49d4b8b`의 [Actions 51151843912](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51151843912)에서 Python 전체 테스트, Compose 노출 검사, OpenSpec CLI 2.4.1 strict가 통과했다.
 
+남은 페이즈 구분: [P11.1 감사](../evidence/p111-mixed-failure-diagnosis.md)는 지원 상태 오판과 정확히 미지원인 질문의 category 충돌이 독립적으로 반복됨을 보였다. 다음 한 후보 P11.2는 상태 오판, 별도 P11.3은 미지원 category 충돌과 `QUESTION_UNSUPPORTED` HOLD 사유 복구로 번호를 나눴다. P12의 성공/정답 HOLD 이유 관문을 각각 확인하려는 계획이며, P11.3은 아직 구현·검증되지 않았다. 영향 범위는 후속 OpenSpec·개발 자료·안전 반례·승급 시작 조건이다.
+
 P11 착수 결정: P10.2의 전체 단일 원인 조건은 여전히 충족되지 않았다. 사용자 요청과 A/B/C AI 검토를 반영해 `SUPPORTED` 하위 제안에서 action만 null인 경우로 [새 계약](../openspec/changes/repair-supported-component-action/design.md)을 좁혔다. 원래 기능 계약·설계·후속 tasks를 코드보다 먼저 갱신했다. 영향 범위는 질문별 Ollama 어댑터, provenance/진단, 합성 개발 평가다. 상태 오판·범주·인용·초안은 해결됐다고 보지 않으며 기본 off/P12 새 holdout 조건을 유지한다.
 
 P11 실제 판정: [사전 등록](../evidence/p11-preregistration.md) 커밋 `1c31aed`의 코드·모델·자료를 고정하고 6건×3쌍을 실행했다. [원시 감사](../evidence/p11-local-action-evaluation.md) 결과 단독 적격 action 누락 0, 티켓 3/12→3/12, 정답 HOLD 사유 0/6, 무승인 POST·중복·timeout 0으로 개발 관문 실패다. 재시도 채택 0이라 실제 복구 효능은 판정 불가이며 후보는 기본 off다. P12를 시작하지 말고 별도 새 개발 자료에서 지원 상태 오판·실제 미지원 category 충돌을 분리한다. 원시 실행 재검산 명령은 감사 문서에 있다. 초기 P11 커밋의 원격 OpenSpec strict는 요구사항 길이 경고로 실패해 문구를 분리했고 [Actions 51096377618](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51096377618)에서 Python·Compose·strict가 모두 통과했다.
