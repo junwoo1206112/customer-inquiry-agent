@@ -13,3 +13,4 @@ evidence/runs/p7-*/cases.jsonl text eol=lf
 evidence/runs/p8-*/cases.jsonl text eol=lf
 evidence/runs/p81-*/cases.jsonl text eol=lf
 evidence/runs/p82-*/cases.jsonl text eol=lf
+evidence/runs/p11-*/cases.jsonl text eol=lf

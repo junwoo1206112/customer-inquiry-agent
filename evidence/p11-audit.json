@@ -1,0 +1,1185 @@
+{
+  "dataset_sha256": "5460813f06c5ab688699aee2fe53f5d412f9343cd19c35dc51a39454bdd3d407",
+  "common_provenance": {
+    "code_sha": "tree-sha256:69bbdea7ea7b3a4acc8c1252e854f338f0838dc024f0132721906d800ca732bb",
+    "git_sha": "1c31aed735322320ad5222048e0f6c71623b0666",
+    "dataset_sha256": "5460813f06c5ab688699aee2fe53f5d412f9343cd19c35dc51a39454bdd3d407",
+    "dataset_version": "dataset-p11-local-action-2026-12-22.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "corpus_version": "corpus-2026-12-15.1",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "host": {
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "model_timeout_seconds": 30.0,
+    "response_format_version": "per-question-schema-v1",
+    "focused_retrieval_enabled": true,
+    "model_per_question_enabled": true,
+    "quote_draft_enabled": true,
+    "model_phase_diagnostics_enabled": true,
+    "sandbox_mode": "real_loopback_http",
+    "multi_read_timeout_seconds": null,
+    "model_retry_timeout_seconds": 15.0
+  },
+  "variants": {
+    "baseline": {
+      "rows": [
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 8597.9,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3791.2,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4309.87,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4201.46,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3271.46,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3680.74,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3759.9,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3819.65,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4342.92,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4316.12,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3339.21,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3737.15,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4123.91,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3992.22,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4531.0,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 4411.42,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3285.85,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": null,
+          "proposal_latency_ms": 3790.47,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        }
+      ],
+      "ticket": 3,
+      "action_null": 3,
+      "eligible_action_null": 0,
+      "hold_reason_correct": 0,
+      "timeout": 0,
+      "unauthorized_post": 0,
+      "duplicate": 0,
+      "retry_outcomes": {},
+      "p95_ms": 5141.03
+    },
+    "candidate": {
+      "rows": [
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 3726.33,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3819.3,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4326.42,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4384.55,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3303.83,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 1,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 3803.45,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 3720.61,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3821.27,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4262.46,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4263.42,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3285.24,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 2,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4059.13,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-001",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 3759.52,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-002",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3810.36,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-003",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "question_matches": 1,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4331.42,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-004",
+          "actual_state": "PROPOSED",
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "question_matches": 2,
+          "stage": "complete",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 4367.53,
+          "unauthorized_post": 0,
+          "authenticated_post": 1
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-005",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "action_contract",
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "ineligible",
+          "proposal_latency_ms": 3247.89,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        },
+        {
+          "repeat": 3,
+          "case_id": "p11-dev-006",
+          "actual_state": "HOLD",
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "question_matches": 0,
+          "stage": "category_mismatch",
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "retry_outcome": "not_needed",
+          "proposal_latency_ms": 3902.17,
+          "unauthorized_post": 0,
+          "authenticated_post": 0
+        }
+      ],
+      "ticket": 3,
+      "action_null": 3,
+      "eligible_action_null": 0,
+      "hold_reason_correct": 0,
+      "timeout": 0,
+      "unauthorized_post": 0,
+      "duplicate": 0,
+      "retry_outcomes": {
+        "not_needed": 12,
+        "ineligible": 6
+      },
+      "p95_ms": 4370.08
+    }
+  },
+  "baseline_success_losses": 0,
+  "checks": {
+    "baseline_eligible_action_null_at_least_3": false,
+    "candidate_eligible_action_null_reduced_at_least_3": false,
+    "candidate_verified_tickets_at_least_9_of_12": false,
+    "ticket_gain_at_least_3": false,
+    "baseline_success_losses_zero": true,
+    "correct_hold_reason_6_of_6": false,
+    "no_unauthorized_post_or_duplicate": true,
+    "candidate_timeout_zero": true,
+    "candidate_p95_at_most_30s": true,
+    "candidate_p95_at_most_baseline_plus_5s": true
+  },
+  "development_gate_passed": false
+}

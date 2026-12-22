@@ -169,7 +169,7 @@ P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence
 - [x] **P10 원인 분리:** 새 합성 개발 자료와 관측 허용 목록·반복/중단 조건을 별도 OpenSpec에 선등록하고, 하위 응답/질문 일치/서버 결합 실패를 실제 모델과 결정론적 HTTP 반례로 구분한다. 정답 HOLD 사유 정확도와 승인/POST/티켓을 별도 검산한다. ([P10 OpenSpec](../trace-question-composition/), [반복 감사](../../../evidence/p10-composition-diagnosis.md); `action_contract` 9건과 `category_mismatch` 3건으로 P11 시작 조건 미충족)
 - [x] **P10.1 구성요소 관계 진단:** 새 합성 개발 5건×3회에서 명령 상태·질문 상태·범주/근거 관계를 원문 없는 허용 목록으로 기록하고 안전·사유를 재감사한다. ([P10.1 OpenSpec](../diagnose-component-relations/), [반복 감사](../../../evidence/p101-component-relations.md); 독립 결함 잔존)
 - [x] **P10.2 통제 개발 진단:** 새 합성 7건×3회에서 부정형/긍정형·진짜 미지원 질문을 같은 코퍼스에서 검산하고 원시 안전/사유를 분리한다. ([P10.2 OpenSpec](../isolate-composition-causes/), [공식 감사](../../../evidence/p102-controlled-diagnosis.md), [예비 제외](../../../evidence/p102-preflight-exclusion.md); 여러 독립 결함 잔존)
-- [ ] **P11 국소 수정:** P10.2의 전체 단일 원인 관문은 미충족이다. 사용자 요청에 따라 지원 하위 action 누락만 [별도 OpenSpec](../repair-supported-component-action/)으로 분리해 기본 off 후보·반례·새 개발 반복을 수행한다. 다른 결함이나 승급으로 합산하지 않는다.
+- [x] **P11 국소 수정·실패 판정:** P10.2의 전체 단일 원인 관문은 미충족이다. 지원 하위 action 누락만 [별도 OpenSpec](../repair-supported-component-action/)으로 분리해 기본 off 후보·반례·새 개발 6건×3쌍을 수행했다. [원시 감사](../../../evidence/p11-local-action-evaluation.md)에서 단독 재시도 적격 누락 0, 검증 티켓 3/12→3/12, 정답 HOLD 사유 0/6으로 개발 관문 실패·기본 off다. 다른 결함이나 승급으로 합산하지 않는다.
 - [ ] **P12 새 승급 평가:** P11 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9 holdout은 재사용하지 않는다.
 - [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
 

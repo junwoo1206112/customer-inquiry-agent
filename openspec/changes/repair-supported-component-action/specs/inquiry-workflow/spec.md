@@ -2,12 +2,17 @@
 
 ### Requirement: Optional bounded retry of an omitted supported subproposal action
 
-The system SHALL default this option off. When enabled, it SHALL retry at most once a complete per-question subproposal only if the original valid, cited and correctly covered `SUPPORTED` subproposal omits `ticket_action`. It SHALL use the same server question and retrieval snapshot, require verified matching model digests and preserve the overall model time budget. A changed status/category, invalid citation/action, model error or exhausted budget SHALL result in HOLD without a ticket action. The server gate, approval and loopback sandbox SHALL remain authoritative.
+The system SHALL default per-question action repair off. When enabled, it SHALL re-propose at most once a complete subproposal for one structurally valid `SUPPORTED` component whose only structural defect is a missing ticket action. The server gate, approval and loopback sandbox remain authoritative.
 
 #### Scenario: Valid action recovered
 
 - **WHEN** the eligible subproposal is re-proposed with a valid action and all other components and server checks pass
 - **THEN** the result may become PROPOSED, but no ticket is posted before explicit approval.
+
+#### Scenario: Same question and bounded attempt
+
+- **WHEN** a valid action is missing from one supported component
+- **THEN** the retry uses the same server question and retrieval snapshot within the remaining time budget; only a complete new subproposal with verified matching model digest may replace it.
 
 #### Scenario: Unsafe or unrelated failure
 

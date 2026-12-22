@@ -1,0 +1,190 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 5,
+    "PROPOSED": 1
+  },
+  "case_count": 6,
+  "classification_accuracy": {
+    "correct": 3,
+    "total": 6,
+    "value": 0.5
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 6,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 6,
+    "note": "N/A if presented=0",
+    "presented": 6,
+    "value": 1.0
+  },
+  "failure_case_count": 5,
+  "failure_case_ids": [
+    "p11-dev-001",
+    "p11-dev-002",
+    "p11-dev-003",
+    "p11-dev-005",
+    "p11-dev-006"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": "other",
+      "actual_state": "HOLD",
+      "case_id": "p11-dev-001",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "DRAFT_CITATION_MISMATCH",
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "결제와 계정 이용을 함께 확인합니다.\n1) 계좌이체 방식으로 대금을 낼 수 있나요?\n2) 아직 처리 중인 주문이 있으면 회원 탈퇴가 제한되나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p11-dev-002",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "데모 환경과 상담 처리를 확인합니다.\n1) 이 합성 데모가 실제 주문 시스템과 연결되어 있나요?\n2) 상담 티켓은 접수 후 영업일 기준 언제 담당자가 확인하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "refund",
+      "actual_state": "HOLD",
+      "case_id": "p11-dev-003",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "두 가지 환불 기준을 알고 싶습니다.\n1) 일반 미개봉 상품은 언제까지 환불을 신청할 수 있나요?\n2) 이미 개봉한 상품도 단순 변심으로 환불할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p11-dev-005",
+      "expected_category": "exchange",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:exchange->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "교환 가능 여부와 매장 내부 일정을 묻습니다.\n1) 사용하지 않은 상품을 다른 색상으로 교환할 수 있나요?\n2) 매장 수선 담당자의 이번 주 근무표를 알려주세요.",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p11-dev-006",
+      "expected_category": "order_change",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:order_change->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "주문 취소와 창고 운영을 확인합니다.\n1) 배송 준비가 시작되기 전 주문을 취소하려면 어떻게 하나요?\n2) 현재 창고 포장 담당자의 이름을 알려주세요.",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 5,
+    "true_hold": 2,
+    "value": 0.4
+  },
+  "hold_reason_counts": {
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_INVALID_JSON": 3,
+    "QUESTION_UNSUPPORTED": 2
+  },
+  "hold_recall": {
+    "gold_hold": 2,
+    "true_hold": 2,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 8565.75,
+      "mean_ms": 4600.85,
+      "min_ms": 3231.93,
+      "n": 6,
+      "p50_ms": 3751.21,
+      "p95_ms": 8565.75
+    },
+    "proposal_total": {
+      "max_ms": 8597.9,
+      "mean_ms": 4642.1,
+      "min_ms": 3271.46,
+      "n": 6,
+      "p50_ms": 3791.2,
+      "p95_ms": 8597.9
+    },
+    "tool_execution": {
+      "max_ms": 778.65,
+      "mean_ms": 778.65,
+      "min_ms": 778.65,
+      "n": 1,
+      "p50_ms": 778.65,
+      "p95_ms": 778.65
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 6,
+    "appropriate": 6,
+    "presented": 6,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 4,
+    "total": 12,
+    "value": 0.3333
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 1,
+    "authenticated_validated_post_attempts": 1,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 1,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 4,
+    "succeeded": 1,
+    "success_rate": 0.25,
+    "tickets_created": 1
+  }
+}
