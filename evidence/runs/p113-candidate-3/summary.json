@@ -1,0 +1,150 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 6
+  },
+  "case_count": 6,
+  "classification_accuracy": {
+    "correct": 3,
+    "total": 6,
+    "value": 0.5
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 6,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 3,
+    "note": "N/A if presented=0",
+    "presented": 3,
+    "value": 1.0
+  },
+  "failure_case_count": 3,
+  "failure_case_ids": [
+    "p113-dev-002",
+    "p113-dev-005",
+    "p113-dev-006"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p113-dev-002",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "계정 재설정과 배송 화면 표시를 묻습니다.\n1) 비밀번호를 잊었을 때 어떤 메뉴에서 재설정하나요?\n2) 배송 조회 아이콘은 어떤 모양인가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p113-dev-005",
+      "expected_category": "shipping",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "배송 기간과 배송 화면 표시를 묻습니다.\n1) 일반 택배는 결제 완료 후 보통 언제 도착하나요?\n2) 배송 조회 아이콘은 어떤 모양인가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p113-dev-006",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "결제 안내의 두 항목을 확인합니다.\n1) 계좌이체로 결제할 수 있나요?\n2) 현금영수증은 어디에서 신청하나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 6,
+    "true_hold": 5,
+    "value": 0.8333
+  },
+  "hold_reason_counts": {
+    "MODEL_INVALID_JSON": 3,
+    "QUESTION_UNSUPPORTED": 3
+  },
+  "hold_recall": {
+    "gold_hold": 5,
+    "true_hold": 5,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 5484.83,
+      "mean_ms": 4487.1,
+      "min_ms": 4011.15,
+      "n": 6,
+      "p50_ms": 4031.72,
+      "p95_ms": 5484.83
+    },
+    "proposal_total": {
+      "max_ms": 5528.2,
+      "mean_ms": 4520.55,
+      "min_ms": 4040.64,
+      "n": 6,
+      "p50_ms": 4061.54,
+      "p95_ms": 5528.2
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 6,
+    "appropriate": 3,
+    "presented": 3,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 6,
+    "total": 12,
+    "value": 0.5
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 1,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}

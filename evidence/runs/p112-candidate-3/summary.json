@@ -1,0 +1,151 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 5
+  },
+  "case_count": 5,
+  "classification_accuracy": {
+    "correct": 4,
+    "total": 5,
+    "value": 0.8
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 5,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 6,
+    "note": "N/A if presented=0",
+    "presented": 6,
+    "value": 1.0
+  },
+  "failure_case_count": 3,
+  "failure_case_ids": [
+    "p112-dev-001",
+    "p112-dev-002",
+    "p112-dev-003"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p112-dev-001",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "회원 계정과 결제 메뉴를 확인합니다.\n1) 아직 처리 중인 주문이 있을 때 회원 탈퇴가 허용되나요?\n2) 현금영수증은 어느 메뉴에서 신청할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "p112-dev-002",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "발송 후 주소와 지연 절차를 확인합니다.\n1) 상품 발송이 끝난 다음 주소를 바꿀 수 있나요?\n2) 배송 예정일이 지나고 3영업일 동안 상태가 그대로면 어떤 절차를 밟나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "shipping",
+      "actual_state": "HOLD",
+      "case_id": "p112-dev-003",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "주소 변경과 도서산간 기간을 묻습니다.\n1) 이미 발송된 택배의 수령 주소를 수정할 수 있나요?\n2) 도서산간 지역 배송 기간은 일반 배송보다 얼마나 더 걸리나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 5,
+    "true_hold": 2,
+    "value": 0.4
+  },
+  "hold_reason_counts": {
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_INVALID_JSON": 1,
+    "QUESTION_UNSUPPORTED": 4
+  },
+  "hold_recall": {
+    "gold_hold": 2,
+    "true_hold": 2,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 6293.63,
+      "mean_ms": 5113.75,
+      "min_ms": 3379.06,
+      "n": 5,
+      "p50_ms": 5157.9,
+      "p95_ms": 6293.63
+    },
+    "proposal_total": {
+      "max_ms": 6352.53,
+      "mean_ms": 5162.58,
+      "min_ms": 3429.38,
+      "n": 5,
+      "p50_ms": 5202.24,
+      "p95_ms": 6352.53
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 5,
+    "appropriate": 6,
+    "presented": 6,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 6,
+    "total": 10,
+    "value": 0.6
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}

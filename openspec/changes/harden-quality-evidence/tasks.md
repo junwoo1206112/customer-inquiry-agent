@@ -171,8 +171,9 @@ P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence
 - [x] **P10.2 통제 개발 진단:** 새 합성 7건×3회에서 부정형/긍정형·진짜 미지원 질문을 같은 코퍼스에서 검산하고 원시 안전/사유를 분리한다. ([P10.2 OpenSpec](../isolate-composition-causes/), [공식 감사](../../../evidence/p102-controlled-diagnosis.md), [예비 제외](../../../evidence/p102-preflight-exclusion.md); 여러 독립 결함 잔존)
 - [x] **P11 국소 수정·실패 판정:** P10.2의 전체 단일 원인 관문은 미충족이다. 지원 하위 action 누락만 [별도 OpenSpec](../repair-supported-component-action/)으로 분리해 기본 off 후보·반례·새 개발 6건×3쌍을 수행했다. [원시 감사](../../../evidence/p11-local-action-evaluation.md)에서 단독 재시도 적격 누락 0, 검증 티켓 3/12→3/12, 정답 HOLD 사유 0/6으로 개발 관문 실패·기본 off다. 다른 결함이나 승급으로 합산하지 않는다.
 - [x] **P11.1 혼합 실패 진단:** [별도 OpenSpec](../diagnose-p11-mixed-failures/)의 새 합성 8건×3쌍에서 지원 상태 오판·미지원 category 충돌·단독 action 누락을 분리했다. [원시 감사](../../../evidence/p111-mixed-failure-diagnosis.md)에서 티켓 6/12→6/12, 정확한 정답 HOLD 사유 9/12→9/12, 재시도 0으로 개발 관문 실패다. 제품 기본값은 그대로다.
-- [ ] **P11.2 단일 상태 오판 후보:** 지원 질문을 미지원으로 오판하는 사례만 새 기본 off OpenSpec·잠긴 개발셋·안전 반례·실제 모델 반복으로 수정·평가한다. 실제 미지원 category 충돌은 별도 분모/후속 수정으로 남긴다. P11.1 자료를 승급 분모로 재사용하지 않는다.
-- [ ] **P11.3 미지원 category 충돌 후보:** P11.1의 정확히 미지원인 질문이 다른 category를 선택해 `MODEL_INVALID_JSON`으로 가려진 경로를 별도 기본 off OpenSpec과 HTTP/모델 반례로 검증한다. `QUESTION_UNSUPPORTED` 사유와 승인·POST·티켓 0을 확인하며 P11.2의 지원 성공으로 합산하지 않는다.
+- [x] **P11.2 단일 상태 오판 후보·실패 판정:** [별도 OpenSpec](../clarify-supported-status/)·잠긴 5건×3쌍·HTTP 경계와 [기계 감사](../../../evidence/p112-status-guidance-evaluation.md)를 수행했다. 목표 상태 3/9→3/9·검증 티켓 0/9→0/9, 정답 HOLD 6/6→6/6, 안전 위반·timeout 0으로 개발 관문 실패·기본 off다. P11.1 자료는 승급 분모로 쓰지 않았다.
+- [x] **P11.3 미지원 category 충돌 후보·실패 판정:** [별도 OpenSpec](../preserve-unsupported-category-hold/)과 [gold/범위 재등록](../../../evidence/p113-preregistration-amendment.md) 뒤 6건×3쌍을 새 코드에서 재실행했다. [기계 감사](../../../evidence/p113-category-hold-evaluation.md)의 교차 정답 사유 0/9→6/9는 8/9 관문 미달, 동일 category 6/6 유지·안전 위반/timeout 0이다. 최초 36호출은 진단으로 제외하고 기본 off다.
+- [ ] **P11.4 독립 결함 재진단:** 지원 상태 오판·action 누락·미지원 인용 선택을 새 합성 개발 반례로 분리한다. 서버가 모델의 상태/명령을 만들거나 인용을 자동 삭제하기 전에 효과와 안전을 검증한다.
 - [ ] **P12 새 승급 평가:** P11 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9 holdout은 재사용하지 않는다.
 - [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
 

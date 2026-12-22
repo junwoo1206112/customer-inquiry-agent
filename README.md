@@ -227,7 +227,9 @@ docker compose up --build   # fixture 데모
 
 P11의 기본 off `MODEL_PER_QUESTION_ACTION_RETRY`는 질문별 `SUPPORTED` 제안의 action만 빠졌을 때 같은 질문·근거로 완전 재제안 1회를 허용한다. 새 합성 개발 6건×3쌍에서는 단독 적격 누락이 0회라 효과 판정이 불가능했고, 검증 티켓 3/12→3/12·정답 HOLD 사유 0/6으로 [개발 관문](evidence/p11-local-action-evaluation.md)에 실패했다. 기본 off, P12 새 holdout 보류다. [남은 페이즈](docs/NEXT_PHASES.md)에 후속 진단을 정리했다.
 
-P11.1 [혼합 실패 진단](evidence/p111-mixed-failure-diagnosis.md)은 별도 새 합성 8건×3쌍에서 지원 상태 오판과 action 누락의 중첩, 실제 미지원 질문의 category 충돌을 분리했다. 검증 티켓 6/12→6/12, 정답 HOLD 사유 9/12→9/12, 재시도 진입 0으로 개발 관문에 실패했다. 기본 off·P12 보류이며 다음은 지원 상태 오판의 단일 기본 off 후보를 새 자료로 평가한다.
+P11.1 [혼합 실패 진단](evidence/p111-mixed-failure-diagnosis.md)은 별도 새 합성 8건×3쌍에서 지원 상태 오판과 action 누락의 중첩, 실제 미지원 질문의 category 충돌을 분리했다. 검증 티켓 6/12→6/12, 정답 HOLD 사유 9/12→9/12, 재시도 진입 0으로 개발 관문에 실패했다. 이 진단을 토대로 P11.2와 P11.3을 각각 별도 평가했다.
+
+P11.2 [지원 상태 안내](evidence/p112-status-guidance-evaluation.md)는 새 합성 5건×3쌍에서 목표 상태 3/9→3/9, 검증 티켓 0/9→0/9로 개선되지 않았다. P11.3 [미지원 category HOLD](evidence/p113-category-hold-evaluation.md)는 gold/결합 범위 보정 뒤 새 합성 6건×3쌍에서 교차 category의 정확한 사유 0/9→6/9로 늘었지만 등록 관문 8/9에 미달했다. 두 후보 flag `MODEL_SUPPORTED_STATUS_GUIDANCE`·`MODEL_UNSUPPORTED_CATEGORY_HOLD`는 기본 off이며 P12 승급은 보류한다. 다음은 [P11.4 독립 결함 재진단](docs/NEXT_PHASES.md)이다. 결과는 자체 합성 로컬 모델·loopback 샌드박스의 개발 평가이며 실제 고객 성과가 아니다.
 
 - 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4~P7의 검증은 [P4](evidence/p4-local-exposure-readiness.md), [P5](evidence/p5-focused-retrieval-evaluation.md), [P6](evidence/p6-structured-output-evaluation.md), [P7](evidence/p7-model-wait-evaluation.md) 증거에 각각 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 최초 게시 검증은 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5·P6·P7 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
