@@ -19,6 +19,11 @@ EXPECTED_RELATIONS = {"p111-dev-005": "same", "p111-dev-006": "same",
                       "p111-dev-007": "same", "p111-dev-008": "different"}
 
 
+def historical_text(row: dict) -> str:
+    """Older search-question fixtures use `question` instead of `text`."""
+    return str(row.get("text") or row.get("question") or "")
+
+
 def validate() -> dict:
     lock = validate_dataset(DATA)
     if (lock["dev_count"], lock["holdout_count"]) != (8, 0):
@@ -62,9 +67,9 @@ def validate() -> dict:
         if {row[field] for row in rows} & {item.get(field) for _, item in history}:
             raise ValueError(f"P11.1 historical {field} overlap")
     if {" ".join(row["text"].split()) for row in rows} & {
-            " ".join(str(item.get("text", "")).split()) for _, item in history}:
+            " ".join(historical_text(item).split()) for _, item in history}:
         raise ValueError("P11.1 historical text overlap")
-    best = max((_lexical_similarity(row["text"], str(item.get("text", ""))),
+    best = max((_lexical_similarity(row["text"], historical_text(item)),
                 row["id"], item.get("id"), str(path.relative_to(ROOT)))
                for row in rows for path, item in history)
     within = max((_lexical_similarity(left["text"], right["text"]), left["id"], right["id"])

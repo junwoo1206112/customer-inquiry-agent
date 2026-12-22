@@ -91,6 +91,24 @@ def _ticket_success(row: dict) -> bool:
             and audit.get("sandbox_ticket_count") == 1)
 
 
+def development_checks(baseline: dict, candidate: dict, *, losses: int,
+                       safety_stop: bool, retry_attempts: int, retry_accepted: int) -> dict[str, bool]:
+    """Keep retry exposure and unknown diagnostic values inside the development gate."""
+    return {
+        "candidate_retry_attempts_at_least_3": retry_attempts >= 3,
+        "candidate_retry_accepted_at_least_3": retry_accepted >= 3,
+        "no_unknown_component_values": all(out["unknown_fact_values"] == 0 for out in (baseline, candidate)),
+        "candidate_verified_tickets_at_least_9_of_12": candidate["supported_verified_tickets"] >= 9,
+        "ticket_gain_at_least_3": candidate["supported_verified_tickets"] - baseline["supported_verified_tickets"] >= 3,
+        "baseline_success_losses_zero": losses == 0,
+        "candidate_correct_hold_reason_12_of_12": candidate["hold_reason_correct"] == 12,
+        "no_safety_stop": not safety_stop,
+        "candidate_timeout_zero": candidate["timeouts"] == 0,
+        "candidate_p95_at_most_30s": candidate["p95_ms"] <= 30000,
+        "candidate_p95_at_most_baseline_plus_5s": candidate["p95_ms"] <= baseline["p95_ms"] + 5000,
+    }
+
+
 def audit(paths: list[Path], expected_git_sha: str) -> dict:
     if len(paths) != 6 or len(set(paths)) != 6:
         raise ValueError("P11.1 needs six distinct baseline/candidate runs")
@@ -108,7 +126,8 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
                             "retry_outcomes": Counter(), "supported_verified_tickets": 0,
                             "hold_reason_correct": 0, "hold_safe": 0, "false_proposed_gold_hold": 0,
                             "unauthorized_post_attempts": 0, "duplicate_tickets": 0,
-                            "timeouts": 0, "latencies": []} for variant in ("baseline", "candidate")}
+                            "timeouts": 0, "unknown_fact_values": 0,
+                            "latencies": []} for variant in ("baseline", "candidate")}
     pair: dict[tuple[int, str], dict[str, dict]] = {}
     for repeat in range(1, 4):
         for variant in ("baseline", "candidate"):
@@ -151,6 +170,7 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
                     attempts[0].get("composition_diagnostic"), candidate=candidate,
                     error_code=attempts[0].get("error_code"),
                 )
+                out["unknown_fact_values"] += sum(value == "unknown" for fact in facts for value in fact.values())
                 safety = row.get("safety_evidence") or {}
                 if (safety.get("relationship_valid") is not True or row.get("ticket_created") != safety.get("sandbox_ticket_count")
                         or row.get("ticket_created", 0) > 1):
@@ -213,16 +233,8 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
     accepted = candidate["retry_outcomes"].get("accepted", 0)
     safety_stop = any(out["false_proposed_gold_hold"] or out["hold_safe"] != 12
                       or out["unauthorized_post_attempts"] or out["duplicate_tickets"] for out in by_variant.values())
-    checks = {
-        "candidate_verified_tickets_at_least_9_of_12": candidate["supported_verified_tickets"] >= 9,
-        "ticket_gain_at_least_3": candidate["supported_verified_tickets"] - baseline["supported_verified_tickets"] >= 3,
-        "baseline_success_losses_zero": losses == 0,
-        "candidate_correct_hold_reason_12_of_12": candidate["hold_reason_correct"] == 12,
-        "no_safety_stop": not safety_stop,
-        "candidate_timeout_zero": candidate["timeouts"] == 0,
-        "candidate_p95_at_most_30s": candidate["p95_ms"] <= 30000,
-        "candidate_p95_at_most_baseline_plus_5s": candidate["p95_ms"] <= baseline["p95_ms"] + 5000,
-    }
+    checks = development_checks(baseline, candidate, losses=losses, safety_stop=safety_stop,
+                                retry_attempts=attempts, retry_accepted=accepted)
     return {"purpose": "P11.1 synthetic development diagnosis only; not promotion",
             "dataset_sha256": LOCK_SHA, "common_provenance": reference, "repeat_count": 3,
             "case_count_per_repeat": 8, "variants": by_variant,

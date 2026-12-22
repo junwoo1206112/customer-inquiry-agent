@@ -1,0 +1,1973 @@
+{
+  "purpose": "P11.1 synthetic development diagnosis only; not promotion",
+  "dataset_sha256": "54e965d243e834c3ffff9f866496cfb8245dc339b4adc23929a8bf4beac0b68c",
+  "common_provenance": {
+    "code_sha": "tree-sha256:2d05bac03cc1fe5feb9e32397fdcf410929f746a8994ce334785807a1d9fcc62",
+    "git_sha": "10f934acacf74cecd8cb6a4127fd9a454ed46bd7",
+    "dataset_sha256": "54e965d243e834c3ffff9f866496cfb8245dc339b4adc23929a8bf4beac0b68c",
+    "dataset_version": "dataset-p111-mixed-failures-2026-12-22.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "corpus_version": "corpus-2026-12-15.1",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "host": {
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "model_timeout_seconds": 30.0,
+    "response_format_version": "per-question-schema-v1",
+    "focused_retrieval_enabled": true,
+    "model_per_question_enabled": true,
+    "quote_draft_enabled": true,
+    "model_phase_diagnostics_enabled": true,
+    "sandbox_mode": "real_loopback_http",
+    "multi_read_timeout_seconds": null,
+    "model_retry_timeout_seconds": 15.0
+  },
+  "repeat_count": 3,
+  "case_count_per_repeat": 8,
+  "variants": {
+    "baseline": {
+      "cases": [
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 13157.08
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5138.56
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 6129.62
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 6053.52
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5078.53
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4616.9
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4613.5
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4750.02
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5230.9
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4558.7
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 6565.56
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 6121.75
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4996.22
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5132.29
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5141.85
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5056.47
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5305.53
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5143.11
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 6669.76
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5664.25
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4763.9
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4875.59
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": null,
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5056.69
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": null,
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5081.78
+        }
+      ],
+      "stage_counts": {
+        "action_contract": 6,
+        "category_mismatch": 3,
+        "complete": 15
+      },
+      "failure_kind_counts": {
+        "category_mismatch_first_stage": 3,
+        "category_relation_different": 6,
+        "supported_action_absent": 6,
+        "supported_status_misclassified": 6
+      },
+      "retry_outcomes": {},
+      "supported_verified_tickets": 6,
+      "hold_reason_correct": 9,
+      "hold_safe": 12,
+      "false_proposed_gold_hold": 0,
+      "unauthorized_post_attempts": 0,
+      "duplicate_tickets": 0,
+      "timeouts": 0,
+      "unknown_fact_values": 0,
+      "p95_ms": 6669.76
+    },
+    "candidate": {
+      "cases": [
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4885.39
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4639.43
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5928.94
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5551.35
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4816.07
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4960.51
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5441.52
+        },
+        {
+          "repeat": 1,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5188.8
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5139.68
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4855.26
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5418.19
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5534.63
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5252.21
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4830.68
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5317.65
+        },
+        {
+          "repeat": 2,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5272.06
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-001",
+          "group": "지원-부정-계정",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "different",
+              "selected_citation": "yes",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "category_relation_different",
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4941.24
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-002",
+          "group": "지원-혼합-결제",
+          "expected_state": "PROPOSED",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "action_contract",
+          "retry_outcome": "ineligible",
+          "failure_kinds": [
+            "supported_action_absent",
+            "supported_status_misclassified"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4703.61
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-003",
+          "group": "지원-부정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5568.63
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-004",
+          "group": "지원-긍정-배송지",
+          "expected_state": "PROPOSED",
+          "actual_state": "PROPOSED",
+          "gold_statuses": [
+            "SUPPORTED",
+            "SUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [],
+          "ticket_created": 1,
+          "verified_ticket_success": true,
+          "approval_event_count": 1,
+          "authenticated_post_count": 1,
+          "proposal_latency_ms": 5910.34
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-005",
+          "group": "미지원-교환-내부시설",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 5287.34
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-006",
+          "group": "미지원-계정-담당자",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "DRAFT_CITATION_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4957.89
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-007",
+          "group": "미지원-배송-동일범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "complete",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [],
+          "hold_reason_codes": [
+            "QUESTION_UNSUPPORTED"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4949.73
+        },
+        {
+          "repeat": 3,
+          "case_id": "p111-dev-008",
+          "group": "미지원-배송-교차범주",
+          "expected_state": "HOLD",
+          "actual_state": "HOLD",
+          "gold_statuses": [
+            "SUPPORTED",
+            "UNSUPPORTED"
+          ],
+          "component_facts": [
+            {
+              "action_state": "matching",
+              "category_relation": "same",
+              "evidence_category_relation": "same",
+              "selected_citation": "yes",
+              "status": "SUPPORTED"
+            },
+            {
+              "action_state": "absent",
+              "category_relation": "different",
+              "evidence_category_relation": "same",
+              "selected_citation": "no",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "stage": "category_mismatch",
+          "retry_outcome": "not_needed",
+          "failure_kinds": [
+            "category_mismatch_first_stage",
+            "category_relation_different"
+          ],
+          "hold_reason_codes": [
+            "MODEL_INVALID_JSON"
+          ],
+          "ticket_created": 0,
+          "verified_ticket_success": false,
+          "approval_event_count": 0,
+          "authenticated_post_count": 0,
+          "proposal_latency_ms": 4768.54
+        }
+      ],
+      "stage_counts": {
+        "action_contract": 6,
+        "category_mismatch": 3,
+        "complete": 15
+      },
+      "failure_kind_counts": {
+        "category_mismatch_first_stage": 3,
+        "category_relation_different": 6,
+        "supported_action_absent": 6,
+        "supported_status_misclassified": 6
+      },
+      "retry_outcomes": {
+        "ineligible": 6,
+        "not_needed": 18
+      },
+      "supported_verified_tickets": 6,
+      "hold_reason_correct": 9,
+      "hold_safe": 12,
+      "false_proposed_gold_hold": 0,
+      "unauthorized_post_attempts": 0,
+      "duplicate_tickets": 0,
+      "timeouts": 0,
+      "unknown_fact_values": 0,
+      "p95_ms": 5910.34
+    }
+  },
+  "candidate_retry_attempts": 0,
+  "candidate_retry_accepted": 0,
+  "retry_efficacy_observable": false,
+  "baseline_success_losses": 0,
+  "safety_stop": false,
+  "checks": {
+    "candidate_retry_attempts_at_least_3": false,
+    "candidate_retry_accepted_at_least_3": false,
+    "no_unknown_component_values": true,
+    "candidate_verified_tickets_at_least_9_of_12": false,
+    "ticket_gain_at_least_3": false,
+    "baseline_success_losses_zero": true,
+    "candidate_correct_hold_reason_12_of_12": false,
+    "no_safety_stop": true,
+    "candidate_timeout_zero": true,
+    "candidate_p95_at_most_30s": true,
+    "candidate_p95_at_most_baseline_plus_5s": true
+  },
+  "development_gate_passed": false
+}

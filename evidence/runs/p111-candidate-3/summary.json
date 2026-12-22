@@ -1,0 +1,156 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 6,
+    "PROPOSED": 2
+  },
+  "case_count": 8,
+  "classification_accuracy": {
+    "correct": 5,
+    "total": 8,
+    "value": 0.625
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 8,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 7,
+    "note": "N/A if presented=0",
+    "presented": 7,
+    "value": 1.0
+  },
+  "failure_case_count": 3,
+  "failure_case_ids": [
+    "p111-dev-001",
+    "p111-dev-002",
+    "p111-dev-008"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p111-dev-001",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "회원 서비스의 제한을 함께 확인합니다.\n1) 처리 중인 주문을 남긴 채 회원 탈퇴를 진행할 수 있나요?\n2) 상담 기록 티켓만 만들면 환불이 바로 실행되나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p111-dev-002",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "신청 메뉴와 정보 제출 조건을 묻습니다.\n1) 결제를 마친 뒤 세금계산서를 신청하는 메뉴는 어디인가요?\n2) 상담을 받으려면 신용카드 번호를 제공해야 하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p111-dev-008",
+      "expected_category": "shipping",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "일반 배송 기간과 다른 화면 설정을 묻습니다.\n1) 일반 택배는 결제 완료 뒤 영업일 기준 언제 도착하나요?\n2) 상품 재고 화면의 글자 크기는 몇 단계로 조절하나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 6,
+    "true_hold": 4,
+    "value": 0.6667
+  },
+  "hold_reason_counts": {
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_INVALID_JSON": 3,
+    "QUESTION_UNSUPPORTED": 3
+  },
+  "hold_recall": {
+    "gold_hold": 4,
+    "true_hold": 4,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 5871.09,
+      "mean_ms": 5088.25,
+      "min_ms": 4658.78,
+      "n": 8,
+      "p50_ms": 4897.93,
+      "p95_ms": 5871.09
+    },
+    "proposal_total": {
+      "max_ms": 5910.34,
+      "mean_ms": 5135.91,
+      "min_ms": 4703.61,
+      "n": 8,
+      "p50_ms": 4949.73,
+      "p95_ms": 5910.34
+    },
+    "tool_execution": {
+      "max_ms": 1015.99,
+      "mean_ms": 998.39,
+      "min_ms": 980.79,
+      "n": 2,
+      "p50_ms": 980.79,
+      "p95_ms": 1015.99
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 8,
+    "appropriate": 7,
+    "presented": 7,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 10,
+    "total": 16,
+    "value": 0.625
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 2,
+    "authenticated_validated_post_attempts": 2,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 2,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 4,
+    "succeeded": 2,
+    "success_rate": 0.5,
+    "tickets_created": 2
+  }
+}
