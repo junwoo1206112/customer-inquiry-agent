@@ -167,7 +167,8 @@ P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counte
 P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence/p9-locked-holdout-evaluation.md)를 따른다. 자세한 의존성·완료 증거는 [남은 페이즈](../../../docs/NEXT_PHASES.md)에 있다. 아래 체크는 계획을 기록한 것만으로 완료되지 않는다.
 
 - [x] **P10 원인 분리:** 새 합성 개발 자료와 관측 허용 목록·반복/중단 조건을 별도 OpenSpec에 선등록하고, 하위 응답/질문 일치/서버 결합 실패를 실제 모델과 결정론적 HTTP 반례로 구분한다. 정답 HOLD 사유 정확도와 승인/POST/티켓을 별도 검산한다. ([P10 OpenSpec](../trace-question-composition/), [반복 감사](../../../evidence/p10-composition-diagnosis.md); `action_contract` 9건과 `category_mismatch` 3건으로 P11 시작 조건 미충족)
-- [ ] **P11 단일 수정:** P10이 한 원인을 재현한 경우에만 기본 off 후보·서버 게이트/승인/멱등/loopback 회귀·개발 관문을 별도 OpenSpec에 고정해 구현한다. 원인이 혼재하면 P10 판별을 이어간다.
+- [x] **P10.1 구성요소 관계 진단:** 새 합성 개발 5건×3회에서 명령 상태·질문 상태·범주/근거 관계를 원문 없는 허용 목록으로 기록하고 안전·사유를 재감사한다. ([P10.1 OpenSpec](../diagnose-component-relations/), [반복 감사](../../../evidence/p101-component-relations.md); 독립 결함 잔존)
+- [ ] **P11 단일 수정:** P10.1 뒤 한 원인이 재현·분리된 경우에만 기본 off 후보·서버 게이트/승인/멱등/loopback 회귀·개발 관문을 별도 OpenSpec에 고정해 구현한다. 명령 누락·미지원 오판·인용/초안 결함이 혼재해 현재 시작 조건 미충족이다.
 - [ ] **P12 새 승급 평가:** P11 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9 holdout은 재사용하지 않는다.
 - [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
 

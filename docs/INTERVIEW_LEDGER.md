@@ -463,3 +463,15 @@ A/B/C는 AI 역할 교차 검토이며 독립 인간 보안 심사가 아니다.
 | C — 안전/인수 | 승인·인증 POST·티켓·무승인 POST 0/15. `p10-dev-004`만 의미적 `QUESTION_UNSUPPORTED`를 3/3 관측했고 `005`는 오류 HOLD다. 감사 스크립트가 정답 HOLD 실제 상태·중복 티켓을 강제하지 않던 허점을 지적해 해당 검사를 즉시 추가했다. |
 
 교차 판정: 실패 단계가 둘로 반복되므로 [P10 OpenSpec](../openspec/changes/trace-question-composition/design.md)의 중단 조건에 따라 P11 구현을 시작하지 않는다. 사람의 실제 정책 판단·독립 gold/가독성 검토는 여전히 미결정이다. 다음 질문은 `action_contract`의 action 누락/불일치 및 `category_mismatch`의 근거/질문 상태가 각각 어떻게 발생하는가다. P10.1에서 새 개발 반례와 추가 진단을 먼저 고정하고 P9 holdout을 재사용하지 않는다.
+
+## P10.1 구성요소 관계 인터뷰·A/B/C — 2026-12-22
+
+사용자의 연속 구현 요청을 P10.1로 해석했다. 시작 질문은 `action_contract`가 null 명령인지 잘못된 category인지, 첫 발견 오류 뒤 다른 질문의 상태/명령 결함이 있는지, P10의 category 불일치를 한 수정으로 묶을 수 있는지였다. 전용 Ouroboros 스킬/MCP가 이 환경에 없어 앞서 사용한 [공식 인터뷰 방식](https://github.com/Q00/ouroboros/blob/main/skills/interview/SKILL.md)의 질문·가정·반례 원장으로 진행했다. [P10.1 OpenSpec](../openspec/changes/diagnose-component-relations/)·새 5건 자료 SHA·허용 목록/중단 조건을 결과 전에 커밋 `da3f33d`로 고정했다. 세 AI 작업자가 코드/자료/안전을 서로 독립적으로 사전·사후 검토했고 [원시 감사](../evidence/p101-component-relations.md)를 대조했다. 인간 전문가 심사가 아니다.
+
+| AI 관점 | 독립 발견·교차 결론 |
+| --- | --- |
+| A — 모델/게이트 | `p101-dev-002`의 `action_contract` 3회는 두 번째 지원 하위 제안의 `ticket_action: null`로 좁혀졌다. 동시에 첫 질문은 정답 지원인데 미지원으로 오판됐다. `003`도 별도 미지원 오판으로 결합 `complete` 뒤 HOLD다. 이 현상은 P10의 모든 `action_contract`나 category 불일치가 같은 원인이라는 증거가 아니다. |
+| B — 자료/재현 | 새 5사례×3회 동일 코드·자료·모델 digest·프롬프트·코퍼스/장치·옵션과 감사 재계산을 확인했다. 지원 정답 티켓 3/9, 정답 HOLD 사유 포함 6/6이며 15호출은 독립 사례 15건이 아니다. P10의 0/9와 다른 자료이므로 개선 추세로 비교하지 않는다. |
+| C — 안전/인수 | `001`의 세 반복에서만 합성 평가 자동 승인→인증 POST→샌드박스 티켓 1건씩 연결됐고 정답 HOLD 6회는 무실행, 무승인 POST·중복 0이다. 진단 v2 허용 목록과 `unknown` 0을 확인했다. 감사가 gold와 기대 HOLD 사유를 충분히 대조하지 않던 지점을 발견해 잠긴 fixture와의 재검산·사유 별도 집계를 추가했다. |
+
+교차 판정: 지원 하위 명령 누락과 상태 오분류가 독립적으로 반복되고, 혼합 정답 HOLD에도 인용/초안 게이트 사유가 동반됐다. P10의 category 불일치는 다른 이번 자료에서 나오지 않았다는 이유로 해결로 판정하지 않는다. [P10.1 사전 조건](../openspec/changes/diagnose-component-relations/design.md)에 따라 P11 단일 수정은 보류한다. 다음 질문은 각 결함을 다른 결함 없이 재현할 수 있는가이며, P10.2에서 별도 새 개발 반례와 수치/안전 조건을 고정한다. 실제 정책 판단·독립 인간 gold와 가독성 검토는 미결정이다.

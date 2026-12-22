@@ -1,6 +1,6 @@
 # Phase plan and tasks
 
-P10.1 새 개발 사례·구성요소 관계 진단·반복 제품 검산은 [별도 OpenSpec](../diagnose-component-relations/tasks.md)을 따른다. P11은 P10.1의 단일 원인 판정 전까지 보류한다.
+P10.1 새 개발 사례·구성요소 관계 진단·반복 제품 검산은 [별도 OpenSpec](../diagnose-component-relations/tasks.md)을 따른다. [P10.1 결과](../../../evidence/p101-component-relations.md)에서 지원 하위 명령 누락과 미지원 오판이 독립적으로 반복돼 P11 단일 수정 시작 조건은 미충족이다.
 
 P10의 새 개발 사례·기본 off 결합 단계 진단·반복 제품 검산은 [별도 OpenSpec](../trace-question-composition/tasks.md)을 따른다. [P10 실제 모델 감사](../../../evidence/p10-composition-diagnosis.md)는 `action_contract`와 `category_mismatch` 두 독립 단계를 반복 확인해 P11 단일 수정 시작 조건을 충족하지 못했다. P9의 기계 관문 통과는 P11 제품 승급을 뜻하지 않는다.
 
