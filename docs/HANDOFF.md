@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P10 결과·P11 진입 판정 (2026-12-22):** [P10 원시 감사](../evidence/p10-composition-diagnosis.md)는 새 합성 개발 5건×3회에서 `action_contract` 9회와 `category_mismatch` 3회를 분리했고, 정답 HOLD 사유 정확 3/6·지원 제안 0/9·timeout 0·승인/POST/티켓 0을 확인했다. 원시 자료·manifest는 `evidence/runs/p10-diagnostic-{1,2,3}`이며 [감사 스크립트](../scripts/audit_p10_runs.py)는 동일 코드·자료·모델·프롬프트/코퍼스·호스트와 필드 허용 목록을 대조한다. 사전 OpenSpec의 **단일 원인 조건 미충족**으로 P11 수정은 착수하지 않았다. 다음 권장은 P10.1에서 두 단계의 세부 원인을 별도 개발 반례로 구분하고, 그 후 단일 후보의 OpenSpec·안전 관문을 고정하는 것이다. 영향은 진단과 개발 증거·인수 순서뿐이며 제품 기본 off, 승인/도구 경계, P9 holdout은 그대로다. [사전 등록 Actions 51025358860](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51025358860) 성공; 이 CI는 실제 Ollama 호출을 대신하지 않는다.
+
 **P10 착수 이유·영향 (2026-12-22, 실제 모델 실행 전):** P9 후보의 지원/정답 HOLD 문의에서 포괄적 `MODEL_INVALID_JSON`만 관측돼 하위 생성과 결합의 원인을 구분할 수 없었다. [P10 OpenSpec](../openspec/changes/trace-question-composition/)에 새 합성 개발 5건 LF SHA `4af30c4f18cbec468e55263510162f3836b1a7f4d91540cd8d6c135eeaa314fd`, 기본 off·원문 없는 stage 진단, 5건×3회 반복과 안전 중단 조건을 결과 전에 고정했다. 영향은 어댑터 진단/감사·평가 기록과 새 개발 자료이며 서버 게이트·승인·도구·기본값은 불변이다. P11 후보는 P10 판정 전 확정하지 않는다.
 
 **P9 이후 남은 페이즈 계획 (2026-12-21):** [NEXT_PHASES](NEXT_PHASES.md)와 [후속 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)를 P10 원인 분리→P11 확인된 한 원인의 기본 off 수정→P12 새 잠긴 승급 평가→P13 인수·표시 순서로 정리했다. P9에서 지원 1건과 정답 HOLD 1건이 모두 `MODEL_INVALID_JSON`이어서 원인과 의미적 미지원 판별은 미확정이다. 계획만 기록했으며 P10~P13 구현 체크는 모두 미완료다. 영향은 작업 순서·진입/중단·증거 계약과 D1 준비 문서다. 공개 실행은 별도 사용자 범위 결정 전까지 보류한다.

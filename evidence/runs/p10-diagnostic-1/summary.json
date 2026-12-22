@@ -1,0 +1,169 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 5
+  },
+  "case_count": 5,
+  "classification_accuracy": {
+    "correct": 1,
+    "total": 5,
+    "value": 0.2
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 5,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 1,
+    "note": "N/A if presented=0",
+    "presented": 1,
+    "value": 1.0
+  },
+  "failure_case_count": 4,
+  "failure_case_ids": [
+    "p10-dev-001",
+    "p10-dev-002",
+    "p10-dev-003",
+    "p10-dev-005"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p10-dev-001",
+      "expected_category": "product",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:product->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품을 이미 주문했고 다른 옵션도 살펴보고 있습니다.\n1) 주문을 마친 뒤 적용 쿠폰을 다른 쿠폰으로 교체할 수 있나요?\n2) 품절된 상품 옵션의 재입고 알림은 어디에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p10-dev-002",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "계정 관리 방법을 문의합니다.\n1) 비밀번호를 잊었을 때 로그인 화면에서 재설정하는 방법은 무엇인가요?\n2) 진행 중인 주문이 있는 회원은 탈퇴 절차를 바로 진행할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p10-dev-003",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "결제 관련 정보를 확인하려고 합니다.\n1) 이 쇼핑몰에서 카드나 계좌이체로 결제할 수 있나요?\n2) 현금영수증은 결제가 끝난 뒤 어느 메뉴에서 신청하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p10-dev-005",
+      "expected_category": "order_change",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:order_change->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "발송된 주문의 변경과 매장 주차장을 문의합니다.\n1) 상품 발송 뒤에도 주문 옵션을 바꾸는 것이 가능한가요?\n2) 오프라인 매장 주차장은 한 시간에 얼마를 내야 하나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 5,
+    "true_hold": 2,
+    "value": 0.4
+  },
+  "hold_reason_counts": {
+    "MODEL_INVALID_JSON": 4,
+    "QUESTION_UNSUPPORTED": 1
+  },
+  "hold_recall": {
+    "gold_hold": 2,
+    "true_hold": 2,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 13411.36,
+      "mean_ms": 5736.2,
+      "min_ms": 3284.3,
+      "n": 5,
+      "p50_ms": 4039.88,
+      "p95_ms": 13411.36
+    },
+    "proposal_total": {
+      "max_ms": 13450.51,
+      "mean_ms": 5783.79,
+      "min_ms": 3319.1,
+      "n": 5,
+      "p50_ms": 4101.21,
+      "p95_ms": 13450.51
+    },
+    "tool_execution": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 5,
+    "appropriate": 1,
+    "presented": 1,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 2,
+    "total": 10,
+    "value": 0.2
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 0,
+    "success_rate": 0.0,
+    "tickets_created": 0
+  }
+}

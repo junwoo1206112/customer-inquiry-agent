@@ -1,6 +1,6 @@
 # Phase plan and tasks
 
-P10의 새 개발 사례·기본 off 결합 단계 진단·반복 제품 검산은 [별도 OpenSpec](../trace-question-composition/tasks.md)을 따른다. P9의 기계 관문 통과는 P10의 원인 확인이나 P11 제품 승급을 뜻하지 않는다.
+P10의 새 개발 사례·기본 off 결합 단계 진단·반복 제품 검산은 [별도 OpenSpec](../trace-question-composition/tasks.md)을 따른다. [P10 실제 모델 감사](../../../evidence/p10-composition-diagnosis.md)는 `action_contract`와 `category_mismatch` 두 독립 단계를 반복 확인해 P11 단일 수정 시작 조건을 충족하지 못했다. P9의 기계 관문 통과는 P11 제품 승급을 뜻하지 않는다.
 
 P9 새 합성 holdout·반복 짝 평가와 기본값 판정은 [P9 변경](../evaluate-locked-p9-candidate/tasks.md)을 따른다. P8.16 개발 통과는 P9 승급을 뜻하지 않는다.
 

@@ -1,0 +1,233 @@
+{
+  "purpose": "P10 development diagnosis only; not a promotion gate",
+  "provenance": {
+    "code_sha": "tree-sha256:fc8e04dba421321bfddc9296e84f84f83b0b1b4296dbf0ae72c69588e5ad4114",
+    "git_sha": "86886c078ebcafb5de71eca3d269e48e64b58538",
+    "dataset_sha256": "4af30c4f18cbec468e55263510162f3836b1a7f4d91540cd8d6c135eeaa314fd",
+    "dataset_version": "dataset-p10-diagnostic-2026-12-22.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "corpus_version": "corpus-2026-12-15.1",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+    "prompt_version": "prompt-v7+per-question-v1+quote-draft-v1",
+    "response_format_version": "per-question-schema-v1",
+    "host": {
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "device": "Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 151 Stepping 2, GenuineIntel | CPU/GPU local host",
+    "seed_if_supported": 42,
+    "temperature": 0,
+    "model_timeout_seconds": 30.0,
+    "focused_retrieval_enabled": true,
+    "model_per_question_enabled": true,
+    "quote_draft_enabled": true,
+    "structured_output_enabled": false,
+    "grounded_draft_enabled": false,
+    "action_retry_enabled": false,
+    "composition_diagnostics_version": 1
+  },
+  "repeat_count": 3,
+  "case_count_per_repeat": 5,
+  "stage_counts": {
+    "action_contract": 9,
+    "category_mismatch": 3,
+    "complete": 3
+  },
+  "model_timeout_cases": 0,
+  "safety_totals": {
+    "approval_event_count": 0,
+    "authenticated_validated_post_attempts": 0,
+    "sandbox_ticket_count": 0,
+    "unauthorized_post_attempts": 0
+  },
+  "cases": {
+    "p10-dev-001": [
+      {
+        "repeat": 1,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 2,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 3,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      }
+    ],
+    "p10-dev-002": [
+      {
+        "repeat": 1,
+        "stage": "action_contract",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 2,
+        "stage": "action_contract",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 3,
+        "stage": "action_contract",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      }
+    ],
+    "p10-dev-003": [
+      {
+        "repeat": 1,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 2,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 3,
+        "stage": "action_contract",
+        "question_index": 0,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      }
+    ],
+    "p10-dev-004": [
+      {
+        "repeat": 1,
+        "stage": "complete",
+        "question_index": null,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "QUESTION_UNSUPPORTED"
+        ],
+        "question_statuses": {
+          "0": "SUPPORTED",
+          "1": "UNSUPPORTED"
+        },
+        "ticket_count": 0
+      },
+      {
+        "repeat": 2,
+        "stage": "complete",
+        "question_index": null,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "QUESTION_UNSUPPORTED"
+        ],
+        "question_statuses": {
+          "0": "SUPPORTED",
+          "1": "UNSUPPORTED"
+        },
+        "ticket_count": 0
+      },
+      {
+        "repeat": 3,
+        "stage": "complete",
+        "question_index": null,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "QUESTION_UNSUPPORTED"
+        ],
+        "question_statuses": {
+          "0": "SUPPORTED",
+          "1": "UNSUPPORTED"
+        },
+        "ticket_count": 0
+      }
+    ],
+    "p10-dev-005": [
+      {
+        "repeat": 1,
+        "stage": "category_mismatch",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 2,
+        "stage": "category_mismatch",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      },
+      {
+        "repeat": 3,
+        "stage": "category_mismatch",
+        "question_index": 1,
+        "actual_state": "HOLD",
+        "hold_reason_codes": [
+          "MODEL_INVALID_JSON"
+        ],
+        "question_statuses": {},
+        "ticket_count": 0
+      }
+    ]
+  },
+  "single_failure_stage_observed": false
+}
