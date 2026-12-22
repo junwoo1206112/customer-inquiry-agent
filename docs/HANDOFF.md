@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P9 이후 남은 페이즈 계획 (2026-12-21):** [NEXT_PHASES](NEXT_PHASES.md)와 [후속 OpenSpec tasks](../openspec/changes/harden-quality-evidence/tasks.md)를 P10 원인 분리→P11 확인된 한 원인의 기본 off 수정→P12 새 잠긴 승급 평가→P13 인수·표시 순서로 정리했다. P9에서 지원 1건과 정답 HOLD 1건이 모두 `MODEL_INVALID_JSON`이어서 원인과 의미적 미지원 판별은 미확정이다. 계획만 기록했으며 P10~P13 구현 체크는 모두 미완료다. 영향은 작업 순서·진입/중단·증거 계약과 D1 준비 문서다. 공개 실행은 별도 사용자 범위 결정 전까지 보류한다.
+
 **P9 결과·기본값 판정 (2026-12-21):** [새 잠긴 합성 holdout 4건×2쌍](../evidence/p9-locked-holdout-evaluation.md)은 매 반복 기준선 검증 티켓 0/3→후보 2/3, 정답 HOLD 승인/POST/티켓 0, 후보 timeout 0, p95 3.86초·3.45초로 사전 기계 관문을 통과했다. 다만 후보 지원 1건과 정답 HOLD 1건은 매번 `MODEL_INVALID_JSON`이었다. 정답 HOLD의 의미적 판별과 후보 결합 오류의 원인이 미확정이므로 **기본 off 유지**를 권장한다. run manifest의 git SHA는 사전 등록 커밋 `5233e19`이며, [기계 감사](../evidence/p9-locked-comparison.json)의 `promote=true`는 사전 수치 관문만 뜻한다. 실제 고객·공개 서버 성과가 아니다.
 
 **P9 검증·원격 CI:** 로컬 전체 `python -m pytest -q`와 Ruff, OpenSpec 구조 검사 성공. 결과 커밋 `b929e20ff4af68dde73866d3286be047876d6dd7`의 [GitHub Actions 50921052490](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50921052490)에서 Python 테스트·Compose 노출 점검·OpenSpec CLI strict가 모두 성공했다. CI는 실제 Ollama 호출을 실행하지 않는다.

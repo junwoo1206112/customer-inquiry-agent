@@ -1,5 +1,17 @@
 ## ADDED Requirements
 
+### Requirement: QA-12 Separate post-P9 diagnosis, correction, and promotion
+
+P9의 `MODEL_INVALID_JSON`은 원인 증거 없이 형식 또는 결합의 단일 결함으로 확정해서는 안 된다(MUST). 새 개발 자료의 단계 판별, 확인된 한 원인의 기본 off 수정, 새 잠긴 holdout의 승급 평가를 분리해야 한다(SHALL). 정답 HOLD의 단순 오류 차단을 미지원 질문의 올바른 이유 판별로 세어서는 안 된다(MUST).
+
+#### Scenario: A held case has only a generic model error
+- **WHEN** 지원 문의 또는 정답 HOLD가 `MODEL_INVALID_JSON`으로 끝난다.
+- **THEN** 원문·비밀 없는 경계 진단을 먼저 수행하고, 의미적 정답 판별·기본값 승급을 보류한다.
+
+#### Scenario: A new candidate is ready for evaluation
+- **WHEN** 확인된 단일 원인 수정 후보가 개발 관문을 통과한다.
+- **THEN** P9와 분리된 새 합성 holdout 및 성공·정답 HOLD 사유·안전·지연 관문을 결과 전에 잠근다.
+
 ### Requirement: QA-11 Do not promote an ambiguous P8 diagnosis
 
 P8.3 이후 품질 작업은 제품 HTTP 경계·Ollama 서버 경계·검색 노출·모델 인용/초안/명령·서버 게이트를 각각 분리해 관측해야 한다(SHALL). 실제 제품과 다른 스트리밍 프로브 또는 헤더 전 read timeout만으로 내부 생성 원인을 확정해서는 안 된다(MUST). 원인 미확정 시 P9 후보 승급은 보류해야 한다(MUST).

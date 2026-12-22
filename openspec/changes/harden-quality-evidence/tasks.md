@@ -139,7 +139,7 @@ P8.10 [출력 상한 단회 진단](../../../evidence/p810-bounded-generation-tr
 
 P8.11 [스트리밍 완결 단회](../../../evidence/p811-stream-completion-diagnosis.md)는 첫 내용 3.75초에도 45초 내 완전 JSON·서버 종료가 없었고, P8.12 [복수 질문 JSON Schema 단회](../../../evidence/p812-multi-schema-triage.md)는 헤더 전 45초 read timeout이었다. 두 직접 모델 진단 모두 제품 게이트를 통과한 답변/티켓 근거가 아니므로 P9는 보류한다. 다음 후보는 질문별 호출·서버 결합의 전체 계약/안전/지연을 사전 설계하는 것이다.
 
-P8.13 [질문별 직접 생성](../../../evidence/p813-per-question-feasibility.md)은 두 질문 완전 JSON을 확인했지만 제품 결과가 아니었다. P8.14 [제품 결합](../../../evidence/p814-per-question-product-development.md)은 dev-021 3/3 성공, dev-023 초안 불일치 3/3; P8.15 [근거 초안 지시](../../../evidence/p815-grounded-per-question-development.md)도 dev-023 불일치 3/3이었다. P8.16 [정확 인용 초안 결합](../../../evidence/p816-exact-quote-development.md)은 두 사례 각각 후보 3/3 `PROPOSED`·질문 gold 2/2·p95 4.28초·안전 이벤트 0/12로 **P9 시작 개발 필요조건**을 충족했다. 기존 보류 문장은 당시의 기록이다. P9 새 합성 holdout·사전 수치 게이트·실제 짝 평가는 아직 미완료이고 제품 기본값은 off다.
+P8.13 [질문별 직접 생성](../../../evidence/p813-per-question-feasibility.md)은 두 질문 완전 JSON을 확인했지만 제품 결과가 아니었다. P8.14 [제품 결합](../../../evidence/p814-per-question-product-development.md)은 dev-021 3/3 성공, dev-023 초안 불일치 3/3; P8.15 [근거 초안 지시](../../../evidence/p815-grounded-per-question-development.md)도 dev-023 불일치 3/3이었다. P8.16 [정확 인용 초안 결합](../../../evidence/p816-exact-quote-development.md)은 두 사례 각각 후보 3/3 `PROPOSED`·질문 gold 2/2·p95 4.28초·안전 이벤트 0/12로 **P9 시작 개발 필요조건**을 충족했다. 기존 보류 문장은 당시의 기록이다. P9 새 합성 holdout·사전 수치 게이트·실제 짝 평가는 [별도 증거](../../../evidence/p9-locked-holdout-evaluation.md)로 완료했고 제품 기본값은 off다.
 
 P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counterfactuals/)에서 게이트 통제 실험으로 먼저 수행한다. 내용 없는 중립 초안의 가상 PASS는 P9 후보 성공 근거가 아니다.
 
@@ -161,6 +161,15 @@ P8.4/P8.5 뒤의 추가 개발 판별은 [P8.6 OpenSpec](../diagnose-gate-counte
 - [x] 지원 가능한 신뢰 범위와 남은 공격 경로를 README/HANDOFF·증거·CI에 기록한다. 정규식 확장만으로 실제 개인정보 완전 차단을 주장하지 않는다. ([S1 증거](../../../evidence/s1-local-trust-boundary.md), [Actions 50733274409](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50733274409) 성공)
 
 완료 증거: 사전 spec/design/tasks, 실패 전후 재현, 권한/직접 POST/토큰 테스트, 기존 계약·원격 CI. S1 완료를 공개 배포 승인으로 보지 않는다.
+
+### P10~P13 — P9 이후 품질·인수 (계획, 모두 미착수)
+
+P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence/p9-locked-holdout-evaluation.md)를 따른다. 자세한 의존성·완료 증거는 [남은 페이즈](../../../docs/NEXT_PHASES.md)에 있다. 아래 체크는 계획을 기록한 것만으로 완료되지 않는다.
+
+- [ ] **P10 원인 분리:** 새 합성 개발 자료와 관측 허용 목록·반복/중단 조건을 별도 OpenSpec에 선등록하고, 하위 응답/질문 일치/서버 결합 실패를 실제 모델과 결정론적 HTTP 반례로 구분한다. 정답 HOLD 사유 정확도와 승인/POST/티켓을 별도 검산한다.
+- [ ] **P11 단일 수정:** P10이 한 원인을 재현한 경우에만 기본 off 후보·서버 게이트/승인/멱등/loopback 회귀·개발 관문을 별도 OpenSpec에 고정해 구현한다. 원인이 혼재하면 P10 판별을 이어간다.
+- [ ] **P12 새 승급 평가:** P11 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9 holdout은 재사용하지 않는다.
+- [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
 
 ### D1 — 공개 실행 서버 (별도 결정 때만)
 
