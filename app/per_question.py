@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from app.config import Settings
 from app.corpus import Corpus, RetrievalHit
 from app.models import ModelProposal
-from app.providers import CompositionDiagnostic, ModelCallResult, OllamaProvider
+from app.providers import CompositionComponentFact, CompositionDiagnostic, ModelCallResult, OllamaProvider
 
 
 class CompositionError(ValueError):
@@ -22,6 +22,35 @@ class CompositionError(ValueError):
         super().__init__(message)
         self.stage = stage
         self.question_index = question_index
+
+
+def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
+                    corpus: Corpus) -> tuple[CompositionComponentFact, ...]:
+    """Classify every generated component, including those after the first composition error."""
+    facts: list[CompositionComponentFact] = []
+    first_category: str | None = None
+    for index, raw in enumerate(components[:3]):
+        try:
+            proposal = ModelProposal.model_validate(raw)
+        except (ValidationError, ValueError, TypeError):
+            facts.append(CompositionComponentFact("unknown", "unknown", "unknown", "unknown", "unknown"))
+            continue
+        if index == 0:
+            first_category = proposal.category
+        action = proposal.ticket_action
+        section = corpus.get_section(hits[index].doc_id, hits[index].section_id) if index < len(hits) else None
+        facts.append(CompositionComponentFact(
+            status=proposal.questions[0].status if len(proposal.questions) == 1 else "unknown",
+            action_state=("absent" if action is None else "matching" if action.category == proposal.category
+                          else "mismatched"),
+            category_relation=("same" if proposal.category == first_category else "different")
+            if first_category is not None else "unknown",
+            evidence_category_relation=("same" if proposal.category == section.document_category else "different")
+            if section is not None else "unknown",
+            selected_citation=("yes" if proposal.questions[0].citation_ids else "no")
+            if len(proposal.questions) == 1 else "unknown",
+        ))
+    return tuple(facts)
 
 
 def compose_question_proposals(
@@ -114,6 +143,8 @@ class PerQuestionOllamaProvider:
             "+grounded-draft-v1" if self.settings.model_grounded_draft else "") + (
             "+quote-draft-v1" if self.settings.model_quote_draft else "")
         digests: list[str] = []
+        components: list[dict[str, Any]] = []
+        selected_hits: list[RetrievalHit] = []
 
         def result(*, parsed: dict[str, Any] | None = None,
                    drafts: list[str] | None = None, error_code: str | None = None,
@@ -126,7 +157,8 @@ class PerQuestionOllamaProvider:
                 error_code=error_code, error_detail=error_detail,
                 latency_ms=(time.perf_counter() - started) * 1000,
                 trusted_draft_segments=drafts,
-                composition_diagnostic=(CompositionDiagnostic(stage, question_index)
+                composition_diagnostic=(CompositionDiagnostic(
+                    stage, question_index, component_facts(components, selected_hits, corpus))
                                         if self.settings.model_phase_diagnostics else None),
             )
 
@@ -134,8 +166,6 @@ class PerQuestionOllamaProvider:
                 or len(hits) != len(questions)):
             return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 검색 구성이 맞지 않습니다.",
                           stage="configuration")
-        components: list[dict[str, Any]] = []
-        selected_hits: list[RetrievalHit] = []
         for index, question in enumerate(questions):
             remaining = self.settings.model_timeout_seconds - (time.perf_counter() - started)
             if remaining <= 0:

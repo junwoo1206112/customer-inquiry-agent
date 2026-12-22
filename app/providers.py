@@ -148,13 +148,37 @@ class ModelPhaseDiagnostic:
 
 
 @dataclass(frozen=True)
+class CompositionComponentFact:
+    """Bounded structural relations, never model text or identifiers."""
+
+    status: str
+    action_state: str
+    category_relation: str
+    evidence_category_relation: str
+    selected_citation: str
+
+    def to_record(self) -> dict[str, str]:
+        def choice(value: str, allowed: set[str]) -> str:
+            return value if type(value) is str and value in allowed else "unknown"
+
+        return {
+            "status": choice(self.status, {"SUPPORTED", "UNSUPPORTED", "UNCERTAIN"}),
+            "action_state": choice(self.action_state, {"absent", "matching", "mismatched"}),
+            "category_relation": choice(self.category_relation, {"same", "different"}),
+            "evidence_category_relation": choice(self.evidence_category_relation, {"same", "different"}),
+            "selected_citation": choice(self.selected_citation, {"yes", "no"}),
+        }
+
+
+@dataclass(frozen=True)
 class CompositionDiagnostic:
     """Content-free, fixed-stage metadata for optional question composition diagnosis."""
 
     stage: str
     question_index: int | None
+    component_facts: tuple[CompositionComponentFact, ...] | None = None
 
-    def to_record(self) -> dict[str, int | str | None]:
+    def to_record(self) -> dict[str, Any]:
         allowed = {
             "configuration", "retrieval_empty", "retrieval_snapshot", "inner_timeout",
             "inner_missing_content", "inner_json_parse", "inner_model_error",
@@ -162,12 +186,21 @@ class CompositionDiagnostic:
             "citation_contract", "action_contract", "composition_limits",
             "combined_schema", "complete",
         }
-        return {
+        record: dict[str, Any] = {
             "schema_version": 1,
             "stage": self.stage if type(self.stage) is str and self.stage in allowed else "unknown",
             "question_index": self.question_index if type(self.question_index) is int
             and 0 <= self.question_index <= 2 else None,
         }
+        if self.component_facts is not None:
+            record["schema_version"] = 2
+            facts = self.component_facts if type(self.component_facts) in (tuple, list) else ()
+            unknown = CompositionComponentFact("unknown", "unknown", "unknown", "unknown", "unknown")
+            record["component_facts"] = [
+                fact.to_record() if isinstance(fact, CompositionComponentFact) else unknown.to_record()
+                for fact in facts[:3]
+            ]
+        return record
 
 
 @dataclass(frozen=True)

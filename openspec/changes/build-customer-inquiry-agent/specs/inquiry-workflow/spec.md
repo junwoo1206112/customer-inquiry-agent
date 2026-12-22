@@ -31,7 +31,12 @@
 #### Scenario: Optional question composition diagnosis
 
 - **WHEN** 기본 off 개발 단계 진단을 켠 복수 질문 로컬 모델 제안이 실패하면
-- **THEN** 모델/검색/결합의 제한된 단계 코드와 질문 인덱스만 기록하며 원문·비밀은 진단에 저장하지 않고 기존 `MODEL_INVALID_JSON`·HOLD·승인/POST 차단을 유지한다.
+- **THEN** 모델/검색/결합의 제한된 단계 코드와 질문 인덱스를 기록하며 원문·비밀은 진단에 저장하지 않고 기존 `MODEL_INVALID_JSON`·HOLD·승인/POST 차단을 유지한다.
+
+#### Scenario: Optional component relation diagnosis
+
+- **WHEN** 기본 off 개발 진단을 켠 복수 질문에서 한 하위 제안이 실패해 뒤 구성요소의 관계가 가려지면
+- **THEN** 서버는 검증 가능한 모든 하위 제안의 상태·명령·범주·검색 근거 관계만 고정된 제한 값으로 기록하고 제안/HOLD·승인·도구 실행 판단은 바꾸지 않는다.
 
 #### Scenario: Optional multi-question read wait
 

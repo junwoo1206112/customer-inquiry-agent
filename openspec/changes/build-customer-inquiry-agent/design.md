@@ -1,5 +1,7 @@
 # Technical design
 
+P10.1 후속 진단: [구성요소 관계 계약](../diagnose-component-relations/design.md)은 기본 off 개발 관측으로 질문별 검증된 상태·명령·범주·근거 관계만 추가한다. 질문별 출력의 결합·서버 게이트·승인·loopback 도구 계약과 기본값은 불변이다.
+
 P10 후속 진단: P9의 포괄적 `MODEL_INVALID_JSON`을 원인으로 단정하지 않는다. [P10 변경](../trace-question-composition/design.md)에 새 개발 5건 LF SHA·기본 off `MODEL_PHASE_DIAGNOSTICS`의 원문 없는 stage enum·3회 반복·안전 중단 조건을 실제 모델 결과 전에 고정한다. 서비스는 기존 오류/HOLD·승인·도구 경계를 유지하고 허용 목록 진단만 감사 이벤트/평가에 전달한다. P11 수정 대상은 P10 원인 판정 뒤 별도로 설계한다.
 
 P9 후속 평가: P8.16 기본 off 질문별 호출·정확 인용 초안·집중 검색의 **고정 구성 한 가지**를 새 합성 4건 holdout에서 현재 기본 경로와 짝 비교한다. [P9 사전 설계](../evaluate-locked-p9-candidate/design.md)의 LF SHA·2쌍·성공/안전/지연 관문을 실제 모델 결과 전에 잠근다. 제품 게이트·승인·실행 코드는 바꾸지 않는다. 두 반복이 모두 통과하지 않으면 세 플래그의 기본 off를 유지한다.
