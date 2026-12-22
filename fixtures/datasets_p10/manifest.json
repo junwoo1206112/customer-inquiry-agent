@@ -1,0 +1,13 @@
+{
+  "version": "dataset-p10-diagnostic-2026-12-22.1",
+  "author": "ai-assisted-synthetic-p10",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored synthetic two-question cases against fixtures/corpus; no real customer data",
+  "splits": {
+    "dev": {"file": "dev.jsonl", "count": 5, "sha256": "4af30c4f18cbec468e55263510162f3836b1a7f4d91540cd8d6c135eeaa314fd"},
+    "holdout": {"file": "holdout.jsonl", "count": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  }
+}

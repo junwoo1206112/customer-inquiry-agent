@@ -19,7 +19,14 @@ from app.hashing import (
     hash_json,
     tool_args_hash,
 )
-from app.providers import ModelCallResult, ModelHttpBoundaryDiagnostic, ModelPhaseDiagnostic, ModelProvider, build_provider
+from app.providers import (
+    CompositionDiagnostic,
+    ModelCallResult,
+    ModelHttpBoundaryDiagnostic,
+    ModelPhaseDiagnostic,
+    ModelProvider,
+    build_provider,
+)
 from app.retrieval import select_retrieval_hits
 from app.safe_http import SafeHttpError, base_port, validate_loopback_url
 from app.sandbox_client import SandboxCallResult, SandboxClient
@@ -476,6 +483,8 @@ class WorkflowService:
                             "error_code": item.error_code,
                             **({"phase_diagnostic": item.phase_diagnostic.to_record()}
                                if isinstance(item.phase_diagnostic, ModelPhaseDiagnostic) else {}),
+                            **({"composition_diagnostic": item.composition_diagnostic.to_record()}
+                               if isinstance(item.composition_diagnostic, CompositionDiagnostic) else {}),
                             **({"http_boundary_diagnostic": item.http_boundary_diagnostic.to_record()}
                                if isinstance(item.http_boundary_diagnostic, ModelHttpBoundaryDiagnostic) else {}),
                         }

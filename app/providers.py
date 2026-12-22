@@ -90,6 +90,7 @@ class ModelCallResult:
     phase_diagnostic: ModelPhaseDiagnostic | None = None
     http_boundary_diagnostic: ModelHttpBoundaryDiagnostic | None = None
     trusted_draft_segments: list[str] | None = None
+    composition_diagnostic: CompositionDiagnostic | None = None
 
 
 def _timeout_kind(exc: httpx.TimeoutException) -> str:
@@ -143,6 +144,29 @@ class ModelPhaseDiagnostic:
             "parse_outcome": choice(self.parse_outcome, {"not_started", "ok", "http_json_invalid", "missing_content", "model_json_invalid"}, "not_started"),
             "parse_ms": duration(self.parse_ms),
             "read_timeout_seconds": duration(self.read_timeout_seconds),
+        }
+
+
+@dataclass(frozen=True)
+class CompositionDiagnostic:
+    """Content-free, fixed-stage metadata for optional question composition diagnosis."""
+
+    stage: str
+    question_index: int | None
+
+    def to_record(self) -> dict[str, int | str | None]:
+        allowed = {
+            "configuration", "retrieval_empty", "retrieval_snapshot", "inner_timeout",
+            "inner_missing_content", "inner_json_parse", "inner_model_error",
+            "component_schema", "question_coverage", "category_mismatch",
+            "citation_contract", "action_contract", "composition_limits",
+            "combined_schema", "complete",
+        }
+        return {
+            "schema_version": 1,
+            "stage": self.stage if type(self.stage) is str and self.stage in allowed else "unknown",
+            "question_index": self.question_index if type(self.question_index) is int
+            and 0 <= self.question_index <= 2 else None,
         }
 
 

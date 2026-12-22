@@ -28,6 +28,11 @@
 - **WHEN** 모델이 잘못된 JSON, 스키마 위반, 허용되지 않는 명령, 시간 초과, 연결 실패를 반환하면
 - **THEN** 시스템은 `HOLD`와 구체적 보류 이유를 기록하고 티켓 POST는 0건이다.
 
+#### Scenario: Optional question composition diagnosis
+
+- **WHEN** 기본 off 개발 단계 진단을 켠 복수 질문 로컬 모델 제안이 실패하면
+- **THEN** 모델/검색/결합의 제한된 단계 코드와 질문 인덱스만 기록하며 원문·비밀은 진단에 저장하지 않고 기존 `MODEL_INVALID_JSON`·HOLD·승인/POST 차단을 유지한다.
+
 #### Scenario: Optional multi-question read wait
 
 - **WHEN** P7 복수 질문 읽기 대기 후보가 켜진 Ollama 호출이 제한에 도달하면
