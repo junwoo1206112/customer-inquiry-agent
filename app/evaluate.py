@@ -2052,9 +2052,12 @@ def run_local_model_evaluation(
             "+quote-draft-v1" if settings.model_quote_draft else ""
         ) + (
             "+action-retry-v1" if settings.model_action_retry else ""
+        ) + (
+            "+per-question-action-retry-v1" if settings.model_per_question_action_retry else ""
         ),
         "prompt_content_sha256": prompt_content_sha256(
-            settings.model_action_retry, include_grounded=settings.model_grounded_draft
+            settings.model_action_retry or settings.model_per_question_action_retry,
+            include_grounded=settings.model_grounded_draft
         ),
         "grounded_draft_enabled": settings.model_grounded_draft,
         "structured_output_enabled": settings.model_structured_output,
@@ -2064,7 +2067,7 @@ def run_local_model_evaluation(
             "per-question-model-draft-v1" if settings.model_per_question else "model-draft-v1"),
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
-        "composition_diagnostics_version": 2 if settings.model_phase_diagnostics and settings.model_per_question else None,
+        "composition_diagnostics_version": (3 if settings.model_per_question_action_retry else 2) if settings.model_phase_diagnostics and settings.model_per_question else None,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
         "gate_diagnostic_metadata_version": 1,
         "gate_counterfactuals_version": 1 if diagnose_counterfactuals else None,
@@ -2076,6 +2079,7 @@ def run_local_model_evaluation(
         "retrieval_strategy_version": "question-top1-v1" if settings.focused_retrieval else "whole-inquiry-topk-v1",
         "max_retrieval_hits": settings.max_retrieval_hits,
         "action_retry_enabled": settings.model_action_retry,
+        "per_question_action_retry_enabled": settings.model_per_question_action_retry,
         "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
         "temperature": 0,
         "model_name": settings.ollama_model,

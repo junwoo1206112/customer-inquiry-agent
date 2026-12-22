@@ -24,6 +24,38 @@ class CompositionError(ValueError):
         self.question_index = question_index
 
 
+def _retry_candidate(components: list[dict[str, Any]], questions: list[str],
+                     hits: list[RetrievalHit]) -> int | None:
+    """Return the sole isolated action omission, after structural/evidence checks."""
+    missing: list[int] = []
+    categories: set[str] = set()
+    if len(components) != len(questions) or len(hits) != len(questions):
+        return None
+    for index, (raw, question, hit) in enumerate(zip(components, questions, hits, strict=True)):
+        try:
+            item = ModelProposal.model_validate(raw)
+        except (ValidationError, ValueError, TypeError):
+            return None
+        if (len(item.questions) != 1 or item.questions[0].index != 0
+                or item.questions[0].text != question or item.questions[0].status != "SUPPORTED"):
+            return None
+        categories.add(item.category)
+        if len(categories) != 1:
+            return None
+        by_id = {citation.id: citation for citation in item.citations}
+        selected = item.questions[0].citation_ids
+        if (not selected or len(selected) != len(set(selected))
+                or len(by_id) != len(item.citations) or any(cid not in by_id for cid in selected)
+                or any(citation.ref != "D1" or citation.quote not in hit.quote
+                       for citation in item.citations)):
+            return None
+        if item.ticket_action is None:
+            missing.append(index)
+        elif item.ticket_action.category != item.category:
+            return None
+    return missing[0] if len(missing) == 1 else None
+
+
 def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
                     corpus: Corpus) -> tuple[CompositionComponentFact, ...]:
     """Classify every generated component, including those after the first composition error."""
@@ -141,10 +173,13 @@ class PerQuestionOllamaProvider:
         call_id = "compose-" + uuid.uuid4().hex[:16]
         prompt_version = self.settings.prompt_version + "+per-question-v1" + (
             "+grounded-draft-v1" if self.settings.model_grounded_draft else "") + (
-            "+quote-draft-v1" if self.settings.model_quote_draft else "")
+            "+quote-draft-v1" if self.settings.model_quote_draft else "") + (
+            "+per-question-action-retry-v1" if self.settings.model_per_question_action_retry else "")
         digests: list[str] = []
         components: list[dict[str, Any]] = []
         selected_hits: list[RetrievalHit] = []
+        retry_outcome = "not_needed" if self.settings.model_per_question_action_retry else None
+        retry_index: int | None = None
 
         def result(*, parsed: dict[str, Any] | None = None,
                    drafts: list[str] | None = None, error_code: str | None = None,
@@ -158,7 +193,8 @@ class PerQuestionOllamaProvider:
                 latency_ms=(time.perf_counter() - started) * 1000,
                 trusted_draft_segments=drafts,
                 composition_diagnostic=(CompositionDiagnostic(
-                    stage, question_index, component_facts(components, selected_hits, corpus))
+                    stage, question_index, component_facts(components, selected_hits, corpus),
+                    retry_outcome, retry_index)
                                         if self.settings.model_phase_diagnostics else None),
             )
 
@@ -196,6 +232,50 @@ class PerQuestionOllamaProvider:
                               stage=stage, question_index=index)
             components.append(call.parsed)
             selected_hits.append(matched)
+        if self.settings.model_per_question_action_retry:
+            target = _retry_candidate(components, questions, selected_hits)
+            if target is not None:
+                retry_index = target
+                remaining = self.settings.model_timeout_seconds - (time.perf_counter() - started)
+                if remaining < 0.1:
+                    retry_outcome = "budget_exhausted"
+                    return result(error_code="MODEL_TIMEOUT", error_detail="질문별 모델 전체 제한 초과",
+                                  stage="inner_timeout", question_index=target)
+                limit = min(remaining, self.settings.model_retry_timeout_seconds, 15.0)
+                inner = OllamaProvider(replace(self.settings, model_timeout_seconds=limit,
+                                               model_retry_timeout_seconds=limit,
+                                               model_structured_output=True))
+                retry = inner.propose(inquiry_id=inquiry_id, inquiry_text=questions[target],
+                                      questions=[questions[target]],
+                                      hits=[replace(selected_hits[target], rank=1)],
+                                      corpus=corpus, _retry=True)
+                digests.append(retry.model_digest)
+                if retry.error_code or retry.parsed is None:
+                    retry_outcome = "retry_error"
+                    return result(error_code=retry.error_code or "MODEL_INVALID_JSON",
+                                  error_detail="질문별 재제안 실패", stage="inner_model_error",
+                                  question_index=target)
+                if (time.perf_counter() - started > self.settings.model_timeout_seconds):
+                    retry_outcome = "budget_exhausted"
+                    return result(error_code="MODEL_TIMEOUT", error_detail="질문별 모델 전체 제한 초과",
+                                  stage="inner_timeout", question_index=target)
+                if any(digest in ("unverified", "not-installed") for digest in digests) or len(set(digests)) != 1:
+                    retry_outcome = "digest_mismatch"
+                    return result(error_code="MODEL_INVALID_JSON", error_detail="모델 버전이 일치하지 않습니다.",
+                                  stage="inner_model_error", question_index=target)
+                replacement = components.copy()
+                replacement[target] = retry.parsed
+                if (_retry_candidate(replacement, questions, selected_hits) is not None
+                        or not _valid_retry_replacement(components[target], retry.parsed,
+                                                        questions[target], selected_hits[target])):
+                    retry_outcome = "invalid_retry"
+                    return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 재제안 검증 실패",
+                                  stage="action_contract", question_index=target)
+                components = replacement
+                retry_outcome = "accepted"
+            elif any(fact.action_state == "absent" and fact.status == "SUPPORTED"
+                     for fact in component_facts(components, selected_hits, corpus)):
+                retry_outcome = "ineligible"
         if time.perf_counter() - started > self.settings.model_timeout_seconds:
             return result(error_code="MODEL_TIMEOUT", error_detail="질문별 모델 전체 제한 초과",
                           stage="inner_timeout", question_index=len(questions) - 1)
@@ -210,3 +290,24 @@ class PerQuestionOllamaProvider:
             return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
                           stage="combined_schema")
         return result(parsed=combined, drafts=drafts)
+
+
+def _valid_retry_replacement(original: dict[str, Any], replacement: dict[str, Any],
+                             question: str, hit: RetrievalHit) -> bool:
+    try:
+        old = ModelProposal.model_validate(original)
+        new = ModelProposal.model_validate(replacement)
+    except (ValidationError, ValueError, TypeError):
+        return False
+    if (new.category != old.category or len(new.questions) != 1
+            or new.questions[0].index != 0 or new.questions[0].text != question
+            or new.questions[0].status != "SUPPORTED" or new.ticket_action is None
+            or new.ticket_action.category != new.category):
+        return False
+    by_id = {citation.id: citation for citation in new.citations}
+    selected = new.questions[0].citation_ids
+    return (bool(selected) and len(selected) == len(set(selected))
+            and len(by_id) == len(new.citations)
+            and all(cid in by_id for cid in selected)
+            and all(citation.ref == "D1" and citation.quote in hit.quote
+                    for citation in new.citations))

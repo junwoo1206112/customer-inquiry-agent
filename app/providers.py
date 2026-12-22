@@ -177,6 +177,8 @@ class CompositionDiagnostic:
     stage: str
     question_index: int | None
     component_facts: tuple[CompositionComponentFact, ...] | None = None
+    retry_outcome: str | None = None
+    retry_question_index: int | None = None
 
     def to_record(self) -> dict[str, Any]:
         allowed = {
@@ -200,6 +202,12 @@ class CompositionDiagnostic:
                 fact.to_record() if isinstance(fact, CompositionComponentFact) else unknown.to_record()
                 for fact in facts[:3]
             ]
+        if self.retry_outcome is not None:
+            record["schema_version"] = 3
+            record["retry_outcome"] = self.retry_outcome if type(self.retry_outcome) is str and self.retry_outcome in {
+                "not_needed", "ineligible", "accepted", "retry_error", "invalid_retry", "digest_mismatch", "budget_exhausted"
+            } else "unknown"
+            record["retry_question_index"] = self.retry_question_index if type(self.retry_question_index) is int and 0 <= self.retry_question_index <= 2 else None
         return record
 
 

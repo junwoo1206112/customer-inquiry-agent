@@ -384,6 +384,8 @@ P7 착수: P6 복수 질문 세 건의 약 120초 타임아웃을 개발 진단�
 
 ## 참고 출처
 
+P11 착수 결정: P10.2의 전체 단일 원인 조건은 여전히 충족되지 않았다. 사용자 요청과 A/B/C AI 검토를 반영해 `SUPPORTED` 하위 제안에서 action만 null인 경우로 [새 계약](../openspec/changes/repair-supported-component-action/design.md)을 좁혔다. 원래 기능 계약·설계·후속 tasks를 코드보다 먼저 갱신했다. 영향 범위는 질문별 Ollama 어댑터, provenance/진단, 합성 개발 평가다. 상태 오판·범주·인용·초안은 해결됐다고 보지 않으며 기본 off/P12 새 holdout 조건을 유지한다.
+
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
 - https://github.com/Fission-AI/OpenSpec — proposal/specs/design/tasks 구조 (CLI 2.4.1 strict 검증)
 - 로컬 검증 CLI는 임시 portable Node + `@fission-ai/openspec@latest`로 실행했다. 다른 작업자는 Node 환경에서 `npx @fission-ai/openspec validate build-customer-inquiry-agent --strict` 또는 `python scripts/validate_openspec.py`를 사용할 수 있다.
