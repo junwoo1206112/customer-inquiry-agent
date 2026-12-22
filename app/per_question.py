@@ -253,7 +253,8 @@ class PerQuestionOllamaProvider:
                 if retry.error_code or retry.parsed is None:
                     retry_outcome = "retry_error"
                     return result(error_code=retry.error_code or "MODEL_INVALID_JSON",
-                                  error_detail="질문별 재제안 실패", stage="inner_model_error",
+                                  error_detail="질문별 재제안 실패",
+                                  stage="inner_timeout" if retry.error_code == "MODEL_TIMEOUT" else "inner_model_error",
                                   question_index=target)
                 if (time.perf_counter() - started > self.settings.model_timeout_seconds):
                     retry_outcome = "budget_exhausted"

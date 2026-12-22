@@ -99,6 +99,8 @@ def test_retry_requires_one_complete_safe_replacement_and_preserves_approval(
     if mode != "off":
         assert diagnostic["schema_version"] == 3
         assert "배송" not in json.dumps(diagnostic, ensure_ascii=False)
+    if mode == "retry_error":
+        assert diagnostic["stage"] == "inner_timeout"
     with sqlite3.connect(sandbox_server["db_path"]) as conn:
         assert conn.execute("SELECT COUNT(*) FROM ticket_post_attempts").fetchone()[0] == 0
     if expected_state == "HOLD":
@@ -108,3 +110,16 @@ def test_retry_requires_one_complete_safe_replacement_and_preserves_approval(
         assert review.status_code == 409
         with sqlite3.connect(sandbox_server["db_path"]) as conn:
             assert conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 0
+    else:
+        headers = {"X-Reviewer-Token": settings.reviewer_token}
+        approved = client.post(f"/inquiries/{created['id']}/review",
+                               json={"decision": "APPROVE", "proposal_hash": data["proposal"]["hash"]},
+                               headers=headers)
+        assert approved.status_code == 200
+        execution_headers = {**headers, "Idempotency-Key": "p11-recovered-0001"}
+        first = client.post(f"/inquiries/{created['id']}/execute", headers=execution_headers)
+        second = client.post(f"/inquiries/{created['id']}/execute", headers=execution_headers)
+        assert first.status_code == 200 and second.status_code == 200
+        assert first.json()["inquiry"]["state"] == "EXECUTED"
+        with sqlite3.connect(sandbox_server["db_path"]) as conn:
+            assert conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 1
