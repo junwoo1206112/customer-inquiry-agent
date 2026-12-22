@@ -37,3 +37,5 @@ python scripts/audit_p111_runs.py evidence/runs/p111-baseline-1 evidence/runs/p1
 A(모델·게이트)는 `001/002`의 상태 오판과 action 누락이 겹치고, `001`의 category 차이가 첫 `action_contract` 뒤에 가려진 점을 재검산했다. `003`의 명시적 부정 답은 3/3 성공하므로 부정형 문장 일반의 인과 문제로 단정하지 않는다. `005~008`은 주제도 달라 category 차이 하나만의 인과 효과로 해석하지 않는다. B(자료·재현)는 지원 top1 12/12, 여섯 run의 동일 provenance와 수치를 확인했다. C(안전)는 조건별 승인 이벤트·인증 POST·DB 티켓 각 6건의 관계, 정답 HOLD의 승인/POST/티켓 0, 진단 `unknown` 0을 재검산했다. A/B/C는 AI 역할 검토이며 독립 인간 전문가 심사가 아니다.
 
 B는 과거 검색 질문셋 25행의 문안 필드가 `question`인데 검증기가 `text`만 읽던 문제를 발견했다. 두 필드를 모두 읽도록 수정해 재검산한 최대 유사도와 최근접 쌍은 **그대로 0.2268 / `003` 대 `p101-dev-001`**이다. C는 재시도 관측 0건이어도 다른 수치만 통과하면 개발 관문이 참이 될 수 있는 감사식 누락을 발견했다. 실제 진입·채택 각 ≥3과 `unknown` 값 0을 관문에 넣고 변조 반례를 추가했다. 원시 모델 run·자료 SHA·분모·판정은 바뀌지 않았다. 이 교정 뒤 `python -m pytest -q tests/test_p111_audit.py`는 10 passed이며 감사 JSON을 재생성했다. 원시 run의 코드 SHA는 교정 전 사전 등록 코드 `10f934a`를 가리킨다. 재시도 내부 HTTP 호출 횟수는 v3 결과 코드로 간접 관측하므로 별도 서버 경계 추적 없이 독립 확정했다고 주장하지 않는다.
+
+원격 [Actions 51151843912](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51151843912)은 결과 커밋 `49d4b8b`에서 Python 전체 테스트·Compose 노출 검사·OpenSpec CLI 2.4.1 strict를 모두 통과했다.
