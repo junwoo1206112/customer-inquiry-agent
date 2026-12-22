@@ -3,7 +3,7 @@
   "author": "ai-assisted-synthetic-p102",
   "synthetic": true,
   "license": "CC0-1.0",
-  "purpose": "controlled development diagnosis only; no promotion holdout",
+  "purpose": "development diagnosis only; no promotion holdout",
   "human_gold_review": false,
   "source": "New AI-authored synthetic contrast pairs against fixtures/corpus; no real customer data",
   "splits": {
