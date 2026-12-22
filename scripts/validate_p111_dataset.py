@@ -61,7 +61,7 @@ def validate() -> dict:
     if supported_top1 != 12:
         raise ValueError("P11.1 supported question count changed")
     history = [(path, json.loads(line)) for path in (ROOT / "fixtures").glob("datasets*/**/*.jsonl")
-               if "datasets_p111" not in str(path)
+               if not any(f"datasets_{phase}" in str(path) for phase in ("p111", "p112", "p113"))
                for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     for field in ("id", "template_id"):
         if {row[field] for row in rows} & {item.get(field) for _, item in history}:

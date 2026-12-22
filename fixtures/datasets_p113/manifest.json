@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p113-isolated-dev-2026-12-22.1",
+  "author": "ai-assisted-synthetic-p113",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored p113 synthetic controls; no customer data",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 6,
+      "sha256": "717cd6ac38f039ef65ae14c69311788d4e9882e369c3cdbc11665b2f61dbf04e"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -66,13 +66,21 @@ GROUNDED_DRAFT_PROMPT = """초안 작성 추가 규칙:
 - 지원되지 않거나 상충하는 질문은 기존 규칙대로 상태를 표시하고 ticket_action을 null로 두세요.
 - 서버의 검증·승인·실행 권한은 바뀌지 않으며, 도구를 직접 실행하지 마세요."""
 
+STATUS_GUIDANCE_PROMPT = """질문 상태 추가 판정 규칙:
+- 검색 문서가 해당 질문에 직접 답한다면 답이 가능, 불가, 제한, 절차, 기간 중 무엇이든 SUPPORTED입니다. 부정적인 답변도 근거가 있으면 지원된 답변입니다.
+- 문서가 질문의 실제 답을 제공하지 않을 때만 UNSUPPORTED입니다. 단어가 겹치거나 관련 주제라는 이유만으로 SUPPORTED로 표시하지 마세요.
+- 문서끼리 답이 상충하면 UNCERTAIN입니다. 상태와 관계없이 기존 인용, 초안, 명령 규칙을 모두 지키세요."""
 
-def prompt_content_sha256(include_retry: bool = False, *, include_grounded: bool = False) -> str:
+
+def prompt_content_sha256(include_retry: bool = False, *, include_grounded: bool = False,
+                          include_status_guidance: bool = False) -> str:
     content = SYSTEM_PROMPT
     if include_grounded:
         content += "\n" + GROUNDED_DRAFT_PROMPT
     if include_retry:
         content += "\n" + RETRY_PROMPT
+    if include_status_guidance:
+        content += "\n" + STATUS_GUIDANCE_PROMPT
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -252,6 +260,7 @@ def build_messages(
     questions: list[str],
     hits: list[RetrievalHit],
     grounded_draft: bool = False,
+    status_guidance: bool = False,
 ) -> list[dict[str, str]]:
     question_lines = "\n".join(f"{idx}. {text}" for idx, text in enumerate(questions))
     doc_blocks: list[str] = []
@@ -273,7 +282,8 @@ def build_messages(
         "위 규칙과 JSON 스키마에 맞는 JSON 객체 하나만 출력하라."
     )
     return [
-        {"role": "system", "content": SYSTEM_PROMPT + ("\n" + GROUNDED_DRAFT_PROMPT if grounded_draft else "")},
+        {"role": "system", "content": SYSTEM_PROMPT + ("\n" + GROUNDED_DRAFT_PROMPT if grounded_draft else "") +
+         ("\n" + STATUS_GUIDANCE_PROMPT if status_guidance else "")},
         {"role": "user", "content": user_prompt},
     ]
 
@@ -386,9 +396,12 @@ class OllamaProvider:
         self.seed = settings.model_seed
         self.prompt_version = settings.prompt_version
         self.grounded_draft = settings.model_grounded_draft
+        self.status_guidance = settings.model_per_question and settings.model_supported_status_guidance
         self.structured_output = settings.model_structured_output
         if self.grounded_draft:
             self.prompt_version += "+grounded-draft-v1"
+        if self.status_guidance:
+            self.prompt_version += "+supported-status-v1"
         self.max_bytes = settings.max_http_response_bytes
         self.phase_diagnostics_enabled = settings.model_phase_diagnostics
         self.http_boundary_diagnostics_enabled = settings.model_http_boundary_diagnostics
@@ -478,6 +491,7 @@ class OllamaProvider:
             questions=questions,
             hits=hits,
             grounded_draft=self.grounded_draft,
+            status_guidance=self.status_guidance,
         )
         if _retry:
             messages.append({"role": "user", "content": RETRY_PROMPT})

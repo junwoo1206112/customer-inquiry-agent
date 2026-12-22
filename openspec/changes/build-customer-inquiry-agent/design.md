@@ -239,6 +239,8 @@ canonical JSON은 `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure
 
 ## 12. 검증 추적
 
+P11.2의 [상태 지시](../clarify-supported-status/design.md)와 P11.3의 [미지원 category HOLD 결합](../preserve-unsupported-category-hold/design.md)은 서로 다른 기본 off 개발 후보로 분리한다. 각각 새 자료와 독립 수치/안전 관문을 결과 전에 고정하며, 서버 승인·도구 경계와 P12 새 holdout 조건은 그대로다.
+
 P11.1은 [새 혼합 실패 진단](../diagnose-p11-mixed-failures/design.md)에 따라 질문별 상태 오판, action 누락, category 충돌과 최종 HOLD 사유를 별도 개발 자료에서 검산한다. 제품 동작·기본값은 변경하지 않고 P12 승급 근거로 쓰지 않는다.
 
 P11 국소 후보는 [별도 설계](../repair-supported-component-action/design.md)의 지원 하위 action 누락만 재제안한다. 독립 상태·범주·인용 실패는 그대로 HOLD이며 개발 관문은 P12 승급 근거가 아니다.

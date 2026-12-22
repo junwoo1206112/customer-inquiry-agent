@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p112-isolated-dev-2026-12-22.1",
+  "author": "ai-assisted-synthetic-p112",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored p112 synthetic controls; no customer data",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 5,
+      "sha256": "24acf5f947c17c64e961cecc46240ac35f0b94ebd59d5764a93abf348faebe06"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

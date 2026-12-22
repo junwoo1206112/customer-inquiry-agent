@@ -2054,15 +2054,23 @@ def run_local_model_evaluation(
             "+action-retry-v1" if settings.model_action_retry else ""
         ) + (
             "+per-question-action-retry-v1" if settings.model_per_question_action_retry else ""
+        ) + (
+            "+supported-status-v1" if settings.model_per_question and settings.model_supported_status_guidance else ""
+        ) + (
+            "+unsupported-category-hold-v1" if settings.model_per_question and settings.model_unsupported_category_hold else ""
         ),
         "prompt_content_sha256": prompt_content_sha256(
             settings.model_action_retry or settings.model_per_question_action_retry,
-            include_grounded=settings.model_grounded_draft
+            include_grounded=settings.model_grounded_draft,
+            include_status_guidance=settings.model_per_question and settings.model_supported_status_guidance,
         ),
         "grounded_draft_enabled": settings.model_grounded_draft,
         "structured_output_enabled": settings.model_structured_output,
         "model_per_question_enabled": settings.model_per_question,
         "quote_draft_enabled": settings.model_quote_draft,
+        "supported_status_guidance_enabled": settings.model_per_question and settings.model_supported_status_guidance,
+        "unsupported_category_hold_enabled": settings.model_per_question and settings.model_unsupported_category_hold,
+        "composition_strategy_version": "unsupported-category-hold-v1" if settings.model_per_question and settings.model_unsupported_category_hold else "strict-category-v1",
         "draft_composition_version": "selected-citation-quote-v1" if settings.model_quote_draft else (
             "per-question-model-draft-v1" if settings.model_per_question else "model-draft-v1"),
         "model_timeout_seconds": settings.model_timeout_seconds,

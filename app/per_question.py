@@ -87,7 +87,7 @@ def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
 
 def compose_question_proposals(
     components: list[dict[str, Any]], questions: list[str], hits: list[RetrievalHit],
-    *, quote_draft: bool = False,
+    *, quote_draft: bool = False, unsupported_category_hold: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
     """Merge validated subproposals, preserving their evidence and draft scope."""
     if len(components) != len(questions) or len(questions) < 2:
@@ -98,6 +98,7 @@ def compose_question_proposals(
     drafts: list[str] = []
     summaries: list[str] = []
     all_supported = True
+    supported_category: str | None = None
     for index, (raw, question, hit) in enumerate(zip(components, questions, hits, strict=True)):
         try:
             proposal = ModelProposal.model_validate(raw)
@@ -106,9 +107,16 @@ def compose_question_proposals(
         if (len(proposal.questions) != 1 or proposal.questions[0].index != 0
                 or proposal.questions[0].text != question):
             raise CompositionError("question_coverage", "single question coverage mismatch", index)
-        categories.add(proposal.category)
-        if len(categories) != 1:
-            raise CompositionError("category_mismatch", "question categories differ", index)
+        item = proposal.questions[0]
+        if unsupported_category_hold and item.status == "UNSUPPORTED":
+            if item.citation_ids or proposal.citations or proposal.ticket_action is not None:
+                raise CompositionError("citation_contract", "unsupported component carries evidence or action", index)
+        else:
+            categories.add(proposal.category)
+            if len(categories) != 1:
+                raise CompositionError("category_mismatch", "question categories differ", index)
+            if item.status == "SUPPORTED":
+                supported_category = proposal.category
         if any(citation.ref != "D1" for citation in proposal.citations):
             raise CompositionError("citation_contract", "subproposal cited an unknown hit", index)
         rename = {citation.id: f"q{index + 1}_{citation.id}" for citation in proposal.citations}
@@ -116,7 +124,6 @@ def compose_question_proposals(
             raise CompositionError("citation_contract", "duplicate subproposal citation IDs", index)
         citations.extend({"id": rename[citation.id], "ref": f"D{hit.rank}",
                           "quote": citation.quote} for citation in proposal.citations)
-        item = proposal.questions[0]
         merged_questions.append({"index": index, "text": question, "status": item.status,
                                  "citation_ids": [rename.get(cid, f"q{index + 1}_unknown")
                                                   for cid in item.citation_ids]})
@@ -137,10 +144,12 @@ def compose_question_proposals(
             all_supported = False
     if len("\n".join(drafts)) > 2000:
         raise CompositionError("composition_limits", "combined draft too long")
+    if unsupported_category_hold and supported_category is None and len({item["category"] for item in components}) != 1:
+        raise CompositionError("category_mismatch", "unsupported question categories differ")
     summary = " / ".join(summaries)
     if all_supported and len(summary) > 120:
         raise CompositionError("composition_limits", "combined action summary too long")
-    category = components[0]["category"]
+    category = supported_category or components[0]["category"]
     combined = {
         "category": category,
         "questions": merged_questions,
@@ -175,6 +184,10 @@ class PerQuestionOllamaProvider:
             "+grounded-draft-v1" if self.settings.model_grounded_draft else "") + (
             "+quote-draft-v1" if self.settings.model_quote_draft else "") + (
             "+per-question-action-retry-v1" if self.settings.model_per_question_action_retry else "")
+        if self.settings.model_supported_status_guidance:
+            prompt_version += "+supported-status-v1"
+        if self.settings.model_unsupported_category_hold:
+            prompt_version += "+unsupported-category-hold-v1"
         digests: list[str] = []
         components: list[dict[str, Any]] = []
         selected_hits: list[RetrievalHit] = []
@@ -283,7 +296,8 @@ class PerQuestionOllamaProvider:
         try:
             combined, drafts = compose_question_proposals(
                 components, questions, selected_hits,
-                quote_draft=self.settings.model_quote_draft)
+                quote_draft=self.settings.model_quote_draft,
+                unsupported_category_hold=self.settings.model_unsupported_category_hold)
         except CompositionError as exc:
             return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
                           stage=exc.stage, question_index=exc.question_index)
