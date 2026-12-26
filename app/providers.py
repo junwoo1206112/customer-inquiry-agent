@@ -164,18 +164,22 @@ class CompositionComponentFact:
     category_relation: str
     evidence_category_relation: str
     selected_citation: str
+    emitted_citation: str = "unknown"
 
-    def to_record(self) -> dict[str, str]:
+    def to_record(self, *, include_emitted: bool = False) -> dict[str, str]:
         def choice(value: str, allowed: set[str]) -> str:
             return value if type(value) is str and value in allowed else "unknown"
 
-        return {
+        record = {
             "status": choice(self.status, {"SUPPORTED", "UNSUPPORTED", "UNCERTAIN"}),
             "action_state": choice(self.action_state, {"absent", "matching", "mismatched"}),
             "category_relation": choice(self.category_relation, {"same", "different"}),
             "evidence_category_relation": choice(self.evidence_category_relation, {"same", "different"}),
             "selected_citation": choice(self.selected_citation, {"yes", "no"}),
         }
+        if include_emitted:
+            record["emitted_citation"] = choice(self.emitted_citation, {"yes", "no"})
+        return record
 
 
 @dataclass(frozen=True)
@@ -187,6 +191,7 @@ class CompositionDiagnostic:
     component_facts: tuple[CompositionComponentFact, ...] | None = None
     retry_outcome: str | None = None
     retry_question_index: int | None = None
+    include_emitted_citation: bool = False
 
     def to_record(self) -> dict[str, Any]:
         allowed = {
@@ -203,15 +208,17 @@ class CompositionDiagnostic:
             and 0 <= self.question_index <= 2 else None,
         }
         if self.component_facts is not None:
-            record["schema_version"] = 2
+            record["schema_version"] = 4 if self.include_emitted_citation else 2
             facts = self.component_facts if type(self.component_facts) in (tuple, list) else ()
             unknown = CompositionComponentFact("unknown", "unknown", "unknown", "unknown", "unknown")
             record["component_facts"] = [
-                fact.to_record() if isinstance(fact, CompositionComponentFact) else unknown.to_record()
+                fact.to_record(include_emitted=self.include_emitted_citation)
+                if isinstance(fact, CompositionComponentFact) else
+                unknown.to_record(include_emitted=self.include_emitted_citation)
                 for fact in facts[:3]
             ]
         if self.retry_outcome is not None:
-            record["schema_version"] = 3
+            record["schema_version"] = 4 if self.include_emitted_citation else 3
             record["retry_outcome"] = self.retry_outcome if type(self.retry_outcome) is str and self.retry_outcome in {
                 "not_needed", "ineligible", "accepted", "retry_error", "invalid_retry", "digest_mismatch", "budget_exhausted"
             } else "unknown"

@@ -58,7 +58,7 @@ def validate(phase: str) -> dict:
     if phase == "p113" and list(relations.values()) != ["different"] * 3 + ["same"] * 3:
         raise ValueError("category topology changed")
     history = [(path, json.loads(line)) for path in (ROOT / "fixtures").glob("datasets*/**/*.jsonl")
-               if "datasets_p112" not in str(path) and "datasets_p113" not in str(path)
+               if not any(f"datasets_{name}" in str(path) for name in ("p112", "p113", "p114"))
                for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     for field in ("id", "template_id"):
         if {row[field] for row in rows} & {item.get(field) for _, item in history}:

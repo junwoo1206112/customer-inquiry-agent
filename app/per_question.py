@@ -81,6 +81,7 @@ def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
             if section is not None else "unknown",
             selected_citation=("yes" if proposal.questions[0].citation_ids else "no")
             if len(proposal.questions) == 1 else "unknown",
+            emitted_citation="yes" if proposal.citations else "no",
         ))
     return tuple(facts)
 
@@ -216,7 +217,8 @@ class PerQuestionOllamaProvider:
                 trusted_draft_segments=drafts,
                 composition_diagnostic=(CompositionDiagnostic(
                     stage, question_index, component_facts(components, selected_hits, corpus),
-                    retry_outcome, retry_index)
+                    retry_outcome, retry_index,
+                    self.settings.model_component_citation_diagnostics)
                                         if self.settings.model_phase_diagnostics else None),
             )
 

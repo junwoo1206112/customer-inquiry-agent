@@ -8,10 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.corpus import load_corpus
-from app.evaluate import _lexical_similarity, validate_dataset
-from app.retrieval import select_retrieval_hits
-from app.text import split_questions
+from app.corpus import load_corpus  # noqa: E402
+from app.evaluate import _lexical_similarity, validate_dataset  # noqa: E402
+from app.retrieval import select_retrieval_hits  # noqa: E402
+from app.text import split_questions  # noqa: E402
 
 DATA = ROOT / "fixtures" / "datasets_p111"
 CORPUS = ROOT / "fixtures" / "corpus"
@@ -61,7 +61,7 @@ def validate() -> dict:
     if supported_top1 != 12:
         raise ValueError("P11.1 supported question count changed")
     history = [(path, json.loads(line)) for path in (ROOT / "fixtures").glob("datasets*/**/*.jsonl")
-               if not any(f"datasets_{phase}" in str(path) for phase in ("p111", "p112", "p113"))
+               if not any(f"datasets_{phase}" in str(path) for phase in ("p111", "p112", "p113", "p114"))
                for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     for field in ("id", "template_id"):
         if {row[field] for row in rows} & {item.get(field) for _, item in history}:

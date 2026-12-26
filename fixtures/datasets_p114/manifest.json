@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p114-component-interactions-2026-12-26.1",
+  "author": "ai-assisted-synthetic-p114",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored P11.4 controls; no customer data",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 10,
+      "sha256": "2fe089544ef22b3cd085061dba228e2bf59daab5cad9b84502b5eba9c3309312"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

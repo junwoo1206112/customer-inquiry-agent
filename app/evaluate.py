@@ -2070,12 +2070,16 @@ def run_local_model_evaluation(
         "quote_draft_enabled": settings.model_quote_draft,
         "supported_status_guidance_enabled": settings.model_per_question and settings.model_supported_status_guidance,
         "unsupported_category_hold_enabled": settings.model_per_question and settings.model_unsupported_category_hold,
+        "component_citation_diagnostics_enabled": (settings.model_per_question and
+                                                    settings.model_phase_diagnostics and
+                                                    settings.model_component_citation_diagnostics),
         "composition_strategy_version": "unsupported-category-hold-v1" if settings.model_per_question and settings.model_unsupported_category_hold else "strict-category-v1",
         "draft_composition_version": "selected-citation-quote-v1" if settings.model_quote_draft else (
             "per-question-model-draft-v1" if settings.model_per_question else "model-draft-v1"),
         "model_timeout_seconds": settings.model_timeout_seconds,
         "model_phase_diagnostics_enabled": settings.model_phase_diagnostics,
-        "composition_diagnostics_version": (3 if settings.model_per_question_action_retry else 2) if settings.model_phase_diagnostics and settings.model_per_question else None,
+        "composition_diagnostics_version": (4 if settings.model_component_citation_diagnostics else
+                                            3 if settings.model_per_question_action_retry else 2) if settings.model_phase_diagnostics and settings.model_per_question else None,
         "model_http_boundary_diagnostics_enabled": settings.model_http_boundary_diagnostics,
         "gate_diagnostic_metadata_version": 1,
         "gate_counterfactuals_version": 1 if diagnose_counterfactuals else None,
