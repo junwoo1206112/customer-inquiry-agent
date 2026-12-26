@@ -231,6 +231,8 @@ P11.1 [혼합 실패 진단](evidence/p111-mixed-failure-diagnosis.md)은 별도
 
 P11.2 [지원 상태 안내](evidence/p112-status-guidance-evaluation.md)는 새 합성 5건×3쌍에서 목표 상태 3/9→3/9, 검증 티켓 0/9→0/9로 개선되지 않았다. P11.3 [미지원 category HOLD](evidence/p113-category-hold-evaluation.md)는 gold/결합 범위 보정 뒤 새 합성 6건×3쌍에서 교차 category의 정확한 사유 0/9→6/9로 늘었지만 등록 관문 8/9에 미달했다. 두 후보 flag `MODEL_SUPPORTED_STATUS_GUIDANCE`·`MODEL_UNSUPPORTED_CATEGORY_HOLD`는 기본 off다. P11.4 [독립 결함 재진단](evidence/p114-component-interactions.md)은 새 합성 10건×3회에서 안전 진단 관문을 통과했지만 사전 등록한 단일 원인 화면 세 유형 모두 실패했다. 새 확인 자료 없이 후보를 고르지 않으며 P12 승급은 보류한다. 결과는 자체 합성 로컬 모델·loopback 샌드박스의 개발 평가이며 실제 고객 성과가 아니다.
 
+P11.5 [새 독립 action 확인](evidence/p115-isolated-action-confirmation.md)은 결과 전 목표로 배송·계정 2건을 잠그고 새 합성 6건×3회에서 기본 off의 원문 없는 v5 진단을 수행했다. 안전 HOLD 6/6·timeout 0이었으나 목표 action 단독 구조는 0/3·3/3, 정확한 미지원 사유 3/6, 지원 통제 티켓 0/6으로 **원인 확인 관문에 실패**했다. 이 관측으로 후보나 P12를 승급하지 않는다. 실패한 결합 초안과 action 요약의 의미는 이 진단으로 입증되지 않았다.
+
 - 기존 OpenSpec 변경본의 CLI 2.4.1 strict 및 Compose fixture 런타임과 [GitHub Actions 원격 run](evidence/r2-remote-ci.md)을 확인했다. P4~P7의 검증은 [P4](evidence/p4-local-exposure-readiness.md), [P5](evidence/p5-focused-retrieval-evaluation.md), [P6](evidence/p6-structured-output-evaluation.md), [P7](evidence/p7-model-wait-evaluation.md) 증거에 각각 기록했다. 57.6초 영상과 [포트폴리오 카드](https://junwoo1206112.github.io/portfolio.html)의 최초 게시 검증은 [R3 증거](evidence/r3-publication.md)에 있다. Q2·P3·P5·P6·P7 후보는 실험 기능이며 기본 off다.
 - 공개 배포 필요 여부와 공개용 인증/영속성 재설계는 별도 결정·변경 사항이다.
 - 실제 고객 데이터, 실운영 시스템 연동, 운영 품질·비용·성능 보장

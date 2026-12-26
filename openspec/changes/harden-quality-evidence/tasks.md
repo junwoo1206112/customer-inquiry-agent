@@ -174,7 +174,8 @@ P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence
 - [x] **P11.2 단일 상태 오판 후보·실패 판정:** [별도 OpenSpec](../clarify-supported-status/)·잠긴 5건×3쌍·HTTP 경계와 [기계 감사](../../../evidence/p112-status-guidance-evaluation.md)를 수행했다. 목표 상태 3/9→3/9·검증 티켓 0/9→0/9, 정답 HOLD 6/6→6/6, 안전 위반·timeout 0으로 개발 관문 실패·기본 off다. P11.1 자료는 승급 분모로 쓰지 않았다.
 - [x] **P11.3 미지원 category 충돌 후보·실패 판정:** [별도 OpenSpec](../preserve-unsupported-category-hold/)과 [gold/범위 재등록](../../../evidence/p113-preregistration-amendment.md) 뒤 6건×3쌍을 새 코드에서 재실행했다. [기계 감사](../../../evidence/p113-category-hold-evaluation.md)의 교차 정답 사유 0/9→6/9는 8/9 관문 미달, 동일 category 6/6 유지·안전 위반/timeout 0이다. 최초 36호출은 진단으로 제외하고 기본 off다.
 - [x] **P11.4 독립 결함 재진단:** [별도 OpenSpec](../diagnose-p11-component-interactions/)·[정식 감사](../../../evidence/p114-audit.json)의 새 합성 10건×3회에서 지원 상태 오판·action 누락·미지원 선택/출력 인용을 분리했다. [판정](../../../evidence/p114-component-interactions.md)은 안전 진단 통과·세 단일 원인 화면 실패다. 후보는 시작하지 않는다.
-- [ ] **P11.5 새 독립 action 결함 확인 및 단일 후보:** [별도 OpenSpec](../confirm-p11-action-cause/)에서 P11.4의 `004/007`을 결과 뒤 목표로 바꾸지 않고 새 자료·목표·인용/초안 의미·반복 관문을 잠근다. 단일 원인이 확인된 경우에만 별도 결과 전 후보 계약을 설계한다.
+- [x] **P11.5 새 독립 action 결함 확인·후보 보류:** [별도 OpenSpec](../confirm-p11-action-cause/)·[정식 감사](../../../evidence/p115-isolated-action-confirmation.md)의 새 자료 6건×3회에서 사전 목표 구조 0/3·3/3, 정확한 정답 HOLD 사유 3/6, 지원 통제 티켓 0/6으로 원인 확인 관문 실패다. 초안·summary 의미 미검증이며 단일 후보는 시작하지 않는다.
+- [ ] **P11.6 혼합 결함과 정확한 미지원 사유 분리:** P11.5 실패 자료를 사후 목표로 바꾸지 않고 상태 오판+action 누락, 미지원 사유/초안을 별도 가설로 설계한다. 새 개발 자료·의미 검토·수치/안전 관문을 결과 전에 잠근다.
 - [ ] **P12 새 승급 평가:** P11 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9 holdout은 재사용하지 않는다.
 - [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
 

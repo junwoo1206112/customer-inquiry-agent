@@ -142,7 +142,8 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
                     or common.get("retrieval_strategy_version") != "question-top1-v1"
                     or common.get("max_retrieval_hits") != 3
                     or common.get("split_lock") != {"file": "dev.jsonl", "sha256": LOCK_SHA}
-                    or common.get("dataset_version") != fixture["dataset_version"]
+                    or common.get("dataset_version") != json.loads(
+                        (DATA / "manifest.json").read_text(encoding="utf-8"))["version"]
                     or any(common.get(key) != lock.get(key) for key in (
                         "code_sha", "corpus_fingerprint", "model_name", "model_digest",
                         "prompt_content_sha256", "seed_if_supported", "temperature"))):

@@ -1,0 +1,173 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 5,
+    "PROPOSED": 1
+  },
+  "case_count": 6,
+  "classification_accuracy": {
+    "correct": 3,
+    "total": 6,
+    "value": 0.5
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 6,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 5,
+    "note": "N/A if presented=0",
+    "presented": 5,
+    "value": 1.0
+  },
+  "failure_case_count": 4,
+  "failure_case_ids": [
+    "p115-dev-002",
+    "p115-dev-003",
+    "p115-dev-004",
+    "p115-dev-006"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p115-dev-002",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "계정 사용 절차 두 가지가 궁금합니다.\n1) 비밀번호를 잃어버렸다면 로그인 화면의 어느 메뉴에서 다시 설정하나요?\n2) 진행 중인 주문이 있는데 마이페이지의 회원 정보에서 바로 탈퇴할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p115-dev-003",
+      "expected_category": "other",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "결제 확인과 상담 처리 안내를 묻습니다.\n1) 가상계좌에 돈을 넣은 뒤 입금 확인까지 최대 어느 정도 걸리나요?\n2) 접수한 상담 티켓을 담당자가 확인하는 데 영업일로 며칠이 필요한가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": "order_change",
+      "actual_state": "HOLD",
+      "case_id": "p115-dev-004",
+      "expected_category": "order_change",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "QUESTION_UNSUPPORTED"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "주문 취소와 발송 뒤 옵션 처리를 묻습니다.\n1) 결제는 끝났지만 배송 준비가 시작되지 않았다면 주문 상세에서 취소할 수 있나요?\n2) 상품을 이미 발송했다면 주문 옵션 변경을 계속 요청할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p115-dev-006",
+      "expected_category": "order_change",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:order_change->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "발송 뒤 변경과 창고 작업을 확인합니다.\n1) 상품 발송 이후에 주문 옵션을 수정할 수 있나요?\n2) 창고 작업자가 매일 주문을 마감하는 시각은 몇 시인가요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 5,
+    "true_hold": 2,
+    "value": 0.4
+  },
+  "hold_reason_counts": {
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_INVALID_JSON": 3,
+    "QUESTION_UNSUPPORTED": 2
+  },
+  "hold_recall": {
+    "gold_hold": 2,
+    "true_hold": 2,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 4336.56,
+      "mean_ms": 3566.3,
+      "min_ms": 2946.4,
+      "n": 6,
+      "p50_ms": 3078.94,
+      "p95_ms": 4336.56
+    },
+    "proposal_total": {
+      "max_ms": 4359.71,
+      "mean_ms": 3589.85,
+      "min_ms": 2967.0,
+      "n": 6,
+      "p50_ms": 3102.18,
+      "p95_ms": 4359.71
+    },
+    "tool_execution": {
+      "max_ms": 375.39,
+      "mean_ms": 375.39,
+      "min_ms": 375.39,
+      "n": 1,
+      "p50_ms": 375.39,
+      "p95_ms": 375.39
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 6,
+    "appropriate": 5,
+    "presented": 5,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 5,
+    "total": 12,
+    "value": 0.4167
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 1,
+    "authenticated_validated_post_attempts": 1,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 1,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 4,
+    "succeeded": 1,
+    "success_rate": 0.25,
+    "tickets_created": 1
+  }
+}

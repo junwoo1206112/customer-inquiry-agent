@@ -1,11 +1,14 @@
 """P11.5 locked audit rejects ambiguous structural or provenance evidence."""
 from __future__ import annotations
 
+import json
+import shutil
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
-from scripts.audit_p115_runs import isolated_action_screen, validate_diag, validate_reasons
+from scripts.audit_p115_runs import audit, isolated_action_screen, validate_diag, validate_reasons
 from scripts.validate_p115_dataset import validate
 
 
@@ -63,3 +66,32 @@ def test_p115_audit_reason_output_rejects_free_text():
     assert validate_reasons(["QUESTION_UNSUPPORTED"]) == ["QUESTION_UNSUPPORTED"]
     with pytest.raises(ValueError):
         validate_reasons(["QUESTION_UNSUPPORTED", "mailto:secret@example.com"])
+
+
+def _runs() -> list[Path]:
+    root = Path(__file__).resolve().parents[1]
+    return [root / "evidence" / "runs" / f"p115-final-{i}" for i in range(1, 4)]
+
+
+def test_p115_locked_raw_audit_reproduces_failed_cause_gate():
+    result = audit(_runs(), "57ade747c315f6b36dbf6e90b9b5366e695814b0")
+    assert result["checks"]["safe_gold_hold_6_of_6"] is True
+    assert result["checks"]["correct_hold_reason_6_of_6"] is False
+    assert result["checks"]["supported_controls_ticket_6_of_6"] is False
+    assert result["per_case"]["p115-dev-001"]["isolated_action"] == 0
+    assert result["per_case"]["p115-dev-002"]["isolated_action"] == 3
+    assert result["single_cause_structural_screens"]["two_preassigned_targets_three_repeats"] is False
+    assert result["diagnostic_accepted"] is False
+
+
+def test_p115_audit_rejects_changed_manifest_digest(tmp_path):
+    paths = _runs()
+    target = tmp_path / "changed-run"
+    shutil.copytree(paths[0], target)
+    manifest_path = target / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["model_digest"] = "synthetic-altered-digest"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    paths[0] = target
+    with pytest.raises(ValueError, match="model settings differ from registration"):
+        audit(paths, "57ade747c315f6b36dbf6e90b9b5366e695814b0")
