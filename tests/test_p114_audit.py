@@ -42,3 +42,11 @@ def test_p114_audit_rejects_unbounded_or_missing_facts(mutation):
 def test_p114_complete_requires_no_model_error():
     with pytest.raises(ValueError):
         validate_diag(_diag(), "MODEL_INVALID_JSON")
+
+
+def test_p114_inner_timeout_is_reportable_as_missing_facts():
+    value = {"schema_version": 4, "stage": "inner_timeout", "question_index": 0,
+             "component_facts": []}
+    stage, facts = validate_diag(value, "MODEL_TIMEOUT")
+    assert stage == "inner_timeout"
+    assert len(facts) == 2 and all(fact["status"] == "unknown" for fact in facts)
