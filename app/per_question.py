@@ -57,7 +57,8 @@ def _retry_candidate(components: list[dict[str, Any]], questions: list[str],
 
 
 def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
-                    corpus: Corpus) -> tuple[CompositionComponentFact, ...]:
+                    corpus: Corpus, *, include_full_hit: bool = False,
+                    questions: list[str] | None = None) -> tuple[CompositionComponentFact, ...]:
     """Classify every generated component, including those after the first composition error."""
     facts: list[CompositionComponentFact] = []
     first_category: str | None = None
@@ -71,6 +72,16 @@ def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
             first_category = proposal.category
         action = proposal.ticket_action
         section = corpus.get_section(hits[index].doc_id, hits[index].section_id) if index < len(hits) else None
+        selected = proposal.questions[0].citation_ids if len(proposal.questions) == 1 else []
+        citations = {citation.id: citation for citation in proposal.citations}
+        full_hit = "unknown"
+        if include_full_hit:
+            full_hit = "yes" if (section is not None and selected and len(selected) == len(set(selected))
+                                 and len(citations) == len(proposal.citations)
+                                 and set(selected) == set(citations)
+                                 and all(cid in citations and citations[cid].ref == "D1"
+                                         and citations[cid].quote == hits[index].quote == section.text
+                                         for cid in selected)) else "no"
         facts.append(CompositionComponentFact(
             status=proposal.questions[0].status if len(proposal.questions) == 1 else "unknown",
             action_state=("absent" if action is None else "matching" if action.category == proposal.category
@@ -82,6 +93,11 @@ def component_facts(components: list[dict[str, Any]], hits: list[RetrievalHit],
             selected_citation=("yes" if proposal.questions[0].citation_ids else "no")
             if len(proposal.questions) == 1 else "unknown",
             emitted_citation="yes" if proposal.citations else "no",
+            selected_full_hit=full_hit,
+            question_text_matches=("yes" if (questions is not None and index < len(questions)
+                                            and len(proposal.questions) == 1
+                                            and proposal.questions[0].text == questions[index]) else "no")
+            if include_full_hit else "unknown",
         ))
     return tuple(facts)
 
@@ -216,9 +232,13 @@ class PerQuestionOllamaProvider:
                 latency_ms=(time.perf_counter() - started) * 1000,
                 trusted_draft_segments=drafts,
                 composition_diagnostic=(CompositionDiagnostic(
-                    stage, question_index, component_facts(components, selected_hits, corpus),
+                    stage, question_index, component_facts(
+                        components, selected_hits, corpus,
+                        include_full_hit=self.settings.model_component_full_quote_diagnostics,
+                        questions=questions),
                     retry_outcome, retry_index,
-                    self.settings.model_component_citation_diagnostics)
+                    self.settings.model_component_citation_diagnostics,
+                    self.settings.model_component_full_quote_diagnostics)
                                         if self.settings.model_phase_diagnostics else None),
             )
 

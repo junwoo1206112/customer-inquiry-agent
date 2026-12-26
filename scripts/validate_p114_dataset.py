@@ -59,7 +59,7 @@ def validate() -> dict:
             "same", "same", "same", "same", "different", "different"]:
         raise ValueError("P11.4 unsupported category topology changed")
     history = [(path, json.loads(line)) for path in (ROOT / "fixtures").glob("datasets*/**/*.jsonl")
-               if "datasets_p114" not in str(path)
+               if not any(f"datasets_{phase}" in str(path) for phase in ("p114", "p115"))
                for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     for field in ("id", "template_id"):
         if {row[field] for row in rows} & {item.get(field) for _, item in history}:

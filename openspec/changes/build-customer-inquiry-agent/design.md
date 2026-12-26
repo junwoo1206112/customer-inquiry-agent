@@ -243,6 +243,8 @@ P11.2의 [상태 지시](../clarify-supported-status/design.md)와 P11.3의 [미
 
 P11.4의 [구성요소·인용 진단](../diagnose-p11-component-interactions/design.md)은 선택 인용과 출력 인용을 고정값으로 따로 관측하는 기본 off 개발 진단이다. 모델 요청/결합/게이트를 바꾸지 않고 새 합성 사례의 상태·명령·인용 결함을 분리한다. 단일 수정 후보는 별도 시작 조건 뒤에만 설계한다.
 
+P11.5의 [독립 action 원인 확인](../confirm-p11-action-cause/design.md)은 새 개발 자료에서 목표 2건과 통제를 결과 전에 고정한다. 기본 off v5의 원문 없는 `selected_full_hit`·`question_text_matches`로 전체 절·서버 질문 일치를 검산한다. 정상 결합 시 인용 복사 초안은 코드 계약이나 action 단계에서 중단된 행의 미생성 초안과 action 요약의 의미 통과를 주장하지 않는다. 기존 모델/결합/게이트/승인·도구는 그대로이며 단일 원인 실패 시 후보를 시작하지 않는다.
+
 P11.1은 [새 혼합 실패 진단](../diagnose-p11-mixed-failures/design.md)에 따라 질문별 상태 오판, action 누락, category 충돌과 최종 HOLD 사유를 별도 개발 자료에서 검산한다. 제품 동작·기본값은 변경하지 않고 P12 승급 근거로 쓰지 않는다.
 
 P11 국소 후보는 [별도 설계](../repair-supported-component-action/design.md)의 지원 하위 action 누락만 재제안한다. 독립 상태·범주·인용 실패는 그대로 HOLD이며 개발 관문은 P12 승급 근거가 아니다.

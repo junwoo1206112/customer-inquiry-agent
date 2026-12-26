@@ -83,6 +83,7 @@ class Settings:
     model_supported_status_guidance: bool = False
     model_unsupported_category_hold: bool = False
     model_component_citation_diagnostics: bool = False
+    model_component_full_quote_diagnostics: bool = False
     model_retry_timeout_seconds: float = 15.0
     sandbox_url: str = DEFAULT_SANDBOX_URL
     sandbox_token: str = DEFAULT_SANDBOX_TOKEN
@@ -134,6 +135,7 @@ class Settings:
             model_supported_status_guidance=_env_bool("MODEL_SUPPORTED_STATUS_GUIDANCE"),
             model_unsupported_category_hold=_env_bool("MODEL_UNSUPPORTED_CATEGORY_HOLD"),
             model_component_citation_diagnostics=_env_bool("MODEL_COMPONENT_CITATION_DIAGNOSTICS"),
+            model_component_full_quote_diagnostics=_env_bool("MODEL_COMPONENT_FULL_QUOTE_DIAGNOSTICS"),
             model_retry_timeout_seconds=min(15.0, max(0.1, _env_float("MODEL_RETRY_TIMEOUT_SECONDS", 15.0))),
             sandbox_url=os.getenv("SANDBOX_URL", DEFAULT_SANDBOX_URL).strip() or DEFAULT_SANDBOX_URL,
             sandbox_token=os.getenv("SANDBOX_TOKEN", DEFAULT_SANDBOX_TOKEN).strip()

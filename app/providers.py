@@ -165,8 +165,10 @@ class CompositionComponentFact:
     evidence_category_relation: str
     selected_citation: str
     emitted_citation: str = "unknown"
+    selected_full_hit: str = "unknown"
+    question_text_matches: str = "unknown"
 
-    def to_record(self, *, include_emitted: bool = False) -> dict[str, str]:
+    def to_record(self, *, include_emitted: bool = False, include_full_hit: bool = False) -> dict[str, str]:
         def choice(value: str, allowed: set[str]) -> str:
             return value if type(value) is str and value in allowed else "unknown"
 
@@ -179,6 +181,9 @@ class CompositionComponentFact:
         }
         if include_emitted:
             record["emitted_citation"] = choice(self.emitted_citation, {"yes", "no"})
+        if include_full_hit:
+            record["selected_full_hit"] = choice(self.selected_full_hit, {"yes", "no"})
+            record["question_text_matches"] = choice(self.question_text_matches, {"yes", "no"})
         return record
 
 
@@ -192,6 +197,7 @@ class CompositionDiagnostic:
     retry_outcome: str | None = None
     retry_question_index: int | None = None
     include_emitted_citation: bool = False
+    include_full_hit: bool = False
 
     def to_record(self) -> dict[str, Any]:
         allowed = {
@@ -208,17 +214,19 @@ class CompositionDiagnostic:
             and 0 <= self.question_index <= 2 else None,
         }
         if self.component_facts is not None:
-            record["schema_version"] = 4 if self.include_emitted_citation else 2
+            record["schema_version"] = 5 if self.include_full_hit else 4 if self.include_emitted_citation else 2
             facts = self.component_facts if type(self.component_facts) in (tuple, list) else ()
             unknown = CompositionComponentFact("unknown", "unknown", "unknown", "unknown", "unknown")
             record["component_facts"] = [
-                fact.to_record(include_emitted=self.include_emitted_citation)
+                fact.to_record(include_emitted=self.include_emitted_citation or self.include_full_hit,
+                               include_full_hit=self.include_full_hit)
                 if isinstance(fact, CompositionComponentFact) else
-                unknown.to_record(include_emitted=self.include_emitted_citation)
+                unknown.to_record(include_emitted=self.include_emitted_citation or self.include_full_hit,
+                                  include_full_hit=self.include_full_hit)
                 for fact in facts[:3]
             ]
         if self.retry_outcome is not None:
-            record["schema_version"] = 4 if self.include_emitted_citation else 3
+            record["schema_version"] = 5 if self.include_full_hit else 4 if self.include_emitted_citation else 3
             record["retry_outcome"] = self.retry_outcome if type(self.retry_outcome) is str and self.retry_outcome in {
                 "not_needed", "ineligible", "accepted", "retry_error", "invalid_retry", "digest_mismatch", "budget_exhausted"
             } else "unknown"

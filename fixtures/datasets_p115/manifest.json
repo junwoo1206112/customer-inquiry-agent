@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p115-isolated-action-2026-12-26.1",
+  "author": "ai-assisted-synthetic-p115",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored P11.5 controls; no customer data",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 6,
+      "sha256": "a9c158024a0b149efda89c41f5e320e43f4ed422f63db535c6a262aa37500db1"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

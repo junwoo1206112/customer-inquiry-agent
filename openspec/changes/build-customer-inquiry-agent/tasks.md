@@ -154,5 +154,7 @@ P8.16 정확 인용 초안 기본 off 후보는 [별도 OpenSpec](../compose-exa
 
 P11.4 지원 상태·명령·미지원 인용의 독립 진단은 [별도 OpenSpec](../diagnose-p11-component-interactions/)의 결과 전 자료 잠금·안전/진단 관문을 따른다. 기본 MVP 완료 체크와 후보 승급에 합산하지 않는다.
 
+P11.5 독립 action 원인 확인은 [별도 OpenSpec](../confirm-p11-action-cause/)의 새 자료·기본 off v5 진단·실제 모델 반복·안전/의미 관문을 따른다. P11.4 개발 결과를 사후 목표로 바꾸거나 P12 승급 분모로 재사용하지 않는다.
+
 - [x] 첫 품질 변경 `openspec/changes/hold-missing-ticket-action/`: 모든 질문이 `SUPPORTED`인데 명령이 없는 제안은 PASS가 아니라 HOLD로 기록한다. 결정론적 HTTP 경계와 별도 실제 모델 개발셋 관찰을 `evidence/`에 남긴다. 이 변경으로 모델 티켓 성공률이 개선됐다고 주장하지 않는다. (`evidence/q1-proposal-integrity.md`)
 - [x] 두 번째 품질 변경 `openspec/changes/retry-missing-action-proposal/`: 유일한 `NO_TICKET_ACTION`에만 전체 제안을 1회 다시 요청하고 새 합성 holdout에서 off/on을 짝 비교한다. 6/32→6/32, p95 기준 미달이므로 기본 off를 유지한다. (`evidence/q2-reproposal-evaluation.md`)
