@@ -95,7 +95,7 @@ def audit(paths: list[Path], expected_git_sha: str) -> dict:
     if fixture["dataset_sha256"] != LOCK_SHA:
         raise ValueError("P11.5 dataset lock changed")
     lock = json.loads(LOCK_FILE.read_text(encoding="utf-8"))
-    manifest_sha = hashlib.sha256((DATA / "manifest.json").read_bytes()).hexdigest()
+    manifest_sha = hashlib.sha256((DATA / "manifest.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if lock.get("dataset_sha256") != LOCK_SHA or lock.get("dataset_manifest_sha256") != manifest_sha:
         raise ValueError("P11.5 manifest lock changed")
     gold = {row["id"]: row for row in map(json.loads, (DATA / "dev.jsonl").read_text(encoding="utf-8").splitlines())}

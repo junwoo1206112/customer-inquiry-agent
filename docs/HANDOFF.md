@@ -412,6 +412,10 @@ P11.5 감사기 교정: 정식 18제품 호출 뒤 감사기가 검증기 반환
 
 P11.5 정식 판정: [결과 전 등록](../evidence/p115-preregistration.md)·[원시 감사](../evidence/p115-audit.json)·[해석](../evidence/p115-isolated-action-confirmation.md)에 따라 새 합성 6건×3회 실제 로컬 모델·loopback 호출은 정답 HOLD 안전 6/6, 무승인 POST·중복·timeout 0, p95 4.423초였다. 그러나 사전 목표 배송/계정의 구조적 action 누락 0/3·3/3, 정확한 미지원 사유 3/6, 지원 통제 검증 티켓 0/6으로 **원인 확인 관문 실패**다. 안전 HOLD를 정확한 사유로 세지 않고, 실패한 결합 초안·action 요약의 의미를 통과로 세지 않는다. A/B/C AI 역할별 사후 재검산은 [인터뷰 원장](INTERVIEW_LEDGER.md)에 있다. 제품 flag 기본 off·P12 보류. 다음은 P11.6의 지원 상태/action 혼합과 실제 미지원 사유/초안 오류를 새 계약에서 분리하는 작업이다. 인간 gold·정책 판단은 남았다.
 
+P11.5 manifest SHA 이식성 교정: 결과 커밋 `f19eb6d` 푸시 뒤, 사전 잠금의 `manifest.json` SHA가 Windows CRLF 작업 트리 바이트로 계산됐고 Git blob의 LF SHA와 다름을 확인했다. [이식성 보정 기록](../evidence/p115-lock-portability-amendment.md)에 원래·LF SHA를 모두 남기고 감사기는 CRLF를 LF로 정규화한 동일 내용의 해시를 검산한다. 자료·모델·제품 run·수치/안전 관문은 바뀌지 않는다. 이는 결과 후 감사 이식성 보정으로, 원시 제품 코드 SHA와 후속 감사기 코드를 구분한다.
+
+P11.5 첫 원격 CI: 결과 커밋 `f19eb6d`의 [Actions 52012517700](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52012517700)은 Python 테스트에서 `P11.5 manifest lock changed`로 실패했다. 이는 위 CRLF/LF 바이트 차이이며 OpenSpec·Compose 단계는 선행 실패로 실행되지 않았다. 이식성 보정 후 새 커밋의 전체 CI를 재확인한다.
+
 P11 착수 결정: P10.2의 전체 단일 원인 조건은 여전히 충족되지 않았다. 사용자 요청과 A/B/C AI 검토를 반영해 `SUPPORTED` 하위 제안에서 action만 null인 경우로 [새 계약](../openspec/changes/repair-supported-component-action/design.md)을 좁혔다. 원래 기능 계약·설계·후속 tasks를 코드보다 먼저 갱신했다. 영향 범위는 질문별 Ollama 어댑터, provenance/진단, 합성 개발 평가다. 상태 오판·범주·인용·초안은 해결됐다고 보지 않으며 기본 off/P12 새 holdout 조건을 유지한다.
 
 P11 실제 판정: [사전 등록](../evidence/p11-preregistration.md) 커밋 `1c31aed`의 코드·모델·자료를 고정하고 6건×3쌍을 실행했다. [원시 감사](../evidence/p11-local-action-evaluation.md) 결과 단독 적격 action 누락 0, 티켓 3/12→3/12, 정답 HOLD 사유 0/6, 무승인 POST·중복·timeout 0으로 개발 관문 실패다. 재시도 채택 0이라 실제 복구 효능은 판정 불가이며 후보는 기본 off다. P12를 시작하지 말고 별도 새 개발 자료에서 지원 상태 오판·실제 미지원 category 충돌을 분리한다. 원시 실행 재검산 명령은 감사 문서에 있다. 초기 P11 커밋의 원격 OpenSpec strict는 요구사항 길이 경고로 실패해 문구를 분리했고 [Actions 51096377618](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51096377618)에서 Python·Compose·strict가 모두 통과했다.

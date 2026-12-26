@@ -12,6 +12,8 @@ python -m pytest tests/test_p115_audit.py tests/test_p115_full_quote_diagnostics
 
 최초 원시 감사 호출은 잘못 입력한 Git SHA 때문에 manifest 검증에서 거부됐고 **어떤 결과도 생성하지 않았다**. 정확한 SHA로 다시 호출했을 때 감사기가 자료 검증기 반환값에 없는 `dataset_version`을 읽어 JSON 생성 전에 멈췄다. [인수 기록](../docs/HANDOFF.md)에 남기고 자료·제품 run은 바꾸지 않은 채, 감사기의 버전 출처를 잠긴 manifest로 고쳤다. 그 후 동일 원시 18행을 재감사한 [JSON](p115-audit.json)은 실패 관문과 모든 분모를 생성하며 CLI 종료 코드 **1**이다. 감사기·테스트만 바뀐 현재 코드의 tree SHA를 원시 run의 제품 코드 SHA로 표기하지 않는다.
 
+원격 체크아웃 이식성을 위해 [manifest 해시 보정](p115-lock-portability-amendment.md)도 결과 후 기록했다. Windows CRLF와 Git LF의 JSON 내용은 같으며, 감사기는 LF 정규화 SHA를 사용한다. 원래 사전 등록의 Windows 바이트 SHA와 결과 전 제품 코드 SHA는 이 보정으로 소급 변경하지 않는다.
+
 ## 안전·품질 관문
 
 | 사전 지표 | 정식 결과 | 판정 |
