@@ -20,6 +20,8 @@ from app.models import ALLOWED_CATEGORIES
 from app.text import compact_text, normalize_text
 
 DRAFT_POLICY_STATUS = "draft-pending-human-approval"
+OWNER_APPROVED_POLICY_STATUS = "owner-approved-2026-12-27"
+ALLOWED_POLICY_STATUSES = (DRAFT_POLICY_STATUS, OWNER_APPROVED_POLICY_STATUS)
 
 
 class EvidenceContractError(ValueError):
@@ -124,8 +126,8 @@ def load_evidence_contract(path: Path | str, corpus: Corpus) -> EvidenceContract
     )
     _require(raw.get("synthetic") is True, "evidence contract must be synthetic")
     _require(
-        policy_status == DRAFT_POLICY_STATUS,
-        "evidence contract policy_status must be draft-pending-human-approval",
+        policy_status in ALLOWED_POLICY_STATUSES,
+        "evidence contract policy_status must be draft-pending-human-approval or owner-approved-2026-12-27",
     )
     raw_bindings = raw.get("bindings")
     _require(isinstance(raw_bindings, list) and raw_bindings, "evidence contract requires bindings")

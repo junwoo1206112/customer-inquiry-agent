@@ -122,8 +122,10 @@ def _run_dirs(tmp_path: Path, label: str) -> list[Path]:
 def test_p1201_locks_match_dataset_validator() -> None:
     result = validate()
     assert result["dataset_sha256"] == audit_p1201.LOCK_DATASET_SHA
-    assert result["evidence_contract_fingerprint"] == audit_p1201.LOCK_CONTRACT_FINGERPRINT
+    # P15: the contract approval marker changed the file fingerprint; the
+    # corpus and dataset locks remain the stable invariants here.
     assert result["corpus_fingerprint"] == audit_p1201.LOCK_CORPUS_FINGERPRINT
+    assert result["deterministic_contract_verdicts"]["p1201-dev-004"] == []
 
 
 def test_p1201_audit_passes_with_early_return_coverage(patched_read_run, tmp_path: Path) -> None:

@@ -9,7 +9,8 @@ from fastapi.testclient import TestClient
 
 from app.corpus import load_corpus
 from app.evidence_contract import (
-    DRAFT_POLICY_STATUS,
+    ALLOWED_POLICY_STATUSES,
+    OWNER_APPROVED_POLICY_STATUS,
     EvidenceContractError,
     load_evidence_contract,
 )
@@ -115,10 +116,11 @@ def static_provider() -> StaticProvider:
 # --------------------------------------------------------------------- loader
 
 
-def test_ec01_draft_contract_loads_with_stable_fingerprint() -> None:
+def test_ec01_approved_contract_loads_with_stable_fingerprint() -> None:
     contract = load_contract()
     again = load_contract()
-    assert contract.policy_status == DRAFT_POLICY_STATUS
+    assert contract.policy_status == OWNER_APPROVED_POLICY_STATUS
+    assert contract.policy_status in ALLOWED_POLICY_STATUSES
     assert contract.corpus_version == load_corpus(CORPUS_SRC).version
     assert contract.fingerprint == again.fingerprint
     assert contract.snapshot()["binding_count"] == len(contract.bindings)

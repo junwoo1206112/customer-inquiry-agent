@@ -4,8 +4,9 @@
   "synthetic": true,
   "author": "ai-assisted-synthetic-v1",
   "license": "CC0-1.0",
-  "policy_status": "draft-pending-human-approval",
-  "policy_note": "정책 범위는 사람 승인 전 초안이다. 기존 합성 코퍼스의 명시적 메타데이터에서 유도했으며 실제 고객 정책·독립 인간 gold 검토가 아니다.",
+  "policy_status": "owner-approved-2026-12-27",
+  "approval_ref": "docs/INTERVIEW_LEDGER.md P15.0 — 소유자가 2026-12-27 인터뷰 3건(5바인딩 유지·검토 필요 범위 밖 표현·quote 초안)을 확정",
+  "policy_note": "정책 범위는 프로젝트 소유자가 2026-12-27 확정했다. 합성 데모 전용이며 실제 고객 정책·독립 인간 gold 검토가 아니다.",
   "bindings": [
     {
       "binding_id": "refund-opened-restriction",

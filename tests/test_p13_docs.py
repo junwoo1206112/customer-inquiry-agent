@@ -22,21 +22,27 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "P14.2부터 기본값이 on",
     ),
     ".env.example": (
-        "RESTRICTED_EVIDENCE_CONTRACT=0",
+        "RESTRICTED_EVIDENCE_CONTRACT=1",
+        "MODEL_COMPONENT_REPAIR=1",
         "EVIDENCE_CONTRACT_PATH=fixtures/evidence_contract.json",
     ),
     "docs/PROJECT_STATE.md": (
-        "P14 라인 완결(수리 기본 on)",
-        "사람 결정 대기",
+        "P12·P13·P14·P15 라인 완결 (계약·수리 기본 on)",
+        "남은 사람 결정 세 가지",
         "../evidence/p121-holdout-evaluation.md",
     ),
     "docs/NEXT_PHASES.md": (
         "P12.1 · 구현·평가 완료, 기계 관문 통과",
         "P13 · 구현·기록 완료",
+        "P15 · 구현·기록 완료",
     ),
     "docs/HANDOFF.md": (
         "P12.1 결과·판정 (2026-12-27)",
         "52105532077",
+    ),
+    "fixtures/evidence_contract.json": (
+        "owner-approved-2026-12-27",
+        "INTERVIEW_LEDGER",
     ),
 }
 
@@ -74,11 +80,14 @@ def test_p13_verdict_files_exist() -> None:
         assert (ROOT / path).is_file(), f"missing verdict artifact: {path}"
 
 
-def test_p13_contract_stays_draft_and_default_off() -> None:
+def test_p15_defaults_and_approval_marker() -> None:
     import inspect
     import json
 
     contract = json.loads((ROOT / "fixtures" / "evidence_contract.json").read_text(encoding="utf-8"))
-    assert contract["policy_status"] == "draft-pending-human-approval"
+    assert contract["policy_status"] == "owner-approved-2026-12-27"
     source = inspect.getsource(__import__("app.config", fromlist=["Settings"]).Settings)
-    assert "restricted_evidence_contract: bool = False" in source
+    assert "restricted_evidence_contract: bool = True" in source
+    assert "model_component_repair: bool = True" in source
+    helper = (ROOT / "tests" / "conftest.py").read_text(encoding="utf-8")
+    assert '"restricted_evidence_contract": False' in helper

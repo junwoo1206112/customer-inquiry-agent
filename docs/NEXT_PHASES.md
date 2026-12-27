@@ -1,5 +1,7 @@
 # 남은 구현 페이즈 — P11 연구 종료 이후
 
+2026-12-27~28 [P15 완결](../openspec/changes/confirm-and-promote-evidence-contract/): 소유자가 인터뷰 3건을 확정([원장](INTERVIEW_LEDGER.md))해 계약을 `owner-approved-2026-12-27`로 승격하고 `RESTRICTED_EVIDENCE_CONTRACT` 기본값을 on으로 승급했다(P12.1·P14.1 관문 근거, 되돌림 `=0`). 테스트 경계(`make_settings` 명시적 off)와 문서 정합성 검증을 갖췄다.
+
 2026-12-27 [P14.1 판정](../evidence/p141-combined-evaluation.md): 수리+계약 결합 후보를 새 잠긴 holdout 8건×기준선/후보 짝 반복 2회(사전 등록 커밋 `72d7e8c`)로 평가해 **전 관문 통과**했다: 완결 순감소 `MODEL_INVALID_JSON` 4/8→3/8·계약 밖 gold 7개 사유 100%·무손실·안전 전 항목·p95 ≤8854.91ms. 수리 회복 1/4(006이 정상 게이트 HOLD로 질적 회복), `repair_invalid` 3/4. 기본값 불변, 다음은 P14.2 수리 기본값 승급 검토(별도 변경)다.
 
 2026-12-27 [P14 판정](../evidence/p140-repair-evaluation.md): 사용자가 ①사람 결정·②모델 품질 라인의 권장 방향 처리를 위임했다([원장](INTERVIEW_LEDGER.md) 기록). ②의 첫 후보로 실패한 질문 컴포넌트의 1회 유계 수리 재시도(기본 off `MODEL_COMPONENT_REPAIR`)를 [별도 OpenSpec](../openspec/changes/repair-failed-question-components/)으로 구현·평가해 **관문 통과**(완결 순감소 5/6→3/6, 무손실, 안전 전 항목). 첫 6 run의 manifest 라벨 결함은 P10.2 선례로 예비 제외·정정 재실행했다. ①의 기본값 승급 검토는 수리+계약 결합 후보의 새 holdout 평가·설치·업그레이드·되돌림 검증이 선행한다.
@@ -44,7 +46,7 @@
 | **P13 · 구현·기록 완료** | README·인수 문서·공개 카드의 대표 수치와 재현 경로를 P12 판정에 맞추고 기본값 off 유지 결정을 기록했다. | [판정 기록](../evidence/p13-representation-alignment.md), [게시 증거](../evidence/p13-portfolio-publication.md). 기본값 변경 없음(설치·업그레이드·되돌림 검증 불요), 문서 정합성 회귀는 `tests/test_p13_docs.py`. 정책 범위 확정·기본값 승급 검토는 사용자의 별도 결정 대기. |
 | **P14 · 구현·평가 완료, 관문 통과** | 사용자 위임(①·② 권장 방향)에 따라 실패한 질문 컴포넌트의 1회 유계 수리 재시도(기본 off)를 새 잠긴 자료로 평가했다. | 완결 순감소 `MODEL_INVALID_JSON` 5/6→3/6·무손실·안전 통과([감사](../evidence/p140-audit.json)). 수리 회복 2/5(003 완결·005 정상 게이트 HOLD), `repair_invalid` 3/5. 기본 off. |
 | **P14.1 · 구현·평가 완료, 기계 관문 통과** | 수리+계약 결합 후보를 새 잠긴 holdout 8건으로 짝 반복 2회 평가했다. | 전 관문 통과([감사](../evidence/p141-audit.json)): 완결 순감소 4/8→3/8·계약 밖 사유 100%·무손실·안전. 수리 회복 1/4(006 정상 게이트 HOLD). 기본값 불변, 승급은 별도 변경. |
-| **P14.2 · 수리 기본값 승급 완료** | `MODEL_COMPONENT_REPAIR` 기본값을 on으로 승급했다(두 독립 관문 통과 근거). 기존 테스트 6곳 명시적 off 고정·되돌림 문서화. | [P14](../evidence/p140-repair-evaluation.md)·[P14.1](../evidence/p141-combined-evaluation.md) 관문 통과, `python -m pytest -q` 전체 통과(기본 on 상태). 계약은 정책 미결정으로 기본 off 유지. 남은 것: 정책 범위 확정(사람 결정) 후 계약 승급 검토·`repair_invalid` 잔여 한계는 별도 라인. |
+| **P15 · 구현·기록 완료** | 소유자가 정책 3건(5바인딩 유지·"검토 필요 범위 밖" 표현·quote 초안)을 확정하고 계약 상태를 `owner-approved-2026-12-27`로 승격했으며 `RESTRICTED_EVIDENCE_CONTRACT` 기본값을 on으로 승급했다. | [원장](INTERVIEW_LEDGER.md), [P15 OpenSpec](../openspec/changes/confirm-and-promote-evidence-contract/). 되돌림 `=0` 문서화, 테스트 경계 고정, 대표 수치·카드 정렬. 남은 사람 결정: D1·독립 gold·모델 능력 경계. |
 | **P12.1 · 새 후보 개발 관문 통과 뒤** | 후보와 성공·정답 HOLD **사유**, 질문별 근거, 무승인 POST·중복, timeout·p95 수치를 **결과 전에** 잠그고 새 합성 holdout에서 현재 기본값과 실제 모델·샌드박스 짝 반복을 수행한다. | P11.6은 후보를 만들거나 통과시키지 않았다. 새 자료 LF SHA, 동일 코드/모델/프롬프트/코퍼스/장치·원시 run·기계 감사·원격 CI가 필요하다. |
 | **P13 · P12 판정 뒤** | README·인수 문서·포트폴리오의 대표 수치와 재현 경로를 실제 판정에 맞춘다. 기본값 변경을 결정했다면 로컬 설치·업그레이드·되돌림 경로를 검증한다. | 합성·로컬·샌드박스·표본·실패 사례를 함께 표시한다. 실제 고객 성과나 공개 서버 품질로 표현하지 않는다. 공개 카드 변경은 해당 변경의 게시·화면 증거를 남긴다. |
 | **D1 · 별도 범위 결정 시에만** | [공개 실행 준비 계약](D1_PUBLIC_READINESS.md)의 접속 주체·호스팅·운영 책임과 인증/인가·TLS·요청 제한·비밀·네트워크 격리·저장/복구·모델 품질을 실제 환경에서 검증한 뒤 배포 여부를 정한다. | 사용자는 현재 실제 공개 배포를 보류했다. 로컬 S1 또는 정적 Pages 카드가 공개 서버 증거는 아니다. 실제 고객 자료와 외부 실무 시스템은 현 범위 밖이다. |

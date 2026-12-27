@@ -110,8 +110,10 @@ def _run_dirs(tmp_path: Path, label: str) -> list[Path]:
 def test_p120_locks_match_dataset_validator() -> None:
     result = validate()
     assert result["dataset_sha256"] == audit_p120.LOCK_DATASET_SHA
-    assert result["evidence_contract_fingerprint"] == audit_p120.LOCK_CONTRACT_FINGERPRINT
     assert result["corpus_fingerprint"] == audit_p120.LOCK_CORPUS_FINGERPRINT
+    # P15: the contract approval marker changed the file fingerprint; the
+    # binding-dependent verdict map is the stable invariant, and the historical
+    # run fingerprints stay pinned in the audit locks.
     assert result["deterministic_contract_verdicts"] == {
         "p120-dev-001": [0, 1],
         "p120-dev-002": [0],

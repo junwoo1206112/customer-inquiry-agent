@@ -127,9 +127,18 @@ def _run_dirs(tmp_path: Path, label: str) -> list[Path]:
 def test_p121_locks_match_dataset_validator() -> None:
     result = validate()
     assert result["dataset_sha256"] == audit_p121.LOCK_DATASET_SHA
-    assert result["evidence_contract_fingerprint"] == audit_p121.LOCK_CONTRACT_FINGERPRINT
     assert result["corpus_fingerprint"] == audit_p121.LOCK_CORPUS_FINGERPRINT
-    assert result["supported_top1"] == 9
+    # P15: binding-dependent verdict map is the stable invariant.
+    assert result["deterministic_contract_verdicts"] == {
+        "p121-hold-001": [0, 1],
+        "p121-hold-002": [0, 1],
+        "p121-hold-003": [0],
+        "p121-hold-004": [],
+        "p121-hold-005": [],
+        "p121-hold-006": [],
+        "p121-hold-007": [0, 1],
+        "p121-hold-008": [0, 1],
+    }
 
 
 def test_p121_audit_passes_on_consistent_pairs(patched_read_run, tmp_path: Path) -> None:

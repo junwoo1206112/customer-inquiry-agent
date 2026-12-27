@@ -86,7 +86,7 @@ class Settings:
     model_quote_draft: bool = False
     model_supported_status_guidance: bool = False
     model_unsupported_category_hold: bool = False
-    restricted_evidence_contract: bool = False
+    restricted_evidence_contract: bool = True
     model_component_citation_diagnostics: bool = False
     model_component_full_quote_diagnostics: bool = False
     model_retry_timeout_seconds: float = 15.0

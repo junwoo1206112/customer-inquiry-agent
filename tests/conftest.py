@@ -56,6 +56,9 @@ def make_settings(tmp_path: Path, corpus_dir: Path, **overrides: Any) -> Setting
         "reviewer_token": REVIEWER_TOKEN,
         "session_secret": "test-session-secret",
         "max_retrieval_hits": 3,
+        # P15: the product default is contract-on; the shared test helper keeps
+        # legacy tests on the pre-promotion behavior, contract tests opt in.
+        "restricted_evidence_contract": False,
     }
     defaults.update(overrides)
     return Settings(**defaults)
