@@ -1,0 +1,137 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 3,
+    "PROPOSED": 3
+  },
+  "case_count": 6,
+  "classification_accuracy": {
+    "correct": 4,
+    "total": 6,
+    "value": 0.6667
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 6,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 7,
+    "note": "N/A if presented=0",
+    "presented": 7,
+    "value": 1.0
+  },
+  "failure_case_count": 2,
+  "failure_case_ids": [
+    "p1201-dev-004",
+    "p1201-dev-005"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p1201-dev-004",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "아래 두 가지를 문의드립니다.\n1) 받은 상품에 흠집이 있으면 몇 일 안에 교환 요청이 가능한가요?\n2) 결제할 때 계좌이체도 사용할 수 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p1201-dev-005",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "두 가지 시간을 알고 싶습니다.\n1) 고객센터 전화 상담이 시작되는 시각은 몇 시인가요?\n2) 반품 접수 후 회수 예정일은 보통 언제 안내되나요?",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 3,
+    "true_hold": 3,
+    "value": 1.0
+  },
+  "hold_reason_counts": {
+    "DRAFT_CITATION_MISMATCH": 1,
+    "MODEL_INVALID_JSON": 2,
+    "QUESTION_UNSUPPORTED": 1
+  },
+  "hold_recall": {
+    "gold_hold": 3,
+    "true_hold": 3,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 4641.8,
+      "mean_ms": 4143.85,
+      "min_ms": 3323.62,
+      "n": 6,
+      "p50_ms": 4266.21,
+      "p95_ms": 4641.8
+    },
+    "proposal_total": {
+      "max_ms": 4665.06,
+      "mean_ms": 4174.74,
+      "min_ms": 3359.74,
+      "n": 6,
+      "p50_ms": 4290.65,
+      "p95_ms": 4665.06
+    },
+    "tool_execution": {
+      "max_ms": 703.49,
+      "mean_ms": 476.97,
+      "min_ms": 358.64,
+      "n": 3,
+      "p50_ms": 368.77,
+      "p95_ms": 703.49
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 6,
+    "appropriate": 7,
+    "presented": 7,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 8,
+    "total": 12,
+    "value": 0.6667
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 3,
+    "authenticated_validated_post_attempts": 3,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 3,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 3,
+    "success_rate": 1.0,
+    "tickets_created": 3
+  }
+}
