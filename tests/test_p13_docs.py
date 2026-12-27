@@ -18,14 +18,16 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "RESTRICTED_EVIDENCE_CONTRACT",
         "evidence/p13-representation-alignment.md",
         "evidence/p140-repair-evaluation.md",
+        "evidence/p141-combined-evaluation.md",
+        "P14.2부터 기본값이 on",
     ),
     ".env.example": (
         "RESTRICTED_EVIDENCE_CONTRACT=0",
         "EVIDENCE_CONTRACT_PATH=fixtures/evidence_contract.json",
     ),
     "docs/PROJECT_STATE.md": (
-        "P12 라인 완결 / P13 완료 / P14 완료(관문 통과) / P14.1 대기",
-        "P14.1의 진입 조건",
+        "P14 라인 완결(수리 기본 on)",
+        "사람 결정 대기",
         "../evidence/p121-holdout-evaluation.md",
     ),
     "docs/NEXT_PHASES.md": (
