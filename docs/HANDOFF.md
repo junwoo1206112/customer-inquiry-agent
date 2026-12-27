@@ -4,6 +4,8 @@
 
 **P11.6 로컬 검증:** `python scripts/close_p11.py --output evidence/p11-closure.json`은 여섯 감사 잠금/안전을 통과했고 후보·P12 준비·품질 개선을 모두 false로 판정했다. `python -m pytest -q` 전체 통과(실제 Ollama opt-in smoke skip), 변경 파일 Ruff·로컬 노출 검사·OpenSpec 구조 검사·공식 CLI 2.4.1 세 변경 strict가 통과했다. 변조/누락 감사 반례는 `tests/test_p11_closure.py`에 있다. 새 모델 호출이나 P12 holdout 소비는 없었다.
 
+**P11.6 원격 검증:** 커밋 `62b634c`의 [Actions 52096775415](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52096775415)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 제품 품질 후보 관문은 여전히 실패로 기록한다.
+
 인터뷰 원장: 목표=반복 진단을 종료하고 안전한 다음 구현 경로 제시, 제약=로컬 Ollama·합성 자료·사람 승인·loopback만, 산출=재현 가능한 종료 판정과 후속 OpenSpec 경계, 검증=여섯 잠긴 감사·변조 반례·기존 전체 회귀·원격 CI. 사용자에게 이미 P11 일괄 작업과 권장 구현을 위임받았다. 정책 범위와 인간 gold 검토는 미결정이다.
 
 **P10.2 공식 결과·P11 판정 (2026-12-22):** [새 합성 개발 7건×3회 원시 감사](../evidence/p102-controlled-diagnosis.md)는 지원 정답 검증 티켓 3/15, 정답 HOLD 안전 차단 6/6·`QUESTION_UNSUPPORTED` 사유 3/6, `action_contract` 6회·`category_mismatch` 3회·결합 `complete` 12회, timeout 0을 확인했다. `001`은 상태가 맞아도 action null, `003`은 부정형 지원 질문 오판, `004`는 상태가 맞아도 인용/초안 게이트 HOLD, `007`은 미지원 질문의 category 충돌로 일반 오류 HOLD였다. 합성 평가 자동 승인/인증 POST/샌드박스 티켓 각 3, 무승인 POST·중복 0. [감사 JSON](../evidence/p102-audit.json)은 공식 교정 커밋 `ef13b3d`의 세 run만 집계하며 [예비 run 제외](../evidence/p102-preflight-exclusion.md) 21호출을 합치지 않는다. A/B/C AI 역할 검토와 사전 OpenSpec의 다중 결함 중단 조건에 따라 P11 단일 후보·기본값 승급은 보류한다. 다음 인수자는 지원 하위 `action: absent`만 국소화한 별도 후보 또는 계약 재범위를 새 OpenSpec에 먼저 명시하되 다른 결함을 해결했다고 세지 않는다.

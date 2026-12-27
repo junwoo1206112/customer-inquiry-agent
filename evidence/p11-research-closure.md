@@ -26,3 +26,5 @@ python scripts/validate_openspec.py
 세 역할은 AI 읽기 전용 검토이며 독립 인간 전문가나 현업 정책 승인자가 아니다. 실제 정책의 적용 범위, 답변·action 요약의 의미와 가독성, 독립 gold 검토는 미결정이다. 기존 로컬 Ollama 모델과 loopback 샌드박스의 자체 작성 합성 증거만 사용했다. 제품 플래그 기본값은 모두 off, 공개 실행 서버는 없다.
 
 검증: `python -m pytest -q` 전체 통과(실제 Ollama opt-in smoke 1건 skip), 변경 파일 Ruff 통과, `python scripts/check_local_exposure.py` 통과, OpenSpec 구조 검사 통과, 로컬 공식 CLI 2.4.1의 새 변경·원래 변경·후속 변경 strict 검사 통과. 이 검증은 새 실제 모델 품질 평가를 포함하지 않는다.
+
+결과 커밋 `62b634c`의 [원격 Actions 52096775415](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52096775415)에서도 Python 전체 테스트, Compose 노출 검사, OpenSpec strict가 성공했다. CI는 새 Ollama 품질을 평가하지 않는다.
