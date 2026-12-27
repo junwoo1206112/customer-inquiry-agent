@@ -1,0 +1,17 @@
+{
+  "video_path": "docs\\media\\p18-real-demo.webm",
+  "video_sha256": "ce6b05afdf08a32b086e377a52f294e5f22667807c007fdde36033f5cfd15b68",
+  "duration_hint_seconds": 75.8,
+  "model_provider": "ollama",
+  "model": "qwen2.5:3b",
+  "gateway_base": "http://127.0.0.1:8021",
+  "recorded_at": "2026-12-27T19:30:24.961675+00:00",
+  "banner": "합성 문의 · 실제 로컬 Ollama qwen2.5:3b 제안 · 실제 loopback 샌드박스",
+  "checks": {
+    "shipping_proposed": true,
+    "unapproved_execute_blocked_409": true,
+    "approved_ticket_live_get": true,
+    "conflict_hold": true,
+    "hold_approval_blocked_409": true
+  }
+}

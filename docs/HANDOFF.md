@@ -12,6 +12,8 @@
 
 **마감 감사 원격 검증:** 마감 감사 커밋 `1391c49`의 [Actions 52144076287](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52144076287)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 이것이 프로젝트 종결 시점의 최종 CI 증거다.
 
+**P18 실제 모델 시연·범위 구분 (2026-12-28):** [녹화 스크립트](../scripts/record_p18_real_demo.py)로 실제 로컬 Ollama `qwen2.5:3b` 제안→게이트→승인→실제 샌드박스 티켓 POST·GET→상충 HOLD→승인 차단의 80.7초 완결 흐름을 녹화했다([매니페스트](../evidence/p18-real-demo.json): 5개 HTTP 검증 통과). 영상은 제품 저장소 `docs/media/p18-real-demo.webm`에 보존하고 카드 저장소 `13d9817`로 재생 페이지(`customer-inquiry-real-demo.html`)를 게시했다. 카드를 실제 모델 중심으로 재작성하고 링크 4종(실제 모델 시연·fixture 시연·P14.1 평가·알려진 한계)으로 실측 범위·fixture 점수·범위 밖(실제 고객·공개 서버·외부 LLM API)을 구분했다. 공개 화면 DOM·링크·콘솔 0 검증은 [게시 증거](../evidence/p18-real-demo-publication.md)에 있다.
+
 **P17 원격 검증:** 커밋 `14e3d99`의 [Actions 52150996769](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52150996769)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 정정 커밋 없이 한 번에 통과했다.
 
 **P17 from_env 기본값 결함 수정 (2026-12-28):** 소유자 검토가 보고한 두 결함을 교차 검증으로 확인·수정했다. ①`Settings.from_env()`의 `_env_bool` 호출 2곳이 기본값 인자 없이 호출되어 환경변수 미설정 시 계약·수리가 False로 뒤집혔던 것을 명시적 기본값 True로 수정했다([P17 OpenSpec](../openspec/changes/fix-promoted-flag-from-env-defaults/)). 동작 기반 테스트(미설정 on·`=0` off·게이트웨이 팩토리 계약 적용)로 교체한 테스트와 **실행기 실측**(환경변수 미설정 부팅 → health 200 → 계약 밖 문의 `REASONS: QUESTION_UNSUPPORTED,OUT_OF_EVIDENCE_CONTRACT`)으로 검증했다. 소스 문자열 검사만 하던 기존 테스트 결함도 함께 고쳤다. ②NEXT_PHASES 하부 시작 순서를 종결 상태로 재작성하고 후속 tasks의 P12.0·P12.1·P13을 증거 링크와 함께 체크, D1 조건부 3건에 P16 보류 주석을 추가했으며 문서 정합성 테스트를 양방향으로 보강했다. 결함 기간에 안전 경계는 그대로 작동했고(기능 off일 뿐), 환경변수를 명시 설정한 기존 감사 run은 영향이 없다.
