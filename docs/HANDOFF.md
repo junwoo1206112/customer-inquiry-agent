@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·완료/미완료·P12.0 진입 조건·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. 최신 `main` 문서 커밋 `4dd8a65`의 [Actions 52096987572](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52096987572)는 성공했다. P11은 연구 종료이며 제품 후보는 없다.
+
 **P11.6 착수 이유·영향 (2026-12-26, 새 모델 호출 전):** 사용자는 P11의 반복 실패를 끝내고 권장 구현을 일괄 진행하도록 요청했다. P11~P11.5의 사전 관문은 모두 실패했고, P11.5의 안전 6/6은 정확한 미지원 사유 3/6과 별개다. [새 OpenSpec](../openspec/changes/close-p11-mixed-failure-loop/)은 기존 여섯 감사의 LF SHA·안전·원인 관문을 자동 대조해 **연구 종료와 제품 승급을 분리**한다. 새 모델 호출·제품 동작 변경·새 holdout 소비는 없다. 영향은 판정 도구·증거·로드맵·인수 문서다. 합성 데모 전용의 제한된 근거 계약을 다음 제품 설계 방향으로 권고하지만, 사람의 정책 승인·독립 의미 검토가 없어 이번에 구현하지 않는다.
 
 **P11.6 로컬 검증:** `python scripts/close_p11.py --output evidence/p11-closure.json`은 여섯 감사 잠금/안전을 통과했고 후보·P12 준비·품질 개선을 모두 false로 판정했다. `python -m pytest -q` 전체 통과(실제 Ollama opt-in smoke skip), 변경 파일 Ruff·로컬 노출 검사·OpenSpec 구조 검사·공식 CLI 2.4.1 세 변경 strict가 통과했다. 변조/누락 감사 반례는 `tests/test_p11_closure.py`에 있다. 새 모델 호출이나 P12 holdout 소비는 없었다.

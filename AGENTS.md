@@ -1,6 +1,6 @@
 # 작업자 공통 지침
 
-이 저장소는 로컬 MVP·Q2 구현 후 안전·품질 감사 단계다. 첫 작업 전에 `README.md`, `docs/INTERVIEW_LEDGER.md`, `openspec/changes/build-customer-inquiry-agent/` 전체와 `openspec/changes/harden-quality-evidence/`를 읽는다. 기존 Agent나 DocumentOps의 이미 입증된 결과를 새 프로젝트 결과로 복사하지 않는다.
+이 저장소는 로컬 MVP·P11 연구 종료 후 P12.0 계약 설계 대기 단계다. 첫 작업 전에 `docs/PROJECT_STATE.md`, `README.md`, `docs/INTERVIEW_LEDGER.md`, `openspec/changes/build-customer-inquiry-agent/` 전체와 `openspec/changes/harden-quality-evidence/`를 읽는다. 기존 Agent나 DocumentOps의 이미 입증된 결과를 새 프로젝트 결과로 복사하지 않는다.
 
 ## 단일 진실 원천
 
