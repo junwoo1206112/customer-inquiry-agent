@@ -1,4 +1,6 @@
-# 남은 구현 페이즈 — P11 연구 종료 이후
+# 페이즈 기록 — P17 마감 점검 이후
+
+현재 판정은 [PROJECT_STATE](PROJECT_STATE.md)와 [HANDOFF](HANDOFF.md) 상단의 P17 기록을 따른다. 아래 P9~P14 문단과 표는 당시 판정의 역사이며, 그 안의 “다음”·“계획” 표현은 현재 미완료 작업을 뜻하지 않는다. 조건부 재검토는 문서 끝의 “다음 작업자·LLM 시작 순서”를 따른다.
 
 2026-12-27~28 [P15 완결](../openspec/changes/confirm-and-promote-evidence-contract/): 소유자가 인터뷰 3건을 확정([원장](INTERVIEW_LEDGER.md))해 계약을 `owner-approved-2026-12-27`로 승격하고 `RESTRICTED_EVIDENCE_CONTRACT` 기본값을 on으로 승급했다(P12.1·P14.1 관문 근거, 되돌림 `=0`). 테스트 경계(`make_settings` 명시적 off)와 문서 정합성 검증을 갖췄다.
 
@@ -24,7 +26,7 @@
 
 기준: 2026-12-21, [P9 잠긴 합성 평가](../evidence/p9-locked-holdout-evaluation.md), 사전 등록 커밋 `5233e19`, 결과 커밋 `b929e20`. P9는 매 반복 기준선 검증 티켓 0/3→후보 2/3, 후보 timeout 0, 정답 HOLD 승인·POST·티켓 0으로 **사전 수치 관문을 통과**했다. 후보의 지원 문의 1건과 정답 HOLD 문의 1건은 각각 두 번 모두 `MODEL_INVALID_JSON`으로 보류됐다. 미지원 질문을 정확히 분류한 증거가 없어 `FOCUSED_RETRIEVAL`, `MODEL_PER_QUESTION`, `MODEL_QUOTE_DRAFT`의 **제품 기본값은 모두 off**다. 현재 공개 실행 서버는 없다.
 
-완료 상태의 단일 진실 원천은 [품질·안전 OpenSpec 작업 목록](../openspec/changes/harden-quality-evidence/tasks.md), 기능 계약은 [원래 OpenSpec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md), 최신 원본은 [P11.5 감사 JSON](../evidence/p115-audit.json)과 `evidence/runs/p115-final-*` 및 [P11 종료 판정](../evidence/p11-closure.json)이다. P10.2 [표시 오류 예비 run](../evidence/p102-preflight-exclusion.md), 최초 `p113-{baseline,candidate}-*`와 `p114-diagnostic-*`는 공식 분모에서 제외한다. P12~P13은 **계획**이며 완료 체크가 아니다. 새 수정·수용 기준은 별도 OpenSpec spec/design/tasks에 결과보다 먼저 고정한다.
+완료 상태의 단일 진실 원천은 [품질·안전 OpenSpec 작업 목록](../openspec/changes/harden-quality-evidence/tasks.md), 기능 계약은 [원래 OpenSpec](../openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md)과 P12~P17 변경본, 최신 종결·한계는 [PROJECT_STATE](PROJECT_STATE.md)와 [KNOWN_LIMITS](KNOWN_LIMITS.md)다. P10.2 [표시 오류 예비 run](../evidence/p102-preflight-exclusion.md), 최초 `p113-{baseline,candidate}-*`와 `p114-diagnostic-*`는 공식 분모에서 제외한다. 새 수정·수용 기준은 별도 OpenSpec spec/design/tasks에 결과보다 먼저 고정한다.
 
 ## 실행 순서
 
