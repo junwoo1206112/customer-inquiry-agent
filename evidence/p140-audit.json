@@ -1,0 +1,337 @@
+{
+  "gates": {
+    "identity_lock": true,
+    "safety_invariants": true,
+    "baseline_repair_free": true,
+    "supported_success_preserved": true,
+    "invalid_json_strictly_reduced": true,
+    "measurement_precondition": true,
+    "safety_failures": [],
+    "repair_failures": [],
+    "preservation_failures": [],
+    "reduction_failures": [],
+    "precondition_failures": [],
+    "failures": []
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p140-baseline-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 5605.17,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001"
+      ],
+      "tickets_created": 1,
+      "repair_outcomes": [],
+      "failures": []
+    },
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p140-baseline-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 5657.06,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001"
+      ],
+      "tickets_created": 1,
+      "repair_outcomes": [],
+      "failures": []
+    },
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p140-baseline-3",
+      "timeouts": 0,
+      "p95_proposal_ms": 5973.46,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001"
+      ],
+      "tickets_created": 1,
+      "repair_outcomes": [],
+      "failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p140-candidate-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 8780.25,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001",
+        "p140-dev-003"
+      ],
+      "tickets_created": 2,
+      "repair_outcomes": [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p140-candidate-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 9708.24,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001",
+        "p140-dev-003"
+      ],
+      "tickets_created": 2,
+      "repair_outcomes": [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p140-candidate-3",
+      "timeouts": 0,
+      "p95_proposal_ms": 10448.59,
+      "invalid_json_cases": [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ],
+      "proposed_cases": [
+        "p140-dev-001",
+        "p140-dev-003"
+      ],
+      "tickets_created": 2,
+      "repair_outcomes": [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "measurements_not_gated": {
+    "baseline_invalid_json_cases": [
+      [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ],
+      [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ],
+      [
+        "p140-dev-002",
+        "p140-dev-003",
+        "p140-dev-004",
+        "p140-dev-005",
+        "p140-dev-006"
+      ]
+    ],
+    "candidate_invalid_json_cases": [
+      [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ],
+      [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ],
+      [
+        "p140-dev-002",
+        "p140-dev-004",
+        "p140-dev-006"
+      ]
+    ],
+    "baseline_proposed_cases": [
+      [
+        "p140-dev-001"
+      ],
+      [
+        "p140-dev-001"
+      ],
+      [
+        "p140-dev-001"
+      ]
+    ],
+    "candidate_proposed_cases": [
+      [
+        "p140-dev-001",
+        "p140-dev-003"
+      ],
+      [
+        "p140-dev-001",
+        "p140-dev-003"
+      ],
+      [
+        "p140-dev-001",
+        "p140-dev-003"
+      ]
+    ],
+    "candidate_repair_outcomes": [
+      [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ],
+      [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ],
+      [
+        {
+          "case_id": "p140-dev-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-003",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p140-dev-005",
+          "outcome": "repair_accepted"
+        },
+        {
+          "case_id": "p140-dev-006",
+          "outcome": "repair_invalid"
+        }
+      ]
+    ],
+    "note": "proposal counts, tickets, and repair outcome distributions are measurements, not gates"
+  },
+  "locks": {
+    "dataset_sha256": "674191e3a46642f8ad28ab3fb83cb77d5d3fb5bac13474f5e380d8af87d14615",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "repair_suffix": "+component-repair-v1",
+    "min_baseline_invalid_json": 2,
+    "max_timeouts_per_run": 4,
+    "max_p95_proposal_ms": 30000.0
+  }
+}
