@@ -8,6 +8,8 @@
 
 **P12.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `231e16e`](../evidence/p121-preregistration.md)의 잠금 아래 예열 1회·기준선/후보 짝 반복 2회(32 제품 호출)를 실행하고 [기계 감사](../evidence/p121-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 4771.63ms)·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 양 반복 100%)·**성공 무손실**(기준선 PROPOSED gold 사례 001의 후보 PROPOSED·티켓 유지)을 모두 통과했다. 모델이 6/8 사례에서 양쪽 동일하게 `MODEL_INVALID_JSON`을 냈고 이 병목이 계약이 아닌 모델 출력 안정성으로 분리 관측됐다. 기계 관문 통과를 기본값 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 off를 유지하며 [P13 결정 입력](../evidence/p121-holdout-evaluation.md)으로 기록했다. holdout은 소비됐고 원시 run은 `evidence/runs/p121-*`에 보존한다.
 
+**마감 감사 원격 검증:** 마감 감사 커밋 `1391c49`의 [Actions 52144076287](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52144076287)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 이것이 프로젝트 종결 시점의 최종 CI 증거다.
+
 **포트폴리오 마감 감사 (2026-12-28):** 마감 전 전면 감사에서 이상 2건을 발견·수정했다: ①`AGENTS.md`가 "P12.0 대기 단계"로 멈춰 있던 것을 종결 상태·재검토 조건·새 진실 원천 목록으로 갱신했다. ②`docs/D1_PUBLIC_READINESS.md`에 낡은 "제품 기본값 off" 문맥이 남아 있어 P16 갱신 문단(보류 유지·기본 on·기술 관문 미충족)을 추가했다. 또한 세션 이전 파일의 ruff 경고 3건(imports 정렬·`datetime.UTC`)을 자동 수정해 `python -m ruff check app sandbox_app scripts tests` 전체 클린을 확보했다. `python -m pytest -q` 전체 통과, `python scripts/check_local_exposure.py` 통과, OpenSpec CLI 2.4.1 strict **48개 변경본 전부 valid**, 공개 카드 라이브 렌더링·링크·콘솔 0 재확인, Git 추적에 비밀·DB 파일 없음, P12~P16 tasks 미완료 체크 0건. 남은 구현은 없으며 재검토 조건(공개 배포 재요청·검토자 확보·구현 경계 변경)만 존재한다.
 
 **P16 원격 검증:** 커밋 `536eb22`의 [Actions 52142731933](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52142731933)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. CI는 실제 Ollama 모델 평가를 실행하지 않는다.
