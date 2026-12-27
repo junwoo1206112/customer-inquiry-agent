@@ -51,7 +51,7 @@ P3 원격 검증: 첫 커밋 `e0e9845`는 JSONL 줄바꿈/SHA 불일치로 실�
 ## P4 — 공개 실행 여부 (조건부)
 
 - [x] 선택된 로컬 전용 범위에서 네이티브 외부 바인딩 방지와 Compose loopback 게시 검사, 공개 준비 공백·원격 CI 증거를 `guard-local-exposure` 변경에 남긴다. ([P4 증거](../../../evidence/p4-local-exposure-readiness.md), 커밋 `338ca17`, [Actions run 50616306782](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/50616306782) 성공)
-- [ ] 사용자가 실제 공개 실행을 별도로 결정할 때 인증·영속성·rate limit·비밀·네트워크 경계의 새 OpenSpec 변경과 검증 계획을 작성한다. (P7 이후 상세 시작 조건·증거는 아래 D1)
+- [ ] 사용자가 실제 공개 실행을 별도로 결정할 때 인증·영속성·rate limit·비밀·네트워크 경계의 새 OpenSpec 변경과 검증 계획을 작성한다. (P7 이후 상세 시작 조건·증거는 아래 D1; P16 판정으로 **보류 유지**, 재검토 조건 충족 시에만 시작)
 
 현재 결정: 로컬 전용 노출 방지 구현과 공개 준비 검증. 공개 사이트 카드·영상과 실제 실행 서버를 구분한다. 실제 공개 배포는 이번 완료 조건이 아니다.
 
@@ -176,16 +176,16 @@ P9의 수치 관문 통과와 기본 off 판정은 [P9 증거](../../../evidence
 - [x] **P11.4 독립 결함 재진단:** [별도 OpenSpec](../diagnose-p11-component-interactions/)·[정식 감사](../../../evidence/p114-audit.json)의 새 합성 10건×3회에서 지원 상태 오판·action 누락·미지원 선택/출력 인용을 분리했다. [판정](../../../evidence/p114-component-interactions.md)은 안전 진단 통과·세 단일 원인 화면 실패다. 후보는 시작하지 않는다.
 - [x] **P11.5 새 독립 action 결함 확인·후보 보류:** [별도 OpenSpec](../confirm-p11-action-cause/)·[정식 감사](../../../evidence/p115-isolated-action-confirmation.md)의 새 자료 6건×3회에서 사전 목표 구조 0/3·3/3, 정확한 정답 HOLD 사유 3/6, 지원 통제 티켓 0/6으로 원인 확인 관문 실패다. 초안·summary 의미 미검증이며 단일 후보는 시작하지 않는다.
 - [x] **P11.6 혼합 실패 연구 종료:** [별도 OpenSpec](../close-p11-mixed-failure-loop/)과 [여섯 감사 종료 판정](../../../evidence/p11-research-closure.md)에서 P11~P11.5의 단일 원인/후보 관문 실패를 교차 검산한다. 새 자료 반복 튜닝을 이 연구 라인에서 중단하고 제품 기본 off·P12 보류를 명시한다. 이는 품질 개선이나 후보 통과가 아니다.
-- [ ] **P12.0 제한된 근거 계약 설계·개발:** 합성 데모 전용으로 사람의 정책 범위·직접 답변·적용 조건·미지원 확정 범위를 먼저 결정한다. 별도 OpenSpec, 후보/수치 관문, 새 개발 자료와 의미 검토 뒤에만 기본 off 서버 조립 후보를 구현·평가한다. 검색 top1 또는 모델 출력만으로 상태를 승격하지 않는다.
-- [ ] **P12.1 새 승급 평가:** 새 제한 근거 후보의 개발 관문 뒤 새 합성 holdout·LF SHA·중복 위험·성공/정답 HOLD 이유/근거/안전/timeout/p95 수치 게이트를 결과 전에 고정하고, 같은 코드·모델·코퍼스·장치의 반복 짝·원시 감사·CI로 판정한다. P9/P11 개발 자료는 재사용하지 않는다.
-- [ ] **P13 인수·표시:** P12의 기본값 결정에 맞춰 로컬 재현/되돌림, README/HANDOFF/포트폴리오 수치·실패·한계를 검증하고 공개 카드 변경의 게시 증거를 남긴다.
+- [x] **P12.0 제한된 근거 계약 설계·개발:** [restrict-evidence-contract-scope](../restrict-evidence-contract-scope/)로 구현·평가(관문 실패→[P12.0.1](../order-contract-verdicts-first/) 순서 수정)했고 소유자 정책 확정으로 [P15](../confirm-and-promote-evidence-contract/)에서 `owner-approved` 승격·기본 on 승급. ([P12.1 판정](../../../evidence/p121-holdout-evaluation.md))
+- [x] **P12.1 새 승급 평가:** [evaluate-locked-p121-holdout](../evaluate-locked-p121-holdout/)의 잠긴 holdout 짝 반복에서 계약 밖 사유 100%·무손실·안전 관문 통과. ([감사](../../../evidence/p121-audit.json))
+- [x] **P13 인수·표시:** [align-p13-representation](../align-p13-representation/)으로 README·`.env.example`·공개 카드 정렬·기본값 결정 기록, 게시 증거 보존. ([판정](../../../evidence/p13-representation-alignment.md))
 
 ### D1 — 공개 실행 서버 (별도 결정 때만)
 
 시작 조건: 사용자가 정적 포트폴리오와 다른 **실제 실행 서버**를 명시적으로 원할 때. S1에서 확인한 신뢰 경계와 별도 공개용 보안·품질 조건을 선행 검증한다. 공개용 계약·준비 검토는 완료했으며 실제 환경 결정·검증·배포는 보류 중이다.
 
 - [x] S1과 별도의 공개용 OpenSpec에서 인증·인가·비밀 공급·rate limit·TLS/네트워크 격리·저장/백업·장애 복구·모델 품질의 위협·검증 항목을 설계한다. ([D1 OpenSpec](../prepare-public-runtime/), [준비 검토](../../../docs/D1_PUBLIC_READINESS.md); 수치 수용 기준·실제 환경·주체 미결정)
-- [ ] 외부 접근/남용/권한/복구의 HTTP·운영 검증 계획과 배포·되돌림 조건을 확정한다. 실제 고객 데이터와 실무 시스템 연결은 새 범위 결정 없이 추가하지 않는다.
-- [ ] 범위 결정·검증·배포가 실제로 완료되었을 때만 URL·환경·CI/운영 증거를 기록한다.
+- [ ] 외부 접근/남용/권한/복구의 HTTP·운영 검증 계획과 배포·되돌림 조건을 확정한다. 실제 고객 데이터와 실무 시스템 연결은 새 범위 결정 없이 추가하지 않는다. (P16 판정으로 **보류 유지**)
+- [ ] 범위 결정·검증·배포가 실제로 완료되었을 때만 URL·환경·CI/운영 증거를 기록한다. (P16 판정으로 **보류 유지**)
 
 완료 증거: 별도 결정·위협 모델·새 OpenSpec·테스트/운영 결과·배포 기록. GitHub Pages 카드나 로컬 Compose 성공은 D1 완료 증거가 아니다.

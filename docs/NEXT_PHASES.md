@@ -8,7 +8,7 @@
 
 2026-12-27 [P12.1 판정](../evidence/p121-holdout-evaluation.md): 새 잠긴 합성 holdout 8건×기준선/후보 짝 반복 2회(사전 등록 커밋 `231e16e`)에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 7개 사유 100%)·**성공 무손실** 관문을 모두 통과했다. 모델이 6/8 사례에서 양쪽 동일하게 `MODEL_INVALID_JSON`을 내 이번 자료의 병목은 계약이 아닌 모델 출력 안정성으로 분리됐다. 기계 관문 통과를 기본값 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 off 유지, P13 결정 입력으로 기록했다. holdout은 소비됐다.
 
-2026-12-27 [P12.0.1 판정](../evidence/p1201-gate-order-evaluation.md): P12.0이 실패한 게이트 순서 결함을 [별도 OpenSpec](../openspec/changes/order-contract-verdicts-first/)으로 수정하고 새 합성 6건×기준선/후보×3회를 사전 등록 커밋 `cb1749a`로 잠근 뒤 평가했다. 잠금·안전·기준선 계약 사유 0·**계약 판정 관문(계약 밖 gold 질문 사유 100%)을 모두 통과**했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 `OUT_OF_EVIDENCE_CONTRACT`를 받아 수정이 실제 제품 경로에서 검증됐다. 기본 off 유지, 다음은 P12.1 새 holdout 짝 평가다.
+2026-12-27 [P12.0.1 판정](../evidence/p1201-gate-order-evaluation.md): P12.0이 실패한 게이트 순서 결함을 [별도 OpenSpec](../openspec/changes/order-contract-verdicts-first/)으로 수정하고 새 합성 6건×기준선/후보×3회를 사전 등록 커밋 `cb1749a`로 잠근 뒤 평가했다. 잠금·안전·기준선 계약 사유 0·**계약 판정 관문(계약 밖 gold 질문 사유 100%)을 모두 통과**했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 `OUT_OF_EVIDENCE_CONTRACT`를 받아 수정이 실제 제품 경로에서 검증됐다. 당시 기본 off를 유지했고(P15에서 기본 on으로 승급), 이어 P12.1 holdout 짝 평가를 수행했다.
 
 2026-12-27 [P12.0 판정](../evidence/p120-restricted-evidence-evaluation.md): 서버 소유 제한 근거 계약(기본 off)을 [별도 OpenSpec](../openspec/changes/restrict-evidence-contract-scope/)으로 설계·구현하고 새 합성 6건×기준선/후보×3회를 사전 등록 커밋 `095b8b9`로 잠근 뒤 평가했다. 잠금·안전·기준선 계약 사유 0 관문은 통과, **계약 판정 관문은 004의 계약 밖 질문 2개×3회 `OUT_OF_EVIDENCE_CONTRACT` 누락으로 실패**다. 원인은 모델 오류(`MODEL_INVALID_JSON`) 조기 반환 경로가 게이트의 계약 판정보다 앞서 종료하는 **게이트 순서 결함**이며, 매처 자체는 정확했다(002-2·005는 정확 판정). 003-2 부정 조건 지원 오판이 `MODEL_STATUS_CONTRACT_MISMATCH`로 결정론 표면화된 관측은 측정값이다. 사전 등록 중단 조건에 따라 같은 자료의 후보 재선택·기본값 승급·P12.1 착수는 하지 않았고 P12.0.1에서 순서만 수정했다.
 
@@ -54,8 +54,8 @@
 
 P10과 P11의 진단·연구 종료는 P12 승급 증거가 아니다. P12에서 사전 수치 관문을 통과해도 P9처럼 이유 정확도와 사용자용 답변 품질이 남으면 기본값을 유지할 수 있다. A(모델/게이트), B(자료/재현), C(안전/인수)는 AI 역할별 교차 검토이며 독립 인간 전문가 심사가 아니다.
 
-## 다음 작업자·LLM 시작 순서
+## 다음 작업자·LLM 시작 순서 (종결 상태)
 
-1. `git status`, [README](../README.md), [P10.2 공식 결과와 원시 경로](../evidence/p102-controlled-diagnosis.md), [예비 제외](../evidence/p102-preflight-exclusion.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [HANDOFF](HANDOFF.md), [원래 설계](../openspec/changes/build-customer-inquiry-agent/design.md)·[후속 작업 목록](../openspec/changes/harden-quality-evidence/tasks.md)을 읽는다.
-2. P11 [실패 감사](../evidence/p11-local-action-evaluation.md)부터 P11.5 [새 독립 확인](../evidence/p115-isolated-action-confirmation.md)까지와 [P11.6 종료 판정](../evidence/p11-research-closure.md)을 확인한다. P12.0은 [계약 판정 관문 실패](../evidence/p120-restricted-evidence-evaluation.md)로 종료됐고 P12.0.1이 [관문 통과](../evidence/p1201-gate-order-evaluation.md)로 순서 결함을 수정했으므로 다음은 P12.1 새 holdout 짝 평가다. P12.0·P12.0.1 자료를 holdout 분모로 재사용하지 않는다.
-3. 결정론적 단위/HTTP 테스트, 실제 로컬 Ollama 실행, 원시 감사, 원격 Python·Compose·OpenSpec strict CI를 분리해 기록한다. 사람의 정책 판단이나 독립 정답 검토가 필요한 항목은 [인터뷰 원장](INTERVIEW_LEDGER.md)에 미결정으로 남긴다.
+1. `git status`, [README](../README.md), [PROJECT_STATE](PROJECT_STATE.md), [인터뷰 원장](INTERVIEW_LEDGER.md), [HANDOFF](HANDOFF.md)를 읽는다. 프로젝트는 P12~P16 완결·종결 상태다(계약 `owner-approved`·기본 on, 수리 기본 on).
+2. 새 작업은 없다. 재검토 조건(공개 배포 재요청·[검토자 확보](INDEPENDENT_REVIEW_PROTOCOL.md)·구현 경계 변경)이 사람에 의해 성립할 때만 [KNOWN_LIMITS](KNOWN_LIMITS.md)의 해소 조건과 별도 OpenSpec·결과 전 사전 등록으로 새 라인을 시작한다.
+3. 결정론적 단위/HTTP 테스트, 실제 로컬 Ollama 실행, 원시 감사, 원격 Python·Compose·OpenSpec strict CI를 분리해 기록한다. 소비된 평가셋(`datasets_p121`·`datasets_p140`·`datasets_p141`)을 새 분모로 재사용하지 않는다.
