@@ -2,7 +2,9 @@
 
 다음 참여자·LLM은 [현재 상태와 인수 지도](docs/PROJECT_STATE.md)에서 작업 범위·단일 진실 원천·재현 순서를 확인한다.
 
-**최신 P12.1 판정 (2026-12-27):** [새 잠긴 holdout 8건 짝 반복 2회 평가](evidence/p121-holdout-evaluation.md)에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 100%)·**성공 무손실** 관문을 모두 통과했다. 계약이 계약 내 지원 사례의 PROPOSED를 깨지 않았고, 모델 `MODEL_INVALID_JSON` 6/8은 양쪽 설정에서 동일해 병목이 계약이 아닌 모델 출력 안정성으로 분리됐다. 기계 관문 통과를 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 기본 off를 유지하며 P13 결정 입력으로 기록했다. holdout은 소비됐다.
+**최신 P13 판정 (2026-12-27):** [대표 수치 정렬·기본값 결정 기록](evidence/p13-representation-alignment.md)으로 README 결과 표·`.env.example`·공개 카드를 P12 판정에 맞추고 `RESTRICTED_EVIDENCE_CONTRACT` **기본 off 유지**를 결정 기록했다(근거: 정책 미결정·모델 병목·소표본). 공개 카드 갱신과 게시 검증은 [게시 증거](evidence/p13-portfolio-publication.md)에 있다. 남은 작업은 사람 결정(정책 범위 확정 후 승급 검토)뿐이다.
+
+**P12.1 판정 (2026-12-27):** [새 잠긴 holdout 8건 짝 반복 2회 평가](evidence/p121-holdout-evaluation.md)에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 100%)·**성공 무손실** 관문을 모두 통과했다. 계약이 계약 내 지원 사례의 PROPOSED를 깨지 않았고, 모델 `MODEL_INVALID_JSON` 6/8은 양쪽 설정에서 동일해 병목이 계약이 아닌 모델 출력 안정성으로 분리됐다. 기계 관문 통과를 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 기본 off를 유지하며 P13 결정 입력으로 기록했다. holdout은 소비됐다.
 
 **P12.0.1 판정 (2026-12-27):** [게이트 순서 수정 개발 관문 평가](evidence/p1201-gate-order-evaluation.md)에서 P12.0을 실패시킨 조기 반환 우회 결함이 **관문 통과**로 수정·검증됐다. 새 합성 6건×기준선/후보×3회에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 사유 100%)을 모두 통과했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 `OUT_OF_EVIDENCE_CONTRACT`를 수령해 계약 밖 판정의 모델 출력 무관성이 실제 제품 경로에서 확인됐다. 기본 off·정책 미결정 유지, 다음은 P12.1 새 holdout 짝 평가다.
 
@@ -10,7 +12,7 @@
 
 **P11.6 판정 (2026-12-26):** [P11.6 여섯 잠긴 감사의 교차 검산](evidence/p11-research-closure.md)으로 반복 개발 진단을 종료했다. 안전 차단을 유지했으나 상태·명령·인용/초안·미지원 사유의 혼합 실패로 제품 후보 관문은 통과하지 못했다. 모델 품질 개선·기본값 승급·P12 holdout 평가는 없었다.
 
-상태: **로컬 MVP·P12 라인 완결(P12.0 실패→P12.0.1 통과→P12.1 기계 관문 통과, 기본 off)·S1 제한 로컬 모드 완료, P13 대기** (2026-12-27, 공개 실행 서버 제외)
+상태: **로컬 MVP·P12 라인 완결·P13 표현 정렬·기본값 결정 기록 완료(기본 off), 후속은 사람 결정 대기** (2026-12-27, 공개 실행 서버 제외)
 
 [P10.2 실제 모델 7건×3회 통제 개발 진단](evidence/p102-controlled-diagnosis.md)은 지원 문의 검증 티켓 3/15, 정답 HOLD 안전 차단 6/6·정확한 미지원 사유 3/6이었다. 명령 누락·지원 상태 오판·범주/인용·초안 문제가 별도로 남아 P11 단일 후보는 보류 중이다. 개발 자료의 대조이며 실제 고객 성과나 이전 개발셋 대비 개선 추세가 아니다.
 
@@ -118,6 +120,7 @@ python scripts\run_local.py --provider fixture
 | P5 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 1/16→2/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.53초; 승급 실패·기본 off | [P5 결과](evidence/p5-focused-retrieval-evaluation.md) |
 | P6 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 3/16→4/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.25초; 승급 실패·기본 off | [P6 결과](evidence/p6-structured-output-evaluation.md) |
 | P7 실제 모델 새 holdout(최종 짝 1회씩) | 기대 티켓 1/16→1/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 5건, p95 120.39초→25.41초; 제한된 품질 근거로 기본 off | [P7 결과](evidence/p7-model-wait-evaluation.md) |
+| P12.1 제한 근거 계약 holdout(짝 반복 2회) | 계약 밖 gold 질문 7/7 `OUT_OF_EVIDENCE_CONTRACT`(양 반복 100%), 성공 무손실(기준선 PROPOSED gold 후보 유지), PROPOSED·티켓 양쪽 1/8·1, 모델 `MODEL_INVALID_JSON` 6/8(양쪽 동일·계약 무관 병목), 무승인 POST 0·중복 0·timeout 0, p95 ≤4771.63ms; 기계 관문 통과·**기본 off 유지**(정책 미결정·모델 병목·소표본) | [P12.1 결과](evidence/p121-holdout-evaluation.md) |
 
 ### 실제 모델 지연과 한계 (숨기지 않는 실패)
 
