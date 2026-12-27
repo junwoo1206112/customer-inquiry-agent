@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +57,7 @@ def parse_safe_gin_chat(line: str, local_zone) -> dict | None:
     except ValueError:
         return None
     return {
-        "server_handler_end_utc": finished_local.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "server_handler_end_utc": finished_local.astimezone(UTC).isoformat().replace("+00:00", "Z"),
         "server_http_status": int(status_raw),
         "server_handler_ms": duration_ms,
     }

@@ -11,7 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.compare_q2_runs import _percentile, read_run
-from scripts.validate_p111_dataset import DATA, validate as validate_fixture
+from scripts.validate_p111_dataset import DATA
+from scripts.validate_p111_dataset import validate as validate_fixture
 
 LOCK_SHA = "54e965d243e834c3ffff9f866496cfb8245dc339b4adc23929a8bf4beac0b68c"
 IDS = {f"p111-dev-{i:03d}" for i in range(1, 9)}

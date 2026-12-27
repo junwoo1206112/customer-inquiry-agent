@@ -6,7 +6,10 @@ import json
 from datetime import timedelta, timezone
 
 from scripts.diagnose_p84_server_boundary import (
-    _log_cursor, correlate_single, parse_go_duration_ms, parse_safe_gin_chat,
+    _log_cursor,
+    correlate_single,
+    parse_go_duration_ms,
+    parse_safe_gin_chat,
     safe_records_after,
 )
 
