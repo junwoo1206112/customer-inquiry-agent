@@ -29,7 +29,7 @@ REQUIRED: dict[str, tuple[str, ...]] = {
     ),
     "docs/NEXT_PHASES.md": (
         "P12.1 · 구현·평가 완료, 기계 관문 통과",
-        "P13 · P12 판정 완료로 대기",
+        "P13 · 구현·기록 완료",
     ),
     "docs/HANDOFF.md": (
         "P12.1 결과·판정 (2026-12-27)",
