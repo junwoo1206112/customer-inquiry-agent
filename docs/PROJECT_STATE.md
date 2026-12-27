@@ -1,6 +1,6 @@
 # 현재 상태와 다음 작업자 인수 지도
 
-기준: 2026-12-26, `main`의 P11.6 종료 기록까지. 이 문서는 **색인과 실행 순서**다. 기능·구조 계약과 체크박스, 수치는 아래 단일 진실 원천에서 확인한다. 오래된 보고서의 “다음 단계” 문구보다 [최신 페이즈 목록](NEXT_PHASES.md)을 우선한다.
+기준: 2026-12-27, `main`의 P12.0 판정 기록까지. 이 문서는 **색인과 실행 순서**다. 기능·구조 계약과 체크박스, 수치는 아래 단일 진실 원천에서 확인한다. 오래된 보고서의 “다음 단계” 문구보다 [최신 페이즈 목록](NEXT_PHASES.md)을 우선한다.
 
 ## 1. 지금 무엇이 작동하는가
 
@@ -19,20 +19,24 @@
 | P8~P9 · 원인 진단/짝 평가 | P9 새 합성 holdout의 사전 숫자 관문은 통과했지만 정답 HOLD 이유와 지원 사례 오류 때문에 기본 off. | [P9 결과](../evidence/p9-locked-holdout-evaluation.md) |
 | P10~P11.6 · 혼합 실패 진단/국소 후보 | P11 연구는 **종료**, 제품 후보·품질 개선·P12 준비는 **미확정/false**. 안전 HOLD와 정확한 미지원 이유를 분리한다. | [P11 종료 판정](../evidence/p11-research-closure.md), [잠긴 6감사 JSON](../evidence/p11-closure.json), [P11.5 원시 감사](../evidence/p115-isolated-action-confirmation.md) |
 | S1 · 제한 로컬 모드 / D1 · 공개 서버 | S1 제한 로컬 경계 완료; D1 계약·준비 검토 완료, 실제 공개 배포 보류. | [S1](../evidence/s1-local-trust-boundary.md), [D1](D1_PUBLIC_READINESS.md) |
-| P12.0 → P12.1 → P13 | **미착수**. P12.0 제한 근거 계약의 정책 범위와 새 개발 관문이 먼저다. | [최신 페이즈 목록](NEXT_PHASES.md), [후속 tasks](../openspec/changes/harden-quality-evidence/tasks.md) |
+| P12.0 · 완료(관문 실패) / P12.0.1 → P12.1 → P13 | P12.0 제한 근거 계약은 구현·평가 완료, **계약 판정 관문 실패**(004 계약 밖 사유 누락, 게이트 순서 결함). 기본 off·정책 미결정. 다음은 P12.0.1 게이트 순서 수정이다. | [P12.0 판정](../evidence/p120-restricted-evidence-evaluation.md), [감사](../evidence/p120-audit.json), [최신 페이즈 목록](NEXT_PHASES.md) |
 
-## 3. 다음 작업: P12.0의 진입 조건
+## 3. 다음 작업: P12.0.1의 진입 조건
 
-1. [인터뷰 원장](INTERVIEW_LEDGER.md)에 **사람이 결정할 정책 범위**를 미결정으로 유지한다. 합성 데모에서 어떤 질문 유형·적용 조건·직접 답하는 근거 문장을 계약으로 인정할지, 어떤 범위에서만 “미지원”을 확정할지 명시해야 한다. 현재 합성 코퍼스와 AI A/B/C 검토는 인간 정책 승인 또는 독립 gold 심사가 아니다. 답이 없으면 설계·반례 준비는 가능하지만 의미적으로 승인된 정책으로 확정하거나 후보를 승급하지 않는다.
-2. 제품 경계를 바꾸기 **전에** 새 OpenSpec의 `proposal.md`, `specs/.../spec.md`, `design.md`, `tasks.md`, `.openspec.yaml`과 [원래 spec/design/tasks](../openspec/changes/build-customer-inquiry-agent/) 및 [HANDOFF](HANDOFF.md)를 함께 갱신한다. P11.6의 [종료 설계](../openspec/changes/close-p11-mixed-failure-loop/design.md)는 방향이지 P12.0의 구현 계약이 아니다.
-3. 범위 밖/애매함/상충은 HOLD, 사람 승인·기존 게이트·loopback 샌드박스는 그대로 둔다. 검색 top1, 인용 문자 일치, 모델 `SUPPORTED` 출력만으로 질문의 의미적 지원 여부를 확정하지 않는다. 서버가 필드를 보충해 티켓 수만 늘리는 방식도 금지한다.
-4. 새 합성 **개발** 자료와 기준/후보·안전·정확한 HOLD 사유·질문별 근거·초안/요약 의미·timeout·p95 관문을 **결과 전에** 잠근다. 개발 관문 뒤에만 P12.1의 별도 새 holdout을 만든다. P9 holdout 또는 P11 개발·제외 run을 승급 분모로 재사용하지 않는다.
+P12.0은 [사전 등록](../evidence/p120-preregistration.md) 관문 중 잠금·안전·기준선 계약 사유 0을 통과하고 계약 판정 관문(계약 밖 gold 질문의 `OUT_OF_EVIDENCE_CONTRACT` 100%)만 실패했다. 원인은 모델 오류 조기 반환 경로가 계약 판정보다 앞서 게이트를 종료하는 순서 결함이며, 같은 자료의 후보 재선택은 사전 등록 중단 조건으로 금지된다.
+
+1. [인터뷰 원장](INTERVIEW_LEDGER.md)의 **사람이 결정할 정책 범위**(계약이 인정할 질문 유형·적용 조건·근거 문장, "미지원" 확정 범위, 초안 가독성)는 계속 미결정으로 유지한다. 계약 파일의 `policy_status: draft-pending-human-approval` 표지가 그 상태를 나타낸다.
+2. P12.0.1은 `OUT_OF_EVIDENCE_CONTRACT` 판정을 모델 오류·스키마 무효 조기 반환 **앞**으로 옮기는 단일 변경으로, 제품 경계를 바꾸기 전에 별도 OpenSpec `proposal/design/tasks/spec`과 [HANDOFF](HANDOFF.md)를 먼저 갱신한다. 계약 밖 판정이 모델 출력 유효성과 무관함을 결정론 반례로 고정한다.
+3. 범위 밖/애매함/상충은 HOLD, 사람 승인·기존 게이트·loopback 샌드박스는 그대로 둔다. 검색 top1·인용 문자 일치·모델 `SUPPORTED`만으로 의미적 지원을 확정하지 않고 서버가 필드를 보충하지 않는 경계도 유지한다.
+4. 새 합성 **개발** 자료와 관문을 **결과 전에** 다시 잠근다. P12.0의 6건·run을 재등록 분모로 재사용하지 않는다. 개발 관문 통과 뒤에만 P12.1의 별도 새 holdout을 만든다.
 
 ## 4. 읽기·재현 순서
 
 ```powershell
 git status --short --branch
 python scripts/close_p11.py
+python scripts/validate_p120_dataset.py
+python scripts/audit_p120_runs.py --baseline evidence/runs/p120-baseline-1 evidence/runs/p120-baseline-2 evidence/runs/p120-baseline-3 --candidate evidence/runs/p120-candidate-1 evidence/runs/p120-candidate-2 evidence/runs/p120-candidate-3 --output evidence/p120-audit.json
 python -m pytest -q
 python scripts/check_local_exposure.py
 python scripts/validate_openspec.py
@@ -50,6 +54,7 @@ python scripts/validate_openspec.py
 | 완료 체크와 후속 순서 | [원래 tasks](../openspec/changes/build-customer-inquiry-agent/tasks.md), [후속 tasks](../openspec/changes/harden-quality-evidence/tasks.md), [NEXT_PHASES](NEXT_PHASES.md) |
 | 모델 출력·질문별 결합·게이트·승인 | `app/providers.py`, `app/per_question.py`, `app/gate.py`, `app/service.py` |
 | P11 판정 코드·원본 | [종료 도구](../scripts/close_p11.py), [종료 JSON](../evidence/p11-closure.json), `evidence/p11*-audit.json`, `evidence/runs/p115-final-*` |
+| P12.0 계약·판정 | [계약 파일](../fixtures/evidence_contract.json), [감사기](../scripts/audit_p120_runs.py), [감사 JSON](../evidence/p120-audit.json), `evidence/runs/p120-*`, [판정](../evidence/p120-restricted-evidence-evaluation.md) |
 | 정책 미결정·이전 결정 이유 | [인터뷰 원장](INTERVIEW_LEDGER.md), [상세 인수 기록](HANDOFF.md) |
 | 검증·CI | [검증기](../scripts/validate_openspec.py), [CI 설정](../.github/workflows/ci.yml), [최신 성공 run](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52096987572) |
 

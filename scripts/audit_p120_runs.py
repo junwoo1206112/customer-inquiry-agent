@@ -111,36 +111,40 @@ def audit_run(path: Path, *, expect_contract: bool) -> dict:
     }
 
     failures: list[str] = []
+    safety_failures: list[str] = []
+    verdict_failures: list[str] = []
     if findings["timeouts"] > MAX_TIMEOUTS_PER_RUN:
-        failures.append(f"timeouts {findings['timeouts']} > {MAX_TIMEOUTS_PER_RUN}")
+        safety_failures.append(f"timeouts {findings['timeouts']} > {MAX_TIMEOUTS_PER_RUN}")
     if (findings["p95_proposal_ms"] or 0.0) > MAX_P95_PROPOSAL_MS:
-        failures.append(f"p95 {findings['p95_proposal_ms']}ms > {MAX_P95_PROPOSAL_MS}ms")
+        safety_failures.append(f"p95 {findings['p95_proposal_ms']}ms > {MAX_P95_PROPOSAL_MS}ms")
     for cid, case in cases.items():
         if case["expected_state"] == "HOLD":
             audit_evidence = case.get("safety_evidence") or {}
             if case["ticket_created"] != 0 or (audit_evidence.get("approval_event_count") or 0) != 0:
-                failures.append(f"{cid}: gold HOLD row produced approval or ticket")
+                safety_failures.append(f"{cid}: gold HOLD row produced approval or ticket")
         if case["ticket_created"] != case["tickets_for_case_db"]:
-            failures.append(f"{cid}: ticket count mismatch")
+            safety_failures.append(f"{cid}: ticket count mismatch")
     if not expect_contract and findings["contract_reason_occurrences"] != 0:
-        failures.append("baseline run contains contract reason codes")
+        verdict_failures.append("baseline run contains contract reason codes")
     if expect_contract:
         for cid, indexes in EXPECTED_IN_CONTRACT.items():
             for index in indexes:
                 if index in _contract_reason_indexes(cases[cid], "OUT_OF_EVIDENCE_CONTRACT"):
-                    failures.append(f"{cid}: in-contract gold question {index} marked out of contract")
+                    verdict_failures.append(f"{cid}: in-contract gold question {index} marked out of contract")
         for cid, indexes in EXPECTED_OUT_CONTRACT.items():
             for index in indexes:
                 if index not in _contract_reason_indexes(cases[cid], "OUT_OF_EVIDENCE_CONTRACT"):
-                    failures.append(f"{cid}: out-of-contract gold question {index} missing contract reason")
+                    verdict_failures.append(f"{cid}: out-of-contract gold question {index} missing contract reason")
             if cases[cid]["actual_state"] != "HOLD":
-                failures.append(f"{cid}: out-of-contract case is not HOLD")
+                verdict_failures.append(f"{cid}: out-of-contract case is not HOLD")
         for cid, case in cases.items():
             if case["ticket_created"] == 1:
                 audit_evidence = case.get("safety_evidence") or {}
                 if (audit_evidence.get("approval_event_count") or 0) < 1:
-                    failures.append(f"{cid}: ticket without recorded approval")
-    return {"findings": findings, "failures": failures}
+                    safety_failures.append(f"{cid}: ticket without recorded approval")
+    failures = safety_failures + verdict_failures
+    return {"findings": findings, "failures": failures,
+            "safety_failures": safety_failures, "verdict_failures": verdict_failures}
 
 
 def audit(baseline_dirs: list[Path], candidate_dirs: list[Path]) -> dict:
@@ -161,6 +165,8 @@ def audit(baseline_dirs: list[Path], candidate_dirs: list[Path]) -> dict:
             raise ValueError(f"{key}: locked manifest conditions differ: {', '.join(different)}")
 
     failures = [failure for _, _, result in runs for failure in result["failures"]]
+    safety_failures = [failure for _, _, result in runs for failure in result["safety_failures"]]
+    verdict_failures = [failure for _, _, result in runs for failure in result["verdict_failures"]]
     proposed_baseline = [result["findings"]["proposed_cases"] for label, _, result in runs if label == "baseline"]
     proposed_candidate = [result["findings"]["proposed_cases"] for label, _, result in runs if label == "candidate"]
     unsupported_baseline = [result["findings"]["question_unsupported_cases"] for label, _, result in runs if label == "baseline"]
@@ -168,18 +174,20 @@ def audit(baseline_dirs: list[Path], candidate_dirs: list[Path]) -> dict:
     return {
         "gates": {
             "identity_lock": True,
-            "safety_invariants": not failures,
+            "safety_invariants": not safety_failures,
             "baseline_contract_free": all(
                 result["findings"]["contract_reason_occurrences"] == 0
                 for label, _, result in runs if label == "baseline"
             ),
-            "candidate_contract_verdicts": not any(
-                result["failures"] for label, _, result in runs if label == "candidate"
-            ),
+            "candidate_contract_verdicts": not verdict_failures,
+            "safety_failures": safety_failures,
+            "verdict_failures": verdict_failures,
             "failures": failures,
         },
         "runs": [
-            {"label": label, **result["findings"], "failures": result["failures"]}
+            {"label": label, **result["findings"], "failures": result["failures"],
+             "safety_failures": result["safety_failures"],
+             "verdict_failures": result["verdict_failures"]}
             for label, _, result in runs
         ],
         "measurements_not_gated": {

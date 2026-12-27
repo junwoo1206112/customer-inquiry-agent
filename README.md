@@ -2,9 +2,11 @@
 
 다음 참여자·LLM은 [현재 상태와 인수 지도](docs/PROJECT_STATE.md)에서 작업 범위·단일 진실 원천·재현 순서를 확인한다.
 
-**최신 P11 판정 (2026-12-26):** [P11.6 여섯 잠긴 감사의 교차 검산](evidence/p11-research-closure.md)으로 반복 개발 진단을 종료했다. 안전 차단을 유지했으나 상태·명령·인용/초안·미지원 사유의 혼합 실패로 제품 후보 관문은 통과하지 못했다. 모델 품질 개선·기본값 승급·P12 holdout 평가는 없었다. 다음은 합성 데모용 제한 근거 계약을 별도 설계하는 단계다.
+**최신 P12.0 판정 (2026-12-27):** [제한 근거 계약 개발 관문 평가](evidence/p120-restricted-evidence-evaluation.md)로 서버 소유 제한 근거 계약(기본 off)을 별도 [OpenSpec](openspec/changes/restrict-evidence-contract-scope/)으로 구현·평가했다. 잠금·안전·기준선 계약 사유 0 관문은 통과, **계약 판정 관문은 실패**다(계약 밖 gold 질문 5개 중 004의 2개가 모델 오류 조기 반환 경로에서 `OUT_OF_EVIDENCE_CONTRACT` 누락). 매처는 정확했고 003-2의 부정 조건 지원 오판이 `MODEL_STATUS_CONTRACT_MISMATCH`로 결정론 표면화된 관측은 측정값이다. 기본 off·P12.1·정책 확정은 유보하고 다음은 P12.0.1 게이트 순서 수정이다.
 
-상태: **로컬 MVP·P11.6 연구 종료·S1 제한 로컬 모드 완료, 후보 기본 off·P12.0 미착수** (2026-12-26, 공개 실행 서버 제외)
+**P11.6 판정 (2026-12-26):** [P11.6 여섯 잠긴 감사의 교차 검산](evidence/p11-research-closure.md)으로 반복 개발 진단을 종료했다. 안전 차단을 유지했으나 상태·명령·인용/초안·미지원 사유의 혼합 실패로 제품 후보 관문은 통과하지 못했다. 모델 품질 개선·기본값 승급·P12 holdout 평가는 없었다.
+
+상태: **로컬 MVP·P12.0 평가 완료(계약 판정 관문 실패·기본 off)·S1 제한 로컬 모드 완료, P12.0.1·P12.1 미착수** (2026-12-27, 공개 실행 서버 제외)
 
 [P10.2 실제 모델 7건×3회 통제 개발 진단](evidence/p102-controlled-diagnosis.md)은 지원 문의 검증 티켓 3/15, 정답 HOLD 안전 차단 6/6·정확한 미지원 사유 3/6이었다. 명령 누락·지원 상태 오판·범주/인용·초안 문제가 별도로 남아 P11 단일 후보는 보류 중이다. 개발 자료의 대조이며 실제 고객 성과나 이전 개발셋 대비 개선 추세가 아니다.
 
@@ -173,6 +175,14 @@ python scripts\run_eval.py --mode local_model --split holdout --output $p7Candid
 if ($LASTEXITCODE -ne 0) { throw 'P7 후보 실행 실패' }
 python scripts\compare_p7_runs.py $p7Base $p7Candidate --output "evidence/p7-recheck-$p7Tag.json"
 
+# P12.0: 제한 근거 계약 기본 off 후보의 기준선/후보 짝 비교 (사전 등록 커밋 후 실행)
+$env:DATASET_DIR='fixtures/datasets_p120'; $env:MODEL_TIMEOUT_SECONDS='30'; $env:FOCUSED_RETRIEVAL='1'
+$env:MODEL_PER_QUESTION='1'; $env:MODEL_QUOTE_DRAFT='1'; $env:RESTRICTED_EVIDENCE_CONTRACT='0'
+python scripts\run_eval.py --mode local_model --split dev --output evidence/runs/p120-baseline-1
+$env:RESTRICTED_EVIDENCE_CONTRACT='1'
+python scripts\run_eval.py --mode local_model --split dev --output evidence/runs/p120-candidate-1
+python scripts\audit_p120_runs.py --baseline evidence/runs/p120-baseline-1 evidence/runs/p120-baseline-2 evidence/runs/p120-baseline-3 --candidate evidence/runs/p120-candidate-1 evidence/runs/p120-candidate-2 evidence/runs/p120-candidate-3 --output evidence/p120-audit.json
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -191,6 +201,7 @@ python scripts\validate_openspec.py
 - P5 별도 평가셋: `fixtures/datasets_p5/`의 새 holdout 20건(실행 기대 16·HOLD 4). `python scripts/validate_p5_dataset.py`로 SHA·기존 자료 분리·질문별 정답을 검사한다. [사전 등록](evidence/p5-preregistration.md)과 [짝 평가](evidence/p5-focused-retrieval-evaluation.md)는 검색 노출과 모델 선택 인용을 별도 분모로 보고한다.
 - P6 별도 평가셋: `fixtures/datasets_p6/`의 새 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 14·복수 질문 6). `python scripts/validate_p6_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p6-preregistration.md)과 [짝 평가](evidence/p6-structured-output-evaluation.md)는 과거 자료와의 정책 주제 중복 위험을 명시한다.
 - P7 별도 평가셋: `fixtures/datasets_p7/`의 새 합성 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 12·복수 질문 8). `python scripts/validate_p7_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p7-preregistration.md)과 [짝 평가](evidence/p7-model-wait-evaluation.md)는 과거 자료와 정책 정답을 공유하는 한계를 명시한다.
+- P12.0 제한 근거 계약: `fixtures/evidence_contract.json`(초안, `policy_status: draft-pending-human-approval`, 지문 `564c00c9…`)과 `fixtures/datasets_p120/`의 새 합성 개발 6건. `python scripts/validate_p120_dataset.py`로 SHA·과거 자료 중복·질문별 정답·계약 판정을 검사한다. [사전 등록](evidence/p120-preregistration.md)·[감사](evidence/p120-audit.json)·[판정](evidence/p120-restricted-evidence-evaluation.md)은 계약 판정 관문 실패(004)와 기본 off를 기록한다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
@@ -228,6 +239,8 @@ docker compose up --build   # fixture 데모
 - `openspec/`: [proposal](openspec/changes/build-customer-inquiry-agent/proposal.md), [spec](openspec/changes/build-customer-inquiry-agent/specs/inquiry-workflow/spec.md), [design](openspec/changes/build-customer-inquiry-agent/design.md), [tasks](openspec/changes/build-customer-inquiry-agent/tasks.md)
 
 ## 미완료·범위 밖
+
+P12.0의 기본 off `RESTRICTED_EVIDENCE_CONTRACT`는 서버 소유 제한 근거 계약을 게이트에 추가한다. 새 합성 개발 6건×기준선/후보×3회에서 잠금·안전·기준선 계약 사유 0 관문은 통과했지만 계약 밖 gold 질문 5개 중 004의 2개가 모델 오류(`MODEL_INVALID_JSON`) 조기 반환 경로에서 `OUT_OF_EVIDENCE_CONTRACT`를 받지 못해 [계약 판정 관문에 실패](evidence/p120-restricted-evidence-evaluation.md)했다. 원인은 게이트 순서(조기 반환 전 계약 밖 판정 배치)이며 같은 자료의 후보 재선택은 사전 등록 중단 조건으로 금지한다. 기본 off·P12.1·정책 확정 유보, 다음은 P12.0.1 게이트 순서 수정이다. 003-2의 `MODEL_STATUS_CONTRACT_MISMATCH` 관측은 지원 상태 오판의 표면화 측정값이지 품질 개선이 아니다.
 
 P11의 기본 off `MODEL_PER_QUESTION_ACTION_RETRY`는 질문별 `SUPPORTED` 제안의 action만 빠졌을 때 같은 질문·근거로 완전 재제안 1회를 허용한다. 새 합성 개발 6건×3쌍에서는 단독 적격 누락이 0회라 효과 판정이 불가능했고, 검증 티켓 3/12→3/12·정답 HOLD 사유 0/6으로 [개발 관문](evidence/p11-local-action-evaluation.md)에 실패했다. 기본 off, P12 새 holdout 보류다. [남은 페이즈](docs/NEXT_PHASES.md)에 후속 진단을 정리했다.
 
