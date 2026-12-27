@@ -17,14 +17,15 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "P12.1 제한 근거 계약 holdout(짝 반복 2회)",
         "RESTRICTED_EVIDENCE_CONTRACT",
         "evidence/p13-representation-alignment.md",
+        "evidence/p140-repair-evaluation.md",
     ),
     ".env.example": (
         "RESTRICTED_EVIDENCE_CONTRACT=0",
         "EVIDENCE_CONTRACT_PATH=fixtures/evidence_contract.json",
     ),
     "docs/PROJECT_STATE.md": (
-        "P12 라인 완결 / P13 완료",
-        "사람 결정 대기",
+        "P12 라인 완결 / P13 완료 / P14 완료(관문 통과) / P14.1 대기",
+        "P14.1의 진입 조건",
         "../evidence/p121-holdout-evaluation.md",
     ),
     "docs/NEXT_PHASES.md": (
