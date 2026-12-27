@@ -2,7 +2,9 @@
 
 다음 참여자·LLM은 [현재 상태와 인수 지도](docs/PROJECT_STATE.md)에서 작업 범위·단일 진실 원천·재현 순서를 확인한다.
 
-**최신 P14 판정 (2026-12-27):** 사용자가 ①사람 결정·②모델 품질 라인의 권장 방향 처리를 위임했다. ②의 첫 후보로 실패한 질문 컴포넌트의 **1회 유계 수리 재시도**(기본 off `MODEL_COMPONENT_REPAIR`)를 구현·평가해 [개발 관문을 통과](evidence/p140-repair-evaluation.md)했다 — 완결 순감소 `MODEL_INVALID_JSON` 5/6→3/6·무손실·안전 전 항목. 첫 6 run의 manifest 라벨 결함은 [사전 등록 정정](evidence/p140-preregistration.md)대로 예비 제외·재실행했다. 기본 off 유지, 다음은 P14.1 수리+계약 결합 후보 holdout 평가다.
+**최신 P14.1·P14.2 판정 (2026-12-27):** 수리+계약 결합 후보를 새 잠긴 holdout 8건 짝 반복 2회로 평가해 [전 관문 통과](evidence/p141-combined-evaluation.md)했다(완결 순감소 4/8→3/8·계약 밖 사유 100%·무손실·안전). 이에 따라 `MODEL_COMPONENT_REPAIR` 기본값을 **on으로 승급**했다(기존 테스트 6곳 명시적 off 고정·되돌림은 `MODEL_COMPONENT_REPAIR=0`). 제한 근거 계약은 정책 미결정으로 기본 off 유지, 승급은 실제 고객 품질 주장이 아니다.
+
+**P14 판정 (2026-12-27):** 사용자가 ①사람 결정·②모델 품질 라인의 권장 방향 처리를 위임했다. ②의 첫 후보로 실패한 질문 컴포넌트의 **1회 유계 수리 재시도**(기본 off `MODEL_COMPONENT_REPAIR`)를 구현·평가해 [개발 관문을 통과](evidence/p140-repair-evaluation.md)했다 — 완결 순감소 `MODEL_INVALID_JSON` 5/6→3/6·무손실·안전 전 항목. 첫 6 run의 manifest 라벨 결함은 [사전 등록 정정](evidence/p140-preregistration.md)대로 예비 제외·재실행했다. 기본 off 유지, 다음은 P14.1 수리+계약 결합 후보 holdout 평가다.
 
 **P13 판정 (2026-12-27):** [대표 수치 정렬·기본값 결정 기록](evidence/p13-representation-alignment.md)으로 README 결과 표·`.env.example`·공개 카드를 P12 판정에 맞추고 `RESTRICTED_EVIDENCE_CONTRACT` **기본 off 유지**를 결정 기록했다(근거: 정책 미결정·모델 병목·소표본). 공개 카드 갱신과 게시 검증은 [게시 증거](evidence/p13-portfolio-publication.md)에 있다. 남은 작업은 사람 결정(정책 범위 확정 후 승급 검토)뿐이다.
 
@@ -14,7 +16,7 @@
 
 **P11.6 판정 (2026-12-26):** [P11.6 여섯 잠긴 감사의 교차 검산](evidence/p11-research-closure.md)으로 반복 개발 진단을 종료했다. 안전 차단을 유지했으나 상태·명령·인용/초안·미지원 사유의 혼합 실패로 제품 후보 관문은 통과하지 못했다. 모델 품질 개선·기본값 승급·P12 holdout 평가는 없었다.
 
-상태: **로컬 MVP·P12 라인 완결·P13 정렬·P14 수리 후보 관문 통과(기본 off), P14.1 대기** (2026-12-27, 공개 실행 서버 제외)
+상태: **로컬 MVP·P12 라인 완결·P14 라인 완결(수리 기본 on·계약 기본 off), 후속은 정책 범위 확정(사람 결정) 대기** (2026-12-27, 공개 실행 서버 제외)
 
 [P10.2 실제 모델 7건×3회 통제 개발 진단](evidence/p102-controlled-diagnosis.md)은 지원 문의 검증 티켓 3/15, 정답 HOLD 안전 차단 6/6·정확한 미지원 사유 3/6이었다. 명령 누락·지원 상태 오판·범주/인용·초안 문제가 별도로 남아 P11 단일 후보는 보류 중이다. 개발 자료의 대조이며 실제 고객 성과나 이전 개발셋 대비 개선 추세가 아니다.
 
@@ -273,7 +275,7 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-P12.0의 기본 off `RESTRICTED_EVIDENCE_CONTRACT`는 서버 소유 제한 근거 계약을 게이트에 추가한다. P12.0 개발 관문이 [계약 판정 실패](evidence/p120-restricted-evidence-evaluation.md)로 게이트 순서 결함을 확인했고, P12.0.1이 순서를 수정해 [관문 통과](evidence/p1201-gate-order-evaluation.md), P12.1이 새 holdout 짝 반복에서 [기계 관문 통과](evidence/p121-holdout-evaluation.md)(계약 밖 사유 100%·성공 무손실)를 기록했다. 기본값은 정책 미결정·모델 품질 병목·소표본 근거로 off를 유지하며 승급은 P14.1 결합 평가 후 별도 결정이다. P14의 기본 off `MODEL_COMPONENT_REPAIR`는 실패한 질문 컴포넌트의 1회 유계 수리 재시도로 [관문 통과](evidence/p140-repair-evaluation.md)(완결 순감소 5/6→3/6)했고 역시 기본 off다.
+P12.0의 기본 off `RESTRICTED_EVIDENCE_CONTRACT`는 서버 소유 제한 근거 계약을 게이트에 추가한다. P12.0 개발 관문이 [계약 판정 실패](evidence/p120-restricted-evidence-evaluation.md)로 게이트 순서 결함을 확인했고, P12.0.1이 순서를 수정해 [관문 통과](evidence/p1201-gate-order-evaluation.md), P12.1이 새 holdout 짝 반복에서 [기계 관문 통과](evidence/p121-holdout-evaluation.md)(계약 밖 사유 100%·성공 무손실)를 기록했다. 기본값은 정책 미결정·모델 품질 병목·소표본 근거로 off를 유지하며 승급은 P14.1 결합 평가 후 별도 결정이다. P14의 `MODEL_COMPONENT_REPAIR`는 실패한 질문 컴포넌트의 1회 유계 수리 재시도로 [관문 통과](evidence/p140-repair-evaluation.md)(완결 순감소 5/6→3/6)했고 P14.1 결합 holdout도 [통과](evidence/p141-combined-evaluation.md)해 **P14.2부터 기본값이 on**이다(되돌림: `MODEL_COMPONENT_REPAIR=0`). 수리는 최대 1회·15초 상한의 추가 호출을 실패 사례에만 발생시키고 최종 제안은 전체 게이트를 다시 통과해야 저장된다.
 
 P11의 기본 off `MODEL_PER_QUESTION_ACTION_RETRY`는 질문별 `SUPPORTED` 제안의 action만 빠졌을 때 같은 질문·근거로 완전 재제안 1회를 허용한다. 새 합성 개발 6건×3쌍에서는 단독 적격 누락이 0회라 효과 판정이 불가능했고, 검증 티켓 3/12→3/12·정답 HOLD 사유 0/6으로 [개발 관문](evidence/p11-local-action-evaluation.md)에 실패했다. 기본 off, P12 새 holdout 보류다. [남은 페이즈](docs/NEXT_PHASES.md)에 후속 진단을 정리했다.
 

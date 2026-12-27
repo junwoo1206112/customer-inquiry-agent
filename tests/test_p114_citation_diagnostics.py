@@ -59,7 +59,7 @@ def test_v4_http_keeps_same_hold_and_no_post(tmp_path, sandbox_server, monkeypat
     monkeypatch.setattr("app.per_question.OllamaProvider", StubOllama)
     observed = []
     for detailed in (False, True):
-        settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True,
+        settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True, model_component_repair=False,
                                  model_quote_draft=True, focused_retrieval=True,
                                  model_phase_diagnostics=True, model_unsupported_category_hold=True,
                                  model_component_citation_diagnostics=detailed,

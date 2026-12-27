@@ -64,7 +64,7 @@ def test_v5_http_preserves_hold_approval_and_execution_boundary(tmp_path, sandbo
     monkeypatch.setattr("app.per_question.OllamaProvider", StubOllama)
     observed = []
     for enabled in (False, True):
-        settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True,
+        settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True, model_component_repair=False,
                                  model_quote_draft=True, focused_retrieval=True,
                                  model_phase_diagnostics=True, model_component_citation_diagnostics=True,
                                  model_component_full_quote_diagnostics=enabled,

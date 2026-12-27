@@ -35,7 +35,7 @@ def test_retry_requires_one_complete_safe_replacement_and_preserves_approval(
 ):
     inquiry = "배송 조회와 기간을 확인합니다.\n1) 주문 상세에서 송장 번호를 어디서 확인하나요?\n2) 일반 택배 배송은 보통 며칠 걸리나요?"
     settings = make_settings(
-        tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True,
+        tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True, model_component_repair=False,
         model_per_question_action_retry=mode != "off", model_quote_draft=True,
         focused_retrieval=True, model_phase_diagnostics=True,
         sandbox_url=sandbox_server["url"], sandbox_token=sandbox_server["token"],

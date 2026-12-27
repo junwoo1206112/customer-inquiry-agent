@@ -1,5 +1,9 @@
 # Ouroboros 방식 인터뷰·모호성 기록
 
+## P14.2 수리 기본값 승급 인터뷰·A/B/C — 2026-12-27
+
+[P14.2 OpenSpec](../openspec/changes/promote-component-repair-default/)에 따라 `MODEL_COMPONENT_REPAIR` 기본값을 on으로 승급했다. 근거는 P14·P14.1 두 독립 관문 통과와 수리의 순수 메커니즘성(전체 게이트 재검증 강제)이며, 기본 off에 의존하던 테스트 6곳을 명시적 off로 고정하고 기본 on 상태의 전체 pytest 통과로 회귀를 검증했다. 계약은 정책 미결정으로 기본 off 유지, 승급을 실제 고객 품질 개선으로 해석하지 않는다. 되돌림은 명시적 `MODEL_COMPONENT_REPAIR=0`이다.
+
 ## P14.1 결합 holdout 판정 인터뷰·A/B/C — 2026-12-27
 
 [사전 등록](../evidence/p141-preregistration.md) 관문(잠금·안전·기준선 순수·계약 판정·무손실·완결 순감소 4/8→3/8)을 **모두 통과**했다([감사](../evidence/p141-audit.json), [판정](../evidence/p141-combined-evaluation.md)). 수리+계약 결합이 새 holdout에서 효과 분리 관측과 함께 안전하게 작동했다. 기본값은 이 변경에서 불변이며 승급은 별도 변경이다.

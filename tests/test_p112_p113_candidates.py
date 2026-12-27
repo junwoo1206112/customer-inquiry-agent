@@ -101,7 +101,7 @@ def test_candidate_preserves_http_hold_review_and_no_post(tmp_path, sandbox_serv
     components[0]["ticket_action"]["category"] = "exchange"
     components[1]["category"] = "product"
     unsupported(components[1])
-    settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True,
+    settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama", model_per_question=True, model_component_repair=False,
                              model_quote_draft=True, focused_retrieval=True,
                              model_unsupported_category_hold=True,
                              sandbox_url=sandbox_server["url"], sandbox_token=sandbox_server["token"])

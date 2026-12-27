@@ -82,7 +82,7 @@ class Settings:
     focused_retrieval: bool = False
     model_per_question: bool = False
     model_per_question_action_retry: bool = False
-    model_component_repair: bool = False
+    model_component_repair: bool = True
     model_quote_draft: bool = False
     model_supported_status_guidance: bool = False
     model_unsupported_category_hold: bool = False

@@ -57,7 +57,7 @@ def test_component_diagnostic_keeps_http_hold_and_no_post(
 ):
     inquiry = "상품 상세 안내를 확인합니다.\n1) 주문 완료 뒤 쿠폰을 교체할 수 있나요?\n2) 재입고 알림은 어디서 신청하나요?"
     settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama",
-                             model_per_question=True, model_quote_draft=True,
+                             model_per_question=True, model_component_repair=False, model_quote_draft=True,
                              focused_retrieval=True, model_phase_diagnostics=True,
                              sandbox_url=sandbox_server["url"], sandbox_token=sandbox_server["token"])
     corpus = load_corpus(CORPUS_SRC)
@@ -112,7 +112,7 @@ def test_component_diagnostic_keeps_http_hold_and_no_post(
 def test_mixed_unsupported_component_keeps_http_hold_and_no_post(tmp_path, sandbox_server, monkeypatch):
     inquiry = "상품 두 가지를 묻습니다.\n1) 주문 완료 뒤 쿠폰을 교체할 수 있나요?\n2) 재입고 알림은 어디서 신청하나요?"
     settings = make_settings(tmp_path, CORPUS_SRC, model_provider="ollama",
-                             model_per_question=True, model_quote_draft=True,
+                             model_per_question=True, model_component_repair=False, model_quote_draft=True,
                              focused_retrieval=True, model_phase_diagnostics=True,
                              sandbox_url=sandbox_server["url"], sandbox_token=sandbox_server["token"])
     corpus = load_corpus(CORPUS_SRC)
