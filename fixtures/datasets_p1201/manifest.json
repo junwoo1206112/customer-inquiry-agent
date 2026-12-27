@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p1201-gate-order-2026-12-27.1",
+  "author": "ai-assisted-synthetic-p1201",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored P12.0.1 gate-order controls; no P12.0 row or customer data reuse",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 6,
+      "sha256": "969812fdc15f900d8c3b0b5b81ea60ecf34b9ca889745d8564a4a0349fc3d2ca"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

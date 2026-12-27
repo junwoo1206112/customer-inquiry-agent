@@ -6,6 +6,8 @@
 
 **P12.0 착수 이유·영향 (2026-12-27, 모델 호출 전):** 사용자가 P11.6 종료가 지정한 다음 구현을 같은 방식(Ouroboros 인터뷰·A/B/C 교차 검증·OpenSpec·사전 등록)으로 위임했다. [P12.0 OpenSpec](../openspec/changes/restrict-evidence-contract-scope/)에 서버 소유 제한 근거 계약(기본 off `RESTRICTED_EVIDENCE_CONTRACT`)의 계약 파일·로더·게이트 사유 3종(`OUT_OF_EVIDENCE_CONTRACT`·`MODEL_STATUS_CONTRACT_MISMATCH`·`CONTRACT_CITATION_OUT_OF_SCOPE`)·조건부 승인 해시 결속·manifest 기록을 설계하고, 결정론 반례 22건·새 합성 개발 6건(`fixtures/datasets_p120/`)·계약 초안(`fixtures/evidence_contract.json`, `policy_status: draft-pending-human-approval`)·감사기를 결과 전에 한 커밋으로 고정했다. 영향은 게이트 제한 추가·승인 결속·평가 기록이며 서버의 필드 보충·기본값·모델 프롬프트·승인·도구 경계는 불변이다. 정책 범위·미지원 확정·초안 가독성은 인터뷰 원장에 미결정 유지다.
 
+**P12.0 원격 검증:** 결과 커밋 `658a9b3`의 [Actions 52102592509](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52102592509)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. CI는 실제 Ollama 모델 평가를 실행하지 않으며 계약 판정 관문 실패 판정은 그대로 유지한다.
+
 **P11.6 착수 이유·영향 (2026-12-26, 새 모델 호출 전):** 사용자는 P11의 반복 실패를 끝내고 권장 구현을 일괄 진행하도록 요청했다. P11~P11.5의 사전 관문은 모두 실패했고, P11.5의 안전 6/6은 정확한 미지원 사유 3/6과 별개다. [새 OpenSpec](../openspec/changes/close-p11-mixed-failure-loop/)은 기존 여섯 감사의 LF SHA·안전·원인 관문을 자동 대조해 **연구 종료와 제품 승급을 분리**한다. 새 모델 호출·제품 동작 변경·새 holdout 소비는 없다. 영향은 판정 도구·증거·로드맵·인수 문서다. 합성 데모 전용의 제한된 근거 계약을 다음 제품 설계 방향으로 권고하지만, 사람의 정책 승인·독립 의미 검토가 없어 이번에 구현하지 않는다.
 
 **P11.6 로컬 검증:** `python scripts/close_p11.py --output evidence/p11-closure.json`은 여섯 감사 잠금/안전을 통과했고 후보·P12 준비·품질 개선을 모두 false로 판정했다. `python -m pytest -q` 전체 통과(실제 Ollama opt-in smoke skip), 변경 파일 Ruff·로컬 노출 검사·OpenSpec 구조 검사·공식 CLI 2.4.1 세 변경 strict가 통과했다. 변조/누락 감사 반례는 `tests/test_p11_closure.py`에 있다. 새 모델 호출이나 P12 holdout 소비는 없었다.

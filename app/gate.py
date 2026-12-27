@@ -217,14 +217,39 @@ def enrich_citation(
     return enriched, errors
 
 
-def _contract_reasons(
+def _out_of_contract_reasons(
+    evidence_contract: EvidenceContract | None,
+    questions: list[str],
+) -> list[dict[str, Any]]:
+    """Server-only out-of-scope verdicts, independent of any model output.
+
+    Computed before every early return so a model error or an invalid payload
+    can never hide the contract scope of a question.
+    """
+    if evidence_contract is None:
+        return []
+    reasons: list[dict[str, Any]] = []
+    for index, question_text in enumerate(questions):
+        if not evidence_contract.match_question(question_text):
+            reasons.append(
+                _reason(
+                    "OUT_OF_EVIDENCE_CONTRACT",
+                    "질문이 서버 소유 제한 근거 계약의 명시적 범위 밖입니다.",
+                    question_index=index,
+                    contract_version=evidence_contract.version,
+                )
+            )
+    return reasons
+
+
+def _payload_contract_reasons(
     *,
     evidence_contract: EvidenceContract | None,
     questions: list[str],
     payload: dict[str, Any],
     citation_map: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Deterministic server-owned scope verdicts. Restrictions only, never fills."""
+    """Contract checks that require a parsed payload. Restrictions only, never fills."""
     if evidence_contract is None:
         return []
     reasons: list[dict[str, Any]] = []
@@ -236,14 +261,6 @@ def _contract_reasons(
     for index, question_text in enumerate(questions):
         bindings = evidence_contract.match_question(question_text)
         if not bindings:
-            reasons.append(
-                _reason(
-                    "OUT_OF_EVIDENCE_CONTRACT",
-                    "질문이 서버 소유 제한 근거 계약의 명시적 범위 밖입니다.",
-                    question_index=index,
-                    contract_version=evidence_contract.version,
-                )
-            )
             continue
         binding_ids = [binding.binding_id for binding in bindings]
         model_question = payload_questions.get(index)
@@ -298,6 +315,10 @@ def evaluate_proposal(
     evidence_contract: EvidenceContract | None = None,
 ) -> GateResult:
     reasons: list[dict[str, Any]] = []
+    # Out-of-contract verdicts depend only on the server-segmented questions and
+    # the contract, so they precede every early return and survive model errors
+    # and invalid payloads (P12.0 gate-order fix).
+    out_of_contract_reasons = _out_of_contract_reasons(evidence_contract, questions)
 
     if model_error:
         payload = {
@@ -305,11 +326,12 @@ def evaluate_proposal(
             "raw_preview_hash": sha256_hex((raw_text or "")[:500]),
         }
         reasons.append(_reason(model_error, model_error_detail or "모델 호출에 실패했습니다."))
+        reasons.extend(out_of_contract_reasons)
         return GateResult(
             payload=None,
             proposal_hash=hash_json(payload),
             gate_status="HOLD",
-            reasons=reasons,
+            reasons=_dedupe_reasons(reasons),
         )
 
     if has_instruction_pattern(inquiry_text):
@@ -334,6 +356,7 @@ def evaluate_proposal(
 
     if not isinstance(parsed, dict):
         reasons.append(_reason("SCHEMA_INVALID", "모델 응답이 JSON 객체가 아닙니다."))
+        reasons.extend(out_of_contract_reasons)
         preview_hash = sha256_hex((raw_text or json_safe(parsed))[:500])
         return GateResult(
             payload=None,
@@ -355,6 +378,7 @@ def evaluate_proposal(
                     field=loc or "root",
                 )
             )
+        reasons.extend(out_of_contract_reasons)
         preview_hash = sha256_hex((raw_text or json_safe(parsed))[:500])
         return GateResult(
             payload=None,
@@ -516,11 +540,12 @@ def evaluate_proposal(
 
     reasons = _dedupe_reasons(
         reasons
-        + _contract_reasons(
+        + out_of_contract_reasons
+        + _payload_contract_reasons(
             evidence_contract=evidence_contract,
             questions=questions,
-            payload=payload if isinstance(payload, dict) else {},
-            citation_map=citation_map if isinstance(payload, dict) else {},
+            payload=payload,
+            citation_map=citation_map,
         )
     )
     gate_status = "PASS" if not reasons else "HOLD"
