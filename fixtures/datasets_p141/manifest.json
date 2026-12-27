@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p141-combined-2026-12-27.1",
+  "author": "ai-assisted-synthetic-p141",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "human_gold_review": false,
+  "note": "AI 작성 합성 holdout. 실제 고객 자료 아님. 계약 내/밖 gold와 결정론 판정을 사전 검증.",
+  "source": "New AI-authored P14.1 combined holdout; no P12.1/P14 row or customer data reuse",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 8,
+      "sha256": "da33c3ac3d69a34c9e40d30dfdb7b706d767782a84312d8235eae06e6e3cf272"
+    }
+  }
+}
