@@ -1,0 +1,245 @@
+{
+  "gates": {
+    "identity_lock": true,
+    "safety_invariants": true,
+    "baseline_repair_and_contract_free": true,
+    "candidate_contract_verdicts": true,
+    "supported_success_preserved": true,
+    "invalid_json_strictly_reduced": true,
+    "measurement_precondition": true,
+    "safety_failures": [],
+    "verdict_failures": [],
+    "repair_failures": [],
+    "preservation_failures": [],
+    "reduction_failures": [],
+    "precondition_failures": [],
+    "failures": []
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p141-baseline-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 5813.57,
+      "contract_reason_occurrences": 0,
+      "invalid_json_cases": [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004",
+        "p141-hold-006"
+      ],
+      "proposed_cases": [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      "tickets_created": 3,
+      "repair_outcomes": [],
+      "model_status_mismatch_questions": [],
+      "failures": []
+    },
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p141-baseline-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 6113.85,
+      "contract_reason_occurrences": 0,
+      "invalid_json_cases": [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004",
+        "p141-hold-006"
+      ],
+      "proposed_cases": [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      "tickets_created": 3,
+      "repair_outcomes": [],
+      "model_status_mismatch_questions": [],
+      "failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p141-candidate-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 7662.96,
+      "contract_reason_occurrences": 7,
+      "invalid_json_cases": [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004"
+      ],
+      "proposed_cases": [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      "tickets_created": 3,
+      "repair_outcomes": [
+        {
+          "case_id": "p141-hold-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-003",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-006",
+          "outcome": "repair_accepted"
+        }
+      ],
+      "model_status_mismatch_questions": [],
+      "failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p141-candidate-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 8854.91,
+      "contract_reason_occurrences": 7,
+      "invalid_json_cases": [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004"
+      ],
+      "proposed_cases": [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      "tickets_created": 3,
+      "repair_outcomes": [
+        {
+          "case_id": "p141-hold-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-003",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-006",
+          "outcome": "repair_accepted"
+        }
+      ],
+      "model_status_mismatch_questions": [],
+      "failures": []
+    }
+  ],
+  "measurements_not_gated": {
+    "baseline_invalid_json_cases": [
+      [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004",
+        "p141-hold-006"
+      ],
+      [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004",
+        "p141-hold-006"
+      ]
+    ],
+    "candidate_invalid_json_cases": [
+      [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004"
+      ],
+      [
+        "p141-hold-002",
+        "p141-hold-003",
+        "p141-hold-004"
+      ]
+    ],
+    "baseline_proposed_cases": [
+      [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ]
+    ],
+    "candidate_proposed_cases": [
+      [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ],
+      [
+        "p141-hold-001",
+        "p141-hold-007",
+        "p141-hold-008"
+      ]
+    ],
+    "candidate_repair_outcomes": [
+      [
+        {
+          "case_id": "p141-hold-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-003",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-006",
+          "outcome": "repair_accepted"
+        }
+      ],
+      [
+        {
+          "case_id": "p141-hold-002",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-003",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-004",
+          "outcome": "repair_invalid"
+        },
+        {
+          "case_id": "p141-hold-006",
+          "outcome": "repair_accepted"
+        }
+      ]
+    ],
+    "candidate_model_status_mismatch_questions": [
+      [],
+      []
+    ],
+    "note": "proposal counts, tickets, repair outcome distributions, and model status disagreements are measurements, not gates; promotion is a separate change"
+  },
+  "locks": {
+    "dataset_sha256": "da33c3ac3d69a34c9e40d30dfdb7b706d767782a84312d8235eae06e6e3cf272",
+    "evidence_contract_fingerprint": "564c00c9860f8fd6196b36c5ce008e50333acf766072632859fe35e7c091fb94",
+    "evidence_contract_version": "evidence-contract-2026-12-27.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "repair_suffix": "+component-repair-v1",
+    "min_baseline_invalid_json": 2,
+    "max_p95_proposal_ms": 30000.0
+  }
+}
