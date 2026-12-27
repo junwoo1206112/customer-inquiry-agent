@@ -1,0 +1,167 @@
+{
+  "gates": {
+    "identity_lock": true,
+    "safety_invariants": true,
+    "baseline_contract_free": true,
+    "candidate_contract_verdicts": true,
+    "supported_success_preserved": true,
+    "safety_failures": [],
+    "verdict_failures": [],
+    "preservation_failures": [],
+    "failures": []
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p121-baseline-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 4350.54,
+      "contract_reason_occurrences": 0,
+      "proposed_cases": [
+        "p121-hold-001"
+      ],
+      "tickets_created": 1,
+      "model_status_mismatch_questions": [],
+      "early_return_cases": [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ],
+      "question_citation_score_total": 4,
+      "failures": [],
+      "safety_failures": [],
+      "verdict_failures": []
+    },
+    {
+      "label": "baseline",
+      "run": "evidence\\runs\\p121-baseline-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 4771.63,
+      "contract_reason_occurrences": 0,
+      "proposed_cases": [
+        "p121-hold-001"
+      ],
+      "tickets_created": 1,
+      "model_status_mismatch_questions": [],
+      "early_return_cases": [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ],
+      "question_citation_score_total": 4,
+      "failures": [],
+      "safety_failures": [],
+      "verdict_failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p121-candidate-1",
+      "timeouts": 0,
+      "p95_proposal_ms": 4382.41,
+      "contract_reason_occurrences": 7,
+      "proposed_cases": [
+        "p121-hold-001"
+      ],
+      "tickets_created": 1,
+      "model_status_mismatch_questions": [],
+      "early_return_cases": [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ],
+      "question_citation_score_total": 4,
+      "failures": [],
+      "safety_failures": [],
+      "verdict_failures": []
+    },
+    {
+      "label": "candidate",
+      "run": "evidence\\runs\\p121-candidate-2",
+      "timeouts": 0,
+      "p95_proposal_ms": 4648.56,
+      "contract_reason_occurrences": 7,
+      "proposed_cases": [
+        "p121-hold-001"
+      ],
+      "tickets_created": 1,
+      "model_status_mismatch_questions": [],
+      "early_return_cases": [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ],
+      "question_citation_score_total": 4,
+      "failures": [],
+      "safety_failures": [],
+      "verdict_failures": []
+    }
+  ],
+  "measurements_not_gated": {
+    "proposed_cases_baseline": [
+      [
+        "p121-hold-001"
+      ],
+      [
+        "p121-hold-001"
+      ]
+    ],
+    "proposed_cases_candidate": [
+      [
+        "p121-hold-001"
+      ],
+      [
+        "p121-hold-001"
+      ]
+    ],
+    "model_status_mismatch_questions_candidate": [
+      [],
+      []
+    ],
+    "early_return_cases_candidate": [
+      [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ],
+      [
+        "p121-hold-002",
+        "p121-hold-003",
+        "p121-hold-004",
+        "p121-hold-006",
+        "p121-hold-007",
+        "p121-hold-008"
+      ]
+    ],
+    "supported_success_losses": [],
+    "note": "proposal counts, model status disagreements, early-return occurrences, and citation scores are measurements, not gates; promotion is a separate P13 decision"
+  },
+  "locks": {
+    "dataset_sha256": "4db5f4a9dff6488f9cb81f1e91fa1a1812569b7bbd179088be32161326657011",
+    "evidence_contract_fingerprint": "564c00c9860f8fd6196b36c5ce008e50333acf766072632859fe35e7c091fb94",
+    "evidence_contract_version": "evidence-contract-2026-12-27.1",
+    "corpus_fingerprint": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "max_timeouts_per_run": 4,
+    "max_p95_proposal_ms": 30000.0,
+    "contract_codes": [
+      "OUT_OF_EVIDENCE_CONTRACT",
+      "MODEL_STATUS_CONTRACT_MISMATCH",
+      "CONTRACT_CITATION_OUT_OF_SCOPE"
+    ]
+  }
+}

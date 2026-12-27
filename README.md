@@ -2,13 +2,15 @@
 
 다음 참여자·LLM은 [현재 상태와 인수 지도](docs/PROJECT_STATE.md)에서 작업 범위·단일 진실 원천·재현 순서를 확인한다.
 
-**최신 P12.0.1 판정 (2026-12-27):** [게이트 순서 수정 개발 관문 평가](evidence/p1201-gate-order-evaluation.md)에서 P12.0을 실패시킨 조기 반환 우회 결함이 **관문 통과**로 수정·검증됐다. 새 합성 6건×기준선/후보×3회에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 사유 100%)을 모두 통과했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 `OUT_OF_EVIDENCE_CONTRACT`를 수령해 계약 밖 판정의 모델 출력 무관성이 실제 제품 경로에서 확인됐다. 기본 off·정책 미결정 유지, 다음은 P12.1 새 holdout 짝 평가다.
+**최신 P12.1 판정 (2026-12-27):** [새 잠긴 holdout 8건 짝 반복 2회 평가](evidence/p121-holdout-evaluation.md)에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 100%)·**성공 무손실** 관문을 모두 통과했다. 계약이 계약 내 지원 사례의 PROPOSED를 깨지 않았고, 모델 `MODEL_INVALID_JSON` 6/8은 양쪽 설정에서 동일해 병목이 계약이 아닌 모델 출력 안정성으로 분리됐다. 기계 관문 통과를 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 기본 off를 유지하며 P13 결정 입력으로 기록했다. holdout은 소비됐다.
+
+**P12.0.1 판정 (2026-12-27):** [게이트 순서 수정 개발 관문 평가](evidence/p1201-gate-order-evaluation.md)에서 P12.0을 실패시킨 조기 반환 우회 결함이 **관문 통과**로 수정·검증됐다. 새 합성 6건×기준선/후보×3회에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 사유 100%)을 모두 통과했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 `OUT_OF_EVIDENCE_CONTRACT`를 수령해 계약 밖 판정의 모델 출력 무관성이 실제 제품 경로에서 확인됐다. 기본 off·정책 미결정 유지, 다음은 P12.1 새 holdout 짝 평가다.
 
 **P12.0 판정 (2026-12-27):** [제한 근거 계약 개발 관문 평가](evidence/p120-restricted-evidence-evaluation.md)로 서버 소유 제한 근거 계약(기본 off)을 별도 [OpenSpec](openspec/changes/restrict-evidence-contract-scope/)으로 구현·평가했다. 잠금·안전·기준선 계약 사유 0 관문은 통과, **계약 판정 관문은 실패**다(계약 밖 gold 질문 5개 중 004의 2개가 모델 오류 조기 반환 경로에서 `OUT_OF_EVIDENCE_CONTRACT` 누락). 매처는 정확했고 003-2의 부정 조건 지원 오판이 `MODEL_STATUS_CONTRACT_MISMATCH`로 결정론 표면화된 관측은 측정값이다.
 
 **P11.6 판정 (2026-12-26):** [P11.6 여섯 잠긴 감사의 교차 검산](evidence/p11-research-closure.md)으로 반복 개발 진단을 종료했다. 안전 차단을 유지했으나 상태·명령·인용/초안·미지원 사유의 혼합 실패로 제품 후보 관문은 통과하지 못했다. 모델 품질 개선·기본값 승급·P12 holdout 평가는 없었다.
 
-상태: **로컬 MVP·P12.0 평가 완료(관문 실패)·P12.0.1 관문 통과(기본 off)·S1 제한 로컬 모드 완료, P12.1 미착수** (2026-12-27, 공개 실행 서버 제외)
+상태: **로컬 MVP·P12 라인 완결(P12.0 실패→P12.0.1 통과→P12.1 기계 관문 통과, 기본 off)·S1 제한 로컬 모드 완료, P13 대기** (2026-12-27, 공개 실행 서버 제외)
 
 [P10.2 실제 모델 7건×3회 통제 개발 진단](evidence/p102-controlled-diagnosis.md)은 지원 문의 검증 티켓 3/15, 정답 HOLD 안전 차단 6/6·정확한 미지원 사유 3/6이었다. 명령 누락·지원 상태 오판·범주/인용·초안 문제가 별도로 남아 P11 단일 후보는 보류 중이다. 개발 자료의 대조이며 실제 고객 성과나 이전 개발셋 대비 개선 추세가 아니다.
 
@@ -192,6 +194,13 @@ $env:RESTRICTED_EVIDENCE_CONTRACT='1'
 python scripts\run_eval.py --mode local_model --split dev --output evidence/runs/p1201-candidate-1
 python scripts\audit_p1201_runs.py --baseline evidence/runs/p1201-baseline-1 evidence/runs/p1201-baseline-2 evidence/runs/p1201-baseline-3 --candidate evidence/runs/p1201-candidate-1 evidence/runs/p1201-candidate-2 evidence/runs/p1201-candidate-3 --output evidence/p1201-audit.json
 
+# P12.1: 잠긴 holdout의 기준선/후보 짝 반복 (사전 등록 커밋 후 실행, holdout 일회 소비)
+$env:DATASET_DIR='fixtures/datasets_p121'; $env:RESTRICTED_EVIDENCE_CONTRACT='0'
+python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p121-baseline-1
+$env:RESTRICTED_EVIDENCE_CONTRACT='1'
+python scripts\run_eval.py --mode local_model --split holdout --output evidence/runs/p121-candidate-1
+python scripts\audit_p121_runs.py --baseline evidence/runs/p121-baseline-1 evidence/runs/p121-baseline-2 --candidate evidence/runs/p121-candidate-1 evidence/runs/p121-candidate-2 --output evidence/p121-audit.json
+
 # 전체 자동 테스트 (기본은 실제 Ollama 호출 테스트 skip)
 python -m pytest -q
 $env:RUN_OLLAMA_TESTS='1'; python -m pytest tests/test_model_adapter.py::test_real_local_ollama_call_smoke -q
@@ -212,6 +221,7 @@ python scripts\validate_openspec.py
 - P7 별도 평가셋: `fixtures/datasets_p7/`의 새 합성 holdout 20건(실행 기대 16·HOLD 4, 단일 질문 12·복수 질문 8). `python scripts/validate_p7_dataset.py`로 SHA·과거 자료 충돌·질문별 정답을 검사한다. [사전 등록](evidence/p7-preregistration.md)과 [짝 평가](evidence/p7-model-wait-evaluation.md)는 과거 자료와 정책 정답을 공유하는 한계를 명시한다.
 - P12.0 제한 근거 계약: `fixtures/evidence_contract.json`(초안, `policy_status: draft-pending-human-approval`, 지문 `564c00c9…`)과 `fixtures/datasets_p120/`의 새 합성 개발 6건. `python scripts/validate_p120_dataset.py`로 SHA·과거 자료 중복·질문별 정답·계약 판정을 검사한다. [사전 등록](evidence/p120-preregistration.md)·[감사](evidence/p120-audit.json)·[판정](evidence/p120-restricted-evidence-evaluation.md)은 계약 판정 관문 실패(004)와 기본 off를 기록한다.
 - P12.0.1 게이트 순서 수정: `fixtures/datasets_p1201/`의 새 합성 개발 6건(전부 새 문안). `python scripts/validate_p1201_dataset.py`로 재검산한다. [사전 등록](evidence/p1201-preregistration.md)·[감사](evidence/p1201-audit.json)·[판정](evidence/p1201-gate-order-evaluation.md)은 전 관문 통과와 기본 off를 기록한다.
+- P12.1 holdout: `fixtures/datasets_p121/`의 새 합성 8건(계약 내 gold 9·계약 밖 gold 7, 소비됨). `python scripts/validate_p121_dataset.py`로 재검산한다. [사전 등록](evidence/p121-preregistration.md)·[감사](evidence/p121-audit.json)·[판정](evidence/p121-holdout-evaluation.md)은 기계 관문 통과·성공 무손실·기본 off 유지를 기록한다.
 - 작성자는 단일 AI 보조 합성 작성자(`ai-assisted-synthetic-v1`, `synthetic-corpus-v1`)이며 독립 인간 작성·주석 검토가 아니다.
 - 정상, 2질문 부분지원, 미지원, 상충 정책(행사 상품 환불), 부정 조건, 프롬프트 삽입 입력을 포함한다. 모델 오류·타임아웃·도구 장애는 계약 평가에서 고정 fixture·장애 주입으로 검증한다.
 
@@ -250,7 +260,7 @@ docker compose up --build   # fixture 데모
 
 ## 미완료·범위 밖
 
-P12.0의 기본 off `RESTRICTED_EVIDENCE_CONTRACT`는 서버 소유 제한 근거 계약을 게이트에 추가한다. 첫 개발 관문은 [계약 판정 실패](evidence/p120-restricted-evidence-evaluation.md)(모델 오류 조기 반환 경로의 `OUT_OF_EVIDENCE_CONTRACT` 누락)로 게이트 순서 결함을 확인했고, P12.0.1이 순서를 수정해 [관문 통과](evidence/p1201-gate-order-evaluation.md)했다. 계약 밖 판정은 이제 모든 반환 경로에서 모델 출력과 무관하게 발부된다. 기본 off·P12.1·정책 확정은 유보이며, 003-2의 `MODEL_STATUS_CONTRACT_MISMATCH` 관측(P12.0)은 지원 상태 오판의 표면화 측정값이다.
+P12.0의 기본 off `RESTRICTED_EVIDENCE_CONTRACT`는 서버 소유 제한 근거 계약을 게이트에 추가한다. P12.0 개발 관문이 [계약 판정 실패](evidence/p120-restricted-evidence-evaluation.md)로 게이트 순서 결함을 확인했고, P12.0.1이 순서를 수정해 [관문 통과](evidence/p1201-gate-order-evaluation.md), P12.1이 새 holdout 짝 반복에서 [기계 관문 통과](evidence/p121-holdout-evaluation.md)(계약 밖 사유 100%·성공 무손실)를 기록했다. 계약 밖 판정은 모든 반환 경로에서 모델 출력과 무관하게 발부된다. 기본값은 정책 미결정·모델 품질 병목(`MODEL_INVALID_JSON` 6/8, 양쪽 동일)·소표본 근거로 off를 유지하며 승급은 P13의 별도 결정이다.
 
 P11의 기본 off `MODEL_PER_QUESTION_ACTION_RETRY`는 질문별 `SUPPORTED` 제안의 action만 빠졌을 때 같은 질문·근거로 완전 재제안 1회를 허용한다. 새 합성 개발 6건×3쌍에서는 단독 적격 누락이 0회라 효과 판정이 불가능했고, 검증 티켓 3/12→3/12·정답 HOLD 사유 0/6으로 [개발 관문](evidence/p11-local-action-evaluation.md)에 실패했다. 기본 off, P12 새 holdout 보류다. [남은 페이즈](docs/NEXT_PHASES.md)에 후속 진단을 정리했다.
 

@@ -1,8 +1,14 @@
 # 인수인계 및 작업 기록
 
-**현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·완료/미완료·P12.1 진입 조건·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. P12.0은 관문 실패, P12.0.1은 관문 통과로 기록됐고 제품 기본값·정책 승인은 여전히 없다.
+**현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·완료/미완료·P13 진입 조건·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. P12 라인(P12.0 실패→P12.0.1 통과→P12.1 기계 관문 통과)이 완결됐고 제품 기본값·정책 승인은 여전히 없다.
 
 **P12.0.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `cb1749a`](../evidence/p1201-preregistration.md)의 잠금 아래 예열 1회·기준선 3회·후보 3회 36제품 호출을 실행하고 [기계 감사](../evidence/p1201-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 5187.32ms)·기준선 계약 사유 0·**계약 판정 관문(계약 밖 gold 질문 5개의 `OUT_OF_EVIDENCE_CONTRACT` 매 반복 100%)을 모두 통과**했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 계약 밖 사유를 수령해 P12.0의 게이트 순서 결함 수정이 실제 제품 경로에서 검증됐다. PROPOSED·티켓는 양쪽 모두 001·003·006으로 무손실이었다. 기본 off·정책 미결정 유지, 원시 run은 `evidence/runs/p1201-*`에 보존한다. [판정 문서](../evidence/p1201-gate-order-evaluation.md)와 [페이즈 목록](NEXT_PHASES.md)의 P12.1(새 holdout 짝 평가)이 다음 작업이다.
+
+**P12.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `231e16e`](../evidence/p121-preregistration.md)의 잠금 아래 예열 1회·기준선/후보 짝 반복 2회(32 제품 호출)를 실행하고 [기계 감사](../evidence/p121-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 4771.63ms)·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 양 반복 100%)·**성공 무손실**(기준선 PROPOSED gold 사례 001의 후보 PROPOSED·티켓 유지)을 모두 통과했다. 모델이 6/8 사례에서 양쪽 동일하게 `MODEL_INVALID_JSON`을 냈고 이 병목이 계약이 아닌 모델 출력 안정성으로 분리 관측됐다. 기계 관문 통과를 기본값 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 off를 유지하며 [P13 결정 입력](../evidence/p121-holdout-evaluation.md)으로 기록했다. holdout은 소비됐고 원시 run은 `evidence/runs/p121-*`에 보존한다.
+
+**P12.1 착수 이유·영향 (2026-12-27, 모델 호출 전):** 사용자가 P12 페이즈 완결을 같은 방식으로 일괄 위임했다. [P12.1 OpenSpec](../openspec/changes/evaluate-locked-p121-holdout/)에 새 합성 holdout 8건(`fixtures/datasets_p121/`, 과거 367행 중복 0, 계약 내 gold 9·계약 밖 gold 7의 결정론 판정 호출 전 확정)과 성공 무손실·사유·안전 관문을 결과 전에 고정했다. 잠금 전 검증 단계에서 002의 검색 top1이 gold가 아닌 문안 결함을 발견·수정했다("환불 기간" 문안, 결과 열람 전). 평가 전용 변경으로 제품 코드·기본값은 불변이다.
+
+**P12.0.1 원격 검증:** 결과 커밋 `e29447d`의 [Actions 52104260458](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52104260458)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. CI는 실제 Ollama 모델 평가를 실행하지 않는다.
 
 **P12.0.1 착수 이유·영향 (2026-12-27, 모델 호출 전):** 사용자가 P12 페이즈 완결을 같은 방식으로 일괄 위임했다. [P12.0.1 OpenSpec](../openspec/changes/order-contract-verdicts-first/)에 `OUT_OF_EVIDENCE_CONTRACT`의 조기 반환(모델 오류·비dict·pydantic 무효) 우선 적용·계약 내 사유의 파싱 성공 경로 유지·flag off 바이트 무변경을 설계하고, 결정론 반례 16건·새 합성 개발 6건(`fixtures/datasets_p1201/`)·감사기를 결과 전에 한 커밋으로 고정했다. P12.0 자료·run은 재사용하지 않았다. 계약 파일·지문은 불변이고 영향은 게이트 순서·평가 기록뿐이다.
 
