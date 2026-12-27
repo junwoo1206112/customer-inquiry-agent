@@ -8,6 +8,8 @@
 
 **P12.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `231e16e`](../evidence/p121-preregistration.md)의 잠금 아래 예열 1회·기준선/후보 짝 반복 2회(32 제품 호출)를 실행하고 [기계 감사](../evidence/p121-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 4771.63ms)·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 양 반복 100%)·**성공 무손실**(기준선 PROPOSED gold 사례 001의 후보 PROPOSED·티켓 유지)을 모두 통과했다. 모델이 6/8 사례에서 양쪽 동일하게 `MODEL_INVALID_JSON`을 냈고 이 병목이 계약이 아닌 모델 출력 안정성으로 분리 관측됐다. 기계 관문 통과를 기본값 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 off를 유지하며 [P13 결정 입력](../evidence/p121-holdout-evaluation.md)으로 기록했다. holdout은 소비됐고 원시 run은 `evidence/runs/p121-*`에 보존한다.
 
+**P13 원격 검증:** P13 기록 커밋 `4762876`은 [Actions 52109346288](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52109346288)에서 문서 정합성 테스트 needle 불일치로 **실패**했다(커밋 시점에 테스트가 실패 상태였던 것을 그대로 반영). 후속 커밋 `55498bc`가 needle을 최종 문구로 정정해 [Actions 52109623560](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52109623560)에서 전 단계 성공했다. 실패 run도 증거로 보존하며 최종 상태는 `55498bc` 기준 성공이다.
+
 **P12.1 원격 검증:** 결과 커밋 `1bbedad`의 [Actions 52105532077](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52105532077)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. CI는 실제 Ollama 모델 평가를 실행하지 않는다.
 
 **P12.1 착수 이유·영향 (2026-12-27, 모델 호출 전):** 사용자가 P12 페이즈 완결을 같은 방식으로 일괄 위임했다. [P12.1 OpenSpec](../openspec/changes/evaluate-locked-p121-holdout/)에 새 합성 holdout 8건(`fixtures/datasets_p121/`, 과거 367행 중복 0, 계약 내 gold 9·계약 밖 gold 7의 결정론 판정 호출 전 확정)과 성공 무손실·사유·안전 관문을 결과 전에 고정했다. 잠금 전 검증 단계에서 002의 검색 top1이 gold가 아닌 문안 결함을 발견·수정했다("환불 기간" 문안, 결과 열람 전). 평가 전용 변경으로 제품 코드·기본값은 불변이다.

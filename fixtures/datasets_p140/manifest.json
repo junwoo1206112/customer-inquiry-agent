@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p140-repair-2026-12-27.1",
+  "author": "ai-assisted-synthetic-p140",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "purpose": "development diagnosis only; no promotion holdout",
+  "human_gold_review": false,
+  "source": "New AI-authored P14 repair controls; no prior dataset row or customer data reuse",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 6,
+      "sha256": "674191e3a46642f8ad28ab3fb83cb77d5d3fb5bac13474f5e380d8af87d14615"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

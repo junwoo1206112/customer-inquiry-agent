@@ -2102,6 +2102,7 @@ def run_local_model_evaluation(
         "max_retrieval_hits": settings.max_retrieval_hits,
         "action_retry_enabled": settings.model_action_retry,
         "per_question_action_retry_enabled": settings.model_per_question_action_retry,
+        "component_repair_enabled": settings.model_component_repair,
         "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
         "restricted_evidence_contract_enabled": settings.restricted_evidence_contract,
         "evidence_contract": evidence_contract.snapshot() if evidence_contract is not None else None,

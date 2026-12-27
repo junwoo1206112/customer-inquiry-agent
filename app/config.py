@@ -82,6 +82,7 @@ class Settings:
     focused_retrieval: bool = False
     model_per_question: bool = False
     model_per_question_action_retry: bool = False
+    model_component_repair: bool = False
     model_quote_draft: bool = False
     model_supported_status_guidance: bool = False
     model_unsupported_category_hold: bool = False
@@ -136,6 +137,7 @@ class Settings:
             focused_retrieval=_env_bool("FOCUSED_RETRIEVAL"),
             model_per_question=_env_bool("MODEL_PER_QUESTION"),
             model_per_question_action_retry=_env_bool("MODEL_PER_QUESTION_ACTION_RETRY"),
+            model_component_repair=_env_bool("MODEL_COMPONENT_REPAIR"),
             model_quote_draft=_env_bool("MODEL_QUOTE_DRAFT"),
             model_supported_status_guidance=_env_bool("MODEL_SUPPORTED_STATUS_GUIDANCE"),
             model_unsupported_category_hold=_env_bool("MODEL_UNSUPPORTED_CATEGORY_HOLD"),

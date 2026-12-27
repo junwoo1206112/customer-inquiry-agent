@@ -12,7 +12,13 @@ from pydantic import ValidationError
 from app.config import Settings
 from app.corpus import Corpus, RetrievalHit
 from app.models import ModelProposal
-from app.providers import CompositionComponentFact, CompositionDiagnostic, ModelCallResult, OllamaProvider
+from app.providers import (  # noqa: F401
+    COMPONENT_REPAIR_PROMPTS,
+    CompositionComponentFact,
+    CompositionDiagnostic,
+    ModelCallResult,
+    OllamaProvider,
+)
 
 
 class CompositionError(ValueError):
@@ -209,7 +215,8 @@ class PerQuestionOllamaProvider:
         prompt_version = self.settings.prompt_version + "+per-question-v1" + (
             "+grounded-draft-v1" if self.settings.model_grounded_draft else "") + (
             "+quote-draft-v1" if self.settings.model_quote_draft else "") + (
-            "+per-question-action-retry-v1" if self.settings.model_per_question_action_retry else "")
+            "+per-question-action-retry-v1" if self.settings.model_per_question_action_retry else "") + (
+            "+component-repair-v1" if self.settings.model_component_repair else "")
         if self.settings.model_supported_status_guidance:
             prompt_version += "+supported-status-v1"
         if self.settings.model_unsupported_category_hold:
@@ -217,8 +224,34 @@ class PerQuestionOllamaProvider:
         digests: list[str] = []
         components: list[dict[str, Any]] = []
         selected_hits: list[RetrievalHit] = []
-        retry_outcome = "not_needed" if self.settings.model_per_question_action_retry else None
+        retry_outcome = ("not_needed" if (self.settings.model_per_question_action_retry
+                                          or self.settings.model_component_repair) else None)
         retry_index: int | None = None
+
+        def repair_component(question: str, hit: RetrievalHit, stage: str,
+                             expected_category: str | None = None) -> dict[str, Any] | str:
+            """One bounded repair call; returns a parsed component or a fixed failure outcome."""
+            remaining = self.settings.model_timeout_seconds - (time.perf_counter() - started)
+            if remaining < 0.1:
+                return "budget_exhausted"
+            hint = COMPONENT_REPAIR_PROMPTS[stage]
+            if expected_category is not None:
+                hint = hint.format(category=expected_category)
+            limit = min(remaining, self.settings.model_retry_timeout_seconds, 15.0)
+            inner = OllamaProvider(replace(self.settings, model_timeout_seconds=limit,
+                                           model_retry_timeout_seconds=limit,
+                                           model_structured_output=True))
+            call = inner.propose(inquiry_id=inquiry_id, inquiry_text=question,
+                                 questions=[question], hits=[replace(hit, rank=1)],
+                                 corpus=corpus, _repair_hint=hint)
+            digests.append(call.model_digest)
+            if call.error_code or call.parsed is None:
+                return "repair_error"
+            if time.perf_counter() - started > self.settings.model_timeout_seconds:
+                return "budget_exhausted"
+            if any(digest in ("unverified", "not-installed") for digest in digests) or len(set(digests)) != 1:
+                return "digest_mismatch"
+            return call.parsed
 
         def result(*, parsed: dict[str, Any] | None = None,
                    drafts: list[str] | None = None, error_code: str | None = None,
@@ -271,6 +304,15 @@ class PerQuestionOllamaProvider:
                          "inner_missing_content" if parse_outcome == "missing_content" else
                          "inner_json_parse" if parse_outcome == "model_json_invalid" else
                          "inner_model_error")
+                if self.settings.model_component_repair and call.error_code == "MODEL_INVALID_JSON":
+                    retry_index = index
+                    repaired = repair_component(question, matched, "inner")
+                    if isinstance(repaired, dict):
+                        components.append(repaired)
+                        selected_hits.append(matched)
+                        retry_outcome = "repair_accepted"
+                        continue
+                    retry_outcome = repaired
                 return result(error_code=call.error_code or "MODEL_INVALID_JSON",
                               error_detail=call.error_detail or "질문별 제안을 파싱하지 못했습니다.",
                               stage=stage, question_index=index)
@@ -330,8 +372,39 @@ class PerQuestionOllamaProvider:
                 quote_draft=self.settings.model_quote_draft,
                 unsupported_category_hold=self.settings.model_unsupported_category_hold)
         except CompositionError as exc:
-            return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
-                          stage=exc.stage, question_index=exc.question_index)
+            if (self.settings.model_component_repair and exc.question_index is not None
+                    and exc.stage in COMPONENT_REPAIR_PROMPTS):
+                repair_index = exc.question_index
+                retry_index = repair_index
+                expected_category = None
+                if exc.stage == "category_mismatch":
+                    source = 1 if repair_index == 0 and len(components) > 1 else 0
+                    try:
+                        expected_category = ModelProposal.model_validate(components[source]).category
+                    except (ValidationError, ValueError, TypeError):
+                        expected_category = None
+                repaired = repair_component(questions[repair_index], selected_hits[repair_index],
+                                            exc.stage, expected_category)
+                if isinstance(repaired, str):
+                    retry_outcome = repaired
+                    return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
+                                  stage=exc.stage, question_index=repair_index)
+                replacement = components.copy()
+                replacement[repair_index] = repaired
+                try:
+                    combined, drafts = compose_question_proposals(
+                        replacement, questions, selected_hits,
+                        quote_draft=self.settings.model_quote_draft,
+                        unsupported_category_hold=self.settings.model_unsupported_category_hold)
+                except CompositionError as second:
+                    retry_outcome = "repair_invalid"
+                    return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
+                                  stage=second.stage, question_index=second.question_index)
+                components = replacement
+                retry_outcome = "repair_accepted"
+            else:
+                return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
+                              stage=exc.stage, question_index=exc.question_index)
         except (ValueError, ValidationError, TypeError, KeyError):
             return result(error_code="MODEL_INVALID_JSON", error_detail="질문별 제안을 안전하게 결합할 수 없습니다.",
                           stage="combined_schema")

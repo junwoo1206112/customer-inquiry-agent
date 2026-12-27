@@ -71,6 +71,39 @@ STATUS_GUIDANCE_PROMPT = """질문 상태 추가 판정 규칙:
 - 문서가 질문의 실제 답을 제공하지 않을 때만 UNSUPPORTED입니다. 단어가 겹치거나 관련 주제라는 이유만으로 SUPPORTED로 표시하지 마세요.
 - 문서끼리 답이 상충하면 UNCERTAIN입니다. 상태와 관계없이 기존 인용, 초안, 명령 규칙을 모두 지키세요."""
 
+# P14 component repair: fixed per-stage corrective instructions. Only static
+# text and the fixed category enum are used; raw model output is never echoed.
+COMPONENT_REPAIR_PROMPTS: dict[str, str] = {
+    "inner": (
+        "앞선 별도 시도에서 이 질문에 대한 JSON 응답이 완전하지 않았습니다. "
+        "같은 질문과 검색 문서로 스키마를 정확히 지키는 완전한 JSON 제안 객체를 처음부터 새로 작성하세요. "
+        "이전 출력을 복사하지 마세요."
+    ),
+    "component_schema": (
+        "앞선 별도 시도의 JSON이 스키마를 지키지 못했습니다. 같은 질문과 검색 문서로 "
+        "스키마를 정확히 지키는 완전한 JSON 제안 객체를 새로 작성하세요."
+    ),
+    "question_coverage": (
+        "questions에는 서버가 제시한 이 질문 하나만, 원문과 글자 그대로 같은 text로 정확히 넣으세요. "
+        "질문을 다르게 쓰거나 추가하지 마세요."
+    ),
+    "category_mismatch": (
+        "이 질문의 제안 category는 {category}로 지정하세요. 다른 category 값을 쓰지 마세요. "
+        "나머지 스키마·인용·초안 규칙은 그대로 지키세요."
+    ),
+    "citation_contract": (
+        "citations의 ref는 D1을 그대로 쓰고 quote는 검색 문서 원문에서 글자 그대로 복사하세요. "
+        "SUPPORTED 질문의 citation_ids는 citations의 id를 정확히 가리켜야 합니다."
+    ),
+    "action_contract": (
+        "이 질문을 SUPPORTED로 표시한다면 ticket_action에 create_ticket·동일 category·짧은 summary를 반드시 포함하세요. "
+        "SUPPORTED가 아니면 ticket_action은 null입니다."
+    ),
+    "composition_limits": (
+        "응답을 간결하게 유지하고 초안과 요약을 짧게 작성하세요."
+    ),
+}
+
 
 def prompt_content_sha256(include_retry: bool = False, *, include_grounded: bool = False,
                           include_status_guidance: bool = False) -> str:
@@ -228,7 +261,8 @@ class CompositionDiagnostic:
         if self.retry_outcome is not None:
             record["schema_version"] = 5 if self.include_full_hit else 4 if self.include_emitted_citation else 3
             record["retry_outcome"] = self.retry_outcome if type(self.retry_outcome) is str and self.retry_outcome in {
-                "not_needed", "ineligible", "accepted", "retry_error", "invalid_retry", "digest_mismatch", "budget_exhausted"
+                "not_needed", "ineligible", "accepted", "retry_error", "invalid_retry", "digest_mismatch", "budget_exhausted",
+                "repair_accepted", "repair_error", "repair_invalid"
             } else "unknown"
             record["retry_question_index"] = self.retry_question_index if type(self.retry_question_index) is int and 0 <= self.retry_question_index <= 2 else None
         return record
@@ -456,13 +490,15 @@ class OllamaProvider:
         hits: list[RetrievalHit],
         corpus: Corpus,
         _retry: bool = False,
+        _repair_hint: str | None = None,
     ) -> ModelCallResult:
         call_id = "ollama-" + uuid.uuid4().hex[:16]
         start = time.perf_counter()
-        base_timeout = self.retry_timeout if _retry else self.timeout
+        repair_call = _repair_hint is not None
+        base_timeout = self.retry_timeout if (_retry or repair_call) else self.timeout
         read_timeout = effective_model_read_timeout(
             questions, normal_seconds=base_timeout,
-            multi_seconds=self.multi_read_timeout, retry=_retry,
+            multi_seconds=self.multi_read_timeout, retry=(_retry or repair_call),
         )
         phase: dict[str, Any] = {
             "last_boundary": "target_validation",
@@ -510,6 +546,8 @@ class OllamaProvider:
         )
         if _retry:
             messages.append({"role": "user", "content": RETRY_PROMPT})
+        if _repair_hint:
+            messages.append({"role": "user", "content": _repair_hint})
         response_format, _, _ = select_response_format(
             questions, hits, structured_output=self.structured_output
         )
