@@ -1,0 +1,69 @@
+{
+  "candidate_ready": false,
+  "next_change": "separate bounded evidence contract design with human policy decisions",
+  "p12_ready": false,
+  "phase_count": 6,
+  "phases": {
+    "p11": {
+      "audit_lf_sha256": "5c02037d88df9f9f52117cdcb33f67191f6cf7d36c10f466693dd45a52772081",
+      "candidate_gate_passed": false,
+      "failed_checks": [
+        "baseline_eligible_action_null_at_least_3",
+        "candidate_eligible_action_null_reduced_at_least_3",
+        "candidate_verified_tickets_at_least_9_of_12",
+        "correct_hold_reason_6_of_6",
+        "ticket_gain_at_least_3"
+      ],
+      "safety_checks_passed": true
+    },
+    "p111": {
+      "audit_lf_sha256": "d812d6288e1beb3a8ba220b275cd7b4021efa7b377bcfad79b148dd468d3cab7",
+      "candidate_gate_passed": false,
+      "failed_checks": [
+        "candidate_correct_hold_reason_12_of_12",
+        "candidate_retry_accepted_at_least_3",
+        "candidate_retry_attempts_at_least_3",
+        "candidate_verified_tickets_at_least_9_of_12",
+        "ticket_gain_at_least_3"
+      ],
+      "safety_checks_passed": true
+    },
+    "p112": {
+      "audit_lf_sha256": "cad0c5ef3fbb758c88a74a168bc51b21261c5deba14fd2ce5a370fa19ab56acc",
+      "candidate_gate_passed": false,
+      "failed_checks": [
+        "candidate_target_status_at_least_8_of_9",
+        "candidate_verified_tickets_at_least_6_of_9",
+        "verified_ticket_gain_at_least_3"
+      ],
+      "safety_checks_passed": true
+    },
+    "p113": {
+      "audit_lf_sha256": "6a78fa8b24a685a437dc1c5be40b1df4a1ff0b9902e0a404e02e1f8046bbb1ab",
+      "candidate_gate_passed": false,
+      "failed_checks": [
+        "candidate_cross_correct_reason_8_of_9"
+      ],
+      "safety_checks_passed": true
+    },
+    "p114": {
+      "audit_lf_sha256": "53edb08349348f178b340e5b937cc32014477d2e302ba553eef66b1181c40783",
+      "candidate_gate_passed": false,
+      "failed_checks": [],
+      "safety_checks_passed": true
+    },
+    "p115": {
+      "audit_lf_sha256": "8e24ac9188cd8efdf0e4cf986973dba9f634f4a6b3b00cdbb426e43623d41a20",
+      "candidate_gate_passed": false,
+      "failed_checks": [
+        "correct_hold_reason_6_of_6",
+        "supported_controls_ticket_6_of_6"
+      ],
+      "safety_checks_passed": true
+    }
+  },
+  "quality_improved": false,
+  "research_complete": true,
+  "schema_version": 1,
+  "scope": "existing synthetic local development evidence only"
+}

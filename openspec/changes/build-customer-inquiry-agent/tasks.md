@@ -1,5 +1,7 @@
 # Phase plan and tasks
 
+P11.6은 [별도 OpenSpec](../close-p11-mixed-failure-loop/tasks.md)의 여섯 잠긴 감사 교차 검산으로 연구 진단을 종료한다. 후보·제품 기본값·P12 승급은 보류이며, 제한된 근거 계약 후보는 새 제품 변경에서 설계한다.
+
 P10.2 통제 개발 7건×3회와 단일 원인 판정은 [별도 OpenSpec](../isolate-composition-causes/tasks.md)을 따른다. [공식 감사](../../../evidence/p102-controlled-diagnosis.md)에서 명령·상태·범주·인용/초안 결함이 독립적으로 남아 P11 단일 후보 시작 조건 미충족, 제품 기본 off를 유지한다.
 
 P10.1 새 개발 사례·구성요소 관계 진단·반복 제품 검산은 [별도 OpenSpec](../diagnose-component-relations/tasks.md)을 따른다. [P10.1 결과](../../../evidence/p101-component-relations.md)에서 지원 하위 명령 누락과 미지원 오판이 독립적으로 반복돼 P11 단일 수정 시작 조건은 미충족이다.

@@ -1,5 +1,7 @@
 # Technical design
 
+P11.6에서는 여섯 잠긴 개발 감사로 혼합 실패를 교차 판정하고 P11 진단을 종료한다. 서버가 모델의 상태·명령·인용을 보충하는 제품 동작은 이번 범위에 없다. 제한된 근거 계약의 합성 데모 후보는 별도 OpenSpec과 인간 정책 판단 항목을 먼저 요구한다. [종료 설계](../close-p11-mixed-failure-loop/design.md)를 따른다.
+
 P10.2 통제 개발 진단: [새 OpenSpec](../isolate-composition-causes/design.md)에 부정형/긍정형 문서 답변과 실제 미지원 질문의 새 합성 7건·LF SHA·3회 반복·안전 중단 조건을 잠근다. 기존 v2 진단과 제품 결합·게이트·승인·loopback 도구·기본 off는 그대로 두고 원시 감사만 추가한다.
 
 P10.2 예비 run의 자료 manifest `purpose` 표시 불일치는 [변경 설계](../isolate-composition-causes/design.md)에 따라 manifest만 수정하고 예비 결과를 공식 분모에서 제외해 원시 기록으로 남긴다.
