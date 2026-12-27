@@ -10,6 +10,8 @@
 
 **마감 감사 원격 검증:** 마감 감사 커밋 `1391c49`의 [Actions 52144076287](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52144076287)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 이것이 프로젝트 종결 시점의 최종 CI 증거다.
 
+**P17 원격 검증:** 커밋 `14e3d99`의 [Actions 52150996769](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52150996769)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 정정 커밋 없이 한 번에 통과했다.
+
 **P17 from_env 기본값 결함 수정 (2026-12-28):** 소유자 검토가 보고한 두 결함을 교차 검증으로 확인·수정했다. ①`Settings.from_env()`의 `_env_bool` 호출 2곳이 기본값 인자 없이 호출되어 환경변수 미설정 시 계약·수리가 False로 뒤집혔던 것을 명시적 기본값 True로 수정했다([P17 OpenSpec](../openspec/changes/fix-promoted-flag-from-env-defaults/)). 동작 기반 테스트(미설정 on·`=0` off·게이트웨이 팩토리 계약 적용)로 교체한 테스트와 **실행기 실측**(환경변수 미설정 부팅 → health 200 → 계약 밖 문의 `REASONS: QUESTION_UNSUPPORTED,OUT_OF_EVIDENCE_CONTRACT`)으로 검증했다. 소스 문자열 검사만 하던 기존 테스트 결함도 함께 고쳤다. ②NEXT_PHASES 하부 시작 순서를 종결 상태로 재작성하고 후속 tasks의 P12.0·P12.1·P13을 증거 링크와 함께 체크, D1 조건부 3건에 P16 보류 주석을 추가했으며 문서 정합성 테스트를 양방향으로 보강했다. 결함 기간에 안전 경계는 그대로 작동했고(기능 off일 뿐), 환경변수를 명시 설정한 기존 감사 run은 영향이 없다.
 
 **포트폴리오 마감 감사 (2026-12-28):** 마감 전 전면 감사에서 이상 2건을 발견·수정했다: ①`AGENTS.md`가 "P12.0 대기 단계"로 멈춰 있던 것을 종결 상태·재검토 조건·새 진실 원천 목록으로 갱신했다. ②`docs/D1_PUBLIC_READINESS.md`에 낡은 "제품 기본값 off" 문맥이 남아 있어 P16 갱신 문단(보류 유지·기본 on·기술 관문 미충족)을 추가했다. 또한 세션 이전 파일의 ruff 경고 3건(imports 정렬·`datetime.UTC`)을 자동 수정해 `python -m ruff check app sandbox_app scripts tests` 전체 클린을 확보했다. `python -m pytest -q` 전체 통과, `python scripts/check_local_exposure.py` 통과, OpenSpec CLI 2.4.1 strict **48개 변경본 전부 valid**, 공개 카드 라이브 렌더링·링크·콘솔 0 재확인, Git 추적에 비밀·DB 파일 없음, P12~P16 tasks 미완료 체크 0건. 남은 구현은 없으며 재검토 조건(공개 배포 재요청·검토자 확보·구현 경계 변경)만 존재한다.
