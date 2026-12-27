@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import ValidationError
 
@@ -12,6 +12,9 @@ from app.corpus import Corpus, RetrievalHit, Section
 from app.hashing import canonical_json, hash_json, sha256_hex
 from app.models import ModelProposal
 from app.text import has_instruction_pattern
+
+if TYPE_CHECKING:  # runtime duck typing only; avoids a circular import
+    from app.evidence_contract import EvidenceContract
 
 # Deterministic lexical sanity check. This is intentionally conservative: it is
 # not an LLM entailment claim, but it prevents a proposal from answering a
@@ -214,6 +217,73 @@ def enrich_citation(
     return enriched, errors
 
 
+def _contract_reasons(
+    *,
+    evidence_contract: EvidenceContract | None,
+    questions: list[str],
+    payload: dict[str, Any],
+    citation_map: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Deterministic server-owned scope verdicts. Restrictions only, never fills."""
+    if evidence_contract is None:
+        return []
+    reasons: list[dict[str, Any]] = []
+    payload_questions = {
+        int(question["index"]): question
+        for question in payload.get("questions", [])
+        if isinstance(question.get("index"), int)
+    }
+    for index, question_text in enumerate(questions):
+        bindings = evidence_contract.match_question(question_text)
+        if not bindings:
+            reasons.append(
+                _reason(
+                    "OUT_OF_EVIDENCE_CONTRACT",
+                    "질문이 서버 소유 제한 근거 계약의 명시적 범위 밖입니다.",
+                    question_index=index,
+                    contract_version=evidence_contract.version,
+                )
+            )
+            continue
+        binding_ids = [binding.binding_id for binding in bindings]
+        model_question = payload_questions.get(index)
+        if model_question is None:
+            continue
+        status = model_question.get("status")
+        if status != "SUPPORTED":
+            reasons.append(
+                _reason(
+                    "MODEL_STATUS_CONTRACT_MISMATCH",
+                    "계약 내 질문을 모델이 지원하지 않는 상태로 답해 계약과 어긋납니다.",
+                    question_index=index,
+                    binding_ids=binding_ids,
+                    model_status=status,
+                )
+            )
+            continue
+        allowed = evidence_contract.allowed_sections_for(bindings)
+        referenced = [
+            citation_map[citation_id]
+            for citation_id in model_question.get("citation_ids", [])
+            if citation_id in citation_map
+        ]
+        bound_valid = any(
+            citation.get("valid")
+            and (citation.get("doc_id"), citation.get("section_id")) in allowed
+            for citation in referenced
+        )
+        if not bound_valid:
+            reasons.append(
+                _reason(
+                    "CONTRACT_CITATION_OUT_OF_SCOPE",
+                    "계약 내 질문의 유효 인용이 계약에 등록된 근거 절에 없습니다.",
+                    question_index=index,
+                    binding_ids=binding_ids,
+                )
+            )
+    return reasons
+
+
 def evaluate_proposal(
     *,
     parsed: dict[str, Any] | None,
@@ -225,6 +295,7 @@ def evaluate_proposal(
     hits: list[RetrievalHit],
     corpus: Corpus,
     trusted_draft_segments: list[str] | None = None,
+    evidence_contract: EvidenceContract | None = None,
 ) -> GateResult:
     reasons: list[dict[str, Any]] = []
 
@@ -443,7 +514,15 @@ def evaluate_proposal(
             )
         )
 
-    reasons = _dedupe_reasons(reasons)
+    reasons = _dedupe_reasons(
+        reasons
+        + _contract_reasons(
+            evidence_contract=evidence_contract,
+            questions=questions,
+            payload=payload if isinstance(payload, dict) else {},
+            citation_map=citation_map if isinstance(payload, dict) else {},
+        )
+    )
     gate_status = "PASS" if not reasons else "HOLD"
     return GateResult(
         payload=payload,

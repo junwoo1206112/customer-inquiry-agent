@@ -11,6 +11,7 @@ from app.config import Settings
 from app.corpus import Corpus, load_corpus
 from app.db import Database, append_event, json_loads_or, row_to_dict, utc_now
 from app.errors import AppError
+from app.evidence_contract import EvidenceContract, EvidenceContractError, load_evidence_contract
 from app.gate import evaluate_proposal
 from app.hashing import (
     approval_binding,
@@ -115,6 +116,16 @@ class WorkflowService:
     # ------------------------------------------------------------------ helpers
     def load_corpus(self) -> Corpus:
         return load_corpus(self.settings.corpus_dir)
+
+    def load_evidence_contract(self) -> EvidenceContract | None:
+        """Load the draft restricted evidence contract only when the flag is on."""
+        if not self.settings.restricted_evidence_contract:
+            return None
+        try:
+            return load_evidence_contract(self.settings.evidence_contract_path, self.load_corpus())
+        except EvidenceContractError as exc:
+            raise AppError(500, "EVIDENCE_CONTRACT_INVALID", "제한 근거 계약이 유효하지 않아 요청을 처리할 수 없습니다.",
+                           reason="contract_invalid") from exc
 
     def _inquiry_row(self, conn, inquiry_id: str):
         return conn.execute("SELECT * FROM inquiries WHERE id = ?", (inquiry_id,)).fetchone()
@@ -309,6 +320,7 @@ class WorkflowService:
             text = inquiry_row["text"]
 
         corpus = self.load_corpus()
+        evidence_contract = self.load_evidence_contract()
         questions = split_questions(text)
         hits, _ = select_retrieval_hits(
             corpus,
@@ -344,6 +356,7 @@ class WorkflowService:
             hits=hits,
             corpus=corpus,
             trusted_draft_segments=call.trusted_draft_segments,
+            evidence_contract=evidence_contract,
         )
         model_calls = [call]
         retry_reason = None
@@ -382,6 +395,7 @@ class WorkflowService:
                 questions=questions,
                 hits=hits,
                 corpus=corpus,
+                evidence_contract=evidence_contract,
             )
         proposal_id = "prop_" + uuid.uuid4().hex[:16]
         now = utc_now()
@@ -471,6 +485,7 @@ class WorkflowService:
                     "model_digest": call.model_digest,
                     "prompt_version": call.prompt_version,
                     "call_id": call.call_id,
+                    "evidence_contract": evidence_contract.snapshot() if evidence_contract is not None else None,
                     "latency_ms": round(sum(item.latency_ms for item in model_calls), 2),
                     "retry_reason": retry_reason,
                     "model_attempts": [
@@ -543,6 +558,7 @@ class WorkflowService:
             enriched_citations = json_loads_or(proposal_row["citations_json"], [])
             versions = cited_document_versions(enriched_citations)
             tool_hash = tool_args_hash(effective_ticket_args(payload))
+            evidence_contract = self.load_evidence_contract()
             binding = approval_binding(
                 inquiry_id=inquiry_id,
                 proposal_hash=proposal_row["hash"],
@@ -550,6 +566,9 @@ class WorkflowService:
                 corpus_fingerprint=corpus.fingerprint,
                 tool_hash=tool_hash,
                 reviewer_id=reviewer_id,
+                evidence_contract_fingerprint=(
+                    evidence_contract.fingerprint if evidence_contract is not None else None
+                ),
             )
             to_state = {"APPROVE": "APPROVED", "REJECT": "REJECTED", "HOLD": "HOLD"}[decision]
             cursor = conn.execute(
@@ -616,6 +635,7 @@ class WorkflowService:
             )
         enriched_citations = json_loads_or(proposal_row["citations_json"], [])
         versions = cited_document_versions(enriched_citations)
+        evidence_contract = self.load_evidence_contract()
         binding = approval_binding(
             inquiry_id=inquiry["id"],
             proposal_hash=proposal_row["hash"],
@@ -623,6 +643,9 @@ class WorkflowService:
             corpus_fingerprint=corpus.fingerprint,
             tool_hash=tool_args_hash(effective_ticket_args(payload)),
             reviewer_id=reviewer_id,
+            evidence_contract_fingerprint=(
+                evidence_contract.fingerprint if evidence_contract is not None else None
+            ),
         )
         if proposal_row["gate_status"] != "PASS":
             stale_reasons.append("GATE_NOT_PASS")

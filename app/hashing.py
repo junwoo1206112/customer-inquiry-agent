@@ -58,6 +58,7 @@ def approval_binding(
     corpus_fingerprint: str,
     tool_hash: str,
     reviewer_id: str,
+    evidence_contract_fingerprint: str | None = None,
 ) -> dict[str, Any]:
     fields = {
         "inquiry_id": inquiry_id,
@@ -67,4 +68,8 @@ def approval_binding(
         "tool_args_hash": tool_hash,
         "reviewer_id": reviewer_id,
     }
+    if evidence_contract_fingerprint is not None:
+        # Included only while the restricted evidence contract is enabled, so
+        # the flag-off binding stays byte-identical to the original contract.
+        fields["evidence_contract_fingerprint"] = evidence_contract_fingerprint
     return {"fields": fields, "bound_hash": hash_json(fields)}

@@ -1706,6 +1706,11 @@ def run_local_model_evaluation(
         raise DatasetError("draft scope diagnosis requires selected dev-021/023 cases only")
     rows = select_development_cases(load_split(settings.dataset_dir, split), case_ids)
     corpus = load_corpus(settings.corpus_dir)
+    evidence_contract = None
+    if settings.restricted_evidence_contract:
+        from app.evidence_contract import load_evidence_contract
+
+        evidence_contract = load_evidence_contract(settings.evidence_contract_path, corpus)
     model_digest = _fetch_ollama_digest(settings)
     started_at = _utc_now()
     output_dir = Path(output_dir)
@@ -1931,6 +1936,7 @@ def run_local_model_evaluation(
                 "citation_count": len(presented_citation_refs),
                 "appropriate_citations": appropriate_citations,
                 "hold_reason_codes": hold_reason_codes,
+                "hold_reasons": (proposal or {}).get("hold_reasons", []),
                 "draft_mismatch_kinds": draft_mismatch_kinds,
                 "model_ticket_action_present": model_ticket_action_present,
                 "gate_counterfactuals": gate_counterfactuals,
@@ -2097,6 +2103,8 @@ def run_local_model_evaluation(
         "action_retry_enabled": settings.model_action_retry,
         "per_question_action_retry_enabled": settings.model_per_question_action_retry,
         "model_retry_timeout_seconds": settings.model_retry_timeout_seconds,
+        "restricted_evidence_contract_enabled": settings.restricted_evidence_contract,
+        "evidence_contract": evidence_contract.snapshot() if evidence_contract is not None else None,
         "temperature": 0,
         "model_name": settings.ollama_model,
         "model_digest": model_digest,

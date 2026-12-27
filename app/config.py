@@ -15,6 +15,8 @@ DEFAULT_DATASET_DIR = PROJECT_ROOT / "fixtures" / "datasets"
 DEFAULT_EVIDENCE_DIR = PROJECT_ROOT / "evidence"
 DEFAULT_FIXTURE_RESPONSES = PROJECT_ROOT / "fixtures" / "fixture_model_responses.json"
 
+DEFAULT_EVIDENCE_CONTRACT = PROJECT_ROOT / "fixtures" / "evidence_contract.json"
+
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
 DEFAULT_OLLAMA_MODEL = "qwen2.5:3b"
 DEFAULT_SANDBOX_URL = "http://127.0.0.1:8090"
@@ -61,6 +63,7 @@ def _env_path(name: str, default: Path) -> Path:
 class Settings:
     db_path: Path = DEFAULT_DB_PATH
     corpus_dir: Path = DEFAULT_CORPUS_DIR
+    evidence_contract_path: Path = DEFAULT_EVIDENCE_CONTRACT
     dataset_dir: Path = DEFAULT_DATASET_DIR
     evidence_dir: Path = DEFAULT_EVIDENCE_DIR
     fixture_responses_path: Path = DEFAULT_FIXTURE_RESPONSES
@@ -82,6 +85,7 @@ class Settings:
     model_quote_draft: bool = False
     model_supported_status_guidance: bool = False
     model_unsupported_category_hold: bool = False
+    restricted_evidence_contract: bool = False
     model_component_citation_diagnostics: bool = False
     model_component_full_quote_diagnostics: bool = False
     model_retry_timeout_seconds: float = 15.0
@@ -109,6 +113,7 @@ class Settings:
         return cls(
             db_path=_env_path("INQUIRY_DB_PATH", DEFAULT_DB_PATH),
             corpus_dir=_env_path("CORPUS_DIR", DEFAULT_CORPUS_DIR),
+            evidence_contract_path=_env_path("EVIDENCE_CONTRACT_PATH", DEFAULT_EVIDENCE_CONTRACT),
             dataset_dir=_env_path("DATASET_DIR", DEFAULT_DATASET_DIR),
             evidence_dir=_env_path("EVIDENCE_DIR", DEFAULT_EVIDENCE_DIR),
             fixture_responses_path=_env_path(
@@ -134,6 +139,7 @@ class Settings:
             model_quote_draft=_env_bool("MODEL_QUOTE_DRAFT"),
             model_supported_status_guidance=_env_bool("MODEL_SUPPORTED_STATUS_GUIDANCE"),
             model_unsupported_category_hold=_env_bool("MODEL_UNSUPPORTED_CATEGORY_HOLD"),
+            restricted_evidence_contract=_env_bool("RESTRICTED_EVIDENCE_CONTRACT"),
             model_component_citation_diagnostics=_env_bool("MODEL_COMPONENT_CITATION_DIAGNOSTICS"),
             model_component_full_quote_diagnostics=_env_bool("MODEL_COMPONENT_FULL_QUOTE_DIAGNOSTICS"),
             model_retry_timeout_seconds=min(15.0, max(0.1, _env_float("MODEL_RETRY_TIMEOUT_SECONDS", 15.0))),
