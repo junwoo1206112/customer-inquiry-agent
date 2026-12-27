@@ -1,6 +1,6 @@
 # 현재 상태와 다음 작업자 인수 지도
 
-기준: 2026-12-28, `main`의 P15 완결 기록까지. 이 문서는 **색인과 실행 순서**다. 기능·구조 계약과 체크박스, 수치는 아래 단일 진실 원천에서 확인한다. 오래된 보고서의 “다음 단계” 문구보다 [최신 페이즈 목록](NEXT_PHASES.md)을 우선한다.
+기준: 2026-12-28, `main`의 P16 종결 기록까지. 이 문서는 **색인과 실행 순서**다. 기능·구조 계약과 체크박스, 수치는 아래 단일 진실 원천에서 확인한다. 오래된 보고서의 “다음 단계” 문구보다 [최신 페이즈 목록](NEXT_PHASES.md)을 우선한다.
 
 ## 1. 지금 무엇이 작동하는가
 
@@ -19,17 +19,17 @@
 | P8~P9 · 원인 진단/짝 평가 | P9 새 합성 holdout의 사전 숫자 관문은 통과했지만 정답 HOLD 이유와 지원 사례 오류 때문에 기본 off. | [P9 결과](../evidence/p9-locked-holdout-evaluation.md) |
 | P10~P11.6 · 혼합 실패 진단/국소 후보 | P11 연구는 **종료**, 제품 후보·품질 개선·P12 준비는 **미확정/false**. 안전 HOLD와 정확한 미지원 이유를 분리한다. | [P11 종료 판정](../evidence/p11-research-closure.md), [잠긴 6감사 JSON](../evidence/p11-closure.json), [P11.5 원시 감사](../evidence/p115-isolated-action-confirmation.md) |
 | S1 · 제한 로컬 모드 / D1 · 공개 서버 | S1 제한 로컬 경계 완료; D1 계약·준비 검토 완료, 실제 공개 배포 보류. | [S1](../evidence/s1-local-trust-boundary.md), [D1](D1_PUBLIC_READINESS.md) |
-| P12·P13·P14·P15 라인 완결 (계약·수리 기본 on) | P12.0 실패→P12.0.1·P12.1 통과→P13 정렬→P14·P14.1 통과→P14.2 수리 승급→P15 소유자 정책 확정·계약 승급까지 기록됨. 계약 상태 `owner-approved-2026-12-27`. | [P12.1](../evidence/p121-holdout-evaluation.md), [P14.1](../evidence/p141-combined-evaluation.md), [원장](INTERVIEW_LEDGER.md), [최신 페이즈 목록](NEXT_PHASES.md) |
+| P12~P16 완결 · 프로젝트 종결 | P12.0 실패→P12.0.1·P12.1 통과→P13 정렬→P14·P14.1 통과→P14.2 수리 승급→P15 정책 확정·계약 승급→P16 최종 결정 3건 종결까지 기록됨. 계약·수리 기본 on. | [원장](INTERVIEW_LEDGER.md), [검토 프로토콜](INDEPENDENT_REVIEW_PROTOCOL.md), [통합 한계](KNOWN_LIMITS.md), [최신 페이즈 목록](NEXT_PHASES.md) |
 
-## 3. 다음 작업: 남은 사람 결정 세 가지
+## 3. 다음 작업: 프로젝트 종결 상태 (재검토 조건만 존재)
 
-P12·P13·P14·P15 라인이 완결됐다. 소유자의 2026-12-27 정책 확정으로 계약은 `owner-approved-2026-12-27`·기본 on이고 수리도 기본 on이다(각각 되돌림 `RESTRICTED_EVIDENCE_CONTRACT=0`·`MODEL_COMPONENT_REPAIR=0`). 데모 기본 경로는 "검토된 5유형만 인용 기반 답변+티켓, 나머지는 결정론 HOLD+사람 승인"이다.
+P12~P16이 완결됐다. 계약(`owner-approved`·기본 on)·수리(기본 on)가 활성이고 남은 결정 3건은 [P16 원장 기록](INTERVIEW_LEDGER.md)대로 종결됐다. 새 작업은 아래 재검토 조건이 성립할 때만 별도 OpenSpec으로 시작한다.
 
-1. **D1 공개 실행 서버**: [D1 준비 계약](D1_PUBLIC_READINESS.md)의 미충족 조건(접속 주체·호스팅·운영 복구·모델 품질 관문)을 충족할지 결정한다. 현재는 실제 공개 배포 보류.
-2. **독립 인간 gold 검토**: 합성 평가 정답의 외부 검증 도입 여부. 현재 모든 수치는 "자체 작성 합성 평가"다.
-3. **모델 능력 경계**: 수리 후에도 남는 `repair_invalid`(P14 3/5·P14.1 3/4)는 모델의 컴포넌트 계약 준수 능력 한계다. 모델 교체·프롬프트 재설계 등 구현 경계 변경은 별도 결정 후 새 라인으로만 진행한다.
+1. **D1 공개 배포**: 사용자가 실제 공개 실행을 다시 원할 때 — [D1 준비 계약](D1_PUBLIC_READINESS.md)의 관문 충족·검증이 선행.
+2. **독립 gold 검토**: 검토자를 확보했을 때 — [검토 프로토콜](INDEPENDENT_REVIEW_PROTOCOL.md)에 따라 수행하고 결과를 병기.
+3. **모델 능력 경계**: 모델 교체·프롬프트 재설계를 허용하기로 결정했을 때 — 구현 경계 변경 + 새 잠긴 자료·사전 등록 관문 전제. [통합 한계](KNOWN_LIMITS.md) 참조.
 
-`datasets_p121`·`datasets_p140`·`datasets_p141` 자료는 모두 소비됐다. 계약 바인딩·정책 변경 평가에는 새 잠긴 자료·별도 OpenSpec·결과 전 사전 등록이 필요하다.
+`datasets_p121`·`datasets_p140`·`datasets_p141` 자료는 소비됐다. 계약 바인딩·정책·모델 변경 평가에는 새 잠긴 자료·별도 OpenSpec·결과 전 사전 등록이 필요하다.
 
 ## 4. 읽기·재현 순서
 

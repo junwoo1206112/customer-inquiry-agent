@@ -20,6 +20,8 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "evidence/p140-repair-evaluation.md",
         "evidence/p141-combined-evaluation.md",
         "P14.2부터 기본값이 on",
+        "docs/INDEPENDENT_REVIEW_PROTOCOL.md",
+        "docs/KNOWN_LIMITS.md",
     ),
     ".env.example": (
         "RESTRICTED_EVIDENCE_CONTRACT=1",
@@ -27,18 +29,26 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "EVIDENCE_CONTRACT_PATH=fixtures/evidence_contract.json",
     ),
     "docs/PROJECT_STATE.md": (
-        "P12·P13·P14·P15 라인 완결 (계약·수리 기본 on)",
-        "남은 사람 결정 세 가지",
+        "P12~P16 완결 · 프로젝트 종결",
+        "재검토 조건만 존재",
         "../evidence/p121-holdout-evaluation.md",
     ),
     "docs/NEXT_PHASES.md": (
         "P12.1 · 구현·평가 완료, 기계 관문 통과",
         "P13 · 구현·기록 완료",
         "P15 · 구현·기록 완료",
+        "P16 · 구현·기록 완료, 프로젝트 종결",
     ),
     "docs/HANDOFF.md": (
         "P12.1 결과·판정 (2026-12-27)",
         "52105532077",
+        "P16 최종 결정 기록 (2026-12-28)",
+    ),
+    "docs/INDEPENDENT_REVIEW_PROTOCOL.md": (
+        "준비 완료(2026-12-28), 독립 검토 수행 이력 없음",
+    ),
+    "docs/KNOWN_LIMITS.md": (
+        "모델 능력 경계 (수용됨, P16 결정)",
     ),
     "fixtures/evidence_contract.json": (
         "owner-approved-2026-12-27",

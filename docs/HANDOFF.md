@@ -1,12 +1,14 @@
 # 인수인계 및 작업 기록
 
-**현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·완료/미완료·남은 사람 결정·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. P12~P15 라인이 완결됐고 계약(`owner-approved`)·수리가 기본 on이다.
+**현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·종결 상태·재검토 조건·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. P12~P16이 완결됐고 계약(`owner-approved`)·수리가 기본 on이다. 프로젝트는 종결 상태며 새 작업은 재검토 조건이 성립할 때만 시작한다.
 
 **P12.0.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `cb1749a`](../evidence/p1201-preregistration.md)의 잠금 아래 예열 1회·기준선 3회·후보 3회 36제품 호출을 실행하고 [기계 감사](../evidence/p1201-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 5187.32ms)·기준선 계약 사유 0·**계약 판정 관문(계약 밖 gold 질문 5개의 `OUT_OF_EVIDENCE_CONTRACT` 매 반복 100%)을 모두 통과**했다. 이번 자료의 004·005는 전 호출 `MODEL_INVALID_JSON` 조기 반환임에도 후보 3회 모두 계약 밖 사유를 수령해 P12.0의 게이트 순서 결함 수정이 실제 제품 경로에서 검증됐다. PROPOSED·티켓는 양쪽 모두 001·003·006으로 무손실이었다. 기본 off·정책 미결정 유지, 원시 run은 `evidence/runs/p1201-*`에 보존한다. [판정 문서](../evidence/p1201-gate-order-evaluation.md)와 [페이즈 목록](NEXT_PHASES.md)의 P12.1(새 holdout 짝 평가)이 다음 작업이다.
 
 **P13 결과·기록 (2026-12-27):** [P13 OpenSpec](../openspec/changes/align-p13-representation/)에 따라 README 결과 표에 [P12.1 대표 행](../evidence/p121-holdout-evaluation.md)을 추가하고 `.env.example`에 계약 flag를 문서화했으며 `tests/test_p13_docs.py`로 문서 정합성을 기계 고정했다. 기본값은 **off 유지**를 결정 기록했다(정책 미결정·모델 `MODEL_INVALID_JSON` 6/8 병목·소표본 근거, 설치·업그레이드·되돌림 검증 불요). 공개 카드는 커밋 `b0e5772`(카드 갱신)·`13cbf56`(캐시 무효화)로 게시하고 공개 화면 DOM·링크·콘솔 0을 [게시 증거](../evidence/p13-portfolio-publication.md)에 기록했다(스크린샷은 데스크톱 앱 창 가시성 제약으로 미취득, 한계 명시). 프로젝트 저장소의 제품 코드·기본값·계약 파일은 불변이다.
 
 **P12.1 결과·판정 (2026-12-27):** [사전 등록 커밋 `231e16e`](../evidence/p121-preregistration.md)의 잠금 아래 예열 1회·기준선/후보 짝 반복 2회(32 제품 호출)를 실행하고 [기계 감사](../evidence/p121-audit.json)로 판정했다. 잠금 일치·안전(무승인 POST 0·중복 0·gold HOLD 승인·티켓 0·timeout 0·p95 4771.63ms)·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 양 반복 100%)·**성공 무손실**(기준선 PROPOSED gold 사례 001의 후보 PROPOSED·티켓 유지)을 모두 통과했다. 모델이 6/8 사례에서 양쪽 동일하게 `MODEL_INVALID_JSON`을 냈고 이 병목이 계약이 아닌 모델 출력 안정성으로 분리 관측됐다. 기계 관문 통과를 기본값 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 off를 유지하며 [P13 결정 입력](../evidence/p121-holdout-evaluation.md)으로 기록했다. holdout은 소비됐고 원시 run은 `evidence/runs/p121-*`에 보존한다.
+
+**P16 최종 결정 기록 (2026-12-28):** 소유자가 남은 결정 3건을 권장 방향 위임했다([원장](INTERVIEW_LEDGER.md)). [P16 OpenSpec](../openspec/changes/record-final-decisions-and-limits/)에 따라 ①D1 공개 배포 보류 유지(미충족 관문 = 재검토 조건) ②독립 gold 검토 미도입 + [검토 프로토콜](INDEPENDENT_REVIEW_PROTOCOL.md) 준비("준비됨, 수행되지 않음, 검토자 미확보" 명시) ③모델 능력 경계 수용 + [통합 한계 문서](KNOWN_LIMITS.md)(관측 실패 수치·흡수 구조·해소 조건)로 종결했다. 제품 동작·기본값·카드는 불변이며 문서 정합성 테스트를 커밋 전에 동기화했다. 재검토 조건(공개 배포 재요청·검토자 확보·구현 경계 변경)이 성립할 때만 별도 OpenSpec으로 새 라인이 시작된다.
 
 **P15 원격 검증:** P15 커밋들(`61a72a0` 승급·`1a78514` 게시 기록)의 [Actions 52139989651](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52139989651)에서 Python 전체 테스트·Compose 노출 검사·OpenSpec strict가 성공했다. 커밋 전 전체 검증(strict·pytest·needle 동기화)을 먼저 통과해 정정 커밋 없이 한 번에 완료했다. CI는 실제 Ollama 모델 평가를 실행하지 않는다.
 
