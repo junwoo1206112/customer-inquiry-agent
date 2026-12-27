@@ -416,6 +416,8 @@ P11.5 manifest SHA 이식성 교정: 결과 커밋 `f19eb6d` 푸시 뒤, 사전 
 
 P11.5 첫 원격 CI: 결과 커밋 `f19eb6d`의 [Actions 52012517700](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52012517700)은 Python 테스트에서 `P11.5 manifest lock changed`로 실패했다. 이는 위 CRLF/LF 바이트 차이이며 OpenSpec·Compose 단계는 선행 실패로 실행되지 않았다. 이식성 보정 후 새 커밋의 전체 CI를 재확인한다.
 
+P11.5 두 번째 원격 CI: 이식성 보정 커밋 `1109ac7`의 [Actions 52012721043](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/52012721043)은 Python 전체 테스트와 Compose 노출 검사는 성공했으나 저장소 전체 OpenSpec 구조 검사에서 새 변경의 `.openspec.yaml` 누락으로 실패했다. 개별 CLI strict 검사는 이 구조 파일 부재를 잡지 않았다. 기존 변경과 같은 `schema: spec-driven` 메타파일을 추가하고 전체 구조·CLI strict를 재검증한다. 원시 모델 run·수치 관문에는 영향이 없다.
+
 P11 착수 결정: P10.2의 전체 단일 원인 조건은 여전히 충족되지 않았다. 사용자 요청과 A/B/C AI 검토를 반영해 `SUPPORTED` 하위 제안에서 action만 null인 경우로 [새 계약](../openspec/changes/repair-supported-component-action/design.md)을 좁혔다. 원래 기능 계약·설계·후속 tasks를 코드보다 먼저 갱신했다. 영향 범위는 질문별 Ollama 어댑터, provenance/진단, 합성 개발 평가다. 상태 오판·범주·인용·초안은 해결됐다고 보지 않으며 기본 off/P12 새 holdout 조건을 유지한다.
 
 P11 실제 판정: [사전 등록](../evidence/p11-preregistration.md) 커밋 `1c31aed`의 코드·모델·자료를 고정하고 6건×3쌍을 실행했다. [원시 감사](../evidence/p11-local-action-evaluation.md) 결과 단독 적격 action 누락 0, 티켓 3/12→3/12, 정답 HOLD 사유 0/6, 무승인 POST·중복·timeout 0으로 개발 관문 실패다. 재시도 채택 0이라 실제 복구 효능은 판정 불가이며 후보는 기본 off다. P12를 시작하지 말고 별도 새 개발 자료에서 지원 상태 오판·실제 미지원 category 충돌을 분리한다. 원시 실행 재검산 명령은 감사 문서에 있다. 초기 P11 커밋의 원격 OpenSpec strict는 요구사항 길이 경고로 실패해 문구를 분리했고 [Actions 51096377618](https://github.com/junwoo1206112/customer-inquiry-agent/actions/runs/51096377618)에서 Python·Compose·strict가 모두 통과했다.
