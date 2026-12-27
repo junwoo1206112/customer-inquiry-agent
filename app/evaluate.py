@@ -2064,6 +2064,8 @@ def run_local_model_evaluation(
             "+supported-status-v1" if settings.model_per_question and settings.model_supported_status_guidance else ""
         ) + (
             "+unsupported-category-hold-v1" if settings.model_per_question and settings.model_unsupported_category_hold else ""
+        ) + (
+            "+component-repair-v1" if settings.model_component_repair else ""
         ),
         "prompt_content_sha256": prompt_content_sha256(
             settings.model_action_retry or settings.model_per_question_action_retry,

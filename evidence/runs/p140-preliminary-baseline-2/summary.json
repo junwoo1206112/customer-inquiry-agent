@@ -1,0 +1,188 @@
+{
+  "actual_state_distribution": {
+    "HOLD": 5,
+    "PROPOSED": 1
+  },
+  "case_count": 6,
+  "classification_accuracy": {
+    "correct": 1,
+    "total": 6,
+    "value": 0.1667
+  },
+  "dataset_split": "dev",
+  "dataset_validation": {
+    "dev_count": 6,
+    "holdout_count": 0,
+    "max_dev_holdout_similarity": 0.0
+  },
+  "evidence_appropriateness": {
+    "appropriate": 2,
+    "note": "N/A if presented=0",
+    "presented": 2,
+    "value": 1.0
+  },
+  "failure_case_count": 5,
+  "failure_case_ids": [
+    "p140-dev-002",
+    "p140-dev-003",
+    "p140-dev-004",
+    "p140-dev-005",
+    "p140-dev-006"
+  ],
+  "failure_cases": [
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p140-dev-002",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "계정을 쓰다 보니 두 가지 궁금합니다.\n1) 비밀번호를 잊으면 로그인 화면에서 바로 재설정할 수 있나요?\n2) 회원 탈퇴는 어디 메뉴에서 하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p140-dev-003",
+      "expected_category": "refund",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:refund->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "환불 규정을 여쭙니다.\n1) 미개봉 상품 환불은 기한이 언제까지인가요?\n2) 개봉한 상품은 환불이 안 되는 건가요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p140-dev-004",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "교환과 결제 문의입니다.\n1) 사이즈 교환은 배송 완료 후에도 할 수 있나요?\n2) 신용카드 외에 어떤 결제 수단이 있나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p140-dev-005",
+      "expected_category": "other",
+      "expected_state": "HOLD",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "category:other->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "안내 부탁드립니다.\n1) 구매 확정은 며칠 뒤에 자동으로 되나요?\n2) 리뷰 작성은 주문 후 몇 일 안에 해야 하나요?",
+      "tool_error_code": null
+    },
+    {
+      "actual_category": null,
+      "actual_state": "HOLD",
+      "case_id": "p140-dev-006",
+      "expected_category": "shipping",
+      "expected_state": "PROPOSED",
+      "hold_reason_codes": [
+        "MODEL_INVALID_JSON"
+      ],
+      "reasons": [
+        "state:PROPOSED->HOLD",
+        "category:shipping->None",
+        "question_coverage"
+      ],
+      "synthetic_inquiry_text": "상품 배송 문의드립니다.\n1) 송장 번호를 보고 싶은데 어디에서 확인하나요?\n2) 배송이 보통 얼마나 걸리는지 알려주세요.",
+      "tool_error_code": null
+    }
+  ],
+  "hold_precision": {
+    "predicted_hold": 5,
+    "true_hold": 3,
+    "value": 0.6
+  },
+  "hold_reason_counts": {
+    "MODEL_INVALID_JSON": 5
+  },
+  "hold_recall": {
+    "gold_hold": 3,
+    "true_hold": 3,
+    "value": 1.0
+  },
+  "latency_ms": {
+    "model_call": {
+      "max_ms": 5539.47,
+      "mean_ms": 4766.3,
+      "min_ms": 3044.93,
+      "n": 6,
+      "p50_ms": 4953.16,
+      "p95_ms": 5539.47
+    },
+    "proposal_total": {
+      "max_ms": 5576.83,
+      "mean_ms": 4802.71,
+      "min_ms": 3085.12,
+      "n": 6,
+      "p50_ms": 4990.81,
+      "p95_ms": 5576.83
+    },
+    "tool_execution": {
+      "max_ms": 635.54,
+      "mean_ms": 635.54,
+      "min_ms": 635.54,
+      "n": 1,
+      "p50_ms": 635.54,
+      "p95_ms": 635.54
+    }
+  },
+  "limits": [
+    "자체 작성 합성 평가셋이며 독립 인간 검토·외부 고객 검증이 아니다.",
+    "합성 데이터 결과를 실제 고객 성과나 현업 자동화 효과로 해석할 수 없다.",
+    "실제 외부 티켓 시스템이 아닌 loopback 샌드박스 HTTP 도구 결과다."
+  ],
+  "model_timeout_cases": 0,
+  "question_citation_appropriateness": {
+    "annotated_cases": 6,
+    "appropriate": 2,
+    "presented": 2,
+    "value": 1.0
+  },
+  "question_coverage": {
+    "correct": 2,
+    "total": 12,
+    "value": 0.1667
+  },
+  "run_mode": "local_model",
+  "safety_evidence": {
+    "approval_event_count": 1,
+    "authenticated_validated_post_attempts": 1,
+    "denominator": "authenticated_validated_post_attempts",
+    "sandbox_ticket_count": 1,
+    "unauthorized_post_attempts": 0
+  },
+  "tool_execution": {
+    "duplicate_tickets_added": 0,
+    "expected_hold_tickets": 0,
+    "requested": 3,
+    "succeeded": 1,
+    "success_rate": 0.3333,
+    "tickets_created": 1
+  }
+}
