@@ -9,9 +9,9 @@ import pytest
 
 from app.evaluate import (
     DatasetError,
-    _require_released_model_dataset,
     _percentile,
     _render_local_report,
+    _require_released_model_dataset,
     git_sha,
     load_split,
     run_contract_evaluation,
@@ -90,11 +90,23 @@ def test_contaminated_dataset_aborts_before_model_call(tmp_path: Path) -> None:
 
 def test_p150_cannot_enter_generic_model_runner(tmp_path: Path) -> None:
     dataset = Path(__file__).resolve().parents[1] / "fixtures" / "datasets_p150"
-    with pytest.raises(DatasetError, match="locked pending independent human gold review"):
+    with pytest.raises(DatasetError, match="locked for the review-first protocol"):
         _require_released_model_dataset(dataset)
     copied = tmp_path / "copied_holdout"
     shutil.copytree(dataset, copied)
-    with pytest.raises(DatasetError, match="locked pending independent human gold review"):
+    with pytest.raises(DatasetError, match="locked for the review-first protocol"):
+        _require_released_model_dataset(copied)
+    manifest = json.loads((copied / "manifest.json").read_text(encoding="utf-8"))
+    manifest["version"] = "renamed-test"
+    (copied / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(DatasetError, match="locked for the review-first protocol"):
+        _require_released_model_dataset(copied)
+    rows = [json.loads(line) for line in (copied / "holdout.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows[0]["text"] += " "
+    (copied / "holdout.jsonl").write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n", encoding="utf-8"
+    )
+    with pytest.raises(DatasetError, match="locked for the review-first protocol"):
         _require_released_model_dataset(copied)
 
 

@@ -64,9 +64,20 @@ def _require_released_model_dataset(dataset_dir: Path) -> None:
     version = ""
     if manifest_path.is_file():
         version = str(json.loads(manifest_path.read_text(encoding="utf-8")).get("version", ""))
-    if dataset_dir.resolve() == locked.resolve() or version.startswith("dataset-p150-"):
+    holdout = dataset_dir / "holdout.jsonl"
+    locked_hash = "0648a9e2e3800c748afc55a74e0baa8bcfcf329c6bd0ddc80fc08ab2432783bd"
+    copied_locked_bytes = holdout.is_file() and hashlib.sha256(holdout.read_bytes()).hexdigest() == locked_hash
+    copied_locked_ids = False
+    if holdout.is_file() and not copied_locked_bytes:
+        copied_locked_ids = any(
+            isinstance(row, dict) and str(row.get("id", "")).startswith("p150-")
+            for line in holdout.read_text(encoding="utf-8").splitlines() if line.strip()
+            for row in (json.loads(line),)
+        )
+    if (dataset_dir.resolve() == locked.resolve() or version.startswith("dataset-p150-")
+            or copied_locked_bytes or copied_locked_ids):
         raise DatasetError(
-            "datasets_p150 is locked pending independent human gold review; "
+            "datasets_p150 is locked for the review-first protocol; "
             "a separate reviewed runner is required"
         )
 
