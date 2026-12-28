@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**포트폴리오 자체 평가 결정 (2026-12-28):** [범위 결정](../evidence/portfolio-self-evaluation-decision-20261228.md)과 [OpenSpec](../openspec/changes/portfolio-self-evaluation-scope/)에 따라 독립 인간 검토는 포트폴리오 제출 필수 단계가 아니다. P150은 검토 우선 미소비로 남기며, 현재 공개 성능은 P14.1의 자체 합성 자료에만 귀속된다. 범용 평가 경로의 복사본 잠금 회귀를 보강했다.
+
 **마감 재점검 (2026-12-28):** [최신 점검](../evidence/final-readiness-recheck-20261228.md)에서 P17 실행 기본값·전체 회귀·OpenSpec strict·원격 CI를 확인했다. 공개 시연 페이지에 남았던 “최신 P7” 표기를 사이트 커밋 `d73627b`에서 과거 P7·이후 P14.1 구분으로 고치고, 공개 HTML·JS·영상 링크를 재조회했다. README·PROJECT_STATE·NEXT_PHASES의 낡은 현재 상태 표현도 정정했다. **로컬 합성 데모와 정적 포트폴리오의 마감은 가능**하며, 공개 실행 서버·실고객 품질·독립 인간 gold 검토는 범위 밖 또는 미수행 상태다.
 
 **현재 인수 시작점:** [PROJECT_STATE](PROJECT_STATE.md)에 동작 범위·종결 상태·재검토 조건·재현 명령·진실 원천을 한 화면으로 모았다. 이 문서의 아래 날짜별 기록은 당시 의사결정의 역사다. 과거 문단의 “다음 단계”가 충돌하면 [최신 NEXT_PHASES](NEXT_PHASES.md)와 후속 OpenSpec tasks를 따른다. P12~P16이 완결됐고 계약(`owner-approved`)·수리가 기본 on이다. 프로젝트는 종결 상태며 새 작업은 재검토 조건이 성립할 때만 시작한다.
