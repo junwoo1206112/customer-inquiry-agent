@@ -140,6 +140,7 @@ python scripts\run_local.py --provider fixture
 | P6 실제 모델 새 holdout(짝 1회씩) | 기대 티켓 3/16→4/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 3건, 후보 p95 120.25초; 승급 실패·기본 off | [P6 결과](evidence/p6-structured-output-evaluation.md) |
 | P7 실제 모델 새 holdout(최종 짝 1회씩) | 기대 티켓 1/16→1/16, 정답 HOLD 양쪽 4/4, 무승인 POST 0, 타임아웃 각 5건, p95 120.39초→25.41초; 제한된 품질 근거로 기본 off | [P7 결과](evidence/p7-model-wait-evaluation.md) |
 | P12.1 제한 근거 계약 holdout(짝 반복 2회) | 계약 밖 gold 질문 7/7 `OUT_OF_EVIDENCE_CONTRACT`(양 반복 100%), 성공 무손실(기준선 PROPOSED gold 후보 유지), PROPOSED·티켓 양쪽 1/8·1, 모델 `MODEL_INVALID_JSON` 6/8(양쪽 동일·계약 무관 병목), 무승인 POST 0·중복 0·timeout 0, p95 ≤4771.63ms; 기계 관문 통과·**기본 off 유지**(정책 미결정·모델 병목·소표본) | [P12.1 결과](evidence/p121-holdout-evaluation.md) |
+| P14.1 수리+계약 결합 holdout(짝 반복 2회·현재 기본값 구성) | 완결 3층: JSON 유효 **5/8**·질문 응답 **10/16**·항목 완결(PROPOSED) **3/8** (기준선 무효 JSON 4/8→후보 3/8, 항목 1건 차이). 안전: gold HOLD 4항목 티켓·승인 **0**, 계약 밖 gold 질문 사유 **7/7**, 무승인 POST 0·중복 0·timeout 0, p95 ≤8854.91ms. 결합 판정 7/8. 전 관문 통과·수리 기본 on 승급. **gold는 AI 작성 합성·독립 인간 검토 대기** | [완결·안전 병기 표](evidence/p150-completion-safety-view.md)·[P14.1 판정](evidence/p141-combined-evaluation.md)·[검토 패킷](evidence/independent-review-packet-20261228.md) |
 
 ### 실제 모델 지연과 한계 (숨기지 않는 실패)
 
