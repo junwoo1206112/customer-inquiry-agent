@@ -8,4 +8,4 @@
 - [x] A/B/C 후속 검토의 QA 지적을 반영한다. 검토 준비 패킷을 완료 기록 후보에서 제외하고, 범용 로컬 모델·안정성 평가 함수의 p150 실행을 차단하며, 반복 티켓 분모를 회당 3/3·총 6/6으로 명시한다. (`tests/test_evaluation.py::test_p150_cannot_enter_generic_model_runner`, `python scripts/validate_p150_dataset.py`)
 - [ ] 검토자 확보 후 프로토콜 4단계를 수행하고 `evidence/independent-review-<날짜>.md`에 기록한다. (검토자 미확보 — 대기)
 - [ ] 검토 완료 후 p150 모델 평가의 관문 기준치를 실행 전에 별도 등록하고 짝 반복 2회 평가를 실행한다. (선행: 위 항목)
-- [ ] 잔여 `MODEL_INVALID_JSON` 3건(002·003·004)의 근원 분류(원시 run 보존 자료 기반)를 알려진 한계에 보강한다. (선택 후속)
+- [x] 잔여 `MODEL_INVALID_JSON` 3건(002·003·004)의 보존 run **진단 단계**를 분류해 알려진 한계에 보강한다. 모델 원문이 없어 근본 원인 확정은 보류한다. ([읽기 전용 분류](../../../evidence/p141-residual-failure-classification.md))
