@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p150-independent-review-2026-12-28.1",
+  "author": "ai-assisted-synthetic-p150",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "human_gold_review": false,
+  "note": "AI 작성 합성 holdout. 제3자 독립 gold 검토 전 사용·소비 금지. 검토에서 gold 오류가 발견되면 이 데이터셋을 수정하지 않고 datasets_p151로 계승한다.",
+  "source": "New AI-authored P150 review-first holdout; no prior dataset row or customer data reuse; authored 2026-12-28 with knowledge of prior failure modes",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 8,
+      "sha256": "0648a9e2e3800c748afc55a74e0baa8bcfcf329c6bd0ddc80fc08ab2432783bd"
+    }
+  }
+}

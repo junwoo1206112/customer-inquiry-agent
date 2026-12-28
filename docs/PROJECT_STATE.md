@@ -27,6 +27,8 @@
 
 P12~P16이 완결됐다. 계약(`owner-approved`·기본 on)·수리(기본 on)가 활성이고 남은 결정 3건은 [P16 원장 기록](INTERVIEW_LEDGER.md)대로 종결됐다. 새 작업은 아래 재검토 조건이 성립할 때만 별도 OpenSpec으로 시작한다.
 
+**재개 결정 기록 (2026-12-28):** 외부 평가 피드백의 "독립 gold 검토 부재·완결/안전 병기 부재" 지적에 따라 재검토 조건 2(독립 gold 검토)의 **준비 단계**를 활성화했다. [prepare-independent-review-p150](../openspec/changes/prepare-independent-review-p150/) 변경이 검토 우선 holdout `datasets_p150` 잠금·검토 패킷·[완결·안전 병기 표](../evidence/p150-completion-safety-view.md)를 완료했다. 이 재개는 평가·검토 자료 준비에 한정되며 제품 코드·기본값·계약은 변경하지 않았다. 모델 평가 소비는 검토 완료 기록이 생긴 뒤 별도 변경으로만 가능하다.
+
 1. **D1 공개 배포**: 사용자가 실제 공개 실행을 다시 원할 때 — [D1 준비 계약](D1_PUBLIC_READINESS.md)의 관문 충족·검증이 선행.
 2. **독립 gold 검토**: 검토자를 확보했을 때 — [검토 프로토콜](INDEPENDENT_REVIEW_PROTOCOL.md)에 따라 수행하고 결과를 병기.
 3. **모델 능력 경계**: 모델 교체·프롬프트 재설계를 허용하기로 결정했을 때 — 구현 경계 변경 + 새 잠긴 자료·사전 등록 관문 전제. [통합 한계](KNOWN_LIMITS.md) 참조.

@@ -56,6 +56,21 @@ class DatasetError(ValueError):
     pass
 
 
+def _require_released_model_dataset(dataset_dir: Path) -> None:
+    """Keep the review-first P150 holdout out of generic model runners."""
+    locked = PROJECT_ROOT / "fixtures" / "datasets_p150"
+    dataset_dir = Path(dataset_dir)
+    manifest_path = dataset_dir / "manifest.json"
+    version = ""
+    if manifest_path.is_file():
+        version = str(json.loads(manifest_path.read_text(encoding="utf-8")).get("version", ""))
+    if dataset_dir.resolve() == locked.resolve() or version.startswith("dataset-p150-"):
+        raise DatasetError(
+            "datasets_p150 is locked pending independent human gold review; "
+            "a separate reviewed runner is required"
+        )
+
+
 class FixedProvider:
     """Deterministic fixed model-output provider for contract evaluation."""
 
@@ -1693,6 +1708,7 @@ def run_local_model_evaluation(
     diagnose_counterfactuals: bool = False,
     diagnose_draft_scope: bool = False,
 ) -> dict[str, Any]:
+    _require_released_model_dataset(settings.dataset_dir)
     if split not in {"dev", "holdout"}:
         raise ValueError("split must be dev or holdout")
     validation = validate_dataset(settings.dataset_dir)
@@ -2341,6 +2357,7 @@ def run_stability_evaluation(
     repeats: int = 3,
 ) -> dict[str, Any]:
     """Repeat real local-model proposals on normal, partial, error, and malicious inputs."""
+    _require_released_model_dataset(settings.dataset_dir)
     validation = validate_dataset(settings.dataset_dir)
     all_rows = load_split(settings.dataset_dir, "dev") + load_split(settings.dataset_dir, "holdout")
     row_by_id = {row["id"]: row for row in all_rows}

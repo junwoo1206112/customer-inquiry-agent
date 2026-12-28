@@ -9,6 +9,7 @@ import pytest
 
 from app.evaluate import (
     DatasetError,
+    _require_released_model_dataset,
     _percentile,
     _render_local_report,
     git_sha,
@@ -85,6 +86,16 @@ def test_contaminated_dataset_aborts_before_model_call(tmp_path: Path) -> None:
             sandbox_url="http://127.0.0.1:1",
             sandbox_token=SANDBOX_TOKEN,
         )
+
+
+def test_p150_cannot_enter_generic_model_runner(tmp_path: Path) -> None:
+    dataset = Path(__file__).resolve().parents[1] / "fixtures" / "datasets_p150"
+    with pytest.raises(DatasetError, match="locked pending independent human gold review"):
+        _require_released_model_dataset(dataset)
+    copied = tmp_path / "copied_holdout"
+    shutil.copytree(dataset, copied)
+    with pytest.raises(DatasetError, match="locked pending independent human gold review"):
+        _require_released_model_dataset(copied)
 
 
 def test_percentile_helper() -> None:

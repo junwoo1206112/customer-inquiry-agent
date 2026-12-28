@@ -489,3 +489,6 @@ P11 실제 판정: [사전 등록](../evidence/p11-preregistration.md) 커밋 `1
 - https://github.com/Q00/ouroboros — 인터뷰·수용 기준·검증 흐름 (이번 세션은 MCP 미연결로 Path B 방식 적용)
 - https://github.com/Fission-AI/OpenSpec — proposal/specs/design/tasks 구조 (CLI 2.4.1 strict 검증)
 - 로컬 검증 CLI는 임시 portable Node + `@fission-ai/openspec@latest`로 실행했다. 다른 작업자는 Node 환경에서 `npx @fission-ai/openspec validate build-customer-inquiry-agent --strict` 또는 `python scripts/validate_openspec.py`를 사용할 수 있다.
+## 2026-12-28 P14.1 잔여 오류 읽기 전용 분류
+
+후속 작업의 이유는 P14.1 후보 `MODEL_INVALID_JSON` 3/8을 JSON 파서 실패 한 종류로 오독할 위험이다. [별도 OpenSpec](../openspec/changes/classify-p141-residual-failures/)과 [분류 증거](../evidence/p141-residual-failure-classification.md)에서 네 보존 run의 002·003·004 진단을 짝 대조했다. 002·003은 `action_contract`(둘째 명령 부재), 004는 `category_mismatch`이며, 003·004에는 gold 대비 지원 오판도 함께 있다. 두 반복은 동일 seed 사례 반복이다. 원시 모델 응답이 없으므로 내부 원인 확정이나 수정 성과로 사용하지 않는다. 제품·평가셋·기본값·P14.1 수치와 p150 미소비 상태는 그대로다. `python scripts/validate_openspec.py` 구조 검사와 `python scripts/audit_p141_runs.py ...` 재감사 및 `tests/test_p141_audit.py` 7개 통과를 확인했다. 공식 OpenSpec CLI strict는 이 환경 PATH에서 사용하지 못했다.
