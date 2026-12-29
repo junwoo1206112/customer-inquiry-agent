@@ -1,5 +1,7 @@
 # 인수인계 및 작업 기록
 
+**P19 과잉 HOLD 분리 진단 (2026-12-30):** [읽기 전용 진단](../evidence/p19-overhold-followup-20261230.md)과 [OpenSpec](../openspec/changes/p19-overhold-followup-20261230/)에서 동일 8건의 두 반복 중 002·003을 별도 실패 경계로 확인했다. 002는 유효 JSON의 계약 지원 상태 불일치, 003은 범주 불일치 후 수리 실패다. 모델 재호출·제품 코드·기본값 변경은 없으며 새 후보는 별도 잠긴 자료와 안전 관문을 먼저 요구한다.
+
 **포트폴리오 자체 평가 결정 (2026-12-28):** [범위 결정](../evidence/portfolio-self-evaluation-decision-20261228.md)과 [OpenSpec](../openspec/changes/portfolio-self-evaluation-scope/)에 따라 독립 인간 검토는 포트폴리오 제출 필수 단계가 아니다. P150은 검토 우선 미소비로 남기며, 현재 공개 성능은 P14.1의 자체 합성 자료에만 귀속된다. 범용 평가 경로의 복사본 잠금 회귀를 보강했다.
 
 **마감 재점검 (2026-12-28):** [최신 점검](../evidence/final-readiness-recheck-20261228.md)에서 P17 실행 기본값·전체 회귀·OpenSpec strict·원격 CI를 확인했다. 공개 시연 페이지에 남았던 “최신 P7” 표기를 사이트 커밋 `d73627b`에서 과거 P7·이후 P14.1 구분으로 고치고, 공개 HTML·JS·영상 링크를 재조회했다. README·PROJECT_STATE·NEXT_PHASES의 낡은 현재 상태 표현도 정정했다. **로컬 합성 데모와 정적 포트폴리오의 마감은 가능**하며, 공개 실행 서버·실고객 품질·독립 인간 gold 검토는 범위 밖 또는 미수행 상태다.
