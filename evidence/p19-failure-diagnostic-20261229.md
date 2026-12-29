@@ -2,6 +2,8 @@
 
 2026-12-29 실행. [결과 전 사전등록](p19-preregistration-20261229.md) → [데이터 잠금](../fixtures/datasets_p19/manifest.json) (`ea065dfd…`) → [호출 전 환경 잠금](p19-run-lock.json) → 동일 설정 [1회](runs/p19-default-1/)·[2회](runs/p19-default-2/) → [사후 재감사](p19-audit.json) 순서다. 감사 스크립트 `scripts/audit_p19_runs.py`는 **원시 run 이후 작성**했으며 사전등록 지표·중단 조건의 재계산용이다. 사후에 성능 기준을 바꾸지 않았다. 두 반복은 **같은 8건의 재현 확인**이고 독립 16건이 아니다. p150은 소비하지 않았고 기존 잠금 SHA `0648a9e2…`가 유지된다.
 
+환경 잠금 JSON의 `git_sha`는 자료·코드 커밋 `2bb2b1c`, 실제 run manifest의 `git_sha`는 잠금 JSON을 추가한 다음 커밋 `6bd9706`이다. 잠금 JSON은 코드 해시 대상인 폴더 밖 `evidence/`에 있으므로 두 run의 `code_sha`는 잠금 값과 동일하다.
+
 | 고정 지표 | 1회 | 2회 | 해석 |
 | --- | ---: | ---: | --- |
 | 항목 완결/전체 | 2/8 | 2/8 | 001·004만 제안·승인 후 티켓 생성까지 완결 |
