@@ -26,6 +26,6 @@
 
 - [x] 실패 원인 단계, 자료 독립성 한계, 관문을 실행 전에 문서화.
 - [x] 별도 합성 8건·gold·중복 검사·데이터 SHA를 모델 호출 전에 고정. `fixtures/datasets_p19/`와 `scripts/validate_p19_dataset.py` 참조.
-- [ ] 실행 환경 manifest 잠금.
-- [ ] 실제 모델 run 2회, 감사·실패 전건 보존.
-- [ ] 결과의 분모·안전·완결·한계 공개. 현재 제품 기본값은 그대로.
+- [x] [실행 환경 manifest](p19-run-lock.json) 잠금.
+- [x] [실제 모델 run 2회와 감사](p19-failure-diagnostic-20261229.md)·실패 전건 보존.
+- [x] 결과의 분모·안전·완결·한계 기록. 현재 제품 기본값은 그대로.

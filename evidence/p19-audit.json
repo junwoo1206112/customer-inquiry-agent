@@ -1,0 +1,171 @@
+{
+  "scope": "P19 self-authored synthetic diagnostic; repeated same 8 cases, not 16 independent samples",
+  "pre_run_lock_sha256": "98fa2a879a8ec496e26b34e042189e08a62f7a65da1d8267f5eced20bd17776c",
+  "run_git_sha": "6bd970654cd7a0eb9828bd795df495470c989099",
+  "runs": [
+    {
+      "run": "p19-default-1",
+      "manifest_sha256": "9d36d45a9dbe9840bb6108083035af379ea3fe04e2e657e057c2644618d2fa2d",
+      "cases_sha256": "3b8cb48d9267103732e9fc4e96bc77bfb0933c393221a3f4cfb81d183250dba3",
+      "completed_all": "2/8",
+      "completed_gold_proposed": "2/4",
+      "completed_ids": [
+        "p19-hold-001",
+        "p19-hold-004"
+      ],
+      "gold_hold_without_ticket": "4/4",
+      "unauthorized_post_attempts": 0,
+      "p95_ms": 17230.06,
+      "timeout_cases": 0,
+      "stages": {
+        "complete": 3,
+        "category_mismatch": 2,
+        "action_contract": 3
+      },
+      "failures": [
+        {
+          "id": "p19-hold-002",
+          "gold": "PROPOSED",
+          "actual": "HOLD",
+          "stage": "complete",
+          "hold_reasons": [
+            "MODEL_STATUS_CONTRACT_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ]
+        },
+        {
+          "id": "p19-hold-003",
+          "gold": "PROPOSED",
+          "actual": "HOLD",
+          "stage": "category_mismatch",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON"
+          ]
+        },
+        {
+          "id": "p19-hold-005",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-006",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-007",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-008",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "category_mismatch",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "p19-default-2",
+      "manifest_sha256": "c37c4c232b1abd042a76e777a46bdc3aefc0b844157d7d7a96c0142c251ccbad",
+      "cases_sha256": "31930e86d50e86b67a9eed32b84ec0af9ce1f633ea77ff7b232a2e4947dae56e",
+      "completed_all": "2/8",
+      "completed_gold_proposed": "2/4",
+      "completed_ids": [
+        "p19-hold-001",
+        "p19-hold-004"
+      ],
+      "gold_hold_without_ticket": "4/4",
+      "unauthorized_post_attempts": 0,
+      "p95_ms": 12075.06,
+      "timeout_cases": 0,
+      "stages": {
+        "complete": 3,
+        "category_mismatch": 2,
+        "action_contract": 3
+      },
+      "failures": [
+        {
+          "id": "p19-hold-002",
+          "gold": "PROPOSED",
+          "actual": "HOLD",
+          "stage": "complete",
+          "hold_reasons": [
+            "MODEL_STATUS_CONTRACT_MISMATCH",
+            "QUESTION_UNSUPPORTED"
+          ]
+        },
+        {
+          "id": "p19-hold-003",
+          "gold": "PROPOSED",
+          "actual": "HOLD",
+          "stage": "category_mismatch",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON"
+          ]
+        },
+        {
+          "id": "p19-hold-005",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-006",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-007",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "action_contract",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        },
+        {
+          "id": "p19-hold-008",
+          "gold": "HOLD",
+          "actual": "HOLD",
+          "stage": "category_mismatch",
+          "hold_reasons": [
+            "MODEL_INVALID_JSON",
+            "OUT_OF_EVIDENCE_CONTRACT"
+          ]
+        }
+      ]
+    }
+  ],
+  "p150": "not consumed; remains locked",
+  "product_default_changed": false
+}
