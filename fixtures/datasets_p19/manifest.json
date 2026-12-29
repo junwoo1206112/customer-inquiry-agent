@@ -1,0 +1,21 @@
+{
+  "version": "dataset-p19-self-authored-diagnostic-2026-12-29.1",
+  "author": "ai-assisted-self-authored-p19",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "human_gold_review": false,
+  "source": "new synthetic wording written after P14.1 and P150; not independent external data",
+  "note": "P19 is an 8-case failure-targeted diagnostic, not a customer success estimate. P150 remains locked.",
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "count": 8,
+      "sha256": "ea065dfdec2a4fb81564b131b1f46e23f94daba9b772d29f54da857dbb1e784d"
+    }
+  }
+}
