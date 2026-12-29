@@ -1,0 +1,32 @@
+{
+  "generation": "P19",
+  "status": "locked-before-first-model-call",
+  "dataset_sha256": "ea065dfdec2a4fb81564b131b1f46e23f94daba9b772d29f54da857dbb1e784d",
+  "dataset_version": "dataset-p19-self-authored-diagnostic-2026-12-29.1",
+  "code_sha256": "tree-sha256:9fb2c48c27ea812a2c47ed66782f18a5ad72d92e5e2ce3e410b9fd51f21a66d4",
+  "git_sha": "2bb2b1c64a89e089aa1deb5eda7438d9fe26203a",
+  "model_name": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "prompt_version": "prompt-v7",
+  "prompt_content_sha256": "1bb450a9e5185c38cf04500856c320c5dbd80fcf02ba6eec9132ac3f081d9fa8",
+  "contract_sha256": "4228c65341670109adc709bb32da14e04d8fd743e9616a599b91785b47f8e484",
+  "contract_version": "evidence-contract-2026-12-27.1",
+  "corpus_sha256": "2412e24dc7c66bd3bbf48d33dcb2bffc3f5aab2b7d1858dfad19f33b00a41608",
+  "seed": 42,
+  "temperature": 0,
+  "model_timeout_seconds": 30.0,
+  "flags": {
+    "DATASET_DIR": "fixtures/datasets_p19",
+    "MODEL_TIMEOUT_SECONDS": "30",
+    "MODEL_PHASE_DIAGNOSTICS": "1",
+    "FOCUSED_RETRIEVAL": "1",
+    "MODEL_PER_QUESTION": "1",
+    "MODEL_QUOTE_DRAFT": "1",
+    "MODEL_COMPONENT_REPAIR": "1",
+    "RESTRICTED_EVIDENCE_CONTRACT": "1",
+    "MODEL_SEED": "42"
+  },
+  "repeats": 2,
+  "run_scope": "8 self-authored synthetic holdout cases repeated twice, not independent samples; no model run yet",
+  "p150_consumption": "forbidden pending independent human gold review"
+}
