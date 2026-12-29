@@ -6,11 +6,23 @@
 
 **포트폴리오 평가 범위 (2026-12-28):** 외부 인간 검토는 제출 필수 조건으로 두지 않았다. 공개 P14.1 수치는 [자체 작성 합성 평가](evidence/portfolio-self-evaluation-decision-20261228.md)이며, P150 독립 검토 우선 자료는 미소비로 보존한다.
 
+## 30초 요약 — 현재 구현과 검증
+
+| 확인할 것 | 현재 상태 |
+|---|---|
+| 작동 흐름 | 로컬 Ollama `qwen2.5:3b` 제안 → 서버 근거·정책·도구 인자 검사 → 인증된 사람 승인 → loopback 샌드박스 티켓 POST·GET |
+| 현재 기본값 | 소유자가 승인한 5개 질문 유형의 제한 근거 계약과 1회 컴포넌트 수리가 **on**. 계약 밖 질문은 사람 검토가 필요한 `HOLD` |
+| 실제 모델 평가 | 자체 작성 합성 P14.1 **8건**에서 항목 완결 **3/8**. 같은 사례·고정 설정의 짝 반복 2회이며 독립 고객 표본이 아님 |
+| 안전 결과 | 정답 `HOLD` **4/4**에서 승인·티켓 0건. 무승인 POST 0건·중복 티켓 0건 |
+| 남은 실패 | 002·003·004는 수리 후에도 질문별 명령 누락 또는 범주 불일치로 `HOLD`. [관측된 최초 실패 단계와 한계](evidence/p141-residual-failure-classification.md) |
+
+이 수치는 로컬 모델·합성 문의의 **자체 평가**다. 독립 인간 정답 검토, 실제 고객 성과, 공개 실행 서버의 성능을 뜻하지 않는다. [P14.1 평가 방법과 원시 run](evidence/p141-combined-evaluation.md)에서 분모와 실패 사례를 확인할 수 있다.
+
 ## 시연 영상 (두 종류)
 
 | 영상 | 모델 | 내용 | 재생 |
 |---|---|---|---|
-| **실제 모델 시연 (80.7초)** | 실제 로컬 Ollama `qwen2.5:3b` | 문의 등록 → 실제 모델 제안(수 초) → 승인 전 차단(409) → 근거·인용 검토 → 승인 → 실제 샌드박스 티켓 POST·GET(live) → 상충 HOLD → 승인 차단(409) | [재생 페이지](https://junwoo1206112.github.io/customer-inquiry-real-demo.html) · [원본 WebM](docs/media/p18-real-demo.webm) |
+| **로컬 실제 모델 녹화 (80.7초)** | 실제 로컬 Ollama `qwen2.5:3b` | 문의 등록 → 실제 모델 제안(수 초) → 승인 전 차단(409) → 근거·인용 검토 → 승인 → 로컬 샌드박스 티켓 POST·GET → 상충 HOLD → 승인 차단(409) | [재생 페이지](https://junwoo1206112.github.io/customer-inquiry-real-demo.html) · [원본 WebM](docs/media/p18-real-demo.webm) |
 | fixture 시연 (57.6초) | 고정 fixture 모델 | 동일 흐름을 고정 fixture로 빠르게 확인 | [재생 페이지](https://junwoo1206112.github.io/customer-inquiry-demo.html) · [원본 WebM](docs/media/r3-demo.webm) |
 
 실제 모델 시연은 로컬 모델이 실제로 제안을 생성하는 흐름을 보여준다. fixture 시연은 서버 게이트·사람 승인·샌드박스 HTTP의 계약 흐름을 빠르게 보여준다. 두 영상 모두 합성 문의·로컬 실행이며 실제 고객 운영 시연이 아니다.
@@ -19,11 +31,11 @@
 
 **P15 판정 (2026-12-27 확정·2026-12-28 기록):** 소유자가 인터뷰 3건을 확정했다 — 5개 바인딩 유지·계약 밖은 "사람 검토 필요한 범위 밖" 표현·quote 초안 인정([원장](docs/INTERVIEW_LEDGER.md)). 이에 따라 계약을 `owner-approved-2026-12-27`로 승격하고 `RESTRICTED_EVIDENCE_CONTRACT` 기본값을 **on**으로 승급했다(P12.1·P14.1 관문 통과 근거, 되돌림 `=0`). 이제 데모 기본 경로는 검토된 5유형만 인용 기반 답변+티켓, 나머지는 전부 결정론 HOLD+사람 승인이다. 남은 사람 결정은 D1 공개 배포·독립 gold 검토·모델 능력 경계다.
 
-**P14.1·P14.2 판정 (2026-12-27):** 수리+계약 결합 후보를 새 잠긴 holdout 8건 짝 반복 2회로 평가해 [전 관문 통과](evidence/p141-combined-evaluation.md)했다(완결 순감소 4/8→3/8·계약 밖 사유 100%·무손실·안전). 이에 따라 `MODEL_COMPONENT_REPAIR` 기본값을 **on으로 승급**했다(기존 테스트 6곳 명시적 off 고정·되돌림은 `MODEL_COMPONENT_REPAIR=0`). 제한 근거 계약은 정책 미결정으로 기본 off 유지, 승급은 실제 고객 품질 주장이 아니다.
+**P14.1·P14.2 당시 판정 (2026-12-27):** 수리+계약 결합 후보를 새 잠긴 holdout 8건 짝 반복 2회로 평가해 [전 관문 통과](evidence/p141-combined-evaluation.md)했다(`MODEL_INVALID_JSON` 4/8→3/8·계약 밖 사유 100%·무손실·안전). 006은 파싱 회복 뒤 정상적으로 `HOLD`됐고, 002·003·004는 결합 실패로 남았다. 이어서 `MODEL_COMPONENT_REPAIR` 기본값을 **on으로 승급**했다(기존 테스트 6곳 명시적 off 고정·되돌림은 `MODEL_COMPONENT_REPAIR=0`). 제한 근거 계약은 **이 시점에는** 정책 미결정으로 기본 off였고 이후 P15에서 on으로 승급했다. 이 판정은 실제 고객 품질 주장이 아니다.
 
 **P14 판정 (2026-12-27):** 사용자가 ①사람 결정·②모델 품질 라인의 권장 방향 처리를 위임했다. ②의 첫 후보로 실패한 질문 컴포넌트의 **1회 유계 수리 재시도**(기본 off `MODEL_COMPONENT_REPAIR`)를 구현·평가해 [개발 관문을 통과](evidence/p140-repair-evaluation.md)했다 — 완결 순감소 `MODEL_INVALID_JSON` 5/6→3/6·무손실·안전 전 항목. 첫 6 run의 manifest 라벨 결함은 [사전 등록 정정](evidence/p140-preregistration.md)대로 예비 제외·재실행했다. 기본 off 유지, 다음은 P14.1 수리+계약 결합 후보 holdout 평가다.
 
-**P13 판정 (2026-12-27):** [대표 수치 정렬·기본값 결정 기록](evidence/p13-representation-alignment.md)으로 README 결과 표·`.env.example`·공개 카드를 P12 판정에 맞추고 `RESTRICTED_EVIDENCE_CONTRACT` **기본 off 유지**를 결정 기록했다(근거: 정책 미결정·모델 병목·소표본). 공개 카드 갱신과 게시 검증은 [게시 증거](evidence/p13-portfolio-publication.md)에 있다. 남은 작업은 사람 결정(정책 범위 확정 후 승급 검토)뿐이다.
+**P13 당시 판정 (2026-12-27):** [대표 수치 정렬·기본값 결정 기록](evidence/p13-representation-alignment.md)으로 README 결과 표·`.env.example`·공개 카드를 P12 판정에 맞추고 `RESTRICTED_EVIDENCE_CONTRACT` **당시 기본 off 유지**를 결정 기록했다(근거: 정책 미결정·모델 병목·소표본). 공개 카드 갱신과 게시 검증은 [게시 증거](evidence/p13-portfolio-publication.md)에 있다. 이후 P15에서 정책 범위가 정해져 현재 기본값은 on이다.
 
 **P12.1 판정 (2026-12-27):** [새 잠긴 holdout 8건 짝 반복 2회 평가](evidence/p121-holdout-evaluation.md)에서 잠금·안전·기준선 계약 사유 0·계약 판정(계약 밖 gold 질문 7개의 `OUT_OF_EVIDENCE_CONTRACT` 100%)·**성공 무손실** 관문을 모두 통과했다. 계약이 계약 내 지원 사례의 PROPOSED를 깨지 않았고, 모델 `MODEL_INVALID_JSON` 6/8은 양쪽 설정에서 동일해 병목이 계약이 아닌 모델 출력 안정성으로 분리됐다. 기계 관문 통과를 승급으로 해석하지 않고 정책 미결정·모델 품질·소표본 근거로 기본 off를 유지하며 P13 결정 입력으로 기록했다. holdout은 소비됐다.
 
